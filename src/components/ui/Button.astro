@@ -1,0 +1,21 @@
+---
+/**
+ * Bouton ou lien-bouton. Règle de la DA : UN SEUL bouton `primary` par écran.
+ * Avec `href`, on rend un lien (navigation) ; sinon un vrai <button> (action).
+ */
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ink';
+  compact?: boolean;
+  href?: string;
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  class?: string;
+}
+const { variant = 'primary', compact = false, href, type = 'button', disabled = false, class: extra } = Astro.props;
+const classes = ['btn', `btn--${variant}`, compact && 'btn--compact', extra];
+---
+{href ? (
+  <a class:list={classes} href={href}><slot /></a>
+) : (
+  <button class:list={classes} type={type} disabled={disabled}><slot /></button>
+)}

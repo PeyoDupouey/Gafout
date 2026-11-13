@@ -15,9 +15,12 @@ export default defineConfig({
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
   ],
   webServer: {
-    command: 'npm run build && npm run preview',
+    // --ignore-lock : force le premier plan (Astro 7 passe en arrière-plan s'il détecte un agent IA).
+    // exec : le serveur remplace le shell, Playwright peut donc l'arrêter en fin de tests.
+    command: 'node node_modules/astro/bin/astro.mjs build && exec node node_modules/astro/bin/astro.mjs preview --port 4321 --ignore-lock',
     url: 'http://localhost:4321',
-    reuseExistingServer: !process.env.CI,
+    // Jamais de réutilisation : un serveur resté actif servirait un ancien build.
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

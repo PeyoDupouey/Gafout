@@ -1,0 +1,11 @@
+---
+import type { EntryStatus } from '../../lib/core/types';
+
+interface Props {
+  status: EntryStatus | 'alert';
+}
+const LABELS = { migrated: 'Migré', in_progress: 'En cours', todo: 'À faire', alert: 'Alerte' } as const;
+const MODIFIERS = { migrated: 'migrated', in_progress: 'in-progress', todo: 'todo', alert: 'alert' } as const;
+const { status } = Astro.props;
+---
+<span class:list={['pill', `pill--${MODIFIERS[status]}`]}>{LABELS[status]}</span>

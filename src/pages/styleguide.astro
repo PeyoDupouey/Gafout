@@ -1,0 +1,85 @@
+---
+// Page interne de contrôle du design system : non indexée, exclue du sitemap.
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import StatusPill from '../components/ui/StatusPill.astro';
+import Field from '../components/ui/Field.astro';
+import SwitchDemo from '../islands/ui/SwitchDemo';
+---
+<BaseLayout title="Guide de style, Déclic" description="Page interne qui rassemble les composants de Déclic pour vérifier leur rendu et leurs états." noindex>
+  <div class="container sg">
+    <h1>Guide de style</h1>
+
+    <section aria-labelledby="sg-boutons">
+      <h2 id="sg-boutons">Boutons</h2>
+      <div class="sg-row">
+        <Button class="sg-primary">Commencer mon bilan</Button>
+        <Button variant="secondary" class="sg-secondary">Voir les alternatives</Button>
+        <Button variant="secondary" compact class="sg-compact">Commencer</Button>
+        <Button variant="ink">Commencer mon bilan</Button>
+        <Button disabled class="sg-disabled">Indisponible</Button>
+        <button class="btn btn--primary" type="button" aria-busy="true"><span class="spinner" aria-hidden="true"></span>Envoi…</button>
+      </div>
+      <p><a class="link sg-link" href="#sg-boutons">Lien tertiaire</a></p>
+    </section>
+
+    <section aria-labelledby="sg-pastilles">
+      <h2 id="sg-pastilles">Pastilles et statuts</h2>
+      <Eyebrow>Open source · Aucune donnée collectée</Eyebrow>
+      <div class="sg-row">
+        <StatusPill status="migrated" />
+        <StatusPill status="in_progress" />
+        <StatusPill status="todo" />
+        <StatusPill status="alert" />
+        <p class="toast" role="status">Demande RGPD copiée</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-cartes">
+      <h2 id="sg-cartes">Cartes</h2>
+      <div class="sg-row">
+        <article class="card lift sg-card" tabindex="0">
+          <h3>Carte qui se soulève</h3>
+          <p>Survole-moi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-champs">
+      <h2 id="sg-champs">Champs</h2>
+      <div class="sg-fields">
+        <Field id="sg-nom" label="Ton nom" autocomplete="name" />
+        <Field id="sg-mail" label="Adresse du compte" type="email" error="Cette adresse ne semble pas complète." />
+        <Field id="sg-off" label="Champ désactivé" disabled />
+      </div>
+      <SwitchDemo client:load />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sg {
+    display: grid;
+    gap: var(--s-6);
+    padding-block: var(--s-6) var(--s-12);
+  }
+  .sg section {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .sg-card {
+    max-width: 360px;
+  }
+  .sg-fields {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 480px;
+  }
+</style>

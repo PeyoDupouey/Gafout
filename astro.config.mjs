@@ -11,4 +11,6 @@ export default defineConfig({
   site,
   output: 'static',
   integrations: [preact(), mdx(), sitemap()],
+  // CSS intégré dans chaque page : une requête de moins avant l'affichage (LCP).
+  build: { inlineStylesheets: 'always' },
 });

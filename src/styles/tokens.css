@@ -1,0 +1,95 @@
+/*
+ * Tokens « Bleu confiance » (CLAUDE.md §3). Toute valeur visuelle du site vient d'ici.
+ * Ne pas ajouter de couleur, de taille ou d'espacement hors de cette liste sans
+ * modifier d'abord CLAUDE.md.
+ */
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url('/fonts/inter-tight-latin-wght.woff2') format('woff2-variations'),
+    url('/fonts/inter-tight-latin-wght.woff2') format('woff2');
+}
+
+/* Police de secours aux métriques proches, pour limiter le décalage au chargement. */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  ascent-override: 96.875%;
+  descent-override: 24.15%;
+  line-gap-override: 0%;
+  size-adjust: 98%;
+}
+
+:root {
+  /* Police */
+  --font: 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+
+  /* Échelle (6 tailles) */
+  --fs-h1: clamp(40px, 5.2vw, 64px);
+  --fs-h2: clamp(32px, 3.4vw, 40px);
+  --fs-h3: 22px;
+  --fs-intro: 18px;
+  --fs-body: 16px;
+  --fs-label: 14px;
+
+  /* Couleurs */
+  --bg: #ffffff;
+  --bg-soft: #f7f8fc;
+  --ink: #0b1533;
+  --ink-soft: #4f5b7a;
+  --line: #e3e7f5;
+  --brand: #3b5bfd;
+  --brand-soft: #eef1ff;
+  --halo-1: #dce4ff;
+  --halo-2: #eeebff;
+  --success: #1e7a4f;
+  --success-bg: #e4f2ea;
+  --danger: #b42318;
+  --danger-bg: #fde8e6;
+  --focus: #2f6feb;
+  --night: #0b1533;
+  --night-card: #16224a;
+  --night-line: #263466;
+  --night-text-soft: #c3cad6;
+  --field-line: #8792b0;
+  --neutral-bg: #f1f3f9;
+  --disabled-bg: #e9ecf5;
+  --disabled-ink: #5f6884;
+  --lift-line: #c9d3ff;
+  --cta-bg: #f4f6ff;
+
+  /* Espacements (multiples de 8) */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-6: 48px;
+  --s-8: 64px;
+  --s-12: 96px;
+
+  /* Rayons */
+  --r-control: 12px;
+  --r-card-sm: 16px;
+  --r-card: 24px;
+  --r-panel: 28px;
+  --r-pill: 999px;
+
+  /* Ombres */
+  --shadow-rest: 0 1px 2px rgba(11, 21, 51, 0.06), 0 8px 20px -10px rgba(11, 21, 51, 0.25);
+  --shadow-panel: 0 40px 80px -40px rgba(59, 91, 253, 0.45);
+  --shadow-primary: 0 8px 20px -8px rgba(59, 91, 253, 0.7);
+  --shadow-lift: 0 28px 50px -22px rgba(59, 91, 253, 0.45);
+
+  /* Mouvement */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur: 220ms;
+  --dur-slow: 280ms;
+
+  /* Mise en page */
+  --container: 1200px;
+  --gutter: 32px;
+}

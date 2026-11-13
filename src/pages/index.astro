@@ -1,15 +1,11 @@
 ---
-// Page temporaire : remplacée par l'accueil complet en phase 2 (tâche 2.4).
+// Page temporaire : remplacée par l'accueil complet (tâche 2.4).
+import BaseLayout from '../components/layout/BaseLayout.astro';
 ---
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Déclic, quitte les GAFAM à ton rythme</title>
-    <meta name="robots" content="noindex" />
-  </head>
-  <body>
-    <h1>Déclic arrive bientôt.</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Déclic, quitte les GAFAM à ton rythme"
+  description="Fais le bilan de ta dépendance aux GAFAM, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit et sans compte."
+  noindex
+>
+  <div class="container"><h1>Déclic arrive bientôt.</h1></div>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+const REPO_URL = 'https://github.com/PeyoDupouey/declic';
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>Déclic · projet étudiant open source</p>
+    <nav aria-label="Liens de bas de page">
+      <ul>
+        <li><a class="link" href={REPO_URL}>Code source</a></li>
+        <li><a class="link" href="/confidentialite">Politique de confidentialité</a></li>
+        <li><a class="link" href={`${REPO_URL}/issues`}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--s-6);
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+  }
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+  }
+  .site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    list-style: none;
+    padding: 0;
+  }
+</style>

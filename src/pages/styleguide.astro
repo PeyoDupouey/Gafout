@@ -6,6 +6,12 @@ import Eyebrow from '../components/ui/Eyebrow.astro';
 import StatusPill from '../components/ui/StatusPill.astro';
 import Field from '../components/ui/Field.astro';
 import SwitchDemo from '../islands/ui/SwitchDemo';
+import Hero from '../components/illustrations/Hero.astro';
+import StepInventory from '../components/illustrations/StepInventory.astro';
+import StepAlternatives from '../components/illustrations/StepAlternatives.astro';
+import StepMigrate from '../components/illustrations/StepMigrate.astro';
+import IconDisc from '../components/illustrations/IconDisc.astro';
+import CtaLockKey from '../components/illustrations/CtaLockKey.astro';
 ---
 <BaseLayout title="Guide de style, Déclic" description="Page interne qui rassemble les composants de Déclic pour vérifier leur rendu et leurs états." noindex>
   <div class="container sg">
@@ -55,6 +61,20 @@ import SwitchDemo from '../islands/ui/SwitchDemo';
       </div>
       <SwitchDemo client:load />
     </section>
+
+    <section aria-labelledby="sg-illus">
+      <h2 id="sg-illus">Illustrations</h2>
+      <div class="sg-hero"><Hero /></div>
+      <div class="sg-row sg-steps">
+        <div class="sg-step"><StepInventory /></div>
+        <div class="sg-step"><StepAlternatives /></div>
+        <div class="sg-step"><StepMigrate /></div>
+      </div>
+      <div class="sg-row">
+        <IconDisc name="lock" /><IconDisc name="code" /><IconDisc name="eye-off" /><IconDisc name="shield" />
+        <div class="sg-cta"><CtaLockKey /></div>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -76,6 +96,20 @@ import SwitchDemo from '../islands/ui/SwitchDemo';
   }
   .sg-card {
     max-width: 360px;
+  }
+  .sg-hero {
+    max-width: 560px;
+    padding: var(--s-4);
+    border-radius: var(--r-panel);
+    background: var(--brand-soft);
+  }
+  .sg-step {
+    width: 240px;
+    border-radius: var(--r-card-sm);
+    background: var(--brand-soft);
+  }
+  .sg-cta {
+    width: 260px;
   }
   .sg-fields {
     display: grid;

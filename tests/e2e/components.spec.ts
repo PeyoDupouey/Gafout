@@ -94,3 +94,23 @@ test('la page interne est exclue des moteurs', async ({ page }) => {
   await page.goto('/styleguide');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
+
+test.describe('illustrations', () => {
+  test('SVG inline décoratifs, aucune image', async ({ page }) => {
+    await page.goto('/styleguide');
+    await expect(page.locator('main img')).toHaveCount(0);
+    const svgs = page.locator('section[aria-labelledby="sg-illus"] svg');
+    expect(await svgs.count()).toBeGreaterThanOrEqual(9);
+    for (const svg of await svgs.all()) await expect(svg).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('hero : chaque carte de compte monte de 8px, seule', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'pas de survol sur mobile');
+    await page.goto('/styleguide');
+    const cards = page.locator('.hero-acct');
+    await expect(cards).toHaveCount(5);
+    await cards.nth(1).hover();
+    await expect.poll(() => css(cards.nth(1), 'transform')).toBe('matrix(1, 0, 0, 1, 0, -8)');
+    expect(await css(cards.nth(0), 'transform')).toBe('none');
+  });
+});

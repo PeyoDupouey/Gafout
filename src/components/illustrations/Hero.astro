@@ -1,0 +1,116 @@
+---
+/**
+ * Illustration du hero (CLAUDE.md §3) : un ordinateur portable relié par six fils
+ * pointillés à cinq cartes de compte inclinées. Deux cartes sont migrées (coche verte),
+ * des ciseaux bleus coupent le sixième fil. Chaque carte monte de 8 px au survol.
+ */
+interface Props {
+  class?: string;
+}
+const { class: extra } = Astro.props;
+
+// Cartes de compte : position du centre, inclinaison, forme du logo, migrée ou non.
+const cards = [
+  { x: 92, y: 74, rotate: -8, shape: 'circle', migrated: true },
+  { x: 468, y: 62, rotate: 6, shape: 'triangle', migrated: false },
+  { x: 70, y: 262, rotate: 5, shape: 'square', migrated: false },
+  { x: 492, y: 248, rotate: -6, shape: 'circle', migrated: true },
+  { x: 446, y: 404, rotate: 9, shape: 'triangle', migrated: false },
+] as const;
+
+// Point de départ des fils : le centre de l'écran.
+const origin = { x: 280, y: 214 };
+// Le sixième fil part vers le bas à gauche et se fait couper.
+const cutWire = { x: 118, y: 420 };
+---
+<svg class:list={['hero-art', extra]} viewBox="0 0 560 470" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hero-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26346A" />
+      <stop offset="1" stop-color="#0B1533" />
+    </linearGradient>
+    <linearGradient id="hero-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#F4F6FD" />
+    </linearGradient>
+  </defs>
+
+  <!-- Disque translucide et cercle pointillé derrière l'ordinateur -->
+  <circle cx="280" cy="222" r="150" fill="#fff" fill-opacity="0.7" />
+  <circle cx="280" cy="222" r="188" fill="none" stroke="var(--brand)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round" />
+
+  <!-- Fils pointillés -->
+  <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round">
+    {cards.map((c) => (
+      <path d={`M${origin.x} ${origin.y} Q ${(origin.x + c.x) / 2} ${(origin.y + c.y) / 2 + 28} ${c.x} ${c.y}`} />
+    ))}
+    <!-- Fil coupé : deux tronçons séparés par les ciseaux -->
+    <path d={`M${origin.x} ${origin.y} Q 220 330 182 360`} />
+    <path d={`M170 372 Q 140 396 ${cutWire.x} ${cutWire.y}`} />
+  </g>
+
+  <!-- Ordinateur portable -->
+  <g stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="166" y="132" width="228" height="156" rx="14" fill="url(#hero-screen)" />
+    <path d="M182 148 h70 l-58 124 h-12 z" fill="#fff" fill-opacity="0.07" stroke="none" />
+    <path d="M128 288 h304 l-14 20 a10 10 0 0 1 -8 4 h-260 a10 10 0 0 1 -8 -4 z" fill="url(#hero-paper)" />
+    <path d="M254 288 h52" stroke-linecap="round" />
+    <!-- Enveloppe à l'écran -->
+    <rect x="232" y="182" width="96" height="64" rx="8" fill="#fff" />
+    <path d="M236 188 l44 32 l44 -32" fill="none" stroke-linecap="round" />
+    <circle cx="326" cy="184" r="10" fill="var(--brand)" />
+  </g>
+
+  <!-- Cartes de compte -->
+  {cards.map((c) => (
+    <g transform={`translate(${c.x} ${c.y}) rotate(${c.rotate})`}>
+      <g class="hero-acct">
+        <rect x="-56" y="-34" width="112" height="68" rx="14" fill="url(#hero-paper)" stroke="var(--ink)" stroke-width="2.5" />
+        {c.shape === 'circle' && <circle cx="-30" cy="0" r="12" fill="var(--brand-soft)" stroke="var(--ink)" stroke-width="2.5" />}
+        {c.shape === 'triangle' && <path d="M-30 -12 l12 22 h-24 z" fill="var(--brand)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" />}
+        {c.shape === 'square' && <rect x="-42" y="-12" width="24" height="24" rx="6" fill="var(--brand-soft)" stroke="var(--ink)" stroke-width="2.5" />}
+        <rect x="-8" y="-11" width="48" height="8" rx="4" fill="var(--ink)" />
+        <rect x="-8" y="5" width="32" height="8" rx="4" fill="#C9D3FF" />
+        {c.migrated && (
+          <g transform="translate(48 -30)">
+            <circle r="13" fill="var(--success)" stroke="var(--ink)" stroke-width="2.5" />
+            <path d="M-5.5 0.5 l3.5 3.5 l7 -7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        )}
+      </g>
+    </g>
+  ))}
+
+  <!-- Ciseaux bleus qui coupent le sixième fil -->
+  <g transform="translate(176 366) rotate(-40) scale(1.35)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-3 2 L9 -34 L4 1 Z" fill="#fff" />
+    <path d="M3 2 L-9 -34 L-4 1 Z" fill="#fff" />
+    <path d="M-2 3 L-7 10 M2 3 L7 10" fill="none" />
+    <circle cx="-10" cy="16" r="7.5" fill="var(--brand)" />
+    <circle cx="10" cy="16" r="7.5" fill="var(--brand)" />
+    <circle cx="-10" cy="16" r="2.5" fill="var(--brand-soft)" />
+    <circle cx="10" cy="16" r="2.5" fill="var(--brand-soft)" />
+    <circle cx="0" cy="1" r="1.8" fill="var(--ink)" stroke="none" />
+  </g>
+
+  <!-- Étincelles -->
+  <g fill="var(--brand)">
+    <path transform="translate(300 52)" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z" />
+    <path transform="translate(540 160) scale(0.6)" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z" />
+    <path transform="translate(24 160) scale(0.7)" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z" />
+  </g>
+</svg>
+
+<style>
+  .hero-art {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .hero-acct {
+    transition: transform var(--dur-slow) var(--ease);
+  }
+  .hero-acct:hover {
+    transform: translateY(-8px);
+  }
+</style>

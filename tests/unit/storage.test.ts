@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'vitest';
+import { EMPTY_INVENTORY, type Inventory } from '../../src/lib/core/types';
+import { STORAGE_KEY, clearInventory, loadInventory, saveInventory } from '../../src/lib/storage/local';
+
+class MemoryStorage implements Storage {
+  private data = new Map<string, string>();
+  get length() { return this.data.size; }
+  clear() { this.data.clear(); }
+  getItem(k: string) { return this.data.get(k) ?? null; }
+  key(i: number) { return [...this.data.keys()][i] ?? null; }
+  removeItem(k: string) { this.data.delete(k); }
+  setItem(k: string, v: string) { this.data.set(k, String(v)); }
+}
+
+const at = '2026-11-13T10:00:00.000Z';
+const sample: Inventory = {
+  version: 1,
+  entries: {
+    gmail: { status: 'todo', origin: 'manual', updatedAt: at },
+    chrome: { status: 'migrated', origin: 'manual', updatedAt: at },
+  },
+};
+
+describe('stockage local', () => {
+  it('utilise la clé declic:v1', () => {
+    expect(STORAGE_KEY).toBe('declic:v1');
+  });
+
+  it('relit ce qui a été sauvegardé', () => {
+    const s = new MemoryStorage();
+    expect(saveInventory(sample, s)).toBe(true);
+    expect(loadInventory(s)).toEqual(sample);
+  });
+
+  it('renvoie un inventaire vide si rien n’est sauvegardé', () => {
+    expect(loadInventory(new MemoryStorage())).toEqual(EMPTY_INVENTORY);
+  });
+
+  it('renvoie un inventaire vide si le JSON est cassé', () => {
+    const s = new MemoryStorage();
+    s.setItem(STORAGE_KEY, '{pas du json');
+    expect(loadInventory(s)).toEqual(EMPTY_INVENTORY);
+  });
+
+  it('renvoie un inventaire vide pour une version inconnue', () => {
+    const s = new MemoryStorage();
+    s.setItem(STORAGE_KEY, JSON.stringify({ ...sample, version: 2 }));
+    expect(loadInventory(s)).toEqual(EMPTY_INVENTORY);
+  });
+
+  it('écarte les entrées invalides et garde les autres', () => {
+    const s = new MemoryStorage();
+    s.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        entries: {
+          gmail: { status: 'todo', origin: 'manual', updatedAt: at },
+          chrome: { status: 'done', origin: 'manual', updatedAt: at },
+          youtube: { status: 'todo', origin: 'import', updatedAt: at },
+          amazon: { status: 'todo', origin: 'manual' },
+          alexa: 'n’importe quoi',
+        },
+      }),
+    );
+    expect(loadInventory(s)).toEqual({ version: 1, entries: { gmail: sample.entries.gmail } });
+  });
+
+  it('ne plante pas si la lecture lève une exception', () => {
+    const s = new MemoryStorage();
+    s.getItem = () => { throw new Error('SecurityError'); };
+    expect(loadInventory(s)).toEqual(EMPTY_INVENTORY);
+  });
+
+  it('signale un échec d’écriture (quota dépassé)', () => {
+    const s = new MemoryStorage();
+    s.setItem = () => { throw new Error('QuotaExceededError'); };
+    expect(saveInventory(sample, s)).toBe(false);
+  });
+
+  it('fonctionne sans stockage disponible', () => {
+    expect(loadInventory(null)).toEqual(EMPTY_INVENTORY);
+    expect(saveInventory(sample, null)).toBe(false);
+    expect(clearInventory(null)).toBe(false);
+  });
+
+  it('efface le bilan', () => {
+    const s = new MemoryStorage();
+    saveInventory(sample, s);
+    expect(clearInventory(s)).toBe(true);
+    expect(s.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it('fonctionne sans localStorage global (rendu côté serveur)', () => {
+    expect(loadInventory()).toEqual(EMPTY_INVENTORY);
+  });
+});

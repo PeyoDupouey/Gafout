@@ -178,7 +178,7 @@ Gemini) pour « alternative à [service] », « comment quitter Google », « su
 
 ## 7. Skills à utiliser pour chaque tâche
 - Cadrage et plan : superpowers `brainstorming` puis `writing-plans`.
-- Exécution du plan : superpowers `executing-plans` (une tâche à la fois, je valide entre chaque).
+- Exécution du plan : superpowers `executing-plans`, tâches enchaînées sans pause (consigne du 13/11/2026).
 - Logique (score, stockage, génération des pages, demandes RGPD) : superpowers
   `test-driven-development` : test d'abord, toujours.
 - Bugs : superpowers `systematic-debugging` avant toute correction.

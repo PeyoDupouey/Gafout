@@ -1,0 +1,19 @@
+# Dépendances et builds
+node_modules/
+dist/
+.astro/
+
+# Tests
+test-results/
+playwright-report/
+
+# Environnement local (jamais de secret dans le dépôt)
+.env
+.env.*
+.dev.vars
+.wrangler/
+
+# Espace de travail des agents
+.superpowers/
+
+.DS_Store

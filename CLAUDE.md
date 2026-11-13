@@ -175,3 +175,34 @@ Gemini) pour « alternative à [service] », « comment quitter Google », « su
 - Fichiers : sitemap.xml, robots.txt (autoriser GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot,
   Google-Extended), llms.txt (résumé du site + pages clés).
 - Maillage interne : alternative ↔ guide ↔ bilan.
+
+## 7. Skills à utiliser pour chaque tâche
+- Cadrage et plan : superpowers `brainstorming` puis `writing-plans`.
+- Exécution du plan : superpowers `executing-plans` (une tâche à la fois, je valide entre chaque).
+- Logique (score, stockage, génération des pages, demandes RGPD) : superpowers
+  `test-driven-development` : test d'abord, toujours.
+- Bugs : superpowers `systematic-debugging` avant toute correction.
+- Interface et composants : `frontend-design`, en respectant STRICTEMENT la section 3
+  (le skill sert la qualité d'exécution, pas à changer la DA).
+- Vérification visuelle et parcours : `webapp-testing` (captures desktop + mobile 390px de chaque
+  page, parcours complet du bilan, vérification des états de survol et de focus).
+- Performance, accessibilité, Core Web Vitals : `web-quality-audit`, puis `performance`,
+  `core-web-vitals` et `accessibility` (addyosmani/web-quality-skills).
+- SEO et GEO : claude-seo (`seo-schema` pour le JSON-LD, `seo-sitemap`, `seo-geo`,
+  `seo-programmatic` pour les pages /alternatives et /guides générées).
+  Ne pas utiliser les skills claude-seo qui dépendent de services Google ou tiers
+  (`seo-google`, `seo-dataforseo`, `seo-backlinks`, `seo-image-gen`, `seo-maps`…) sans accord.
+- Fonction serverless de l'agent : `/security-review` avant chaque mise en ligne.
+- Avant de dire qu'une tâche est finie : superpowers `verification-before-completion`.
+
+## Méthode
+- Petites étapes testables, commit après chaque étape qui fonctionne.
+- Explique-moi les choix techniques importants : je veux comprendre le code.
+- Ordre : données et design system → accueil → bilan → pages alternatives/guides → RGPD →
+  SEO/GEO → agent IA.
+- Si une instruction de ce document te paraît contradictoire ou risquée, demande avant d'agir.
+
+## Décisions et plan
+- Conception (décisions qui complètent ce fichier) : `docs/superpowers/specs/2026-11-13-declic-design.md`
+- Plan d'implémentation : `docs/superpowers/plans/2026-11-13-declic-plan.md`
+- Commandes : `npm run check`, `npm test`, `npm run test:e2e` (voir README).

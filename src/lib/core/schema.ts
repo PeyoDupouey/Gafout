@@ -1,0 +1,62 @@
+/**
+ * Schémas des données du catalogue (src/data/*.json).
+ *
+ * Ils servent deux fois : au build, via les collections Astro (content.config.ts), qui
+ * refusent de construire le site si une donnée est invalide ; et dans les tests.
+ */
+import { z } from 'astro/zod';
+
+const slug = z.string().regex(/^[a-z0-9-]+$/, 'identifiant en minuscules avec tirets');
+/** Date AAAA-MM-JJ. */
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date au format AAAA-MM-JJ');
+const httpsUrl = z.url({ protocol: /^https$/ });
+
+export const categorySchema = z.object({
+  id: slug,
+  label: z.string().min(1),
+});
+
+/** Comment envoyer une demande de suppression RGPD (rempli et sourcé en phase 5). */
+export const gdprContactSchema = z.object({
+  channel: z.enum(['form', 'email']),
+  /** URL du formulaire ou adresse e-mail du délégué à la protection des données. */
+  target: z.string().min(1),
+  source: httpsUrl,
+  verifiedAt: isoDate,
+});
+
+export const serviceSchema = z.object({
+  id: slug,
+  name: z.string().min(1),
+  company: z.enum(['google', 'meta', 'amazon']),
+  category: slug,
+  /** Poids dans le score de dépendance : 1 (faible) à 3 (critique). */
+  weight: z.number().int().min(1).max(3),
+  /** Pourquoi ce poids, en une phrase publiée sur la page du barème. */
+  weightReason: z.string().min(1),
+  /** Alternatives recommandées, la première étant la recommandation principale. */
+  alternatives: z.array(slug),
+  gdpr: gdprContactSchema.optional(),
+});
+
+export const alternativeSchema = z.object({
+  id: slug,
+  name: z.string().min(1),
+  url: httpsUrl,
+  /** Services du catalogue que cette alternative remplace. */
+  replaces: z.array(slug).min(1),
+  pricing: z.enum(['free', 'freemium', 'paid']),
+  priceNote: z.string().min(1).optional(),
+  openSource: z.boolean(),
+  /** Code pays ISO 3166-1 alpha-2 de l'hébergement, ou `self-hosted`. */
+  hostingCountry: z.union([z.string().regex(/^[A-Z]{2}$/), z.literal('self-hosted')]),
+  summary: z.string().min(1),
+  /** Sources des informations ci-dessus : au moins une. */
+  sources: z.array(httpsUrl).min(1),
+  verifiedAt: isoDate,
+});
+
+export type Category = z.infer<typeof categorySchema>;
+export type GdprContact = z.infer<typeof gdprContactSchema>;
+export type Service = z.infer<typeof serviceSchema>;
+export type Alternative = z.infer<typeof alternativeSchema>;

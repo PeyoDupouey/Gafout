@@ -1,0 +1,17 @@
+[
+  { "id": "gmail", "name": "Gmail", "company": "google", "category": "messagerie", "weight": 3, "weightReason": "Ton adresse mail sert à récupérer presque tous tes autres comptes.", "alternatives": [] },
+  { "id": "google-drive", "name": "Google Drive", "company": "google", "category": "stockage", "weight": 2, "weightReason": "Il contient tes fichiers personnels et administratifs.", "alternatives": [] },
+  { "id": "google-photos", "name": "Google Photos", "company": "google", "category": "photos", "weight": 2, "weightReason": "Tes photos racontent ta vie, souvent avec le lieu où elles ont été prises.", "alternatives": [] },
+  { "id": "google-agenda", "name": "Google Agenda", "company": "google", "category": "agenda", "weight": 1, "weightReason": "Il connaît ton emploi du temps.", "alternatives": [] },
+  { "id": "google-docs", "name": "Google Docs", "company": "google", "category": "documents", "weight": 1, "weightReason": "Il contient tes documents de travail.", "alternatives": [] },
+  { "id": "google-maps", "name": "Google Maps", "company": "google", "category": "cartes", "weight": 2, "weightReason": "Il peut retracer tes déplacements.", "alternatives": [] },
+  { "id": "chrome", "name": "Chrome", "company": "google", "category": "navigateur", "weight": 2, "weightReason": "Tout ton historique de navigation passe par lui.", "alternatives": [] },
+  { "id": "youtube", "name": "YouTube", "company": "google", "category": "reseaux-sociaux", "weight": 1, "weightReason": "Il connaît tes goûts et ton historique de visionnage.", "alternatives": [] },
+  { "id": "android", "name": "Android/Play Store", "company": "google", "category": "telephone", "weight": 3, "weightReason": "C'est le système entier de ton téléphone, avec tes applis et ta position.", "alternatives": [] },
+  { "id": "whatsapp", "name": "WhatsApp", "company": "meta", "category": "messageries-instantanees", "weight": 2, "weightReason": "Il a accès à ton carnet d'adresses et à tes groupes.", "alternatives": [] },
+  { "id": "instagram", "name": "Instagram", "company": "meta", "category": "reseaux-sociaux", "weight": 1, "weightReason": "Il garde tes photos publiées et tes abonnements.", "alternatives": [] },
+  { "id": "facebook", "name": "Facebook", "company": "meta", "category": "reseaux-sociaux", "weight": 2, "weightReason": "Il garde ton réseau social et des années d'historique.", "alternatives": [] },
+  { "id": "messenger", "name": "Messenger", "company": "meta", "category": "messageries-instantanees", "weight": 1, "weightReason": "Il contient tes conversations privées liées à Facebook.", "alternatives": [] },
+  { "id": "amazon", "name": "Amazon", "company": "amazon", "category": "achats", "weight": 1, "weightReason": "Il connaît tes achats.", "alternatives": [] },
+  { "id": "alexa", "name": "Alexa", "company": "amazon", "category": "assistants-vocaux", "weight": 2, "weightReason": "C'est un micro installé chez toi.", "alternatives": [] }
+]

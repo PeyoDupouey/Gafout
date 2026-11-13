@@ -1,0 +1,14 @@
+[
+  { "id": "messagerie", "label": "Messagerie" },
+  { "id": "photos", "label": "Photos" },
+  { "id": "stockage", "label": "Stockage" },
+  { "id": "documents", "label": "Documents" },
+  { "id": "agenda", "label": "Agenda" },
+  { "id": "cartes", "label": "Cartes" },
+  { "id": "navigateur", "label": "Navigateur" },
+  { "id": "reseaux-sociaux", "label": "Réseaux sociaux" },
+  { "id": "messageries-instantanees", "label": "Messageries instantanées" },
+  { "id": "achats", "label": "Achats" },
+  { "id": "assistants-vocaux", "label": "Assistants vocaux" },
+  { "id": "telephone", "label": "Téléphone" }
+]

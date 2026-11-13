@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import categories from '../../src/data/categories.json';
+import services from '../../src/data/services.json';
+import alternatives from '../../src/data/alternatives.json';
+import { alternativeSchema, categorySchema, serviceSchema } from '../../src/lib/core/schema';
+
+// Noms exacts de CLAUDE.md §4 « Services de départ ».
+const EXPECTED_NAMES = [
+  'Gmail',
+  'Google Drive',
+  'Google Photos',
+  'Google Agenda',
+  'Google Docs',
+  'Google Maps',
+  'Chrome',
+  'YouTube',
+  'Android/Play Store',
+  'WhatsApp',
+  'Instagram',
+  'Facebook',
+  'Messenger',
+  'Amazon',
+  'Alexa',
+];
+
+// Barème du document de conception §2.
+const EXPECTED_WEIGHTS: Record<string, number> = {
+  gmail: 3,
+  android: 3,
+  'google-drive': 2,
+  'google-photos': 2,
+  'google-maps': 2,
+  chrome: 2,
+  whatsapp: 2,
+  facebook: 2,
+  alexa: 2,
+  'google-agenda': 1,
+  'google-docs': 1,
+  youtube: 1,
+  instagram: 1,
+  messenger: 1,
+  amazon: 1,
+};
+
+// 11 catégories de CLAUDE.md §4 /bilan, dans l'ordre, puis « téléphone » (décision de conception).
+const EXPECTED_CATEGORIES = [
+  'Messagerie',
+  'Photos',
+  'Stockage',
+  'Documents',
+  'Agenda',
+  'Cartes',
+  'Navigateur',
+  'Réseaux sociaux',
+  'Messageries instantanées',
+  'Achats',
+  'Assistants vocaux',
+  'Téléphone',
+];
+
+describe('catalogue des catégories', () => {
+  it('contient les 12 catégories dans l’ordre prévu', () => {
+    expect(categories.map((c) => categorySchema.parse(c).label)).toEqual(EXPECTED_CATEGORIES);
+  });
+});
+
+describe('catalogue des services', () => {
+  it('contient exactement les 15 services de départ', () => {
+    expect(services.map((s) => s.name)).toEqual(EXPECTED_NAMES);
+  });
+
+  it('chaque service respecte le schéma', () => {
+    for (const s of services) {
+      expect(() => serviceSchema.parse(s), s.id).not.toThrow();
+    }
+  });
+
+  it('a des identifiants uniques en minuscules avec tirets', () => {
+    const ids = services.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it('applique le barème de poids, chacun justifié', () => {
+    for (const s of services) {
+      expect(s.weight, s.id).toBe(EXPECTED_WEIGHTS[s.id]);
+      expect(s.weightReason.trim().length, s.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('rattache chaque service à une catégorie existante', () => {
+    const categoryIds = new Set(categories.map((c) => c.id));
+    for (const s of services) expect(categoryIds.has(s.category), s.id).toBe(true);
+  });
+
+  it('refuse un poids hors de 1 à 3', () => {
+    expect(() => serviceSchema.parse({ ...services[0], weight: 4 })).toThrow();
+    expect(() => serviceSchema.parse({ ...services[0], weight: 0 })).toThrow();
+  });
+});
+
+describe('catalogue des alternatives', () => {
+  it('est valide (vide jusqu’à la phase 4)', () => {
+    for (const a of alternatives) expect(() => alternativeSchema.parse(a)).not.toThrow();
+  });
+
+  it('refuse une alternative sans source ni date de vérification', () => {
+    const base = {
+      id: 'exemple',
+      name: 'Exemple',
+      url: 'https://exemple.org',
+      replaces: ['gmail'],
+      pricing: 'free',
+      openSource: true,
+      hostingCountry: 'CH',
+      summary: 'Un service d’exemple.',
+      sources: ['https://exemple.org/a-propos'],
+      verifiedAt: '2026-11-13',
+    };
+    expect(() => alternativeSchema.parse(base)).not.toThrow();
+    expect(() => alternativeSchema.parse({ ...base, sources: [] })).toThrow();
+    expect(() => alternativeSchema.parse({ ...base, verifiedAt: '13/11/2026' })).toThrow();
+    expect(() => alternativeSchema.parse({ ...base, sources: ['http://exemple.org'] })).toThrow();
+    expect(() => alternativeSchema.parse({ ...base, url: 'pas une url' })).toThrow();
+  });
+});

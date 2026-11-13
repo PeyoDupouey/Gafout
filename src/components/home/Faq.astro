@@ -1,0 +1,79 @@
+---
+/** FAQ en <details>/<summary> : accessible au clavier et sans JavaScript. */
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+interface Props {
+  items: FaqItem[];
+  title?: string;
+}
+const { items, title = 'Questions fréquentes' } = Astro.props;
+---
+<section class="faq container" aria-labelledby="faq-titre">
+  <h2 id="faq-titre">{title}</h2>
+  <div class="faq__list">
+    {items.map((item) => (
+      <details class="faq__item">
+        <summary><span>{item.question}</span></summary>
+        <p set:html={item.answer} />
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: var(--s-4);
+    padding-block: var(--s-12);
+  }
+  .faq__list {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 800px;
+  }
+  .faq__item {
+    border: 1px solid var(--line);
+    border-radius: var(--r-card-sm);
+    background: #fff;
+    box-shadow: var(--shadow-rest);
+  }
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+    min-height: 56px;
+    padding: var(--s-2) var(--s-3);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--r-card-sm);
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__item summary::after {
+    content: '';
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-right: 2.5px solid var(--ink);
+    border-bottom: 2.5px solid var(--ink);
+    transform: translateY(-3px) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .faq__item[open] summary::after {
+    transform: translateY(3px) rotate(-135deg);
+  }
+  .faq__item p {
+    padding: 0 var(--s-3) var(--s-3);
+    color: var(--ink-soft);
+    max-width: 65ch;
+  }
+  .faq__item p :global(a) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+</style>

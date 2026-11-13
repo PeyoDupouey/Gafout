@@ -1,0 +1,49 @@
+---
+import Button from '../ui/Button.astro';
+import CtaLockKey from '../illustrations/CtaLockKey.astro';
+---
+<section class="container" aria-labelledby="cta-titre">
+  <div class="cta">
+    <div class="cta__text">
+      <h2 id="cta-titre">Prêt à reprendre la main ?</h2>
+      <p class="intro">
+        Commence par ton bilan. Tu verras d'un coup d'œil ce qui dépend des GAFAM et par où commencer.
+      </p>
+      <Button href="/bilan" variant="ink">Commencer mon bilan</Button>
+    </div>
+    <div class="cta__art"><CtaLockKey /></div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-8);
+    border-radius: var(--r-panel);
+    background:
+      radial-gradient(ellipse 50% 70% at 90% 10%, var(--halo-1), transparent 70%),
+      radial-gradient(ellipse 40% 60% at 0% 100%, var(--halo-2), transparent 70%),
+      var(--cta-bg);
+  }
+  .cta__text {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-3);
+  }
+  .cta__art :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 760px) {
+    .cta {
+      grid-template-columns: minmax(0, 1fr);
+      padding: var(--s-4);
+    }
+    .cta__art {
+      max-width: 220px;
+    }
+  }
+</style>

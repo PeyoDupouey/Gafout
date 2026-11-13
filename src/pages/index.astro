@@ -1,11 +1,53 @@
 ---
-// Page temporaire : remplacée par l'accueil complet (tâche 2.4).
 import BaseLayout from '../components/layout/BaseLayout.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import Overview from '../components/home/Overview.astro';
+import Commitments from '../components/home/Commitments.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import CtaBlock from '../components/home/CtaBlock.astro';
+import Faq, { type FaqItem } from '../components/home/Faq.astro';
+
+const faq: FaqItem[] = [
+  {
+    question: 'Est-ce que Déclic collecte mes données ?',
+    answer:
+      'Non. Ton bilan reste dans ton navigateur, sur ton appareil. Il n’y a ni compte, ni mesure d’audience, ni publicité. Tu peux tout effacer en un clic depuis ton bilan.',
+  },
+  {
+    question: 'Faut-il créer un compte ou importer quelque chose ?',
+    answer:
+      'Non. Tu coches simplement les services que tu utilises. Aucun fichier à importer, aucune connexion à tes comptes.',
+  },
+  {
+    question: 'Dois-je tout quitter d’un coup ?',
+    answer:
+      'Pas du tout. Commence par un seul service, celui qui te semble le plus simple ou le plus important. Chaque migration compte, et ton bilan suit ta progression.',
+  },
+  {
+    question: 'Comment est calculé mon score de dépendance ?',
+    answer:
+      'Chaque service a un poids de 1 à 3 selon son importance dans ta vie numérique (ta messagerie compte plus que tes achats, par exemple). Le score est la part de ce poids qui dépend encore des GAFAM. Le barème complet est public sur la page <a href="/comment-on-calcule-ton-score">Comment on calcule ton score</a>.',
+  },
+  {
+    question: 'Et l’assistant IA, il voit quoi ?',
+    answer:
+      'Il est désactivé par défaut et tout Déclic fonctionne sans lui. Si tu l’actives, il reçoit uniquement la liste des services que tu as cochés et la question que tu poses. Jamais ton adresse mail ni tes identifiants.',
+  },
+  {
+    question: 'C’est gratuit ? Qui est derrière Déclic ?',
+    answer:
+      'Oui, gratuit et open source. Déclic est un projet étudiant : tu peux lire le code, signaler une erreur ou proposer une amélioration sur <a href="https://github.com/PeyoDupouey/declic">GitHub</a>.',
+  },
+];
 ---
 <BaseLayout
-  title="Déclic, quitte les GAFAM à ton rythme"
-  description="Fais le bilan de ta dépendance aux GAFAM, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit et sans compte."
-  noindex
+  title="Déclic : quitte les GAFAM à ton rythme"
+  description="Fais le bilan de ta dépendance à Google, Meta et Amazon, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit, sans compte."
 >
-  <div class="container"><h1>Déclic arrive bientôt.</h1></div>
+  <HomeHero />
+  <Overview />
+  <Commitments />
+  <HowItWorks />
+  <CtaBlock />
+  <Faq items={faq} />
 </BaseLayout>

@@ -1,0 +1,62 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+test.describe('accueil', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+  });
+
+  test('un seul H1, celui de la spec', async ({ page }) => {
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('Coupe le cordon avec les GAFAM.');
+  });
+
+  test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
+    const h2 = await page.locator('main h2').allTextContents();
+    expect(h2).toEqual([
+      'Toute ta vie numérique, cartographiée en 5 minutes.',
+      "Un outil de vie privée doit d'abord respecter la tienne.",
+      'Trois étapes, à ton rythme.',
+      'Prêt à reprendre la main ?',
+      'Questions fréquentes',
+    ]);
+    await expect(page.locator('#comment-ca-marche')).toHaveCount(1);
+  });
+
+  test('un seul bouton principal sur la page', async ({ page }) => {
+    await expect(page.locator('.btn--primary')).toHaveCount(1);
+    await expect(page.locator('.btn--primary')).toHaveText('Commencer mon bilan');
+    await expect(page.locator('.btn--primary')).toHaveAttribute('href', '/bilan');
+  });
+
+  test('les chiffres d’exemple sont signalés comme tels', async ({ page }) => {
+    await expect(page.getByText('Exemple de bilan', { exact: true })).toBeVisible();
+    await expect(page.getByText("Chiffres d'exemple", { exact: true })).toBeVisible();
+  });
+
+  test('la FAQ fonctionne sans JavaScript', async ({ page }) => {
+    const first = page.locator('details.faq__item').first();
+    await expect(first).not.toHaveAttribute('open', '');
+    await first.locator('summary').click();
+    await expect(first).toHaveAttribute('open', '');
+  });
+
+  test('aucun script sur la page de contenu', async ({ page }) => {
+    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+  });
+
+  test('pas de défilement horizontal', async ({ page }) => {
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBe(0);
+  });
+
+  test('aucune violation d’accessibilité (axe)', async ({ page }) => {
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+  });
+
+  test('page indexable avec un titre et une description uniques', async ({ page }) => {
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page).toHaveTitle('Déclic : quitte les GAFAM à ton rythme');
+  });
+});

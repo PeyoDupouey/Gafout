@@ -39,19 +39,30 @@ export const serviceSchema = z.object({
   gdpr: gdprContactSchema.optional(),
 });
 
+/** Code pays ISO 3166-1 alpha-2, ex. `CH`. */
+const countryCode = z.string().regex(/^[A-Z]{2}$/, 'code pays ISO à deux lettres');
+
+/**
+ * Une alternative. Règle éditoriale : un champ factuel n'est rempli que si une page
+ * officielle de l'alternative (listée dans `sources`) l'affirme. Sinon il vaut `null`
+ * et le site affiche « Non vérifié ».
+ */
 export const alternativeSchema = z.object({
   id: slug,
   name: z.string().min(1),
   url: httpsUrl,
   /** Services du catalogue que cette alternative remplace. */
   replaces: z.array(slug).min(1),
-  pricing: z.enum(['free', 'freemium', 'paid']),
+  /** Gratuit, gratuit avec options payantes, ou payant. */
+  pricing: z.enum(['free', 'freemium', 'paid']).nullable(),
   priceNote: z.string().min(1).optional(),
-  openSource: z.boolean(),
-  /** Code pays ISO 3166-1 alpha-2 de l'hébergement, ou `self-hosted`. */
-  hostingCountry: z.union([z.string().regex(/^[A-Z]{2}$/), z.literal('self-hosted')]),
+  openSource: z.boolean().nullable(),
+  /** Pays de l'entreprise ou de l'organisation qui édite le service. */
+  jurisdiction: countryCode.nullable(),
+  /** Pays où sont stockées les données, si la source le précise. */
+  hostingCountry: countryCode.nullable(),
   summary: z.string().min(1),
-  /** Sources des informations ci-dessus : au moins une. */
+  /** Pages officielles d'où viennent les informations ci-dessus : au moins une. */
   sources: z.array(httpsUrl).min(1),
   verifiedAt: isoDate,
 });

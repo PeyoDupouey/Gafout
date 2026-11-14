@@ -100,8 +100,39 @@ describe('catalogue des services', () => {
 });
 
 describe('catalogue des alternatives', () => {
-  it('est valide (vide jusqu’à la phase 4)', () => {
-    for (const a of alternatives) expect(() => alternativeSchema.parse(a)).not.toThrow();
+  it('est valide', () => {
+    for (const a of alternatives) expect(() => alternativeSchema.parse(a), a.id).not.toThrow();
+  });
+
+  it('a des identifiants uniques', () => {
+    const ids = alternatives.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('relie services et alternatives dans les deux sens', () => {
+    const altIds = new Set(alternatives.map((a) => a.id));
+    const serviceIds = new Set(services.map((s) => s.id));
+    for (const s of services) for (const id of s.alternatives) expect(altIds.has(id), `${s.id} → ${id}`).toBe(true);
+    for (const a of alternatives) {
+      for (const id of a.replaces) {
+        expect(serviceIds.has(id), `${a.id} remplace ${id}`).toBe(true);
+        expect(services.find((s) => s.id === id)!.alternatives, `${id} doit lister ${a.id}`).toContain(a.id);
+      }
+    }
+  });
+
+  it('ne cite que des sources officielles, vérifiées au plus tard aujourd’hui', () => {
+    const today = new Date().toISOString().slice(0, 10);
+    for (const a of alternatives) {
+      expect(a.verifiedAt <= today, a.id).toBe(true);
+      const host = new URL(a.url).host;
+      for (const src of a.sources) expect(new URL(src).host, `${a.id} : ${src}`).toBe(host);
+    }
+  });
+
+  it('propose au moins une alternative pour 13 des 15 services (Instagram et Amazon en attente)', () => {
+    const without = services.filter((s) => s.alternatives.length === 0).map((s) => s.id);
+    expect(without).toEqual(['instagram', 'amazon']);
   });
 
   it('refuse une alternative sans source ni date de vérification', () => {
@@ -112,7 +143,8 @@ describe('catalogue des alternatives', () => {
       replaces: ['gmail'],
       pricing: 'free',
       openSource: true,
-      hostingCountry: 'CH',
+      jurisdiction: 'CH',
+      hostingCountry: null,
       summary: 'Un service d’exemple.',
       sources: ['https://exemple.org/a-propos'],
       verifiedAt: '2026-11-13',
@@ -122,5 +154,7 @@ describe('catalogue des alternatives', () => {
     expect(() => alternativeSchema.parse({ ...base, verifiedAt: '13/11/2026' })).toThrow();
     expect(() => alternativeSchema.parse({ ...base, sources: ['http://exemple.org'] })).toThrow();
     expect(() => alternativeSchema.parse({ ...base, url: 'pas une url' })).toThrow();
+    expect(() => alternativeSchema.parse({ ...base, pricing: null, openSource: null })).not.toThrow();
+    expect(() => alternativeSchema.parse({ ...base, jurisdiction: 'Suisse' })).toThrow();
   });
 });

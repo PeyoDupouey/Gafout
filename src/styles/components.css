@@ -331,3 +331,39 @@ textarea.field__input {
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+/* ---------- Actions destructrices ---------- */
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: var(--shadow-rest);
+}
+
+.btn--danger-text {
+  color: var(--danger);
+}
+
+/* ---------- Fenêtre de confirmation ---------- */
+.dialog {
+  width: min(480px, calc(100vw - 2 * var(--s-2)));
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  color: var(--ink);
+  box-shadow: var(--shadow-panel);
+}
+
+.dialog::backdrop {
+  background: rgb(11 21 51 / 0.45);
+}
+
+.dialog h2 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dialog p {
+  margin-block: var(--s-2) var(--s-3);
+  color: var(--ink-soft);
+}

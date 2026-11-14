@@ -1,0 +1,14 @@
+/**
+ * Catalogue validé, lu au build par les pages. Les fichiers JSON sont aussi validés par
+ * les collections Astro ; ici on garde leur ordre, qui est significatif (catégories,
+ * ordre de recommandation des alternatives).
+ */
+import { z } from 'astro/zod';
+import categoriesJson from '../../data/categories.json';
+import servicesJson from '../../data/services.json';
+import alternativesJson from '../../data/alternatives.json';
+import { alternativeSchema, categorySchema, serviceSchema } from './schema';
+
+export const categories = z.array(categorySchema).parse(categoriesJson);
+export const services = z.array(serviceSchema).parse(servicesJson);
+export const alternatives = z.array(alternativeSchema).parse(alternativesJson);

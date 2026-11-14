@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Bilan from '../islands/bilan/Bilan';
+import { buildBilanCatalog } from '../lib/bilan/catalog';
+import { alternatives, categories, services } from '../lib/core/catalog-data';
+import '../styles/bilan.css';
+
+// Les guides arrivent en phase 4 : liste vide pour l'instant.
+const catalog = buildBilanCatalog({ categories, services, alternatives, guides: [] });
+const siteUrl = Astro.site!.href;
+---
+<BaseLayout
+  title="Ton bilan GAFAM, Déclic"
+  description="Coche les services Google, Meta et Amazon que tu utilises et obtiens ton score de dépendance, tes alternatives et tes prochaines étapes. Tout reste sur ton appareil."
+>
+  <div class="container bilan-page">
+    <noscript>
+      <div class="card">
+        <h1>Ton bilan a besoin de JavaScript</h1>
+        <p>
+          Le bilan fonctionne entièrement dans ton navigateur, sans rien envoyer : il a donc besoin de
+          JavaScript. Tu peux aussi parcourir <a class="link" href="/alternatives">les alternatives aux GAFAM</a>.
+        </p>
+      </div>
+    </noscript>
+    <Bilan client:load catalog={catalog} siteUrl={siteUrl} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import { alternatives, categories, services } from '../../lib/core/catalog-data';
+import { formatDateFr, latestDate } from '../../lib/alternatives/format';
+import '../../styles/content.css';
+
+const altById = new Map(alternatives.map((a) => [a.id, a]));
+const updated = latestDate(alternatives.map((a) => a.verifiedAt));
+const groups = categories
+  .map((c) => ({ ...c, services: services.filter((s) => s.category === c.id) }))
+  .filter((g) => g.services.length > 0);
+---
+<BaseLayout
+  title="Alternatives aux GAFAM : remplacer Google, Meta et Amazon | Déclic"
+  description="Par quoi remplacer Gmail, Google Drive, WhatsApp, Chrome et les autres services des GAFAM ? Des alternatives comparées à partir de leurs sites officiels."
+>
+  <div class="container content-page">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Alternatives' }]} />
+    <header class="content-page__head">
+      <h1>Alternatives aux GAFAM</h1>
+      <p class="direct-answer">
+        Pour chacun des 15 services Google, Meta et Amazon les plus courants, Déclic propose des alternatives
+        et les compare à partir de leurs pages officielles : prix, code ouvert, pays de l'éditeur et
+        d'hébergement. Quand une information n'est pas confirmée par une source officielle, on l'indique.
+      </p>
+      <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>
+    </header>
+
+    {groups.map((group) => (
+      <section aria-labelledby={`g-${group.id}`}>
+        <h2 id={`g-${group.id}`}>{group.label}</h2>
+        <ul class="service-grid">
+          {group.services.map((s) => {
+            const first = s.alternatives.map((id) => altById.get(id)).find(Boolean);
+            return (
+              <li class="card card--sm lift">
+                <a href={`/alternatives/${s.id}`}>
+                  <span class="service-grid__name">Alternative à {s.name}</span>
+                  <span class="service-grid__meta">
+                    {first ? `Recommandée : ${first.name}` : 'Alternatives en cours de vérification'}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

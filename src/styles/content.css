@@ -1,0 +1,156 @@
+/* Pages de contenu (alternatives, guides, pages institutionnelles). */
+
+.content-page {
+  display: grid;
+  gap: var(--s-4);
+  padding-block: var(--s-4) var(--s-12);
+}
+
+.content-page > * {
+  /* Les éléments de grille ne rétrécissent pas sous leur contenu sans cela :
+     le tableau comparatif ferait déborder toute la page sur mobile. */
+  min-width: 0;
+}
+
+.content-page > section {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.content-page__head {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 48em;
+}
+
+.direct-answer {
+  font-size: var(--fs-intro);
+  color: var(--ink-soft);
+}
+
+.updated {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}
+
+.content-page h2 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 48em;
+}
+
+.prose ul {
+  display: grid;
+  gap: var(--s-1);
+  padding-left: var(--s-3);
+}
+
+.table-wrap {
+  /* position: relative garde les textes .visually-hidden (absolus) dans le cadre. */
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card-sm);
+  background: #fff;
+  box-shadow: var(--shadow-rest);
+}
+
+.compare {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: var(--fs-label);
+}
+
+.compare th,
+.compare td {
+  padding: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare thead th {
+  background: var(--bg-soft);
+  font-weight: 600;
+}
+
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.compare tbody th {
+  font-size: var(--fs-body);
+}
+
+.compare .na {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.compare .recommended {
+  display: flex;
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.compare .note {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  font-weight: 400;
+}
+
+.compare .sources {
+  white-space: nowrap;
+}
+
+.sources {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.next-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--s-2);
+}
+
+.next-steps .card {
+  display: grid;
+  align-content: start;
+  gap: var(--s-1);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.service-grid a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  text-decoration: none;
+}
+
+.service-grid .service-grid__name {
+  font-weight: 700;
+}
+
+.service-grid .service-grid__meta {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}

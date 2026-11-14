@@ -1,0 +1,33 @@
+---
+/** Fil d'Ariane visible (le JSON-LD BreadcrumbList viendra en phase 6). */
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="breadcrumbs" aria-label="Fil d'Ariane">
+  <ol>
+    {items.map((item, i) => (
+      <li>
+        {item.href && i < items.length - 1 ? <a class="link" href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+  }
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-right: var(--s-1);
+    color: var(--field-line);
+  }
+</style>

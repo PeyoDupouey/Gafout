@@ -5,7 +5,7 @@ import { Switch } from './Switch';
 export default function SwitchDemo() {
   const [on, setOn] = useState(false);
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <div class="cluster">
       <Switch id="switch-demo" label="Activer l'exemple" checked={on} onChange={setOn} />
       <span class="label">{on ? 'Activé' : 'Désactivé'}</span>
     </div>

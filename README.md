@@ -26,6 +26,19 @@ npm run dev        # site en local sur http://localhost:4321
 | `npm test` | Tests de logique (Vitest) |
 | `npm run test:e2e` | Tests de parcours dans un vrai navigateur (Playwright) |
 
+## Mise en ligne (Cloudflare Workers)
+
+Le site est 100 % statique (`dist/`), servi par Cloudflare Workers. Configuration : `wrangler.jsonc`,
+en-têtes de sécurité : `public/_headers`. Ni journaux ni télémétrie ne sont activés.
+
+1. Crée un compte Cloudflare (gratuit), puis connecte-toi : `npx wrangler login`.
+2. Déploie : `npm run deploy`. Wrangler affiche l'adresse publique (`declic.<ton-compte>.workers.dev`).
+3. Une fois le domaine choisi, construis avec `PUBLIC_SITE_URL=https://ton-domaine npm run deploy`
+   pour que les liens canoniques et le sitemap pointent au bon endroit.
+
+Tu peux aussi connecter le dépôt GitHub dans le tableau de bord Cloudflare (Workers & Pages →
+Créer → Importer un dépôt) avec la commande de build `npm run build`.
+
 ## Documentation du projet
 
 - `CLAUDE.md` : cahier des charges (produit, direction artistique, pages, SEO).

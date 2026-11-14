@@ -20,4 +20,19 @@ export default defineConfig({
   ],
   // CSS intégré dans chaque page : une requête de moins avant l'affichage (LCP).
   build: { inlineStylesheets: 'always' },
+  // Politique de sécurité du contenu : Astro calcule l'empreinte (hash) de chaque script et
+  // style de la page ; tout le reste est bloqué. Seul notre propre domaine est autorisé.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+    },
+  },
 });

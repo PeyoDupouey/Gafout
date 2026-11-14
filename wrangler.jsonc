@@ -1,0 +1,16 @@
+// Déploiement Cloudflare Workers : le site statique (dist/) servi tel quel.
+// La route /api/assistant (agent IA) sera ajoutée en phase 7.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "declic",
+  // Pas de télémétrie Wrangler envoyée à Cloudflare.
+  "send_metrics": false,
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Aucune collecte : pas de journaux ni de traces côté Cloudflare.
+  "observability": { "enabled": false }
+}

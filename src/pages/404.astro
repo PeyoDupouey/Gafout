@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+<BaseLayout
+  title="Page introuvable, Déclic"
+  description="Cette page de Déclic n'existe pas ou a été déplacée. Retrouve ton bilan, les alternatives aux GAFAM ou la page d'accueil."
+  noindex
+>
+  <section class="container notfound">
+    <h1>Cette page n’existe pas (ou plus).</h1>
+    <p class="intro">Le lien est peut-être ancien, ou il contient une faute de frappe. Tu peux repartir d’ici :</p>
+    <div class="cluster">
+      <Button href="/">Revenir à l’accueil</Button>
+      <Button href="/alternatives" variant="secondary">Voir les alternatives</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-3);
+    padding-block: var(--s-12);
+  }
+</style>

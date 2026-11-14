@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // Pages construites à vérifier (complétée au fil des phases).
-export const PAGES = ['/'];
+export const PAGES = ['/', '/styleguide'];
 
 test.describe('fondations', () => {
   for (const path of PAGES) {
@@ -16,6 +16,28 @@ test.describe('fondations', () => {
       expect(external).toEqual([]);
     });
   }
+
+  for (const path of PAGES) {
+    test(`${path} a une CSP et aucune erreur dans la console`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') errors.push(msg.text());
+      });
+      page.on('pageerror', (err) => errors.push(err.message));
+      await page.goto(path, { waitUntil: 'networkidle' });
+      await expect(page.locator('meta[http-equiv="content-security-policy"]')).toHaveCount(1);
+      const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+      expect(csp).toContain("default-src 'self'");
+      expect(csp).not.toContain("'unsafe-inline'");
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('une page inconnue renvoie la page 404 du site', async ({ page }) => {
+    const response = await page.goto('/cette-page-n-existe-pas');
+    expect(response?.status()).toBe(404);
+    await expect(page.locator('h1')).toHaveText('Cette page n’existe pas (ou plus).');
+  });
 
   test('la police Inter Tight est auto-hébergée et chargée', async ({ page }) => {
     const fontRequests: string[] = [];

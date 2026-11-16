@@ -108,3 +108,12 @@
   --container: 1200px;
   --gutter: 32px;
 }
+
+/* Mobile : marges latérales de 16 px pour donner plus de place au contenu. */
+@media (max-width: 600px) {
+  :root {
+    --gutter: 16px;
+    /* Grands espacements entre sections réduits : moins de défilement sur téléphone. */
+    --s-12: 64px;
+  }
+}

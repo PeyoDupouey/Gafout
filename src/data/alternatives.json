@@ -882,7 +882,8 @@
     "name": "Proton Drive",
     "url": "https://proton.me/drive",
     "categories": [
-      "stockage"
+      "stockage",
+      "photos"
     ],
     "logo": "proton-drive",
     "pricing": "freemium",
@@ -894,12 +895,14 @@
       "DE",
       "NO"
     ],
-    "summary": "Stockage de fichiers de Proton, éditeur basé à Genève.",
+    "summary": "Stockage de fichiers et sauvegarde automatique des photos, chiffrés, par Proton (Genève).",
     "sources": [
       "https://proton.me/pricing",
       "https://proton.me/community/open-source",
       "https://proton.me/legal/privacy",
-      "https://proton.me/drive/file-storage"
+      "https://proton.me/drive/file-storage",
+      "https://proton.me/drive/photo-storage",
+      "https://proton.me/support/enable-photo-backup"
     ],
     "verifiedAt": "2026-11-16"
   },

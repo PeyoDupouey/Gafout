@@ -17,7 +17,7 @@ const usages = ORDER.map((id) => categories.find((c) => c.id === id)!).map((c) =
     <h2 id="usages-titre">Par où commencer ?</h2>
     <p class="intro">Choisis un usage : on te montre les alternatives, avec ce que disent leurs sites officiels.</p>
   </div>
-  <ul class="usage-tiles">
+  <ul class="usage-tiles rail">
     {usages.map((u) => (
       <li>
         <a class="card card--sm lift usage-tile" href={`/alternatives/${u.id}`} target="_blank">

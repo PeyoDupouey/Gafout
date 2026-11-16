@@ -141,3 +141,9 @@ describe('retours du 16/11', () => {
     expect(categories.find((c) => c.id === 'reseaux-sociaux')!.note).toMatch(/substitution/);
   });
 });
+
+describe('Proton Drive', () => {
+  it('compte aussi comme alternative pour les photos (sauvegarde des photos chiffrée)', () => {
+    expect(alternatives.find((a) => a.id === 'proton-drive')!.categories).toEqual(expect.arrayContaining(['stockage', 'photos']));
+  });
+});

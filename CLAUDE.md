@@ -254,3 +254,7 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   l'en-tête, vers Liberapay (lien à fournir par le porteur).
 - Logo (16/11) : mot-symbole « gaf » (Instrument Sans 700) + « out » (Instrument Serif italique violet), sans
   pictogramme ; icône d'onglet : « g » italique blanc (tracé vectoriel de la police) sur carré violet arrondi.
+- 16/11 (8e retour) : UX MOBILE. Sur petit écran, les grilles de cartes et les murs de logos deviennent des bandes
+  horizontales qu'on fait glisser (classe .rail, sans JS ; une bande doit avoir position: relative et width 100 %).
+  Marges latérales 16 px et grands espacements réduits à 64 px sur mobile. Inventaire du bilan : icônes d'applis,
+  10 usages courants dépliés (champ `primary`), les autres sous « Autres usages ». Proton Drive compte aussi pour les photos.

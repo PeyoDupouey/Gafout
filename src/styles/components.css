@@ -485,3 +485,36 @@ textarea.field__input {
     transform: translate(-50%, 4px);
   }
 }
+
+/* ---------- Rail : grille sur ordinateur, carrousel horizontal sur mobile ----------
+   Sur petit écran, les cartes se font glisser du doigt au lieu de s'empiler : la page reste courte.
+   La carte suivante dépasse un peu, pour montrer qu'il y a une suite. Sans JavaScript. */
+@media (max-width: 720px) {
+  ul.rail.rail,
+  ol.rail.rail {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    min-width: 0;
+    /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
+    position: relative;
+    gap: var(--s-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding: var(--s-1) 0 var(--s-3);
+    scrollbar-width: none;
+  }
+  ul.rail.rail::-webkit-scrollbar,
+  ol.rail.rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > li {
+    scroll-snap-align: start;
+  }
+  .rail:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+  }
+}

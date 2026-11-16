@@ -22,6 +22,7 @@ const shown = interleave(
         <a class="link" href="/nos-criteres">nos 4 critères de vie privée</a>. Quand l’un n’est pas parfait, on te dit pourquoi.
       </p>
     </div>
+    <p class="label swipe-hint" aria-hidden="true">Fais glisser pour toutes les voir →</p>
     <ul class="showcase__list">
       {shown.map((a) => (
         <li>
@@ -77,5 +78,43 @@ const shown = interleave(
   .showcase__item:hover {
     transform: translateY(-2px);
     border-color: var(--brand);
+  }
+
+  .swipe-hint {
+    display: none;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  /* Mobile : bande horizontale de 2 rangées qu'on fait glisser, au lieu d'un mur qui s'étire en hauteur. */
+  @media (max-width: 720px) {
+    .showcase__list {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(2, auto);
+      grid-auto-columns: max-content;
+      justify-content: start;
+      gap: var(--s-1);
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      margin-inline: 0;
+    /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
+    position: relative;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      padding: var(--s-1) 0 var(--s-2);
+      scrollbar-width: none;
+    }
+    .showcase__list::-webkit-scrollbar {
+      display: none;
+    }
+    .showcase__list > li {
+      scroll-snap-align: start;
+    }
+    .swipe-hint {
+      display: block;
+    }
   }
 </style>

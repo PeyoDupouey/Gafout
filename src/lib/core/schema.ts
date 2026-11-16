@@ -21,6 +21,8 @@ export const categorySchema = z.object({
   icon: z.string().min(1),
   weight: z.number().int().min(1).max(3),
   weightReason: z.string().min(1),
+  /** Usage courant, montré d'emblée dans l'inventaire (les autres sont repliés sous « Autres usages »). */
+  primary: z.boolean().optional(),
   /** Mise en garde affichée en tête des alternatives de cet usage (ex. réseaux sociaux). */
   note: z.string().min(20).optional(),
 });

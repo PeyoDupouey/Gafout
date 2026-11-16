@@ -43,3 +43,12 @@ describe('buildBilanCatalog', () => {
     expect(catalog[1]!.alternatives).toEqual([]);
   });
 });
+
+describe('inventaire raccourci', async () => {
+  const { categories } = await import('../../src/lib/core/catalog-data');
+  it('10 usages courants montrés d’emblée, les autres repliés', () => {
+    const primary = categories.filter((c) => c.primary).map((c) => c.id);
+    expect(primary).toHaveLength(10);
+    expect(primary).toEqual(expect.arrayContaining(['messagerie', 'messageries-instantanees', 'reseaux-sociaux', 'navigateur']));
+  });
+});

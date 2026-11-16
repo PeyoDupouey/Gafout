@@ -30,9 +30,13 @@ test.describe('bilan', () => {
     await openBilan(page);
     await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
     await expect(page.locator('.usage-card')).toHaveCount(19);
+    // 10 usages courants dépliés, les 9 autres repliés sous « Autres usages ».
+    await expect(page.locator('.inventory > .inventory__grid > .usage-card')).toHaveCount(10);
+    await expect(page.locator('.inventory__more')).not.toHaveAttribute('open', '');
     const mail = usage(page, 'Mail');
     for (const name of ['Gmail', 'Outlook', 'iCloud Mail']) await expect(mail.getByRole('checkbox', { name, exact: true })).not.toBeChecked();
     await expect(mail.locator('.brand-logo img').first()).toBeVisible();
+    await page.locator('.inventory__more > summary').click();
     await expect(usage(page, "Système de l'ordinateur").getByRole('checkbox', { name: 'Windows' })).toHaveCount(1);
   });
 
@@ -51,6 +55,7 @@ test.describe('bilan', () => {
   test('suivi de migration : je choisis Proton Mail, puis Gmail → Proton Mail passe dans « C’est fait »', async ({ page }) => {
     await openBilan(page);
     await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+    await page.locator('.inventory__more > summary').click(); // l'agenda est dans « Autres usages »
     await page.getByRole('checkbox', { name: 'Google Agenda', exact: true }).check();
     await page.getByRole('button', { name: 'Voir mon bilan' }).click();
     const board = page.locator('.board');
@@ -110,14 +115,14 @@ test.describe('bilan', () => {
 
   test('ouvrir « J’utilise déjà une alternative » ne déplace pas les autres cartes', async ({ page }) => {
     await openBilan(page);
-    const others = page.locator('.usage-card').filter({ hasNot: page.getByRole('heading', { name: 'Assistants IA', exact: true }) });
+    const others = page.locator('.inventory > .inventory__grid > .usage-card').filter({ hasNot: page.getByRole('heading', { name: 'Navigateur', exact: true }) });
     const before = await others.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
-    const summary = usage(page, 'Assistants IA').locator('summary');
+    const summary = usage(page, 'Navigateur').locator('summary');
     await summary.scrollIntoViewIfNeeded();
     const top = async () => Math.round((await summary.boundingBox())!.y);
     const y = await top();
     await summary.click();
-    await expect(usage(page, 'Assistants IA').locator('details')).toHaveAttribute('open', '');
+    await expect(usage(page, 'Navigateur').locator('details')).toHaveAttribute('open', '');
     // Le bouton cliqué reste sous le doigt, et aucune carte ne change de colonne.
     expect(await top()).toBe(y);
     const after = await others.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));

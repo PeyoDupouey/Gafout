@@ -31,7 +31,7 @@ const reasons = [
       <h2 id="why-titre">Pourquoi se dégafamiser ?</h2>
       <p class="intro">Pas besoin de tout quitter d’un coup. Mais il y a de bonnes raisons de reprendre la main, un service après l’autre.</p>
     </div>
-    <ul class="why__grid">
+    <ul class="why__grid rail" tabindex="0" aria-label="Raisons de se dégafamiser (fais glisser pour voir la suite)">
       {reasons.map((r) => (
         <li class="card lift why__card">
           <IconDisc name={r.icon} />

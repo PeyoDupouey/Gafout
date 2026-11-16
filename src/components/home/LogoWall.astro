@@ -14,6 +14,7 @@ const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
   <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
+  <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les 72 →</p>
   <ul class="logo-wall">
     {mixed.map((s) => (
       <li>
@@ -58,5 +59,43 @@ const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
   /* Au clavier aussi, le logo remonte et son nom s'affiche. */
   .logo-wall__link:focus-visible :global(.brand-logo--tip) {
     transform: translateY(-4px);
+  }
+
+  .swipe-hint {
+    display: none;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  /* Mobile : bande horizontale de 3 rangées qu'on fait glisser, au lieu d'un mur qui s'étire en hauteur. */
+  @media (max-width: 720px) {
+    .logo-wall {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-columns: max-content;
+      justify-content: start;
+      gap: var(--s-1);
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      margin-inline: 0;
+    /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
+    position: relative;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      padding: var(--s-1) 0 var(--s-2);
+      scrollbar-width: none;
+    }
+    .logo-wall::-webkit-scrollbar {
+      display: none;
+    }
+    .logo-wall > li {
+      scroll-snap-align: start;
+    }
+    .swipe-hint {
+      display: block;
+    }
   }
 </style>

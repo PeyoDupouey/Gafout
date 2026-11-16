@@ -24,6 +24,8 @@ export interface BilanCategory {
   icon: string;
   weight: number;
   alternativesUrl: string;
+  /** Usage courant : affiché d'emblée dans l'inventaire. */
+  primary: boolean;
   /** Mise en garde de l'usage (ex. réseaux sociaux de substitution). */
   note?: string;
   services: BilanItem[];
@@ -52,6 +54,7 @@ export function buildBilanCatalog({ categories, services, alternatives }: Input)
       icon: c.icon,
       weight: c.weight,
       alternativesUrl: `/alternatives/${c.id}`,
+      primary: Boolean(c.primary),
       ...(c.note ? { note: c.note } : {}),
       services: services.filter((s) => s.category === c.id).map(item),
       alternatives: alternatives

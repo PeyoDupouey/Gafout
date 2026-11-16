@@ -23,7 +23,7 @@ const steps = [
 ---
 <section id="comment-ca-marche" class="how container" aria-labelledby="etapes-titre">
   <h2 id="etapes-titre">Trois étapes, à ton rythme.</h2>
-  <ol class="how__grid">
+  <ol class="how__grid rail" tabindex="0" aria-label="Les trois étapes (fais glisser pour voir la suite)">
     {steps.map((step, i) => (
       <li class="card lift step">
         <div class="step__art"><step.art /></div>

@@ -5,7 +5,8 @@
     "possessive": "tes mails",
     "icon": "mail",
     "weight": 3,
-    "weightReason": "Ton adresse mail sert à récupérer presque tous tes autres comptes."
+    "weightReason": "Ton adresse mail sert à récupérer presque tous tes autres comptes.",
+    "primary": true
   },
   {
     "id": "agenda",
@@ -21,7 +22,8 @@
     "possessive": "ton stockage en ligne",
     "icon": "cloud",
     "weight": 2,
-    "weightReason": "Il garde tes fichiers personnels et administratifs."
+    "weightReason": "Il garde tes fichiers personnels et administratifs.",
+    "primary": true
   },
   {
     "id": "photos",
@@ -29,7 +31,8 @@
     "possessive": "tes photos",
     "icon": "photo",
     "weight": 2,
-    "weightReason": "Tes photos racontent ta vie, souvent avec le lieu de prise de vue."
+    "weightReason": "Tes photos racontent ta vie, souvent avec le lieu de prise de vue.",
+    "primary": true
   },
   {
     "id": "documents",
@@ -45,7 +48,8 @@
     "possessive": "tes cartes et ton GPS",
     "icon": "map",
     "weight": 2,
-    "weightReason": "Ils peuvent retracer tes déplacements."
+    "weightReason": "Ils peuvent retracer tes déplacements.",
+    "primary": true
   },
   {
     "id": "navigateur",
@@ -53,7 +57,8 @@
     "possessive": "ton navigateur",
     "icon": "browser",
     "weight": 2,
-    "weightReason": "Tout ton historique de navigation passe par lui."
+    "weightReason": "Tout ton historique de navigation passe par lui.",
+    "primary": true
   },
   {
     "id": "recherche",
@@ -61,7 +66,8 @@
     "possessive": "ton moteur de recherche",
     "icon": "search",
     "weight": 2,
-    "weightReason": "Tes recherches révèlent tes questions, ta santé, tes projets."
+    "weightReason": "Tes recherches révèlent tes questions, ta santé, tes projets.",
+    "primary": true
   },
   {
     "id": "mots-de-passe",
@@ -78,7 +84,8 @@
     "icon": "people",
     "weight": 2,
     "weightReason": "Ils gardent ton réseau, tes publications et des années d'historique.",
-    "note": "Ce sont des réseaux de substitution : ils ne reprennent pas forcément les mêmes fonctionnalités (stories, algorithme de recommandation, boutique…) et tes proches n’y sont peut-être pas encore. L’idée n’est pas de retrouver la même chose ailleurs, mais un espace sans publicité ciblée ni revente de tes données."
+    "note": "Ce sont des réseaux de substitution : ils ne reprennent pas forcément les mêmes fonctionnalités (stories, algorithme de recommandation, boutique…) et tes proches n’y sont peut-être pas encore. L’idée n’est pas de retrouver la même chose ailleurs, mais un espace sans publicité ciblée ni revente de tes données.",
+    "primary": true
   },
   {
     "id": "video",
@@ -86,7 +93,8 @@
     "possessive": "tes vidéos",
     "icon": "video",
     "weight": 1,
-    "weightReason": "Elle connaît tes goûts et ton historique de visionnage."
+    "weightReason": "Elle connaît tes goûts et ton historique de visionnage.",
+    "primary": true
   },
   {
     "id": "musique",
@@ -94,7 +102,8 @@
     "possessive": "ta musique",
     "icon": "music",
     "weight": 1,
-    "weightReason": "Elle connaît tes goûts et tes habitudes d'écoute."
+    "weightReason": "Elle connaît tes goûts et tes habitudes d'écoute.",
+    "primary": true
   },
   {
     "id": "messageries-instantanees",
@@ -102,7 +111,8 @@
     "possessive": "tes messageries",
     "icon": "chat",
     "weight": 2,
-    "weightReason": "Elles ont accès à ton carnet d'adresses et à tes conversations."
+    "weightReason": "Elles ont accès à ton carnet d'adresses et à tes conversations.",
+    "primary": true
   },
   {
     "id": "visio",

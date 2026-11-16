@@ -8,10 +8,12 @@
   outline: none;
 }
 
-/* ---------- Inventaire ---------- */
+/* ---------- Inventaire ----------
+   Court par conception : chaque usage tient sur une ligne d'icônes d'applis (bande horizontale
+   sur mobile), et seuls les 10 usages courants sont dépliés. */
 .inventory {
   display: grid;
-  gap: var(--s-6);
+  gap: var(--s-4);
 }
 
 .inventory__intro {
@@ -21,59 +23,58 @@
 }
 
 .inventory__grid {
-  /* Grille simple, cartes alignées en haut : ouvrir « J'utilise déjà une alternative »
-     agrandit uniquement sa carte, sans faire changer les autres de colonne. */
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
   align-items: start;
-  gap: var(--s-3);
+  gap: var(--s-2);
 }
 
 .usage-card {
   display: grid;
-  gap: var(--s-2);
-  padding: var(--s-3);
-  border: 1px solid var(--line);
+  gap: var(--s-1);
+  min-width: 0;
+  padding: var(--s-2) var(--s-3);
   border-radius: var(--r-card);
-  background: #fff;
+  background: var(--surface);
   box-shadow: var(--shadow-rest);
 }
 
 .usage-card__head {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: var(--s-1);
 }
 
 .usage-card__head h2 {
-  font-size: var(--fs-h3);
+  font-size: var(--fs-intro);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
+.usage-card__count {
+  margin-left: auto;
+  padding: 2px var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
 .usage-card__group {
-  display: grid;
-  gap: var(--s-1);
+  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
-  min-width: 0;
-}
-
-.usage-card__group legend {
-  margin-bottom: var(--s-1);
-  padding: 0;
-  font-weight: 600;
-  color: var(--ink-soft);
 }
 
 .usage-card__alts summary {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: var(--s-1);
   min-height: 44px;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--brand-strong);
   cursor: pointer;
   list-style: none;
 }
@@ -98,26 +99,28 @@
   content: '–';
 }
 
+/* Icônes d'applis : une ligne qui passe à la ligne sur ordinateur, une bande qu'on fait glisser sur mobile. */
 .tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: var(--s-1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .tile {
   position: relative;
   display: flex;
+  flex: none;
+  flex-direction: column;
   align-items: center;
-  gap: var(--s-1);
-  min-height: 56px;
-  padding: var(--s-1);
-  padding-right: 32px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
-  background: #fff;
+  gap: 6px;
+  width: 92px;
+  padding: var(--s-1) 4px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-card-sm);
   font-size: var(--fs-label);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
   transition:
     border-color var(--dur-fast) var(--ease),
@@ -126,12 +129,17 @@
 }
 
 .tile:hover {
-  border-color: var(--lift-line);
+  background: var(--bg);
   transform: translateY(-2px);
 }
 
-.tile--small {
-  min-height: 48px;
+.tile__name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 
 .tile__input {
@@ -148,17 +156,16 @@
 
 .tile__check {
   position: absolute;
-  top: 50%;
-  right: var(--s-1);
+  top: 2px;
+  right: 14px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
+  width: 22px;
+  height: 22px;
   border: 1.5px solid var(--field-line);
-  border-radius: 6px;
+  border-radius: 50%;
+  background: var(--surface);
   color: transparent;
-  background: #fff;
 }
 
 .tile--checked {
@@ -174,7 +181,89 @@
 
 .tile:has(.tile__input:focus-visible) {
   outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
+}
+
+.inventory__more {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.inventory__more summary {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+  cursor: pointer;
+  list-style: none;
+}
+
+.inventory__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.inventory__more-title {
+  font-weight: 700;
+  font-size: var(--fs-intro);
+}
+
+.inventory__more-title::after {
+  content: ' +';
+  color: var(--brand);
+}
+
+.inventory__more[open] .inventory__more-title::after {
+  content: ' –';
+}
+
+.inventory__more-list {
+  color: var(--ink-muted);
+  font-size: var(--fs-label);
+}
+
+.inventory__more[open] > .inventory__grid {
+  margin-top: var(--s-2);
+}
+
+@media (max-width: 720px) {
+  .inventory {
+    gap: var(--s-3);
+  }
+  /* Barre du bas compacte : une seule ligne, elle ne mange plus l'écran. */
+  .inventory .inventory__footer {
+    flex-wrap: nowrap;
+    gap: var(--s-1);
+    padding: var(--s-1) var(--s-1) var(--s-1) var(--s-2);
+  }
+  .inventory .inventory__footer p {
+    min-width: 0;
+  }
+  .inventory .inventory__footer .btn {
+    flex: none;
+    height: 48px;
+    padding: 0 var(--s-2);
+  }
+  .usage-card {
+    padding: var(--s-2);
+  }
+  .tiles {
+    min-width: 0;
+    /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
+    position: relative;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .tile {
+    scroll-snap-align: start;
+  }
 }
 
 .inventory__footer {

@@ -1,0 +1,30 @@
+---
+/** Gabarit des pages de texte : fil d'Ariane, H1, réponse directe, date, contenu. */
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { formatDateFr } from '../../lib/alternatives/format';
+import '../../styles/content.css';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  answer: string;
+  updated: string;
+  noindex?: boolean;
+}
+const { title, description, h1, answer, updated, noindex = false } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <div class="container content-page">
+    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: h1 }]} />
+    <header class="content-page__head">
+      <h1>{h1}</h1>
+      <p class="direct-answer">{answer}</p>
+      <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

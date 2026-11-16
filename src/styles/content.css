@@ -154,3 +154,15 @@
   font-size: var(--fs-label);
   color: var(--ink-soft);
 }
+
+.compare--narrow {
+  min-width: 560px;
+}
+
+.prose h2 {
+  margin-top: var(--s-2);
+}
+
+.prose code {
+  font-size: 0.95em;
+}

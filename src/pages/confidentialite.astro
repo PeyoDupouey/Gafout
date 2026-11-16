@@ -1,0 +1,44 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+const REPO = 'https://github.com/PeyoDupouey/declic';
+---
+<ProsePage
+  title="Politique de confidentialité | Déclic"
+  description="Déclic ne collecte aucune donnée personnelle : pas de compte, pas de cookie, pas de mesure d'audience. Ton bilan reste dans ton navigateur."
+  h1="Politique de confidentialité"
+  answer="Déclic ne collecte aucune donnée personnelle. Ton bilan est enregistré uniquement dans ton navigateur, il n’y a ni compte, ni cookie, ni mesure d’audience, ni publicité, et le site ne charge rien depuis Google, Meta ou Amazon."
+  updated="2026-11-16"
+>
+  <h2>Ce qui est enregistré, et où</h2>
+  <p>
+    Quand tu fais ton bilan, la liste des services que tu as cochés, leur statut (à faire, en cours, migré) et la date
+    de chaque modification sont enregistrés dans le stockage local de ton navigateur (<code>localStorage</code>, sous la
+    clé <code>declic:v1</code>). Ces informations ne quittent pas ton appareil : Déclic n’a pas de serveur qui les reçoit.
+  </p>
+  <p>Pour les effacer, utilise le bouton « Tout effacer » de ton bilan, ou supprime les données du site dans les réglages de ton navigateur.</p>
+
+  <h2>Le générateur de demande RGPD</h2>
+  <p>Le nom et l’adresse que tu saisis servent seulement à composer la lettre dans ta page. Ils ne sont ni enregistrés ni envoyés.</p>
+
+  <h2>Ce que Déclic n’utilise pas</h2>
+  <ul>
+    <li>aucun cookie ;</li>
+    <li>aucun outil de mesure d’audience ni de publicité ;</li>
+    <li>aucune police, aucun script ni aucune image chargés depuis un autre site : tout est servi par Déclic lui-même.</li>
+  </ul>
+
+  <h2>L’hébergement</h2>
+  <p>
+    Comme pour tout site web, l’hébergeur reçoit techniquement ton adresse IP pour t’envoyer les pages. Déclic n’active
+    ni journaux de visite ni statistiques chez son hébergeur.
+  </p>
+
+  <h2>L’assistant IA (bientôt)</h2>
+  <p>
+    L’assistant sera désactivé par défaut. Si tu l’actives, il recevra uniquement la liste des services que tu as cochés
+    et la question que tu poses, jamais ton adresse mail ni tes identifiants. Cette page sera mise à jour avant son ouverture.
+  </p>
+
+  <h2>Une question ?</h2>
+  <p>Le code de Déclic est public : tu peux vérifier tout ce qui précède et poser tes questions sur <a class="link" href={`${REPO}/issues`} rel="noopener noreferrer external">GitHub</a>.</p>
+</ProsePage>

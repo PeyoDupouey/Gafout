@@ -1,0 +1,42 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import { categories, services } from '../lib/core/catalog-data';
+
+const label = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+const sorted = [...services].sort((a, b) => b.weight - a.weight || a.name.localeCompare(b.name, 'fr'));
+---
+<ProsePage
+  title="Comment on calcule ton score de dépendance aux GAFAM | Déclic"
+  description="Le barème complet du score Déclic : chaque service Google, Meta ou Amazon a un poids de 1 à 3, publié avec sa justification."
+  h1="Comment on calcule ton score"
+  answer="Chaque service a un poids de 1 à 3 selon sa place dans ta vie numérique. Ton score est la part de ce poids qui dépend encore des GAFAM : les services que tu utilises toujours, divisés par tous ceux de ton inventaire, y compris ceux que tu as déjà quittés."
+  updated="2026-11-16"
+>
+  <h2>La formule</h2>
+  <p><strong>Score = poids des services encore utilisés ÷ poids de tous les services de ton inventaire.</strong></p>
+  <p>
+    Un service « en cours » de migration compte encore comme utilisé, jusqu’à ce que tu le marques « Migré ». Le résultat
+    est arrondi à l’unité.
+  </p>
+  <p>
+    Exemple : tu utilises Gmail (poids 3) et tu as déjà quitté Chrome (poids 2). Ton score vaut 3 ÷ (3 + 2) = 60 %.
+    Quand tu migres Gmail, il passe à 0 %.
+  </p>
+
+  <h2>Le barème</h2>
+  <div class="table-wrap" role="region" aria-labelledby="bareme" tabindex="0">
+    <table class="compare compare--narrow">
+      <caption id="bareme" class="visually-hidden">Poids de chaque service dans le score</caption>
+      <thead>
+        <tr><th scope="col">Service</th><th scope="col">Catégorie</th><th scope="col">Poids</th><th scope="col">Pourquoi</th></tr>
+      </thead>
+      <tbody>
+        {sorted.map((s) => (
+          <tr><th scope="row">{s.name}</th><td>{label(s.category)}</td><td class="num">{s.weight}</td><td>{s.weightReason}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Ce barème est un choix éditorial de Déclic. Tu n’es pas d’accord ? Propose une modification sur GitHub : il est public pour ça.</p>
+  <p><a class="link" href="/bilan">Faire mon bilan</a></p>
+</ProsePage>

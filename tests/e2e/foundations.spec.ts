@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // Pages construites à vérifier (complétée au fil des phases).
-export const PAGES = ['/', '/bilan', '/alternatives', '/alternatives/gmail', '/styleguide'];
+export const PAGES = ['/', '/bilan', '/alternatives', '/alternatives/gmail', '/suppression-compte-rgpd', '/styleguide'];
 
 test.describe('fondations', () => {
   for (const path of PAGES) {

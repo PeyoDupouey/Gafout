@@ -252,3 +252,5 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   garde son adresse PeyoDupouey/declic tant que le porteur ne le renomme pas. Réseaux sociaux : mise en garde
   « réseaux de substitution » ; Snapchat rangé dans les messageries. Bouton « Offre-moi un café ☕ » vert dans
   l'en-tête, vers Liberapay (lien à fournir par le porteur).
+- Logo (16/11) : mot-symbole « gaf » (Instrument Sans 700) + « out » (Instrument Serif italique violet), sans
+  pictogramme ; icône d'onglet : « g » italique blanc (tracé vectoriel de la police) sur carré violet arrondi.

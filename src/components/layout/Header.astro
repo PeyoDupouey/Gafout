@@ -6,7 +6,6 @@ import DonateButton from '../ui/DonateButton.astro';
   <div class="container site-header__inner">
     <a class="brand" href="/" aria-label="Gafout, accueil">
       <Logo />
-      <span class="brand__name">Gafout</span>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       <ul>
@@ -35,11 +34,6 @@ import DonateButton from '../ui/DonateButton.astro';
     gap: var(--s-1);
     text-decoration: none;
     border-radius: var(--r-control);
-  }
-  .brand__name {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
   }
   .site-nav {
     margin-left: auto;
@@ -74,9 +68,9 @@ import DonateButton from '../ui/DonateButton.astro';
       padding: 0 var(--s-2);
     }
   }
-  @media (max-width: 359px) {
-    .brand__name {
-      display: none;
+  @media (max-width: 380px) {
+    .brand :global(.wordmark--header) {
+      font-size: 26px;
     }
   }
 </style>

@@ -33,11 +33,19 @@ const REPO = 'https://github.com/PeyoDupouey/declic';
     ni journaux de visite ni statistiques chez son hébergeur.
   </p>
 
-  <h2>L’assistant IA (bientôt)</h2>
+  <h2>L’assistant IA</h2>
   <p>
-    L’assistant sera désactivé par défaut. Si tu l’actives, il recevra uniquement la liste des services que tu as cochés
-    et la question que tu poses, jamais ton adresse mail ni tes identifiants. Cette page sera mise à jour avant son ouverture.
+    L’assistant est désactivé par défaut et tout Déclic fonctionne sans lui. Si tu l’actives, ton navigateur envoie au
+    serveur de Déclic uniquement la liste des services que tu as cochés et ta question. Toute autre information est
+    refusée, et les adresses mail ou numéros de téléphone tapés par erreur sont masqués avant l’envoi.
   </p>
+  <p>
+    Le serveur transmet ces deux éléments à <a class="link" href="https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data" rel="noopener noreferrer external">Mistral AI</a>,
+    entreprise française qui génère la réponse ; par défaut, Mistral héberge les données dans l’Union européenne.
+    Déclic ne conserve ni la question ni la réponse : pas de journal, pas de base de données. Pour éviter les abus,
+    le nombre de questions est limité par un compteur temporaire de notre hébergeur.
+  </p>
+  <p>Le seul choix enregistré, dans ton navigateur, est le fait d’avoir activé l’assistant.</p>
 
   <h2>Une question ?</h2>
   <p>Le code de Déclic est public : tu peux vérifier tout ce qui précède et poser tes questions sur <a class="link" href={`${REPO}/issues`} rel="noopener noreferrer external">GitHub</a>.</p>

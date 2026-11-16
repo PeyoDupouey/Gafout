@@ -216,7 +216,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
         </div>
       </div>
 
-      <AssistantPanel />
+      <AssistantPanel services={rows.map(({ service }) => ({ id: service.id, name: service.name }))} />
 
       <ConfirmDialog
         open={confirming}

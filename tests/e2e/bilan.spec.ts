@@ -150,3 +150,37 @@ test('les statuts ont chacun leur couleur : rouge, orange, vert', async ({ page 
   await group.getByRole('radio', { name: 'Migré' }).check();
   await expect.poll(() => colorOf('Migré')).toBe('rgb(30, 122, 79)');
 });
+
+test('assistant activé : n’envoie que les services et la question masquée, puis affiche la réponse', async ({ page }) => {
+  let sent: Record<string, unknown> | null = null;
+  await page.route('**/api/assistant', async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ answer: 'Tu peux regarder Proton Mail ou Tuta.', redacted: true }) });
+  });
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  const panel = page.getByRole('complementary', { name: 'Assistant IA' });
+  await panel.getByRole('button', { name: "Activer l'assistant" }).click();
+  await expect(panel.getByRole('switch')).toHaveAttribute('aria-checked', 'true');
+  await panel.getByLabel('Ta question').fill('Je suis camille@example.org, par quoi remplacer Gmail ?');
+  await expect(panel.getByText('Ton adresse ou ton numéro sera masqué avant l’envoi.')).toBeVisible();
+  await panel.getByRole('button', { name: 'Poser la question' }).click();
+  await expect(panel.getByText('Tu peux regarder Proton Mail ou Tuta.')).toBeVisible();
+  expect(Object.keys(sent!).sort()).toEqual(['question', 'services']);
+  expect(sent!.services).toEqual(['gmail']);
+  expect(sent!.question).toBe('Je suis [adresse masquée], par quoi remplacer Gmail ?');
+});
+
+test('assistant sans serveur (développement) : message clair', async ({ page }) => {
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  const panel = page.getByRole('complementary', { name: 'Assistant IA' });
+  await panel.getByRole('switch').click();
+  await panel.getByLabel('Ta question').fill('Bonjour');
+  await panel.getByRole('button', { name: 'Poser la question' }).click();
+  await expect(panel.getByText(/n’est pas disponible sur ce serveur/)).toBeVisible();
+});

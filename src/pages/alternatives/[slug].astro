@@ -15,7 +15,7 @@ import BrandLogo from '../../components/visual/BrandLogo.astro';
 import UsageIcon from '../../components/visual/UsageIcon.astro';
 import { alternatives, categories, companies, excluded, records, services } from '../../lib/core/catalog-data';
 import FactList from '../../components/content/FactList.astro';
-import { recordFor } from '../../lib/records';
+import { recordFor, splitRecord } from '../../lib/records';
 import { getCollection } from 'astro:content';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { itemList } from '../../lib/seo/jsonld';
@@ -52,6 +52,7 @@ const guides = allGuides
   .map((g) => ({ slug: g.id, title: g.data.title }));
 const record = service ? recordFor(service.id, service.company, records) : null;
 const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
+const split = record ? splitRecord(record, companyLabel) : null;
 // Page d'usage : les services de cet usage qui ont un dossier, avec leur nombre de faits.
 const usageRecords = service
   ? []
@@ -95,6 +96,32 @@ const faq = [
 ];
 ---
 <BaseLayout title={title} description={description} noindex={alts.length === 0}>
+  <style>
+    /* Encadré « Pourquoi quitter X ? » : bien visible, sans être alarmiste. */
+    .why-box {
+      display: grid;
+      gap: var(--s-2);
+      padding: var(--s-4);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-rest);
+      border-radius: var(--r-card);
+      background: linear-gradient(180deg, var(--danger-bg), #fff 160px);
+    }
+    .why-box h3 {
+      margin-top: var(--s-1);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .why-box__lead {
+      color: var(--ink-soft);
+    }
+    @media (max-width: 600px) {
+      .why-box {
+        padding: var(--s-3) var(--s-2);
+      }
+    }
+  </style>
   <div class="container content-page">
     <Breadcrumbs
       items={service
@@ -116,8 +143,8 @@ const faq = [
       {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time> · <a class="link" href="/nos-criteres">Nos critères de sélection</a></p>}
     </header>
 
-    {record && (
-      <section aria-labelledby="pourquoi">
+    {record && split && (
+      <section aria-labelledby="pourquoi" class="why-box">
         <h2 id="pourquoi">Pourquoi quitter {service!.name} ?</h2>
         {record.total === 0 ? (
           <p>
@@ -126,12 +153,17 @@ const faq = [
           </p>
         ) : (
           <>
-            <p>Des faits, pas des opinions : chaque point renvoie à sa source (autorité, tribunal ou enquête publiée).</p>
-            {record.service.length > 0 && <FactList facts={record.service} />}
-            {record.company.length > 0 && (
+            <p class="why-box__lead">Des faits, pas des opinions : chaque point renvoie à sa source (sa propre politique de confidentialité, une autorité, un tribunal ou une enquête publiée).</p>
+            {split.uses.length > 0 && (
               <>
-                <h3 class="facts-company">Et chez {companyLabel} en général</h3>
-                <FactList facts={record.company} />
+                <h3>Ce qu’ils font de tes données</h3>
+                <FactList facts={split.uses} />
+              </>
+            )}
+            {split.cases.length > 0 && (
+              <>
+                <h3>Sanctions, accords et fuites</h3>
+                <FactList facts={split.cases} />
               </>
             )}
           </>

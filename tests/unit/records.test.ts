@@ -35,3 +35,19 @@ describe('dossiers « Pourquoi le quitter ? »', () => {
     expect(r.total).toBe(r.service.length + r.company.length);
   });
 });
+
+describe('encadré « Pourquoi le quitter ? »', () => {
+  it('sépare ce qu’ils font de tes données (collecte, pratiques) des sanctions et fuites', async () => {
+    const { splitRecord } = await import('../../src/lib/records');
+    const { uses, cases } = splitRecord(recordFor('alexa', 'amazon', parsed), 'Amazon');
+    expect(uses.length).toBeGreaterThan(0);
+    expect(uses.every((f) => ['collecte', 'pratique'].includes(f.kind))).toBe(true);
+    expect(cases.every((f) => !['collecte', 'pratique'].includes(f.kind))).toBe(true);
+    expect(uses.find((f) => f.scope === null)?.text).toContain('Alexa');
+    expect(uses.some((f) => f.scope === 'Amazon')).toBe(true);
+  });
+
+  it('chaque GAFAM dit ce qu’il collecte, d’après sa propre politique', () => {
+    for (const c of ['google', 'apple', 'meta', 'amazon', 'microsoft']) expect(parsed.companies[c]!.some((f) => f.kind === 'collecte'), c).toBe(true);
+  });
+});

@@ -61,9 +61,11 @@ test.describe('pages alternatives', () => {
   test('« Pourquoi quitter Gmail ? » : faits datés et sourcés, puis ceux de Google ; page de synthèse', async ({ page }) => {
     await page.goto('/alternatives/gmail');
     const why = page.locator('section', { has: page.getByRole('heading', { name: 'Pourquoi quitter Gmail ?' }) });
-    await expect(why.locator('.fact').first()).toContainText('CNIL');
-    await expect(why.locator('.fact').first().getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
-    await expect(why.getByRole('heading', { name: 'Et chez Google en général' })).toBeVisible();
+    await expect(why.locator('.fact', { hasText: 'CNIL' }).first().getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
+    await expect(why.locator('.fact').first()).toContainText('politique de confidentialité');
+    await expect(why.getByRole('heading', { name: 'Ce qu’ils font de tes données' })).toBeVisible();
+    await expect(why.getByRole('heading', { name: 'Sanctions, accords et fuites' })).toBeVisible();
+    await expect(why.locator('.fact__scope', { hasText: 'chez Google' }).first()).toBeVisible();
     await page.goto('/alternatives/1password');
     await expect(page.getByText('On n’a trouvé ni sanction ni fuite documentée pour 1Password')).toBeVisible();
     await page.goto('/pourquoi-quitter-les-gafam');

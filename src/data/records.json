@@ -2,6 +2,14 @@
   "companies": {
     "google": [
       {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa propre politique de confidentialité, Google enregistre tes recherches, les vidéos que tu regardes, tes interactions avec les publicités, tes achats, les personnes avec qui tu communiques et l’historique Chrome synchronisé, ainsi que ta position (GPS, adresse IP). Quand tu dis « Hey Google », il enregistre ta voix et quelques secondes avant. Ces données servent notamment à personnaliser les publicités, selon tes réglages.",
+        "sources": [
+          "https://policies.google.com/privacy?hl=fr"
+        ]
+      },
+      {
         "kind": "sanction",
         "date": "2019-01",
         "text": "La CNIL a infligé 50 millions d’euros d’amende à Google pour manque de transparence et absence de consentement valable à la publicité personnalisée, lors de la création du compte Google exigé par Android. Le Conseil d’État a confirmé l’amende en 2020.",
@@ -28,6 +36,14 @@
     ],
     "apple": [
       {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Apple a sa propre régie publicitaire : selon sa page dédiée, les informations de ton compte, tes achats et téléchargements et tes interactions avec les pubs servent à te classer dans des « segments » pour te montrer des publicités personnalisées dans l’App Store, Apple News, Bourse et Plans. Tu peux le désactiver dans les réglages.",
+        "sources": [
+          "https://www.apple.com/legal/privacy/data/en/apple-advertising/"
+        ]
+      },
+      {
         "kind": "sanction",
         "date": "2025-03",
         "text": "L’Autorité de la concurrence a infligé 150 millions d’euros d’amende à Apple : son dispositif de consentement au pistage (ATT) imposait aux autres applications des règles plus strictes que celles qu’Apple s’appliquait pour sa propre publicité.",
@@ -37,6 +53,14 @@
       }
     ],
     "meta": [
+      {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa politique de confidentialité, Meta collecte ce que tu publies, tes messages (hors chiffrement de bout en bout) et leurs métadonnées, des informations détaillées sur ton appareil (batterie, signal, stockage, identifiants), et reçoit de ses partenaires ton activité hors de Facebook et Instagram, notamment via le « pixel Meta » installé sur d’innombrables sites, ainsi que des achats transmis par des courtiers en données.",
+        "sources": [
+          "https://www.facebook.com/privacy/policy/"
+        ]
+      },
       {
         "kind": "sanction",
         "date": "2019-07",
@@ -73,6 +97,14 @@
     ],
     "amazon": [
       {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa politique de confidentialité, Amazon collecte tes enregistrements vocaux quand tu parles à Alexa, ton historique d’achats et de consultation, et la façon dont tu interagis avec les publicités Amazon affichées sur d’autres sites et applis.",
+        "sources": [
+          "https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+        ]
+      },
+      {
         "kind": "sanction",
         "date": "2021-07",
         "text": "Le régulateur luxembourgeois (CNPD) a infligé 746 millions d’euros à Amazon pour publicité ciblée sans base légale valable. En mars 2026, la justice a annulé l’amende pour un vice de procédure et renvoyé le dossier au régulateur, tout en confirmant largement ses constats sur le fond.",
@@ -90,6 +122,15 @@
       }
     ],
     "microsoft": [
+      {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa déclaration de confidentialité, Windows envoie à Microsoft des données de diagnostic sur ton appareil (obligatoires), et davantage si tu l’acceptes (activité des applis, navigation dans Edge). Connecté à ton compte Microsoft, ton activité dans Edge sert à te montrer des publicités personnalisées, sauf si tu le désactives.",
+        "sources": [
+          "https://www.microsoft.com/fr-fr/privacy/privacystatement",
+          "https://learn.microsoft.com/en-us/legal/microsoft-edge/privacy"
+        ]
+      },
       {
         "kind": "accord",
         "date": "2023-06",
@@ -109,6 +150,14 @@
     ],
     "spotify": [
       {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa politique de confidentialité, Spotify déduit de ton écoute ton âge, tes centres d’intérêt et tes préférences, reçoit des « déductions » de ses partenaires publicitaires et leur partage des données pour cibler les pubs (pas par défaut pour les moins de 18 ans).",
+        "sources": [
+          "https://www.spotify.com/us/legal/privacy-policy/"
+        ]
+      },
+      {
         "kind": "sanction",
         "date": "2023-06",
         "text": "L’autorité suédoise (IMY) a infligé 58 millions de couronnes (environ 5 millions d’euros) à Spotify : quand tu demandes tes données, l’entreprise n’expliquait pas clairement ce qu’elle en fait.",
@@ -118,6 +167,15 @@
       }
     ],
     "x": [
+      {
+        "kind": "collecte",
+        "date": "2023-09",
+        "text": "Depuis 2023, la politique de X prévoit la collecte de données biométriques (avec ton accord) et de ton parcours professionnel et scolaire. En 2024, X a activé par défaut l’utilisation de tes publications pour entraîner l’IA Grok, sans prévenir.",
+        "sources": [
+          "https://fortune.com/2023/08/31/elon-musk-x-biometric-data-user-job-education-history-train-ai-security-twitter/",
+          "https://www.macrumors.com/2024/07/26/x-grok-ai-tweets-auto-opt-in/"
+        ]
+      },
       {
         "kind": "sanction",
         "date": "2020-12",
@@ -136,6 +194,14 @@
       }
     ],
     "bytedance": [
+      {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa politique de confidentialité européenne, TikTok collecte automatiquement ton modèle d’appareil, ton adresse IP, ta langue, les réglages de ton appareil et même tes « schémas ou rythmes de frappe » au clavier.",
+        "sources": [
+          "https://www.tiktok.com/legal/page/eea/privacy-policy/en"
+        ]
+      },
       {
         "kind": "sanction",
         "date": "2023-09",
@@ -490,6 +556,14 @@
     ],
     "whatsapp": [
       {
+        "kind": "collecte",
+        "date": "2026-11",
+        "text": "Selon sa politique de confidentialité européenne, WhatsApp partage avec les autres entreprises de Meta (au Royaume-Uni, en Israël et aux États-Unis) ton numéro, les identifiants de ton appareil et des informations sur ton usage. Le contenu de tes messages, chiffré de bout en bout, n’est pas partagé.",
+        "sources": [
+          "https://www.whatsapp.com/legal/privacy-policy-eea"
+        ]
+      },
+      {
         "kind": "sanction",
         "date": "2021-09",
         "text": "Le DPC a infligé 225 millions d’euros à WhatsApp pour manque de transparence, notamment sur le partage de données avec les autres entreprises de Meta.",
@@ -509,6 +583,14 @@
       }
     ],
     "alexa": [
+      {
+        "kind": "collecte",
+        "date": "2025-03",
+        "text": "Depuis le 28 mars 2025, Amazon a supprimé l’option qui permettait de ne pas envoyer tes enregistrements vocaux à ses serveurs : toutes tes demandes orales à Alexa partent dans le cloud d’Amazon.",
+        "sources": [
+          "https://www.theregister.com/2025/03/17/amazon_kills_on_device_alexa/"
+        ]
+      },
       {
         "kind": "accord",
         "date": "2023-05",

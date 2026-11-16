@@ -1,13 +1,15 @@
 ---
 /** Liste de faits sourcés (« Pourquoi le quitter ? ») : type, date, texte, sources. */
 import type { Fact } from '../../lib/core/schema';
+import type { TaggedFact } from '../../lib/records';
 import { FACT_LABELS, monthYear } from '../../lib/records';
 
 interface Props {
-  facts: Fact[];
+  facts: (Fact | TaggedFact)[];
 }
 const { facts } = Astro.props;
 const TONE: Record<Fact['kind'], string> = {
+  collecte: 'pill--in-progress',
   sanction: 'pill--alert',
   fuite: 'pill--alert',
   accord: 'pill--in-progress',
@@ -21,6 +23,7 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     <li class="fact">
       <p class="fact__meta">
         <span class={`pill ${TONE[f.kind]}`}>{FACT_LABELS[f.kind]}</span>
+        {'scope' in f && f.scope && <span class="fact__scope">chez {f.scope}</span>}
         <time datetime={f.date}>{monthYear(f.date)}</time>
       </p>
       <p>{f.text}</p>
@@ -60,6 +63,10 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     gap: var(--s-1);
     font-size: var(--fs-label);
     color: var(--ink-soft);
+  }
+  .fact__scope {
+    font-weight: 600;
+    color: var(--ink);
   }
   .fact__sources {
     font-size: var(--fs-label);

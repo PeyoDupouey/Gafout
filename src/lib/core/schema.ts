@@ -114,12 +114,13 @@ export type Excluded = z.infer<typeof excludedSchema>;
 
 /**
  * Dossier « Pourquoi le quitter ? » : faits prouvés et sourcés sur un service ou son entreprise.
+ * collecte = ce que le service dit lui-même collecter (politique de confidentialité) ;
  * sanction = amende ou décision d'une autorité ; accord = argent versé pour clore des poursuites ;
  * fuite = données volées ou exposées ; pratique = usage documenté de tes données ;
  * enquete = enquête ou plainte en cours, pas encore jugée.
  */
 export const factSchema = z.object({
-  kind: z.enum(['sanction', 'accord', 'fuite', 'pratique', 'enquete']),
+  kind: z.enum(['collecte', 'pratique', 'sanction', 'accord', 'fuite', 'enquete']),
   date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   text: z.string().min(40),
   sources: z.array(httpsUrl).min(1),

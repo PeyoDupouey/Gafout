@@ -615,6 +615,7 @@
 .board-col__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--s-1);
   padding: 0;
   list-style: none;
@@ -685,6 +686,29 @@
   line-height: 1.3;
 }
 
+/* Noms longs coupés à deux lignes (nom complet au survol) : les cartes restent régulières. */
+.move__title,
+.migration-row__label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Les actions restent alignées en bas de chaque carte. */
+.move {
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.move__actions {
+  align-self: end;
+}
+
+.migration-row__controls {
+  align-self: end;
+}
+
 .move__meta,
 .migration-row__meta {
   font-size: var(--fs-label);
@@ -730,13 +754,15 @@
 .migration-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  /* Toutes les cartes à la même hauteur, quelle que soit la longueur du nom. */
+  grid-auto-rows: 1fr;
   gap: var(--s-2);
   padding: 0;
   list-style: none;
 }
 
 .migration-row {
-  align-content: start;
+  grid-template-rows: auto 1fr;
 }
 
 .migration-row__controls {
@@ -748,6 +774,14 @@
 
 .migration-row__field {
   flex: 1 1 100%;
+}
+
+.migration-row__field .field__label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
 }
 
 .migration-row__field select {

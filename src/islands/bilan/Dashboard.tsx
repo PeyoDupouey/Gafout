@@ -203,14 +203,14 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                       <span class="move__placeholder" aria-hidden="true">?</span>
                     )}
                     <span class="migration-row__name">
-                      {service.name}
+                      <span class="migration-row__label" title={service.name}>{service.name}</span>
                       <span class="migration-row__meta">{category.label}</span>
                     </span>
                   </div>
                   <div class="migration-row__controls">
                     {category.alternatives.length > 0 ? (
                       <div class="field migration-row__field">
-                        <label class="field__label" for={`cible-${service.id}`}>
+                        <label class="field__label" for={`cible-${service.id}`} title={`Remplacer ${service.name} par`}>
                           Remplacer {service.name} par
                         </label>
                         <select
@@ -362,7 +362,7 @@ function MoveCard({ move: { service, category, target, status }, onChoose, guide
         <span class="move__arrow" aria-hidden="true">→</span>
         {target ? <LogoTile logo={target.logo} initials={target.initials} size={32} shape="round" /> : <span class="move__placeholder move__placeholder--sm" aria-hidden="true">?</span>}
       </div>
-      <p class="move__title">
+      <p class="move__title" title={target ? `${service.name} → ${target.name}` : service.name}>
         {service.name}
         {target && (
           <>

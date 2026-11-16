@@ -20,26 +20,6 @@
     "verifiedAt": "2026-11-16"
   },
   {
-    "id": "bandcamp",
-    "name": "Bandcamp",
-    "url": "https://bandcamp.com/",
-    "categories": [
-      "musique"
-    ],
-    "logo": "bandcamp",
-    "pricing": "paid",
-    "priceNote": "Tu paies les albums ou titres que tu achètes, au prix fixé par l’artiste.",
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Achète ta musique directement aux artistes : en moyenne 82 % de l’argent leur revient.",
-    "sources": [
-      "https://bandcamp.com/about",
-      "https://bandcamp.com/fair_trade_music_policy"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
     "id": "bitwarden",
     "name": "Bitwarden",
     "url": "https://bitwarden.com/",
@@ -124,25 +104,6 @@
     "verifiedAt": "2026-11-16"
   },
   {
-    "id": "cdiscount",
-    "name": "Cdiscount",
-    "url": "https://www.cdiscount.com/",
-    "categories": [
-      "achats"
-    ],
-    "logo": "cdiscount",
-    "pricing": null,
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": null,
-    "summary": "Site de commerce en ligne français (Bordeaux). Une alternative française à Amazon, pas un service pensé pour la vie privée.",
-    "sources": [
-      "https://www.cdiscount.com/resources/RWD/other/mentions_legales.pdf",
-      "https://www.cdiscount.com/vie-privee-et-cookies.html"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
     "id": "cryptpad",
     "name": "CryptPad",
     "url": "https://cryptpad.org",
@@ -202,27 +163,6 @@
       "https://duckduckgo.com/privacy",
       "https://duckduckgo.com/duckduckgo-help-pages/company/contact-us",
       "https://duckduckgo.com/duckduckgo-help-pages/open-source/opensource-overview"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "ecosia",
-    "name": "Ecosia",
-    "url": "https://www.ecosia.org/",
-    "categories": [
-      "recherche"
-    ],
-    "logo": "ecosia",
-    "pricing": "free",
-    "openSource": null,
-    "jurisdiction": "DE",
-    "hostingCountry": "worldwide",
-    "summary": "Moteur de recherche qui consacre ses bénéfices à des projets pour le climat, principalement la plantation d’arbres.",
-    "sources": [
-      "https://www.ecosia.org/",
-      "https://blog.ecosia.org/company-switch/",
-      "https://www.ecosia.org/imprint",
-      "https://www.ecosia.org/privacy"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -470,46 +410,6 @@
       "https://keepassxc.org/",
       "https://keepassxc.org/docs/",
       "https://keepassxc.org/team/"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "le-chat",
-    "name": "Le Chat (Mistral)",
-    "url": "https://mistral.ai/products/vibe/",
-    "categories": [
-      "ia"
-    ],
-    "logo": "mistral",
-    "pricing": "freemium",
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": "EU",
-    "summary": "Assistant IA de l’entreprise Mistral AI. Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles : tu peux le désactiver.",
-    "sources": [
-      "https://mistral.ai/pricing/",
-      "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
-      "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
-      "https://mistral.ai/legal/"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "leslibraires",
-    "name": "Leslibraires.fr",
-    "url": "https://www.leslibraires.fr/",
-    "categories": [
-      "achats"
-    ],
-    "logo": "leslibraires",
-    "pricing": null,
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": null,
-    "summary": "Portail de plus de 400 librairies indépendantes : tu commandes un livre chez une librairie, au même prix qu’ailleurs (prix unique du livre).",
-    "sources": [
-      "https://www.leslibraires.fr/qui-sommes-nous/",
-      "https://www.leslibraires.fr/mentions-legales/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -961,66 +861,6 @@
       "https://proton.me/blog/pass-open-source-security-audit",
       "https://proton.me/legal/privacy",
       "https://proton.me/mail/privacy-policy"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "qobuz",
-    "name": "Qobuz",
-    "url": "https://www.qobuz.com/fr-fr/discover",
-    "categories": [
-      "musique"
-    ],
-    "logo": "qobuz",
-    "pricing": "paid",
-    "priceNote": "Abonnement Studio à partir de 12,49 € par mois (paiement annuel), un mois d’essai gratuit.",
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": null,
-    "summary": "Streaming et téléchargement de musique en haute qualité (Hi-Res, jusqu’à 24 bits / 192 kHz).",
-    "sources": [
-      "https://www.qobuz.com/fr-fr/music/streaming/offers",
-      "https://www.qobuz.com/fr-fr/discover",
-      "https://www.qobuz.com/us-en/legal/mentions"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "qwant",
-    "name": "Qwant",
-    "url": "https://www.qwant.com/",
-    "categories": [
-      "recherche"
-    ],
-    "logo": "qwant",
-    "pricing": "free",
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": "FR",
-    "summary": "Moteur de recherche français qui, par défaut, ne conserve pas l’historique de recherche. Une partie des résultats vient de Microsoft.",
-    "sources": [
-      "https://about.qwant.com/",
-      "https://about.qwant.com/fr/legal/cgu/qwant-search",
-      "https://about.qwant.com/legal/legal-notices/"
-    ],
-    "verifiedAt": "2026-11-16"
-  },
-  {
-    "id": "roole-map",
-    "name": "Roole Map",
-    "url": "https://www.roole.fr/application-roole-map",
-    "categories": [
-      "cartes"
-    ],
-    "logo": "roole-map",
-    "pricing": "free",
-    "openSource": null,
-    "jurisdiction": "FR",
-    "hostingCountry": null,
-    "summary": "Appli GPS française pour conduire en France, gratuite et sans publicité ; Roole indique ne pas revendre les données.",
-    "sources": [
-      "https://www.roole.fr/application-roole-map",
-      "https://aide.roole.fr/?question=question-sur-roole-map"
     ],
     "verifiedAt": "2026-11-16"
   },

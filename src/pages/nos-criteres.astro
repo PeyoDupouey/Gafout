@@ -1,0 +1,39 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import ExcludedList from '../components/content/ExcludedList.astro';
+import { alternatives, categories, excluded } from '../lib/core/catalog-data';
+
+const usageLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+const sorted = [...excluded].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+---
+<ProsePage
+  title="Nos critères pour choisir une alternative aux GAFAM | Déclic"
+  description="Les 4 critères qu’une alternative doit remplir pour apparaître sur Déclic, et la liste publique des services écartés, avec leurs sources."
+  h1="Nos critères de sélection"
+  answer={`Une alternative n’apparaît sur Déclic que si elle remplit 4 critères : indépendante des GAFAM, sans modèle fondé sur tes données, sans pisteur publicitaire connu, et vérifiable. Aujourd’hui, ${alternatives.length} services les remplissent ; ${excluded.length} ont été étudiés puis écartés.`}
+  updated="2026-11-16"
+>
+  <h2>Les 4 critères</h2>
+  <ol>
+    <li><strong>Indépendante des GAFAM.</strong> Elle n’appartient ni à Google, ni à Apple, ni à Meta, ni à Amazon, ni à Microsoft, et ne dépend pas d’eux pour fonctionner (par exemple pour fournir ses résultats de recherche).</li>
+    <li><strong>Tes données ne sont pas le produit.</strong> Pas de publicité ciblée, pas de revente de données, pas d’entraînement d’IA sur tes contenus activé par défaut.</li>
+    <li><strong>Aucun pisteur publicitaire connu.</strong> On consulte les analyses d’<a class="link" href="https://reports.exodus-privacy.eu.org/fr/" target="_blank" rel="noopener noreferrer external">Exodus Privacy</a>, qui détectent les pisteurs cachés dans les applications Android.</li>
+    <li><strong>Vérifiable.</strong> Son code est ouvert, ou une source indépendante (Exodus Privacy, F-Droid, <a class="link" href="https://www.privacyguides.org/fr/" target="_blank" rel="noopener noreferrer external">Privacy Guides</a>, la presse spécialisée) a analysé ses pratiques. Sans vérification possible, on ne la propose pas.</li>
+  </ol>
+  <p>
+    Les informations pratiques (prix, code ouvert, pays) viennent des sites officiels, avec leurs sources et la date de vérification
+    sur chaque page. Une alternative qui passe nos critères n’est pas « recommandée » pour autant : c’est à toi de choisir.
+  </p>
+
+  <h2>Étudiées, puis écartées</h2>
+  <p>Ces services sont souvent présentés comme des alternatives. On les a étudiés et on a décidé de ne pas les proposer :</p>
+  <ExcludedList items={sorted} showUsage={usageLabel} />
+
+  <h2>Tu as repéré une erreur ?</h2>
+  <p>
+    Un service a changé ses pratiques, ou une source est dépassée ? Signale-le sur
+    <a class="link" href="https://github.com/PeyoDupouey/declic/issues" target="_blank" rel="noopener noreferrer external">GitHub</a> :
+    on revérifie et on corrige, dans un sens comme dans l’autre.
+  </p>
+  <p><a class="link" href="/alternatives">Voir toutes les alternatives</a></p>
+</ProsePage>

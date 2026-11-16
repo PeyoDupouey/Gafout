@@ -91,6 +91,21 @@ export const alternativeSchema = z.object({
   verifiedAt: isoDate,
 });
 
+/**
+ * Service étudié puis écarté : il ne passe pas nos critères (`rejected`, preuve à l'appui)
+ * ou on n'a trouvé aucune vérification indépendante (`unverified`). Liste publique, par transparence.
+ */
+export const excludedSchema = z.object({
+  id: slug,
+  name: z.string().min(1),
+  category: slug,
+  verdict: z.enum(['rejected', 'unverified']),
+  reason: z.string().min(1),
+  sources: z.array(httpsUrl).min(1),
+  verifiedAt: isoDate,
+});
+
+export type Excluded = z.infer<typeof excludedSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Company = z.infer<typeof companySchema>;
 export type GdprContact = z.infer<typeof gdprContactSchema>;

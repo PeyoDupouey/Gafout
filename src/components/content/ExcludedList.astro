@@ -1,0 +1,73 @@
+---
+/** Services étudiés puis écartés, avec la raison et les sources (transparence sur nos choix). */
+import type { Excluded } from '../../lib/core/schema';
+import { formatDateFr } from '../../lib/alternatives/format';
+
+interface Props {
+  items: Excluded[];
+  showUsage?: Record<string, string>;
+}
+const { items, showUsage } = Astro.props;
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+/** « exodus-privacy.eu.org (2) » quand deux sources viennent du même site. */
+const label = (list: string[], i: number) => {
+  const same = list.filter((u) => host(u) === host(list[i]!));
+  return same.length > 1 ? `${host(list[i]!)} (${same.indexOf(list[i]!) + 1})` : host(list[i]!);
+};
+---
+<ul class="excluded">
+  {items.map((e) => (
+    <li class="excluded__item">
+      <div class="excluded__head">
+        <h3 class="excluded__name">{e.name}</h3>
+        <span class={`pill ${e.verdict === 'rejected' ? 'pill--alert' : 'pill--in-progress'}`}>
+          {e.verdict === 'rejected' ? 'Écartée' : 'Pas vérifiable'}
+        </span>
+        {showUsage && <span class="label excluded__usage">{showUsage[e.category]}</span>}
+      </div>
+      <p>{e.reason}</p>
+      <p class="label excluded__sources">
+        Sources :{' '}
+        {e.sources.map((src, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{label(e.sources, i)}</a>
+          </>
+        ))}
+        {' '}· vérifié le <time datetime={e.verifiedAt}>{formatDateFr(e.verifiedAt)}</time>
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .excluded {
+    display: grid;
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .excluded__item {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card-sm);
+    background: #fff;
+  }
+  .excluded__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1) var(--s-2);
+  }
+  .excluded__name {
+    font-size: var(--fs-body);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .excluded__usage,
+  .excluded__sources {
+    color: var(--ink-soft);
+  }
+</style>

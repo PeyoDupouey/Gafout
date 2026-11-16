@@ -4,10 +4,12 @@ import services from '../../src/data/services.json';
 import alternatives from '../../src/data/alternatives.json';
 import { alternativeSchema, categorySchema, serviceSchema } from '../../src/lib/core/schema';
 import companies from '../../src/data/companies.json';
+import excluded from '../../src/data/excluded.json';
+import { excludedSchema } from '../../src/lib/core/schema';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
-const LOGOS_EN_ATTENTE = ['mailbox-org', 'qobuz', 'roole-map', 'cdiscount', 'leslibraires'];
+const LOGOS_EN_ATTENTE = ['mailbox-org'];
 
 describe('usages', () => {
   it('sont valides, uniques, avec un poids justifié de 1 à 3', () => {
@@ -81,9 +83,9 @@ describe('alternatives', () => {
     }
   });
 
-  it('existent pour chaque usage, achats en ligne compris', () => {
+  it('existent pour chaque usage, sauf les achats en ligne (aucune ne passe nos critères)', () => {
     const covered = new Set(alternatives.flatMap((a) => a.categories));
-    expect(categories.map((c) => c.id).filter((id) => !covered.has(id))).toEqual([]);
+    expect(categories.map((c) => c.id).filter((id) => !covered.has(id))).toEqual(['achats']);
   });
 
   it('couvrent les services courants demandés (Claude, DeepSeek, Deezer, SoundCloud, 1Password…)', () => {
@@ -103,5 +105,21 @@ describe('alternatives', () => {
     expect(() => alternativeSchema.parse({ ...base, sources: ['http://exemple.org'] })).toThrow();
     expect(() => alternativeSchema.parse({ ...base, categories: [] })).toThrow();
     expect(() => alternativeSchema.parse({ ...base, pricing: null, openSource: null })).not.toThrow();
+  });
+});
+
+describe('alternatives écartées', () => {
+  it('sont valides, avec une raison, une date et au moins une source', () => {
+    for (const e of excluded) expect(() => excludedSchema.parse(e), e.id).not.toThrow();
+    for (const e of excluded) expect(catIds.has(e.category), e.id).toBe(true);
+  });
+
+  it('ne sont plus proposées nulle part', () => {
+    const ids = new Set(alternatives.map((a) => a.id));
+    for (const e of excluded) expect(ids.has(e.id), e.id).toBe(false);
+  });
+
+  it('comprennent celles qui ont échoué à la vérification (Qobuz, Roole Map, Cdiscount…)', () => {
+    expect(excluded.map((e) => e.id)).toEqual(expect.arrayContaining(['qobuz', 'roole-map', 'cdiscount', 'ecosia', 'qwant', 'le-chat']));
   });
 });

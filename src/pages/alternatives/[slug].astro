@@ -13,7 +13,8 @@ import ComparisonTable from '../../components/content/ComparisonTable.astro';
 import Faq from '../../components/home/Faq.astro';
 import BrandLogo from '../../components/visual/BrandLogo.astro';
 import UsageIcon from '../../components/visual/UsageIcon.astro';
-import { alternatives, categories, services } from '../../lib/core/catalog-data';
+import { alternatives, categories, excluded, services } from '../../lib/core/catalog-data';
+import ExcludedList from '../../components/content/ExcludedList.astro';
 import type { Category, Service } from '../../lib/core/schema';
 import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
@@ -39,12 +40,15 @@ const replaced = services.filter((s) => s.category === category.id);
 const names = (list: { name: string }[]) =>
   list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
 const target = service ? service.name : names(replaced);
+const rejected = excluded.filter((e) => e.category === category.id);
 const updated = alts.length ? latestDate(alts.map((a) => a.verifiedAt)) : null;
 
 const h1 = service ? `Alternative à ${service.name}` : `Alternatives pour ${category.possessive}`;
 const answer = alts.length
-  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''}, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare ce que disent leurs sites officiels et choisis selon tes besoins.`
-  : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
+  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} qui passe${alts.length > 1 ? 'nt' : ''} nos critères de vie privée, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.`
+  : rejected.length
+    ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
+    : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
 const title = service
   ? `Alternative à ${service.name} : ${alts.length} options comparées | Déclic`
   : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Déclic`;
@@ -60,6 +64,10 @@ const faq = [
   {
     question: 'Pourquoi aucune alternative n’est « recommandée » ?',
     answer: 'Parce que le bon choix dépend de toi : ton budget, tes appareils, le temps que tu veux y consacrer. Déclic présente les informations vérifiées et te laisse décider.',
+  },
+  {
+    question: 'Comment Déclic choisit-il les alternatives ?',
+    answer: 'Chaque alternative doit être indépendante des GAFAM, ne pas vivre de tes données, ne contenir aucun pisteur publicitaire connu et pouvoir être vérifiée (code ouvert ou analyse indépendante). Le détail, et la liste des services écartés, sont sur la page <a href="/nos-criteres">Nos critères</a>.',
   },
   {
     question: 'Pourquoi certaines cases indiquent « Non vérifié » ?',
@@ -86,7 +94,7 @@ const faq = [
           ))}
         </ul>
       </div>
-      {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>}
+      {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time> · <a class="link" href="/nos-criteres">Nos critères de sélection</a></p>}
     </header>
 
     {alts.length > 0 && (
@@ -103,6 +111,14 @@ const faq = [
         <h2 id="comparatif">Comparatif</h2>
         <ComparisonTable alts={alts} caption={`Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`} />
         <p class="updated">« {NOT_VERIFIED} » : l'information n'est pas confirmée par le site officiel à la date de vérification.</p>
+      </section>
+    )}
+
+    {rejected.length > 0 && (
+      <section aria-labelledby="ecartees">
+        <h2 id="ecartees">Étudiées, puis écartées</h2>
+        <p>Ces services sont souvent cités comme alternatives, mais ils ne passent pas <a class="link" href="/nos-criteres">nos critères</a>.</p>
+        <ExcludedList items={rejected} />
       </section>
     )}
 

@@ -75,8 +75,6 @@
   "librewolf": "selfhst:librewolf",
   "mullvad-browser": "commons:Mullvad Browser logo.svg",
   "duckduckgo": "logos:duckduckgo",
-  "qwant": "simpleicons:qwant",
-  "ecosia": "commons:Logo Ecosia 2022.svg",
   "bitwarden": "selfhst:bitwarden",
   "proton-pass": "selfhst:proton-pass",
   "keepassxc": "selfhst:keepassxc",
@@ -94,8 +92,6 @@
   "threema": "simpleicons:threema",
   "element": "selfhst:element",
   "freetube": "simpleicons:freetube",
-  "qobuz": "commons:Qobuz qbz icon.svg",
-  "bandcamp": "selfhst:bandcamp",
   "navidrome": "selfhst:navidrome",
   "pixelfed": "selfhst:pixelfed",
   "bluesky": "selfhst:bluesky",
@@ -115,8 +111,5 @@
   "claude": "logos:claude-icon",
   "deepseek": "logos:deepseek-icon",
   "perplexity": "logos:perplexity-icon",
-  "grok": "selfhst:grok",
-  "roole-map": "commons:Roole Map logo.svg",
-  "cdiscount": "commons:Cdiscount logo.svg",
-  "leslibraires": "commons:Leslibraires.fr logo.svg"
+  "grok": "selfhst:grok"
 }

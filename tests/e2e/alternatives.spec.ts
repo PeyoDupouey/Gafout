@@ -39,11 +39,22 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('.alt-card h3', { hasText: 'Linux Mint' })).toHaveCount(1);
   });
 
-  test('les achats en ligne ont des alternatives françaises, et la page est indexable', async ({ page }) => {
+  test('les services écartés sont expliqués, sources à l’appui, et plus jamais proposés', async ({ page }) => {
     await page.goto('/alternatives/achats');
-    await expect(page.locator('.alt-card h3', { hasText: 'Cdiscount' })).toHaveCount(1);
-    await expect(page.locator('.alt-card h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('.alt-card')).toHaveCount(0);
+    await expect(page.locator('.direct-answer')).toContainText('Aucune alternative ne passe nos critères');
+    const cdiscount = page.locator('.excluded__item', { hasText: 'Cdiscount' });
+    await expect(cdiscount.getByText('Écartée')).toBeVisible();
+    await expect(cdiscount.getByRole('link', { name: /reports.exodus-privacy.eu.org/ })).toHaveAttribute('href', /exodus-privacy/);
+
+    await page.goto('/alternatives/musique');
+    await expect(page.locator('.alt-card h3', { hasText: 'Qobuz' })).toHaveCount(0);
+    await expect(page.locator('.excluded__item', { hasText: 'Qobuz' })).toHaveCount(1);
+
+    await page.goto('/nos-criteres');
+    await expect(page.locator('h1')).toHaveText('Nos critères de sélection');
+    await expect(page.locator('.prose ol > li')).toHaveCount(4);
+    for (const name of ['Qobuz', 'Roole Map', 'Ecosia', 'Qwant']) await expect(page.locator('.excluded__name', { hasText: name })).toHaveCount(1);
   });
 
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {

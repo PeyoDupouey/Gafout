@@ -72,7 +72,6 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | librewolf | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | mullvad-browser | Wikimedia Commons, File:Mullvad Browser logo.svg | MPL 2 | https://commons.wikimedia.org/wiki/File:Mullvad_Browser_logo.svg |
 | duckduckgo | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
-| ecosia | Wikimedia Commons, File:Logo Ecosia 2022.svg | Public domain | https://commons.wikimedia.org/wiki/File:Logo_Ecosia_2022.svg |
 | bitwarden | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | proton-pass | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | keepassxc | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
@@ -86,7 +85,6 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | immich | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | libreoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | element | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
-| bandcamp | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | navidrome | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | pixelfed | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | bluesky | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

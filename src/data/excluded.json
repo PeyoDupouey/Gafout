@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cdiscount",
+    "name": "Cdiscount",
+    "category": "achats",
+    "verdict": "rejected",
+    "reason": "12 pisteurs détectés dans son application Android par Exodus Privacy.",
+    "sources": ["https://reports.exodus-privacy.eu.org/en/reports/532"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "ecosia",
+    "name": "Ecosia",
+    "category": "recherche",
+    "verdict": "rejected",
+    "reason": "Ses résultats et ses publicités viennent de Microsoft Bing (ou de Google si tu l’acceptes) : tu restes dépendant des GAFAM.",
+    "sources": ["https://www.ecosia.org/privacy", "https://www.ethicalconsumer.org/technology/shopping-guide/ethical-search-engine"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat (Mistral)",
+    "category": "ia",
+    "verdict": "rejected",
+    "reason": "Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles de Mistral (tu peux le désactiver, mais ce n’est pas le réglage de départ).",
+    "sources": ["https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "qobuz",
+    "name": "Qobuz",
+    "category": "musique",
+    "verdict": "rejected",
+    "reason": "Son application Android contenait jusqu’à 9 pisteurs, dont des modules de Facebook (analyses Exodus Privacy).",
+    "sources": ["https://reports.exodus-privacy.eu.org/en/reports/401993", "https://reports.exodus-privacy.eu.org/en/reports/191785"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "qwant",
+    "name": "Qwant",
+    "category": "recherche",
+    "verdict": "rejected",
+    "reason": "Une partie de ses résultats et ses publicités viennent de Microsoft ; une étude de 2023 a mesuré que 86 % des clics sur ses publicités passent par des redirections de suivi.",
+    "sources": ["https://arxiv.org/abs/2308.15309", "https://about.qwant.com/fr/legal/cgu/qwant-search"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "roole-map",
+    "name": "Roole Map",
+    "category": "cartes",
+    "verdict": "rejected",
+    "reason": "4 pisteurs relevés dans l’application par Exodus Privacy, malgré la promesse de données « 100 % sur ton téléphone ».",
+    "sources": ["https://iphonesoft.fr/2026/03/14/roole-map-app-gps-numero-1-app-store-vaut-coup", "https://community.e.foundation/t/ou-est-roole-map/80946"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "bandcamp",
+    "name": "Bandcamp",
+    "category": "musique",
+    "verdict": "unverified",
+    "reason": "Aucune analyse indépendante de ses pisteurs trouvée. Racheté en 2023 par Songtradr. Acheter ta musique en fichiers reste une bonne idée, mais on ne peut pas garantir ce service.",
+    "sources": ["https://www.digitalmusicnews.com/2023/10/05/bandcamp-union-songtradr-acquisition/"],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "leslibraires",
+    "name": "Leslibraires.fr",
+    "category": "achats",
+    "verdict": "unverified",
+    "reason": "Aucune analyse indépendante de ses pisteurs trouvée : on ne peut pas garantir ce service. Acheter chez ta librairie de quartier reste l’option la plus sûre.",
+    "sources": ["https://www.leslibraires.fr/qui-sommes-nous/"],
+    "verifiedAt": "2026-11-16"
+  }
+]

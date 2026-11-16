@@ -166,7 +166,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
                 </span>
                 <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
                   {STATUSES.map((s) => (
-                    <label key={s.id} class="segmented__option">
+                    <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>
                       <input type="radio" name={`statut-${service.id}`} checked={status === s.id} onChange={() => onStatus(service.id, s.id)} />
                       <span>{s.label}</span>
                     </label>

@@ -1,0 +1,151 @@
+---
+/**
+ * Hero : ton téléphone « aujourd'hui » (applis GAFAM, cadenas ouvert rouge) et « après Déclic »
+ * (alternatives, cadenas fermé vert). Les chiffres sont un exemple, signalé comme tel.
+ */
+import { getLogo } from '../../lib/logos';
+
+const BEFORE = ['gmail', 'chrome', 'whatsapp', 'instagram', 'google-drive', 'spotify', 'outlook', 'icloud', 'windows'];
+const AFTER = ['proton-mail', 'firefox', 'signal', 'mastodon', 'proton-drive', 'ente', 'brave', 'bitwarden', 'linux-mint'];
+const src = (id: string) => getLogo(id)?.src ?? '';
+---
+<div class="phones">
+  <figure class="phone-col">
+    <figcaption class="label phone-col__title">Aujourd’hui</figcaption>
+    <div class="phone phone--before">
+      <span class="lock lock--open" role="img" aria-label="Cadenas ouvert : tes données sont exposées">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V7a4 4 0 0 1 7.6-1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><rect x="4.5" y="11" width="15" height="10" rx="2.5" fill="currentColor"></rect><circle cx="12" cy="15.5" r="1.6" fill="var(--danger-bg)"></circle></svg>
+      </span>
+      <ul class="apps" aria-hidden="true">
+        {BEFORE.map((id) => <li><img src={src(id)} alt="" width="44" height="44" /></li>)}
+      </ul>
+    </div>
+    <p class="pill pill--alert">Dépendance 100 %</p>
+  </figure>
+  <svg class="phones__arrow" width="48" height="24" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12h40M34 4l8 8-8 8" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <figure class="phone-col">
+    <figcaption class="label phone-col__title">Après Déclic</figcaption>
+    <div class="phone phone--after">
+      <span class="lock lock--closed" role="img" aria-label="Cadenas fermé : tes données sont protégées">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path><rect x="4.5" y="11" width="15" height="10" rx="2.5" fill="currentColor"></rect><circle cx="12" cy="15.5" r="1.6" fill="var(--success-bg)"></circle></svg>
+      </span>
+      <ul class="apps" aria-hidden="true">
+        {AFTER.map((id) => <li><img src={src(id)} alt="" width="44" height="44" /></li>)}
+      </ul>
+    </div>
+    <p class="pill pill--migrated">Dépendance 18 %</p>
+  </figure>
+</div>
+
+<style>
+  .phones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3);
+  }
+  .phone-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    margin: 0;
+  }
+  .phone-col__title {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .phone {
+    position: relative;
+    width: 200px;
+    height: min(400px, calc(100svh - 360px));
+    min-height: 300px;
+    box-sizing: border-box;
+    padding: var(--s-4) var(--s-2);
+    border: 2.5px solid var(--ink);
+    border-radius: 32px;
+  }
+  .phone--before {
+    background: var(--night);
+  }
+  .phone--after {
+    background: #fff;
+  }
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .apps li {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-control);
+    background: #fff;
+  }
+  .phone--after .apps li {
+    background: var(--bg-soft);
+  }
+  .apps img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .lock {
+    position: absolute;
+    top: -22px;
+    right: -22px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .lock--open {
+    color: var(--danger);
+    background: var(--danger-bg);
+    box-shadow: 0 8px 20px -10px rgba(180, 35, 24, 0.6);
+  }
+  .lock--closed {
+    color: var(--success);
+    background: var(--success-bg);
+    box-shadow: 0 8px 20px -10px rgba(30, 122, 79, 0.6);
+  }
+  @media (max-width: 480px) {
+    .phones {
+      gap: var(--s-1);
+    }
+    .phones__arrow {
+      display: none;
+    }
+    .phone {
+      width: 148px;
+      min-height: 0;
+      height: auto;
+      padding: var(--s-3) 12px;
+      border-radius: 24px;
+    }
+    .apps {
+      gap: var(--s-1);
+    }
+    .apps li {
+      width: 36px;
+      height: 36px;
+    }
+    .apps img {
+      width: 22px;
+      height: 22px;
+    }
+    .lock {
+      width: 44px;
+      height: 44px;
+      top: -16px;
+      right: -12px;
+    }
+  }
+</style>

@@ -68,5 +68,65 @@
     "id": "dropbox",
     "label": "Dropbox",
     "group": "autre"
+  },
+  {
+    "id": "anthropic",
+    "label": "Anthropic",
+    "group": "autre"
+  },
+  {
+    "id": "deepseek",
+    "label": "DeepSeek",
+    "group": "autre"
+  },
+  {
+    "id": "perplexity",
+    "label": "Perplexity",
+    "group": "autre"
+  },
+  {
+    "id": "xai",
+    "label": "xAI",
+    "group": "autre"
+  },
+  {
+    "id": "lastpass",
+    "label": "LastPass",
+    "group": "autre"
+  },
+  {
+    "id": "agilebits",
+    "label": "1Password",
+    "group": "autre"
+  },
+  {
+    "id": "dashlane",
+    "label": "Dashlane",
+    "group": "autre"
+  },
+  {
+    "id": "deezer",
+    "label": "Deezer",
+    "group": "autre"
+  },
+  {
+    "id": "soundcloud",
+    "label": "SoundCloud",
+    "group": "autre"
+  },
+  {
+    "id": "pinterest",
+    "label": "Pinterest",
+    "group": "autre"
+  },
+  {
+    "id": "reddit",
+    "label": "Reddit",
+    "group": "autre"
+  },
+  {
+    "id": "yahoo",
+    "label": "Yahoo",
+    "group": "autre"
   }
 ]

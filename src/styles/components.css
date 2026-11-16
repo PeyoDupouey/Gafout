@@ -160,13 +160,14 @@
 }
 
 .pill--in-progress {
-  color: var(--brand);
-  background: var(--brand-soft);
+  color: var(--warning);
+  background: var(--warning-bg);
 }
 
+/* À faire en rouge, En cours en orange, Migré en vert (demande du porteur, 16/11). */
 .pill--todo {
-  color: var(--ink-soft);
-  background: var(--neutral-bg);
+  color: var(--danger);
+  background: var(--danger-bg);
 }
 
 .pill--alert {

@@ -1,7 +1,7 @@
 ---
 import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
-import Hero from '../illustrations/Hero.astro';
+import PhonesIllustration from './PhonesIllustration.astro';
 ---
 <section class="hero container" aria-labelledby="hero-titre">
   <div class="hero__text">
@@ -21,15 +21,8 @@ import Hero from '../illustrations/Hero.astro';
   </div>
 
   <div class="hero__panel">
-    <Hero />
-    <div class="glass" role="group" aria-label="Exemple de bilan">
-      <dl class="glass__stats">
-        <div><dt>services GAFAM</dt><dd class="num">14</dd></div>
-        <div><dt>à remplacer</dt><dd class="num glass__todo">9</dd></div>
-        <div><dt>déjà migrés</dt><dd class="num glass__done">5</dd></div>
-      </dl>
-      <p class="label glass__caption">Exemple de bilan</p>
-    </div>
+    <PhonesIllustration />
+    <p class="label hero__caption">Exemple de bilan</p>
   </div>
 </section>
 
@@ -76,7 +69,7 @@ import Hero from '../illustrations/Hero.astro';
     position: relative;
     display: grid;
     gap: var(--s-3);
-    padding: var(--s-4);
+    padding: var(--s-6) var(--s-4) var(--s-3);
     border-radius: var(--r-panel);
     background:
       radial-gradient(ellipse 60% 50% at 85% 10%, var(--halo-1), transparent 70%),
@@ -84,56 +77,8 @@ import Hero from '../illustrations/Hero.astro';
       var(--brand-soft);
     box-shadow: var(--shadow-panel);
   }
-  /* L'illustration s'adapte à la hauteur de l'écran (768 px de haut : environ 350 px). */
-  .hero__panel :global(.hero-art) {
-    width: auto;
-    max-width: 100%;
-    max-height: clamp(260px, calc(100svh - 420px), 430px);
-    margin-inline: auto;
-  }
-  .glass {
-    display: grid;
-    gap: var(--s-1);
-    padding: var(--s-2) var(--s-3);
-    border: 1px solid rgb(255 255 255 / 0.9);
-    border-radius: var(--r-card-sm);
-    background: rgb(255 255 255 / 0.78);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: var(--shadow-rest);
-  }
-  .glass__stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .glass__stats > div {
-    display: flex;
-    flex-direction: column-reverse;
-    padding-inline: var(--s-2);
-  }
-  .glass__stats > div:first-child {
-    padding-left: 0;
-  }
-  .glass__stats > div + div {
-    border-left: 1px solid var(--line);
-  }
-  .glass__stats dt {
-    font-size: var(--fs-label);
-    color: var(--ink-soft);
-  }
-  .glass__stats dd {
-    font-size: var(--fs-h2);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-  .glass__todo {
-    color: var(--brand);
-  }
-  .glass__done {
-    color: var(--success);
-  }
-  .glass__caption {
+  .hero__caption {
+    text-align: center;
     color: var(--ink-soft);
   }
   @media (max-width: 960px) {
@@ -143,26 +88,10 @@ import Hero from '../illustrations/Hero.astro';
     .hero__text {
       padding-top: var(--s-2);
     }
-    .hero__panel :global(.hero-art) {
-      max-height: none;
-    }
   }
   @media (max-width: 480px) {
     .hero__panel {
-      padding: var(--s-2);
-    }
-    /* L'illustration s'adapte à la hauteur de l'écran (768 px de haut : environ 350 px). */
-  .hero__panel :global(.hero-art) {
-    width: auto;
-    max-width: 100%;
-    max-height: clamp(260px, calc(100svh - 420px), 430px);
-    margin-inline: auto;
-  }
-  .glass {
-      padding: var(--s-2);
-    }
-    .glass__stats > div {
-      padding-inline: var(--s-1);
+      padding: var(--s-4) var(--s-1) var(--s-2);
     }
   }
 </style>

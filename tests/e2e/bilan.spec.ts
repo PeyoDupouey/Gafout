@@ -135,3 +135,18 @@ test.describe('bilan', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 });
+
+test('les statuts ont chacun leur couleur : rouge, orange, vert', async ({ page }) => {
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  await page.getByRole('tab', { name: 'Migrations' }).click();
+  const group = page.getByRole('radiogroup', { name: 'Statut de Gmail' });
+  const colorOf = (label: string) => group.locator('.segmented__option', { hasText: label }).locator('span').evaluate((el) => getComputedStyle(el).color);
+  await expect.poll(() => colorOf('À faire')).toBe('rgb(180, 35, 24)');
+  await group.getByRole('radio', { name: 'En cours' }).check();
+  await expect.poll(() => colorOf('En cours')).toBe('rgb(181, 71, 8)');
+  await group.getByRole('radio', { name: 'Migré' }).check();
+  await expect.poll(() => colorOf('Migré')).toBe('rgb(30, 122, 79)');
+});

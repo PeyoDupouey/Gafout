@@ -65,6 +65,25 @@
     "verifiedAt": "2026-11-16"
   },
   {
+    "id": "bluesky",
+    "name": "Bluesky",
+    "url": "https://bsky.social/",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": "bluesky",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": "choice",
+    "summary": "Réseau social construit sur le protocole ouvert AT Protocol : tu peux changer d’hébergeur sans perdre ton compte ni tes abonnés.",
+    "sources": [
+      "https://bsky.social/about/faq",
+      "https://bsky.social/about/blog/7-05-2023-business-plan"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
     "id": "brave",
     "name": "Brave",
     "url": "https://brave.com/",
@@ -101,6 +120,25 @@
       "https://brave.com/",
       "https://search.brave.com/help/privacy-policy",
       "https://brave.com/search/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "cdiscount",
+    "name": "Cdiscount",
+    "url": "https://www.cdiscount.com/",
+    "categories": [
+      "achats"
+    ],
+    "logo": "cdiscount",
+    "pricing": null,
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Site de commerce en ligne français (Bordeaux). Une alternative française à Amazon, pas un service pensé pour la vie privée.",
+    "sources": [
+      "https://www.cdiscount.com/resources/RWD/other/mentions_legales.pdf",
+      "https://www.cdiscount.com/vie-privee-et-cookies.html"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -453,6 +491,25 @@
       "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
       "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
       "https://mistral.ai/legal/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "leslibraires",
+    "name": "Leslibraires.fr",
+    "url": "https://www.leslibraires.fr/",
+    "categories": [
+      "achats"
+    ],
+    "logo": "leslibraires",
+    "pricing": null,
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Portail de plus de 400 librairies indépendantes : tu commandes un livre chez une librairie, au même prix qu’ailleurs (prix unique du livre).",
+    "sources": [
+      "https://www.leslibraires.fr/qui-sommes-nous/",
+      "https://www.leslibraires.fr/mentions-legales/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -945,6 +1002,25 @@
       "https://about.qwant.com/",
       "https://about.qwant.com/fr/legal/cgu/qwant-search",
       "https://about.qwant.com/legal/legal-notices/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "roole-map",
+    "name": "Roole Map",
+    "url": "https://www.roole.fr/application-roole-map",
+    "categories": [
+      "cartes"
+    ],
+    "logo": "roole-map",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Appli GPS française pour conduire en France, gratuite et sans publicité ; Roole indique ne pas revendre les données.",
+    "sources": [
+      "https://www.roole.fr/application-roole-map",
+      "https://aide.roole.fr/?question=question-sur-roole-map"
     ],
     "verifiedAt": "2026-11-16"
   },

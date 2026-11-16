@@ -49,6 +49,9 @@
   --success-bg: #e4f2ea;
   --danger: #b42318;
   --danger-bg: #fde8e6;
+  /* Orange « en cours » (ajout du 16/11, demande du porteur) : contraste 4,8:1 sur son fond (AA). */
+  --warning: #b54708;
+  --warning-bg: #fef0c7;
   --focus: #2f6feb;
   --night: #0b1533;
   --night-card: #16224a;

@@ -1,0 +1,85 @@
+---
+/** « Pourquoi se dégafamiser ? » : des raisons concrètes, sans chiffres inventés ni culpabilisation. */
+import IconDisc from '../illustrations/IconDisc.astro';
+
+const reasons = [
+  {
+    icon: 'eye-off',
+    title: 'Tes données sont leur modèle économique',
+    text: 'Beaucoup de services gratuits se financent par la publicité ciblée : plus ils en savent sur toi, plus ton attention se vend cher.',
+  },
+  {
+    icon: 'lock',
+    title: 'Moins de dépendance, moins de risques',
+    text: 'Quand tout passe par un seul compte, une fuite de données, un piratage ou un compte bloqué peuvent toucher toute ta vie numérique d’un coup.',
+  },
+  {
+    icon: 'shield',
+    title: 'Des règles que tu connais',
+    text: 'En choisissant des éditeurs européens, tes données sont gérées sous le droit européen et le RGPD, qui te donne des droits concrets : accès, portabilité, effacement.',
+  },
+  {
+    icon: 'code',
+    title: 'Un choix qui compte',
+    text: 'Chaque service que tu remplaces fait vivre des projets indépendants, open source ou européens, et un web moins concentré.',
+  },
+] as const;
+---
+<section class="why" aria-labelledby="why-titre">
+  <div class="container why__inner">
+    <div class="why__head">
+      <h2 id="why-titre">Pourquoi se dégafamiser ?</h2>
+      <p class="intro">Pas besoin de tout quitter d’un coup. Mais il y a de bonnes raisons de reprendre la main, un service après l’autre.</p>
+    </div>
+    <ul class="why__grid">
+      {reasons.map((r) => (
+        <li class="card lift why__card">
+          <IconDisc name={r.icon} />
+          <h3>{r.title}</h3>
+          <p>{r.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p><a class="link" href="/suppression-compte-rgpd">Exercer ton droit à l’effacement avec une demande RGPD</a></p>
+  </div>
+</section>
+
+<style>
+  .why {
+    padding-block: var(--s-12);
+  }
+  .why__inner {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .why__head {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 40em;
+  }
+  .why__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-3);
+    padding: 0;
+    list-style: none;
+  }
+  .why__card {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+  }
+  .why__card p {
+    color: var(--ink-soft);
+  }
+  @media (max-width: 1080px) {
+    .why__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .why__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

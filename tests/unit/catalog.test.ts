@@ -7,7 +7,7 @@ import companies from '../../src/data/companies.json';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
-const LOGOS_EN_ATTENTE = ['mailbox-org', 'qobuz'];
+const LOGOS_EN_ATTENTE = ['mailbox-org', 'qobuz', 'roole-map', 'cdiscount', 'leslibraires'];
 
 describe('usages', () => {
   it('sont valides, uniques, avec un poids justifié de 1 à 3', () => {
@@ -81,10 +81,14 @@ describe('alternatives', () => {
     }
   });
 
-  it('existent pour chaque usage sauf les achats en ligne', () => {
+  it('existent pour chaque usage, achats en ligne compris', () => {
     const covered = new Set(alternatives.flatMap((a) => a.categories));
-    const missing = categories.map((c) => c.id).filter((id) => !covered.has(id));
-    expect(missing).toEqual(['achats']);
+    expect(categories.map((c) => c.id).filter((id) => !covered.has(id))).toEqual([]);
+  });
+
+  it('couvrent les services courants demandés (Claude, DeepSeek, Deezer, SoundCloud, 1Password…)', () => {
+    const ids = new Set(services.map((s) => s.id));
+    for (const id of ['claude', 'deepseek', 'perplexity', 'deezer', 'soundcloud', '1password', 'lastpass', 'pinterest', 'reddit', 'twitch']) expect(ids.has(id), id).toBe(true);
   });
 
   it('refusent une alternative sans source, mal datée ou non https', () => {

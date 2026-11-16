@@ -223,3 +223,7 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   n'est pas disponible, ex. Microsoft et Amazon), icônes d'usage dessinées dans la DA.
 - Hero : tout le texte doit tenir dans le premier écran (rien de coupé en bas sur un portable).
 - Accueil plus engageant : logos des services à quitter, accès direct aux usages.
+- Statuts (16/11 soir) : À faire en rouge (--danger), En cours en orange (--warning #B54708 sur #FEF0C7),
+  Migré en vert. Hero : proposition « téléphone avant / après » avec cadenas ouvert rouge et fermé vert.
+  Section sombre « Ton bilan en un coup d'œil » retirée ; section « Pourquoi se dégafamiser ? » ajoutée.
+  Logos du bandeau cliquables vers /alternatives/[service].

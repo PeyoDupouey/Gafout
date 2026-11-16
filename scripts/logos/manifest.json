@@ -102,5 +102,21 @@
   "jitsi-meet": "selfhst:jitsi-meet",
   "proton": "selfhst:proton",
   "mistral": "selfhst:mistral-ai",
-  "lumo": "selfhst:proton-lumo"
+  "lumo": "selfhst:proton-lumo",
+  "yahoo": "selfhst:yahoo",
+  "lastpass": "selfhst:lastpass",
+  "1password": "selfhst:1password",
+  "dashlane": "logos:dashlane",
+  "pinterest": "logos:pinterest",
+  "reddit": "logos:reddit-icon",
+  "twitch": "logos:twitch",
+  "deezer": "selfhst:deezer",
+  "soundcloud": "logos:soundcloud",
+  "claude": "logos:claude-icon",
+  "deepseek": "logos:deepseek-icon",
+  "perplexity": "logos:perplexity-icon",
+  "grok": "selfhst:grok",
+  "roole-map": "commons:Roole Map logo.svg",
+  "cdiscount": "commons:Cdiscount logo.svg",
+  "leslibraires": "commons:Leslibraires.fr logo.svg"
 }

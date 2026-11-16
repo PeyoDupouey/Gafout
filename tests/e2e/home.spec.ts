@@ -14,9 +14,9 @@ test.describe('accueil', () => {
   test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
-      'Google, Apple, Meta, Amazon, Microsoft et les autres : 59 services que tu peux remplacer.',
+      'Google, Apple, Meta, Amazon, Microsoft et les autres : 72 services que tu peux remplacer.',
       'Des alternatives, pas une recommandation.',
-      'Toute ta vie numérique, cartographiée en 5 minutes.',
+      'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
       "Un outil de vie privée doit d'abord respecter la tienne.",
       'Trois étapes, à ton rythme.',
@@ -32,9 +32,10 @@ test.describe('accueil', () => {
     await expect(page.locator('.btn--primary')).toHaveAttribute('href', '/bilan');
   });
 
-  test('les chiffres d’exemple sont signalés comme tels', async ({ page }) => {
+  test('le hero montre le téléphone avant / après, avec les deux cadenas et un exemple signalé', async ({ page }) => {
+    await expect(page.getByRole('img', { name: /Cadenas ouvert/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Cadenas fermé/ })).toBeVisible();
     await expect(page.getByText('Exemple de bilan', { exact: true })).toBeVisible();
-    await expect(page.getByText("Chiffres d'exemple", { exact: true })).toBeVisible();
   });
 
   test('la FAQ fonctionne sans JavaScript', async ({ page }) => {
@@ -45,7 +46,8 @@ test.describe('accueil', () => {
   });
 
   test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
-    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(59);
+    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(72);
+    await expect(page.getByRole('link', { name: 'Alternatives à Siri' })).toHaveAttribute('href', '/alternatives/siri');
     await expect(page.locator('.logo-wall .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
     await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);

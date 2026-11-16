@@ -510,6 +510,24 @@
   color: var(--brand);
 }
 
+.segmented__option--todo input:checked + span {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.segmented__option--in_progress input:checked + span {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.segmented__option--migrated input:checked + span {
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
+}
+
 .segmented__option input:focus-visible + span {
   outline: 3px solid var(--focus);
   outline-offset: 3px;

@@ -12,7 +12,7 @@ test.describe('pages alternatives', () => {
   test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page }) => {
     await page.goto('/alternatives/messagerie');
     await expect(page.locator('h1')).toHaveText('Alternatives pour tes mails');
-    await expect(page.locator('.direct-answer')).toContainText('Gmail, Outlook et iCloud Mail');
+    await expect(page.locator('.direct-answer')).toContainText('Gmail, Outlook, iCloud Mail et Yahoo Mail');
     const names = await page.locator('.alt-card h3').allTextContents();
     expect(names.length).toBeGreaterThanOrEqual(4);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'fr')));
@@ -39,11 +39,11 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('.alt-card h3', { hasText: 'Linux Mint' })).toHaveCount(1);
   });
 
-  test('un usage sans alternative vérifiée n’est pas indexé', async ({ page }) => {
-    for (const path of ['/alternatives/achats', '/alternatives/amazon']) {
-      await page.goto(path);
-      await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute('content', 'noindex');
-    }
+  test('les achats en ligne ont des alternatives françaises, et la page est indexable', async ({ page }) => {
+    await page.goto('/alternatives/achats');
+    await expect(page.locator('.alt-card h3', { hasText: 'Cdiscount' })).toHaveCount(1);
+    await expect(page.locator('.alt-card h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {

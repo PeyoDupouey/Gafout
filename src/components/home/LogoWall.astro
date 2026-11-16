@@ -20,8 +20,10 @@ const GROUPS = [
         <ul class="logo-wall__list">
           {g.items.map((s) => (
             <li>
-              <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={40} />
-              <span class="visually-hidden">{s.name}</span>
+              <a class="logo-wall__link" href={`/alternatives/${s.id}`}>
+                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={40} />
+                <span class="visually-hidden">Alternatives à {s.name}</span>
+              </a>
             </li>
           ))}
         </ul>
@@ -69,5 +71,13 @@ const GROUPS = [
   }
   .logo-wall__list li {
     display: flex;
+  }
+  .logo-wall__link {
+    display: flex;
+    border-radius: 12px;
+  }
+  /* Au clavier aussi, le logo remonte et son nom s'affiche. */
+  .logo-wall__link:focus-visible :global(.brand-logo--tip) {
+    transform: translateY(-4px);
   }
 </style>

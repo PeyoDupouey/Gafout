@@ -13,7 +13,9 @@ import ComparisonTable from '../../components/content/ComparisonTable.astro';
 import Faq from '../../components/home/Faq.astro';
 import BrandLogo from '../../components/visual/BrandLogo.astro';
 import UsageIcon from '../../components/visual/UsageIcon.astro';
-import { alternatives, categories, excluded, services } from '../../lib/core/catalog-data';
+import { alternatives, categories, companies, excluded, records, services } from '../../lib/core/catalog-data';
+import FactList from '../../components/content/FactList.astro';
+import { recordFor } from '../../lib/records';
 import ExcludedList from '../../components/content/ExcludedList.astro';
 import type { Category, Service } from '../../lib/core/schema';
 import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
@@ -41,6 +43,12 @@ const names = (list: { name: string }[]) =>
   list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
 const target = service ? service.name : names(replaced);
 const rejected = excluded.filter((e) => e.category === category.id);
+const record = service ? recordFor(service.id, service.company, records) : null;
+const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
+// Page d'usage : les services de cet usage qui ont un dossier, avec leur nombre de faits.
+const usageRecords = service
+  ? []
+  : replaced.map((s) => ({ s, n: recordFor(s.id, s.company, records).total })).filter((x) => x.n > 0);
 const reserved = alts.filter((a) => a.caveats).length;
 const reservedNote = reserved
   ? ` ${reserved === alts.length ? (reserved > 1 ? 'Toutes ont' : 'Elle a') : `${reserved} ${reserved > 1 ? 'ont' : 'a'}`} des réserves, expliquées sur ${reserved > 1 ? 'leur' : 'sa'} fiche.`
@@ -101,6 +109,30 @@ const faq = [
       {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time> · <a class="link" href="/nos-criteres">Nos critères de sélection</a></p>}
     </header>
 
+    {record && (
+      <section aria-labelledby="pourquoi">
+        <h2 id="pourquoi">Pourquoi quitter {service!.name} ?</h2>
+        {record.total === 0 ? (
+          <p>
+            On n’a trouvé ni sanction ni fuite documentée pour {service!.name}. On le liste parce que son code est fermé : impossible de
+            vérifier ce qu’il fait de tes données. S’il te convient, ce n’est pas une urgence.
+          </p>
+        ) : (
+          <>
+            <p>Des faits, pas des opinions : chaque point renvoie à sa source (autorité, tribunal ou enquête publiée).</p>
+            {record.service.length > 0 && <FactList facts={record.service} />}
+            {record.company.length > 0 && (
+              <>
+                <h3 class="facts-company">Et chez {companyLabel} en général</h3>
+                <FactList facts={record.company} />
+              </>
+            )}
+          </>
+        )}
+        <p><a class="link" href="/pourquoi-quitter-les-gafam">Tous les dossiers, service par service</a></p>
+      </section>
+    )}
+
     {alts.length > 0 && (
       <section aria-labelledby="choix">
         <h2 id="choix">Les alternatives</h2>
@@ -115,6 +147,17 @@ const faq = [
         <h2 id="comparatif">Comparatif</h2>
         <ComparisonTable alts={alts} caption={`Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`} />
         <p class="updated">« {NOT_VERIFIED} » : l'information n'est pas confirmée par le site officiel à la date de vérification.</p>
+      </section>
+    )}
+
+    {usageRecords.length > 0 && (
+      <section aria-labelledby="reproches">
+        <h2 id="reproches">Ce qu’on reproche à ces services</h2>
+        <ul class="inline-links">
+          {usageRecords.map(({ s, n }) => (
+            <li><a class="link" href={`/alternatives/${s.id}#pourquoi`}>{s.name} : {n} fait{n > 1 ? 's' : ''} sourcé{n > 1 ? 's' : ''}</a></li>
+          ))}
+        </ul>
       </section>
     )}
 

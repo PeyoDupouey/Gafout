@@ -1,0 +1,580 @@
+{
+  "companies": {
+    "google": [
+      {
+        "kind": "sanction",
+        "date": "2019-01",
+        "text": "La CNIL a infligé 50 millions d’euros d’amende à Google pour manque de transparence et absence de consentement valable à la publicité personnalisée, lors de la création du compte Google exigé par Android. Le Conseil d’État a confirmé l’amende en 2020.",
+        "sources": [
+          "https://www.cnil.fr/sites/cnil/files/atoms/files/council-of-state-decision-google-2020-06-19_en_0.pdf"
+        ]
+      },
+      {
+        "kind": "accord",
+        "date": "2025-05",
+        "text": "Google a accepté de payer 1,375 milliard de dollars au Texas pour clore des poursuites sur le suivi de ta position, la navigation privée et la collecte de données biométriques (empreintes vocales, géométrie du visage), sans reconnaître de faute.",
+        "sources": [
+          "https://www.hunton.com/privacy-and-cybersecurity-law-blog/texas-ag-announces-1-375-billion-settlement-with-google-for-privacy-violations"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2025-09",
+        "text": "La CNIL a sanctionné Google de 325 millions d’euros : jusqu’en 2023, refuser les cookies publicitaires à la création d’un compte Google était plus difficile que les accepter (plus de 74 millions de comptes concernés en France).",
+        "sources": [
+          "https://www.cnil.fr/fr/publicites-inserees-entre-les-courriels-et-cookies-la-cnil-sanctionne-google-dune-amende-de-325"
+        ]
+      }
+    ],
+    "apple": [
+      {
+        "kind": "sanction",
+        "date": "2025-03",
+        "text": "L’Autorité de la concurrence a infligé 150 millions d’euros d’amende à Apple : son dispositif de consentement au pistage (ATT) imposait aux autres applications des règles plus strictes que celles qu’Apple s’appliquait pour sa propre publicité.",
+        "sources": [
+          "https://www.autoritedelaconcurrence.fr/en/print/pdf/node/11086"
+        ]
+      }
+    ],
+    "meta": [
+      {
+        "kind": "sanction",
+        "date": "2019-07",
+        "text": "La FTC américaine a infligé 5 milliards de dollars d’amende à Facebook pour avoir trompé ses utilisateurs sur le contrôle de leurs données, après l’affaire Cambridge Analytica (données de millions de comptes aspirées pour du ciblage électoral).",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2023-01",
+        "text": "Le régulateur irlandais (DPC) a infligé 390 millions d’euros à Meta : Facebook et Instagram ne pouvaient pas imposer la publicité ciblée comme une condition du contrat.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2024-09",
+        "text": "Le DPC a infligé 91 millions d’euros à Meta pour avoir stocké des mots de passe d’utilisateurs en clair, sans chiffrement, sur ses systèmes internes.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/DPC-announces-91-million-fine-of-Meta"
+        ]
+      },
+      {
+        "kind": "pratique",
+        "date": "2025-05",
+        "text": "Depuis le 27 mai 2025, Meta entraîne ses IA avec les publications publiques des adultes européens sur Facebook et Instagram, sauf si tu t’y opposes via un formulaire. Les personnes qui s’étaient opposées en 2024 ont dû recommencer.",
+        "sources": [
+          "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai",
+          "https://securityaffairs.com/177920/security/meta-plans-to-train-ai-on-eu-user-data-from-may-27-without-consent.html"
+        ]
+      }
+    ],
+    "amazon": [
+      {
+        "kind": "sanction",
+        "date": "2021-07",
+        "text": "Le régulateur luxembourgeois (CNPD) a infligé 746 millions d’euros à Amazon pour publicité ciblée sans base légale valable. En mars 2026, la justice a annulé l’amende pour un vice de procédure et renvoyé le dossier au régulateur, tout en confirmant largement ses constats sur le fond.",
+        "sources": [
+          "https://en.paperjam.lu/article/eu746m-fine-cnpd-decision-against-amazon-overturned"
+        ]
+      },
+      {
+        "kind": "accord",
+        "date": "2023-05",
+        "text": "Ring, la filiale de caméras de surveillance d’Amazon, a payé 5,8 millions de dollars : selon la FTC, des employés et sous-traitants pouvaient regarder les vidéos privées des clients, et des pirates ont pris le contrôle de caméras.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users"
+        ]
+      }
+    ],
+    "microsoft": [
+      {
+        "kind": "accord",
+        "date": "2023-06",
+        "text": "Microsoft a payé 20 millions de dollars à la FTC pour avoir collecté et conservé les données d’enfants inscrits sur Xbox sans l’accord de leurs parents.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-will-require-microsoft-pay-20-million-over-charges-it-illegally-collected-personal-information"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2024-03",
+        "text": "Le Contrôleur européen de la protection des données (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne enfreignait les règles : finalités trop floues et transferts de données hors d’Europe. La Commission a dû renégocier avec Microsoft.",
+        "sources": [
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en"
+        ]
+      }
+    ],
+    "spotify": [
+      {
+        "kind": "sanction",
+        "date": "2023-06",
+        "text": "L’autorité suédoise (IMY) a infligé 58 millions de couronnes (environ 5 millions d’euros) à Spotify : quand tu demandes tes données, l’entreprise n’expliquait pas clairement ce qu’elle en fait.",
+        "sources": [
+          "https://www.edpb.europa.eu/news/national-news/2023/imy-issues-administrative-fine-against-spotify-shortcomings-regarding_en"
+        ]
+      }
+    ],
+    "x": [
+      {
+        "kind": "sanction",
+        "date": "2020-12",
+        "text": "Le DPC a infligé 450 000 euros à Twitter (devenu X) pour avoir signalé en retard une faille qui exposait des messages privés de près de 89 000 utilisateurs européens.",
+        "sources": [
+          "https://www.dataprotection.ie/en/dpc-guidance/law/decisions/twitter-december-2020"
+        ]
+      },
+      {
+        "kind": "enquete",
+        "date": "2025-04",
+        "text": "Le DPC enquête sur l’utilisation des publications des Européens sur X pour entraîner l’IA Grok, sans consentement.",
+        "sources": [
+          "https://www.rte.ie/news/business/2025/0411/1507168-dpc-opens-x-inquiry"
+        ]
+      }
+    ],
+    "bytedance": [
+      {
+        "kind": "sanction",
+        "date": "2023-09",
+        "text": "Le DPC a infligé 345 millions d’euros à TikTok pour sa gestion des données des enfants (comptes publics par défaut, notamment).",
+        "sources": [
+          "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2025-04",
+        "text": "Le DPC a infligé 530 millions d’euros à TikTok pour avoir rendu les données des Européens accessibles depuis la Chine sans garanties suffisantes. TikTok a ensuite reconnu que certaines données avaient bien été stockées en Chine.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following"
+        ]
+      }
+    ],
+    "snap": [
+      {
+        "kind": "accord",
+        "date": "2022-08",
+        "text": "Snap a payé 35 millions de dollars dans l’Illinois : ses filtres (« lenses ») auraient analysé la géométrie du visage sans consentement. Snap conteste toute faute.",
+        "sources": [
+          "https://petapixel.com/2022/08/24/snap-reaches-35m-settlement-in-privacy-lawsuit-over-lenses"
+        ]
+      }
+    ],
+    "pinterest": [
+      {
+        "kind": "enquete",
+        "date": "2024-10",
+        "text": "L’association noyb a porté plainte devant la CNIL : Pinterest active par défaut le pistage publicitaire sans te demander ton accord. Plainte en cours d’examen, pas encore jugée.",
+        "sources": [
+          "https://techcrunch.com/2024/10/23/pinterest-faces-eu-privacy-complaint-over-tracking-ads/"
+        ]
+      }
+    ],
+    "reddit": [
+      {
+        "kind": "pratique",
+        "date": "2024-02",
+        "text": "Reddit vend l’accès aux messages de ses utilisateurs pour entraîner des IA, notamment à Google : au moins 203 millions de dollars de contrats de licence de données annoncés lors de son entrée en Bourse.",
+        "sources": [
+          "https://engadget.com/reddit-is-licensing-its-content-to-google-to-help-train-its-ai-models-200013007.html"
+        ]
+      }
+    ],
+    "telegram": [
+      {
+        "kind": "pratique",
+        "date": "2024-09",
+        "text": "Telegram transmet désormais l’adresse IP et le numéro de téléphone d’utilisateurs aux autorités sur demande judiciaire valide, au-delà des seuls cas de terrorisme.",
+        "sources": [
+          "https://www.malwarebytes.com/blog/news/2024/09/telegram-will-hand-over-user-details-to-law-enforcement"
+        ]
+      },
+      {
+        "kind": "pratique",
+        "date": "2024-09",
+        "text": "Tes conversations Telegram ne sont pas chiffrées de bout en bout par défaut : seules les « conversations secrètes », à activer une par une, le sont.",
+        "sources": [
+          "https://telegram.org/faq#q-why-not-just-make-all-chats-secret"
+        ]
+      }
+    ],
+    "discord": [
+      {
+        "kind": "sanction",
+        "date": "2022-11",
+        "text": "La CNIL a infligé 800 000 euros à Discord : durées de conservation non définies, sécurité des données insuffisante et manque d’information.",
+        "sources": [
+          "https://www.cnil.fr/fr/sanction-de-800-000-euros-lencontre-de-la-societe-discord-inc"
+        ]
+      }
+    ],
+    "zoom": [
+      {
+        "kind": "sanction",
+        "date": "2020-11",
+        "text": "La FTC a établi que Zoom annonçait un chiffrement « de bout en bout » alors qu’il détenait les clés et pouvait accéder au contenu des réunions.",
+        "sources": [
+          "https://www.schneier.com/blog/archives/2021/08/zoom-lied-about-end-to-end-encryption.html/embed/"
+        ]
+      },
+      {
+        "kind": "accord",
+        "date": "2021-07",
+        "text": "Zoom a payé 85 millions de dollars pour clore une action collective : son appli iOS envoyait notamment des données à Facebook.",
+        "sources": [
+          "https://www.itpro.com/software/video-conferencing/360443/zoom-settles-85-million-lawsuit-over-zoombombing"
+        ]
+      }
+    ],
+    "openai": [
+      {
+        "kind": "sanction",
+        "date": "2024-12",
+        "text": "L’autorité italienne (Garante) a infligé 15 millions d’euros à OpenAI pour avoir entraîné ChatGPT avec des données personnelles sans base légale adéquate, et sans vérification de l’âge.",
+        "sources": [
+          "https://abcnews.go.com/Business/wireStory/italys-privacy-watchdog-fines-openai-chatgpts-violations-collecting-116987605"
+        ]
+      }
+    ],
+    "anthropic": [
+      {
+        "kind": "pratique",
+        "date": "2025-08",
+        "text": "Depuis 2025, Anthropic te demande si tes conversations peuvent servir à entraîner ses modèles. Si tu acceptes, elles sont conservées jusqu’à 5 ans (30 jours sinon).",
+        "sources": [
+          "https://www.anthropic.com/news/updates-to-our-consumer-terms"
+        ]
+      }
+    ],
+    "deepseek": [
+      {
+        "kind": "sanction",
+        "date": "2025-01",
+        "text": "L’autorité italienne a bloqué DeepSeek : ses réponses sur les données collectées ont été jugées « totalement insuffisantes », et les données des utilisateurs sont stockées sur des serveurs en Chine.",
+        "sources": [
+          "https://thehackernews.com/2025/01/italy-bans-chinese-deepseek-ai-over.html"
+        ]
+      }
+    ],
+    "perplexity": [
+      {
+        "kind": "pratique",
+        "date": "2025-04",
+        "text": "Le PDG de Perplexity a expliqué que son navigateur Comet devait collecter des données sur tout ce que tu fais en ligne pour vendre des publicités « hyper personnalisées ». Il a ensuite parlé d’une réflexion hypothétique.",
+        "sources": [
+          "https://techcrunch.com/?p=2998865",
+          "https://www.neowin.net/news/perplexity-wants-to-collect-data-on-everything-users-do-online-for-hyper-personalized-ads/"
+        ]
+      }
+    ],
+    "xai": [
+      {
+        "kind": "enquete",
+        "date": "2025-04",
+        "text": "Le DPC enquête sur l’entraînement de Grok avec les publications des Européens sur X, sans consentement.",
+        "sources": [
+          "https://www.rte.ie/news/business/2025/0411/1507168-dpc-opens-x-inquiry"
+        ]
+      }
+    ],
+    "dropbox": [
+      {
+        "kind": "fuite",
+        "date": "2024-05",
+        "text": "Des pirates ont accédé à la base clients de Dropbox Sign : adresses mail, noms, numéros de téléphone, mots de passe hachés et clés d’accès, y compris de personnes qui avaient seulement signé un document.",
+        "sources": [
+          "https://www.malwarebytes.com/blog/news/2024/05/dropbox-sign-customer-data-accessed-in-breach"
+        ]
+      }
+    ],
+    "lastpass": [
+      {
+        "kind": "fuite",
+        "date": "2022-12",
+        "text": "Un pirate a dérobé une sauvegarde de la base de LastPass. En 2025, l’autorité britannique (ICO) lui a infligé 1,2 million de livres pour sécurité insuffisante (jusqu’à 1,6 million d’utilisateurs britanniques concernés).",
+        "sources": [
+          "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/12/password-manager-provider-fined"
+        ]
+      }
+    ],
+    "deezer": [
+      {
+        "kind": "fuite",
+        "date": "2022-11",
+        "text": "Les données de plus de 200 millions de comptes Deezer (nom, date de naissance, adresse mail, ville) ont fuité via un ancien partenaire et ont été mises en vente sur un forum de pirates.",
+        "sources": [
+          "https://musicbusinessworldwide.com/deezer-admits-data-breach-that-potentially-exposed-over-220-million-users-info"
+        ]
+      }
+    ],
+    "soundcloud": [
+      {
+        "kind": "fuite",
+        "date": "2025-12",
+        "text": "SoundCloud a confirmé le vol d’une base contenant les adresses mail et profils de près de 30 millions de comptes, ensuite publiée par les pirates.",
+        "sources": [
+          "https://www.bleepingcomputer.com/news/security/have-i-been-pwned-soundcloud-data-breach-impacts-298-million-accounts/amp/"
+        ]
+      }
+    ],
+    "yahoo": [
+      {
+        "kind": "fuite",
+        "date": "2013-08",
+        "text": "Le piratage de 2013, révélé en 2016-2017, a touché les 3 milliards de comptes Yahoo. Pour une autre fuite de 2014 (500 millions de comptes), Yahoo a payé 35 millions de dollars d’amende à la SEC pour l’avoir cachée aux investisseurs.",
+        "sources": [
+          "https://www.willkie.com/publications/2018/04/sec-fines-yahoo-for-failure-to-disclose-breach"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "gmail": [
+      {
+        "kind": "sanction",
+        "date": "2025-09",
+        "text": "La CNIL a sanctionné Google (325 millions d’euros au total) notamment pour avoir affiché des publicités entre les mails de Gmail sans ton consentement : 53 millions de personnes concernées en France.",
+        "sources": [
+          "https://www.cnil.fr/fr/publicites-inserees-entre-les-courriels-et-cookies-la-cnil-sanctionne-google-dune-amende-de-325"
+        ]
+      }
+    ],
+    "chrome": [
+      {
+        "kind": "accord",
+        "date": "2024-04",
+        "text": "Pour clore une action collective, Google a accepté de supprimer des milliards d’enregistrements de navigation collectés en mode « Navigation privée » de Chrome.",
+        "sources": [
+          "https://abc7news.com/google-lawsuit-incognito-searching-browsing-history-third-party-cookies/14606586/"
+        ]
+      }
+    ],
+    "google-maps": [
+      {
+        "kind": "accord",
+        "date": "2022-11",
+        "text": "Google a payé 391,5 millions de dollars à 40 États américains : il continuait à suivre la position des utilisateurs même après qu’ils avaient désactivé l’historique des positions.",
+        "sources": [
+          "https://www.cnbc.com/2022/11/14/google-settles-with-40-states-over-location-tracking-practices.html"
+        ]
+      }
+    ],
+    "waze": [
+      {
+        "kind": "accord",
+        "date": "2022-11",
+        "text": "Waze appartient à Google, qui a payé 391,5 millions de dollars à 40 États américains pour avoir suivi la position d’utilisateurs qui l’avaient désactivée.",
+        "sources": [
+          "https://www.cnbc.com/2022/11/14/google-settles-with-40-states-over-location-tracking-practices.html"
+        ]
+      }
+    ],
+    "youtube": [
+      {
+        "kind": "sanction",
+        "date": "2019-09",
+        "text": "Google et YouTube ont payé 170 millions de dollars (record à l’époque) pour avoir pisté des enfants devant des chaînes pour enfants afin de leur montrer des publicités ciblées, sans l’accord des parents.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law"
+        ]
+      }
+    ],
+    "youtube-music": [
+      {
+        "kind": "sanction",
+        "date": "2019-09",
+        "text": "YouTube a payé 170 millions de dollars pour avoir pisté des enfants à des fins publicitaires sans l’accord des parents.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law"
+        ]
+      }
+    ],
+    "google-photos": [
+      {
+        "kind": "accord",
+        "date": "2022-06",
+        "text": "Google a payé 100 millions de dollars dans l’Illinois : Google Photos reconnaissait et regroupait les visages sans le consentement écrit exigé par la loi.",
+        "sources": [
+          "https://www.mlex.com/mlex/articles/2066484"
+        ]
+      }
+    ],
+    "assistant-google": [
+      {
+        "kind": "fuite",
+        "date": "2019-07",
+        "text": "Plus de 1 000 enregistrements de l’Assistant Google, écoutés par des sous-traitants, ont fuité vers la presse belge ; certains avaient été captés sans que « OK Google » soit prononcé. L’autorité de Hambourg a fait suspendre ces écoutes en Europe.",
+        "sources": [
+          "https://www.thelocal.com/20190802/germany-orders-google-to-stop-listening-in-on-audio-recordings"
+        ]
+      }
+    ],
+    "gemini": [
+      {
+        "kind": "pratique",
+        "date": "2026-11",
+        "text": "Selon la page d’aide de Google (consultée en novembre 2026), des personnes lisent et annotent une partie de tes conversations avec Gemini. Celles-ci sont gardées jusqu’à 3 ans, même si tu supprimes ton activité.",
+        "sources": [
+          "https://support.google.com/gemini/answer/13594961?hl=en"
+        ]
+      }
+    ],
+    "android": [
+      {
+        "kind": "pratique",
+        "date": "2021-03",
+        "text": "Une étude du Trinity College de Dublin a mesuré qu’un téléphone Android, même au repos et réglé au minimum, envoie environ 1 Mo de données à Google toutes les 12 heures, y compris quand on refuse la télémétrie.",
+        "sources": [
+          "https://www.scss.tcd.ie/Doug.Leith/pubs/apple_google2.pdf"
+        ]
+      }
+    ],
+    "ios": [
+      {
+        "kind": "pratique",
+        "date": "2021-03",
+        "text": "La même étude de Dublin a montré qu’un iPhone au repos contacte Apple en moyenne toutes les 4 min 30, même quand on refuse la télémétrie (avec environ 20 fois moins de données qu’Android).",
+        "sources": [
+          "https://www.scss.tcd.ie/Doug.Leith/pubs/apple_google2.pdf"
+        ]
+      }
+    ],
+    "siri": [
+      {
+        "kind": "pratique",
+        "date": "2019-07",
+        "text": "Des sous-traitants d’Apple écoutaient des enregistrements de Siri, déclenchés souvent par erreur, contenant des informations médicales ou intimes. Apple a suspendu ces écoutes après les révélations du Guardian.",
+        "sources": [
+          "https://www.technologyreview.com/2019/07/29/134008/apple-contractors-hear-confidential-details-from-siri-recordings/amp/"
+        ]
+      },
+      {
+        "kind": "accord",
+        "date": "2025-10",
+        "text": "Apple a payé 95 millions de dollars pour clore l’action collective sur les enregistrements de Siri déclenchés sans le vouloir. Apple nie toute faute.",
+        "sources": [
+          "https://lowey.com/news/the-courts-granted-final-approval-for-apple-siri-litigation-for-95-million/"
+        ]
+      }
+    ],
+    "facebook": [
+      {
+        "kind": "sanction",
+        "date": "2022-11",
+        "text": "Le DPC a infligé 265 millions d’euros à Meta : les outils de recherche et d’import de contacts de Facebook ont permis d’aspirer des données d’utilisateurs, publiées ensuite en ligne.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry"
+        ]
+      },
+      {
+        "kind": "sanction",
+        "date": "2023-05",
+        "text": "Amende record de 1,2 milliard d’euros : Meta a continué d’envoyer les données des Européens de Facebook aux États-Unis sans protection suffisante.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland"
+        ]
+      }
+    ],
+    "instagram": [
+      {
+        "kind": "sanction",
+        "date": "2022-09",
+        "text": "Le DPC a infligé 405 millions d’euros à Meta pour Instagram : les comptes professionnels d’adolescents affichaient publiquement leur adresse mail ou leur numéro de téléphone.",
+        "sources": [
+          "https://www.dataprotection.ie/sites/default/files/uploads/2023-03/DPC%20AR%20English_web.pdf"
+        ]
+      }
+    ],
+    "whatsapp": [
+      {
+        "kind": "sanction",
+        "date": "2021-09",
+        "text": "Le DPC a infligé 225 millions d’euros à WhatsApp pour manque de transparence, notamment sur le partage de données avec les autres entreprises de Meta.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-whatsapp-inquiry"
+        ]
+      }
+    ],
+    "meta-ai": [
+      {
+        "kind": "pratique",
+        "date": "2025-05",
+        "text": "Meta AI est entraînée avec les publications publiques des Européens sur Facebook et Instagram, sauf opposition de ta part via un formulaire.",
+        "sources": [
+          "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai"
+        ]
+      }
+    ],
+    "alexa": [
+      {
+        "kind": "accord",
+        "date": "2023-05",
+        "text": "Amazon a payé 25 millions de dollars à la FTC : Alexa conservait indéfiniment les enregistrements vocaux d’enfants, même quand les parents demandaient leur suppression, et s’en servait pour entraîner ses algorithmes.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever"
+        ]
+      }
+    ],
+    "twitch": [
+      {
+        "kind": "fuite",
+        "date": "2021-10",
+        "text": "Twitch (Amazon) a confirmé une fuite d’environ 125 Go : son code source et les revenus de près de 2,4 millions de streamers ont été publiés.",
+        "sources": [
+          "https://www.engadget.com/twitch-data-breach-reveals-creator-payouts-source-code-and-more-112012011.html"
+        ]
+      }
+    ],
+    "linkedin": [
+      {
+        "kind": "sanction",
+        "date": "2024-10",
+        "text": "Le DPC a infligé 310 millions d’euros à LinkedIn pour avoir analysé le comportement de ses membres à des fins de publicité ciblée sans base légale valable.",
+        "sources": [
+          "https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million"
+        ]
+      }
+    ],
+    "outlook": [
+      {
+        "kind": "pratique",
+        "date": "2023-11",
+        "text": "Le nouvel Outlook envoie à Microsoft les identifiants et les mails de tes autres comptes (Gmail, etc.) quand tu les ajoutes et que la synchronisation est active, selon une analyse du magazine heise.",
+        "sources": [
+          "https://heise.de/-9608798"
+        ]
+      }
+    ],
+    "windows": [
+      {
+        "kind": "sanction",
+        "date": "2017-10",
+        "text": "L’autorité néerlandaise a jugé que la télémétrie de Windows 10 enfreignait la loi : collecte complète activée par défaut, sans informer clairement ni recueillir un vrai consentement.",
+        "sources": [
+          "https://techcrunch.com/2017/10/13/microsofts-windows-10-breaches-privacy-law-says-dutch-dpa/"
+        ]
+      },
+      {
+        "kind": "pratique",
+        "date": "2024-06",
+        "text": "La fonction Recall de Windows 11 capture ton écran toutes les quelques secondes. Des chercheurs ont montré que la première version stockait tout en clair, lisible par un simple programme : Microsoft a dû repousser son lancement.",
+        "sources": [
+          "https://www.malwarebytes.com/blog/news/2024/06/microsoft-recall-delayed-after-privacy-and-security-concerns"
+        ]
+      }
+    ],
+    "microsoft-365": [
+      {
+        "kind": "sanction",
+        "date": "2024-03",
+        "text": "Le Contrôleur européen (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne violait les règles de protection des données (transferts hors d’Europe, finalités floues).",
+        "sources": [
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en"
+        ]
+      }
+    ]
+  }
+}

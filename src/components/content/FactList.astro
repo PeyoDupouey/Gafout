@@ -1,0 +1,72 @@
+---
+/** Liste de faits sourcés (« Pourquoi le quitter ? ») : type, date, texte, sources. */
+import type { Fact } from '../../lib/core/schema';
+import { FACT_LABELS, monthYear } from '../../lib/records';
+
+interface Props {
+  facts: Fact[];
+}
+const { facts } = Astro.props;
+const TONE: Record<Fact['kind'], string> = {
+  sanction: 'pill--alert',
+  fuite: 'pill--alert',
+  accord: 'pill--in-progress',
+  pratique: 'pill--in-progress',
+  enquete: 'pill--todo-neutral',
+};
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+<ul class="facts">
+  {facts.map((f) => (
+    <li class="fact">
+      <p class="fact__meta">
+        <span class={`pill ${TONE[f.kind]}`}>{FACT_LABELS[f.kind]}</span>
+        <time datetime={f.date}>{monthYear(f.date)}</time>
+      </p>
+      <p>{f.text}</p>
+      <p class="fact__sources">
+        Source{f.sources.length > 1 ? 's' : ''} :{' '}
+        {f.sources.map((src, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+          </>
+        ))}
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .facts {
+    display: grid;
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .fact {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-3);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--danger);
+    border-radius: var(--r-card-sm);
+    background: #fff;
+  }
+  .fact__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-1);
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+  }
+  .fact__sources {
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+  }
+  .pill--todo-neutral {
+    color: var(--ink-soft);
+    background: var(--neutral-bg);
+  }
+</style>

@@ -58,6 +58,18 @@ test.describe('pages alternatives', () => {
     for (const name of ['Le Chat (Mistral)', 'Roole Map', 'Qobuz', 'Qwant']) await expect(page.locator('.reserved strong', { hasText: name })).toHaveCount(1);
   });
 
+  test('« Pourquoi quitter Gmail ? » : faits datés et sourcés, puis ceux de Google ; page de synthèse', async ({ page }) => {
+    await page.goto('/alternatives/gmail');
+    const why = page.locator('section', { has: page.getByRole('heading', { name: 'Pourquoi quitter Gmail ?' }) });
+    await expect(why.locator('.fact').first()).toContainText('CNIL');
+    await expect(why.locator('.fact').first().getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
+    await expect(why.getByRole('heading', { name: 'Et chez Google en général' })).toBeVisible();
+    await page.goto('/alternatives/1password');
+    await expect(page.getByText('On n’a trouvé ni sanction ni fuite documentée pour 1Password')).toBeVisible();
+    await page.goto('/pourquoi-quitter-les-gafam');
+    for (const name of ['Google', 'Meta', 'Amazon', 'Microsoft', 'Apple']) await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+  });
+
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {
     for (const path of ['/alternatives', '/alternatives/messagerie', '/alternatives/gmail']) {
       await page.goto(path);

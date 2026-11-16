@@ -111,6 +111,25 @@ export const excludedSchema = z.object({
 });
 
 export type Excluded = z.infer<typeof excludedSchema>;
+
+/**
+ * Dossier « Pourquoi le quitter ? » : faits prouvés et sourcés sur un service ou son entreprise.
+ * sanction = amende ou décision d'une autorité ; accord = argent versé pour clore des poursuites ;
+ * fuite = données volées ou exposées ; pratique = usage documenté de tes données ;
+ * enquete = enquête ou plainte en cours, pas encore jugée.
+ */
+export const factSchema = z.object({
+  kind: z.enum(['sanction', 'accord', 'fuite', 'pratique', 'enquete']),
+  date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  text: z.string().min(40),
+  sources: z.array(httpsUrl).min(1),
+});
+export const recordsSchema = z.object({
+  companies: z.record(slug, z.array(factSchema).min(1)),
+  services: z.record(slug, z.array(factSchema).min(1)),
+});
+export type Fact = z.infer<typeof factSchema>;
+export type Records = z.infer<typeof recordsSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Company = z.infer<typeof companySchema>;
 export type GdprContact = z.infer<typeof gdprContactSchema>;

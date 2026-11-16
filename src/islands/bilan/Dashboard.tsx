@@ -371,10 +371,15 @@ function MoveCard({ move: { service, category, target, status }, onChoose }: { m
             Demande de suppression RGPD<span class="visually-hidden"> pour {service.name}</span>
           </a>
         ) : (
+          <>
+          <a class="link" href={`/alternatives/${service.id}#pourquoi`} target="_blank">
+            Pourquoi le quitter ?<span class="visually-hidden"> ({service.name})</span>
+          </a>
           <button type="button" class="link link--button" onClick={() => onChoose(service.id)}>
             {target ? 'Mettre à jour' : 'Choisir une alternative'}
             <span class="visually-hidden"> pour {service.name}</span>
           </button>
+          </>
         )}
       </div>
     </li>

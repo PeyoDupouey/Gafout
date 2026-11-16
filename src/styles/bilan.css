@@ -693,6 +693,9 @@
 }
 
 .move__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s-2);
   font-size: var(--fs-label);
 }
 

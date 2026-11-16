@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PROSE = ['/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/a-propos', '/mentions-legales'];
+const PROSE = ['/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/pourquoi-quitter-les-gafam', '/a-propos', '/mentions-legales'];
 
 for (const path of PROSE) {
   test(`${path} : un H1, zéro JS, accessible, sans débordement`, async ({ page }) => {

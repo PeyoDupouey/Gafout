@@ -35,8 +35,8 @@ en-têtes de sécurité : `public/_headers`. Ni journaux ni télémétrie ne son
 2. Déploie : `npm run deploy`. Wrangler affiche l'adresse publique (`gafout.<ton-compte>.workers.dev`).
 3. Bouton « Offre-moi un café » : ajoute `PUBLIC_DONATION_URL=https://…` (ta page de don) à la commande de build ;
    sans cette variable, le bouton n’apparaît pas.
-4. Une fois le domaine choisi, construis avec `PUBLIC_SITE_URL=https://ton-domaine npm run deploy`
-   pour que les liens canoniques et le sitemap pointent au bon endroit.
+4. L’adresse officielle est https://gafout.com (dans `astro.config.mjs`) : liens canoniques, sitemap et
+   `llms.txt` pointent dessus. Pour un aperçu ailleurs, surcharge-la avec `PUBLIC_SITE_URL`.
 
 Tu peux aussi connecter le dépôt GitHub dans le tableau de bord Cloudflare (Workers & Pages →
 Créer → Importer un dépôt) avec la commande de build `npm run build`.

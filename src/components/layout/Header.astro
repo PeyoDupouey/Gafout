@@ -1,5 +1,6 @@
 ---
 import Logo from '../illustrations/Logo.astro';
+import DonateButton from '../ui/DonateButton.astro';
 ---
 <header class="site-header">
   <div class="container site-header__inner">
@@ -14,7 +15,10 @@ import Logo from '../illustrations/Logo.astro';
         <li><a class="link" href="/pourquoi-quitter-les-gafam">Pourquoi les quitter</a></li>
       </ul>
     </nav>
-    <a class="btn btn--dark btn--compact" href="/bilan">Faire mon bilan</a>
+    <div class="site-header__actions">
+      <DonateButton variant="header" />
+      <a class="btn btn--dark btn--compact" href="/bilan">Faire mon bilan</a>
+    </div>
   </div>
 </header>
 
@@ -40,6 +44,11 @@ import Logo from '../illustrations/Logo.astro';
   .site-nav {
     margin-left: auto;
   }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+  }
   .site-nav ul {
     display: flex;
     gap: var(--s-4);
@@ -52,8 +61,22 @@ import Logo from '../illustrations/Logo.astro';
     .site-nav {
       display: none;
     }
-    .site-header__inner > .btn {
+    .site-header__actions {
       margin-left: auto;
+    }
+  }
+  /* Petit écran : logo, café (icône) et « Faire mon bilan » tiennent sur une ligne. */
+  @media (max-width: 560px) {
+    .site-header__inner {
+      gap: var(--s-1);
+    }
+    .site-header__actions .btn {
+      padding: 0 var(--s-2);
+    }
+  }
+  @media (max-width: 359px) {
+    .brand__name {
+      display: none;
     }
   }
 </style>

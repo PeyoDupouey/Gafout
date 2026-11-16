@@ -72,6 +72,16 @@ test.describe('pages alternatives', () => {
     for (const name of ['Google', 'Meta', 'Amazon', 'Microsoft', 'Apple']) await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
   });
 
+  test('réseaux sociaux : mise en garde « réseaux de substitution » ; Snapchat avec les messageries', async ({ page }) => {
+    await page.goto('/alternatives/reseaux-sociaux');
+    await expect(page.locator('.usage-note')).toContainText('réseaux de substitution');
+    await page.goto('/alternatives/instagram');
+    await expect(page.locator('.usage-note')).toContainText('réseaux de substitution');
+    await page.goto('/alternatives/snapchat');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alternative à Snapchat');
+    await expect(page.locator('.alt-card h3', { hasText: 'Signal' })).toHaveCount(1);
+  });
+
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {
     for (const path of ['/alternatives', '/alternatives/messagerie', '/alternatives/gmail']) {
       await page.goto(path);

@@ -34,7 +34,12 @@ test('robots.txt, llms.txt et sitemap sont servis et cohérents', async ({ reque
   expect(sitemap).not.toContain('/mentions-legales/');
 });
 
-test('sans lien de don configuré, le bouton « Offre-moi un café » n’apparaît pas', async ({ page }) => {
-  await page.goto('/a-propos');
-  await expect(page.getByRole('link', { name: 'Offre-moi un café' })).toHaveCount(0);
+test('« Offre-moi un café » est dans l’en-tête, en vert ; sans lien configuré il mène à « Soutenir le projet »', async ({ page }) => {
+  await page.goto('/');
+  const donate = page.locator('.site-header').getByRole('link', { name: 'Offre-moi un café' });
+  await expect(donate).toBeVisible();
+  await expect(donate).toHaveAttribute('href', '/a-propos#soutenir');
+  expect(await donate.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(30, 122, 79)');
+  await donate.click();
+  await expect(page.locator('#soutenir')).toBeVisible();
 });

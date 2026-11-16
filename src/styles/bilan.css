@@ -403,6 +403,13 @@
   gap: var(--s-2);
 }
 
+.alt-group__note {
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--warning-bg);
+  font-size: var(--fs-label);
+}
+
 .alt-group__head h3 {
   flex: 1;
 }

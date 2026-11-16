@@ -21,6 +21,8 @@ export const categorySchema = z.object({
   icon: z.string().min(1),
   weight: z.number().int().min(1).max(3),
   weightReason: z.string().min(1),
+  /** Mise en garde affichée en tête des alternatives de cet usage (ex. réseaux sociaux). */
+  note: z.string().min(20).optional(),
 });
 
 /** Identifiant d'un logo de src/assets/logos (ex. `gmail`), ou null : pastille à initiales. */

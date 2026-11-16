@@ -107,6 +107,20 @@ const faq = [
       border-radius: var(--r-card);
       background: linear-gradient(180deg, var(--danger-bg), #fff 160px);
     }
+    .usage-note {
+      display: flex;
+      gap: var(--s-1);
+      max-width: 44em;
+      padding: var(--s-2);
+      border-radius: var(--r-card-sm);
+      background: var(--warning-bg);
+      color: var(--ink);
+    }
+    .usage-note svg {
+      flex: none;
+      margin-top: 3px;
+      color: var(--warning);
+    }
     .why-box h3 {
       margin-top: var(--s-1);
       font-size: var(--fs-h3);
@@ -132,6 +146,12 @@ const faq = [
       <div class="page-icon"><UsageIcon name={category.icon} size={64} /></div>
       <h1>{service ? <>Alternative à <span class="serif">{service.name}</span></> : <>Alternatives pour <span class="serif">{category.possessive}</span></>}</h1>
       <p class="direct-answer">{answer}</p>
+      {category.note && (
+        <p class="usage-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          <span><strong>À savoir :</strong> {category.note}</span>
+        </p>
+      )}
       <div class="replaced">
         <span class="label">Remplace :</span>
         <ul class="logo-row">

@@ -1,25 +1,34 @@
 ---
 /**
  * « Offre-moi un café » : un simple lien vers la page de don (aucun script ni widget tiers,
- * donc aucun pistage sur Déclic). Masqué tant que PUBLIC_DONATION_URL n'est pas renseigné.
+ * donc aucun pistage sur Déclic). Tant que PUBLIC_DONATION_URL est vide, il mène à la section
+ * « Soutenir le projet » de la page À propos.
  */
 import { DONATION_URL } from '../../lib/site';
+
+interface Props {
+  /** `header` : version verte et compacte de l'en-tête. */
+  variant?: 'default' | 'header';
+}
+const { variant = 'default' } = Astro.props;
+const external = DONATION_URL !== '';
+const href = external ? DONATION_URL : '/a-propos#soutenir';
 ---
-{DONATION_URL && (
-  <a class="donate" href={DONATION_URL} target="_blank" rel="noopener noreferrer external">
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-      <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" />
-      <path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-    </svg>
-    Offre-moi un café
-  </a>
-)}
+<a
+  class:list={['donate', `donate--${variant}`]}
+  href={href}
+  {...(external ? { target: '_blank', rel: 'noopener noreferrer external' } : {})}
+>
+  <span class="donate__emoji" aria-hidden="true">☕</span>
+  <span class="donate__label">Offre-moi un café</span>
+</a>
 
 <style>
   .donate {
     display: inline-flex;
+    flex: none;
     align-items: center;
+    justify-content: center;
     gap: var(--s-1);
     min-height: 44px;
     padding: 0 var(--s-2);
@@ -29,12 +38,46 @@ import { DONATION_URL } from '../../lib/site';
     font-size: var(--fs-label);
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
     transition:
       transform var(--dur-fast) var(--ease),
+      box-shadow var(--dur) var(--ease),
       background-color var(--dur) var(--ease);
+  }
+  /* Emoji natif : sur iPhone et Mac, c'est la tasse d'Apple ; ailleurs, celle du système. */
+  .donate__emoji {
+    font-size: 20px;
+    line-height: 1;
   }
   .donate:hover {
     transform: translateY(-2px);
-    background: var(--lift-line);
+  }
+  .donate:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  /* En-tête : vert, bien visible, sans concurrencer le bouton « Faire mon bilan ». */
+  .donate--header {
+    min-height: 48px;
+    background: var(--success);
+    color: #fff;
+    box-shadow: 0 10px 22px -10px rgba(30, 122, 79, 0.7);
+  }
+  .donate--header:hover {
+    box-shadow: 0 14px 26px -10px rgba(30, 122, 79, 0.8);
+  }
+  /* Sur petit écran : l'icône seule (le texte reste lu par les lecteurs d'écran). */
+  @media (max-width: 560px) {
+    .donate--header {
+      width: 48px;
+      padding: 0;
+    }
+    .donate--header .donate__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 </style>

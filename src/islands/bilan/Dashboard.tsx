@@ -265,6 +265,7 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                   <h3>{c.label}</h3>
                   <a class="link alt-group__compare" href={c.alternativesUrl} {...NEW_TAB}>Comparer</a>
                 </div>
+                {c.note && <p class="alt-group__note">{c.note}</p>}
                 {c.alternatives.length === 0 ? (
                   <p class="panel__lead">Pas encore d’alternative vérifiée pour cet usage.</p>
                 ) : (

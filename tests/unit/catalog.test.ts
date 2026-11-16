@@ -132,3 +132,12 @@ describe('alternatives écartées', () => {
     expect(excluded.map((e) => e.id)).toEqual(['cdiscount']);
   });
 });
+
+describe('retours du 16/11', () => {
+  it('Snapchat est rangé dans les messageries instantanées', () => {
+    expect(services.find((s) => s.id === 'snapchat')!.category).toBe('messageries-instantanees');
+  });
+  it('les réseaux sociaux portent une mise en garde : alternatives de substitution', () => {
+    expect(categories.find((c) => c.id === 'reseaux-sociaux')!.note).toMatch(/substitution/);
+  });
+});

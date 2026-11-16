@@ -238,8 +238,8 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                         </label>
                       ))}
                     </div>
-                    <a class="link label" href={category.alternativesUrl} {...NEW_TAB}>
-                      Comparer<span class="visually-hidden"> les alternatives à {service.name}</span>
+                    <a class="btn btn--soft" href={category.alternativesUrl} {...NEW_TAB}>
+                      Voir les alternatives<span class="visually-hidden"> à {service.name}</span>
                     </a>
                     {chosen && guides[service.id]?.some((g) => g.to === chosen.id) && (
                       <a class="link label" href={`/guides/${service.id}-vers-${chosen.id}`} {...NEW_TAB}>
@@ -380,18 +380,21 @@ function MoveCard({ move: { service, category, target, status }, onChoose, guide
           </a>
         ) : (
           <>
+          <a class="btn btn--soft" href={category.alternativesUrl} target="_blank">
+            Voir les alternatives<span class="visually-hidden"> à {service.name}</span>
+          </a>
           {guide && (
             <a class="link" href={`/guides/${guide.slug}`} target="_blank">
               Suivre le guide<span class="visually-hidden"> {service.name} vers {target!.name}</span>
             </a>
           )}
-          <a class="link" href={`/alternatives/${service.id}#pourquoi`} target="_blank">
-            Pourquoi le quitter ?<span class="visually-hidden"> ({service.name})</span>
-          </a>
           <button type="button" class="link link--button" onClick={() => onChoose(service.id)}>
-            {target ? 'Mettre à jour' : 'Choisir une alternative'}
+            {target ? 'Changer mon choix' : 'Indiquer mon choix'}
             <span class="visually-hidden"> pour {service.name}</span>
           </button>
+          <a class="link move__why" href={`/alternatives/${service.id}#pourquoi`} target="_blank">
+            Pourquoi le quitter ?<span class="visually-hidden"> ({service.name})</span>
+          </a>
           </>
         )}
       </div>

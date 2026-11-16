@@ -45,8 +45,8 @@ const dossiers = order
             <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} />
             {s.name}
           </h3>
+          <p><a class="btn btn--soft" href={`/alternatives/${s.id}`}>Voir les alternatives<span class="visually-hidden"> à {s.name}</span></a></p>
           <FactList facts={facts} />
-          <p><a class="link" href={`/alternatives/${s.id}`}>Alternatives à {s.name}</a></p>
         </>
       ))}
     </section>

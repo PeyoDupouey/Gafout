@@ -143,6 +143,24 @@ const faq = [
       {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time> · <a class="link" href="/nos-criteres">Nos critères de sélection</a></p>}
     </header>
 
+    {alts.length > 0 && (
+      <section aria-labelledby="choix">
+        <h2 id="choix">Les alternatives</h2>
+        <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
+        <div class="alt-grid">
+          {alts.map((a) => <AlternativeCard alt={a} />)}
+        </div>
+      </section>
+    )}
+
+    {alts.length > 0 && (
+      <section aria-labelledby="comparatif">
+        <h2 id="comparatif">Comparatif</h2>
+        <ComparisonTable alts={alts} caption={`Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`} />
+        <p class="updated">« {NOT_VERIFIED} » : l'information n'est pas confirmée par le site officiel à la date de vérification.</p>
+      </section>
+    )}
+
     {record && split && (
       <section aria-labelledby="pourquoi" class="why-box">
         <h2 id="pourquoi">Pourquoi quitter {service!.name} ?</h2>
@@ -169,24 +187,6 @@ const faq = [
           </>
         )}
         <p><a class="link" href="/pourquoi-quitter-les-gafam">Tous les dossiers, service par service</a></p>
-      </section>
-    )}
-
-    {alts.length > 0 && (
-      <section aria-labelledby="choix">
-        <h2 id="choix">Les alternatives</h2>
-        <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
-        <div class="alt-grid">
-          {alts.map((a) => <AlternativeCard alt={a} />)}
-        </div>
-      </section>
-    )}
-
-    {alts.length > 0 && (
-      <section aria-labelledby="comparatif">
-        <h2 id="comparatif">Comparatif</h2>
-        <ComparisonTable alts={alts} caption={`Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`} />
-        <p class="updated">« {NOT_VERIFIED} » : l'information n'est pas confirmée par le site officiel à la date de vérification.</p>
       </section>
     )}
 

@@ -40,6 +40,24 @@
   box-shadow: var(--shadow-rest);
 }
 
+/* Action mise en avant dans une carte, sans concurrencer le bouton principal de l'écran. */
+.btn--soft {
+  height: 40px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--brand-soft);
+  border-color: var(--lift-line);
+  color: var(--brand);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.btn--soft:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
 /* Variante du bloc CTA final : fond encre. */
 .btn--ink {
   background: var(--ink);

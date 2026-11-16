@@ -719,8 +719,19 @@
 .move__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px var(--s-2);
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  margin-top: var(--s-1);
   font-size: var(--fs-label);
+}
+
+/* Le bouton « Voir les alternatives » prend toute la largeur de la carte. */
+.move__actions .btn--soft {
+  flex: 1 1 100%;
+}
+
+.move__why {
+  color: var(--ink-soft);
 }
 
 .board__remaining {

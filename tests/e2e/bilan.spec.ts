@@ -58,8 +58,9 @@ test.describe('bilan', () => {
     const todo = page.getByRole('region', { name: /^À faire/ });
     await expect(todo.locator('.move')).toHaveCount(2);
 
-    // « Choisir une alternative » mène au choix, dans l'onglet Migrations.
-    await todo.getByRole('button', { name: 'Choisir une alternative pour Gmail' }).click();
+    // « Voir les alternatives » mène à la comparaison ; « Indiquer mon choix » au choix, dans l'onglet Migrations.
+    await expect(todo.getByRole('link', { name: 'Voir les alternatives à Gmail' })).toHaveAttribute('href', '/alternatives/messagerie');
+    await todo.getByRole('button', { name: 'Indiquer mon choix pour Gmail' }).click();
     const select = page.getByLabel('Remplacer Gmail par');
     await expect(select).toBeFocused();
     await select.selectOption({ label: 'Proton Mail' });

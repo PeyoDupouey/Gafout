@@ -7,8 +7,8 @@ import sitemap from '@astrojs/sitemap';
 // Le domaine définitif n'est pas encore choisi : on le passe par variable d'environnement.
 const site = process.env.PUBLIC_SITE_URL ?? 'https://declic.example';
 
-// Pages internes, jamais listées dans le sitemap.
-const INTERNAL_PAGES = ['/styleguide/'];
+// Pages internes ou en noindex, jamais listées dans le sitemap.
+const INTERNAL_PAGES = ['/styleguide/', '/mentions-legales/'];
 
 export default defineConfig({
   site,

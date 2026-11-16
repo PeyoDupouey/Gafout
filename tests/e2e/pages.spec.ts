@@ -20,3 +20,16 @@ test('le barème publié correspond aux données (Mail : 3)', async ({ page }) =
   await expect(page.getByRole('row', { name: /^Mail/ })).toContainText('3');
   await expect(page.getByRole('row')).toHaveCount(20);
 });
+
+test('robots.txt, llms.txt et sitemap sont servis et cohérents', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('User-agent: GPTBot\nAllow: /');
+  const llms = await request.get('/llms.txt');
+  expect(llms.headers()['content-type']).toContain('text/plain');
+  expect(await llms.text()).toContain('## Guides de migration');
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  expect(sitemap).toContain('/guides/gmail-vers-proton-mail/');
+  expect(sitemap).toContain('/pourquoi-quitter-les-gafam/');
+  expect(sitemap).not.toContain('/styleguide/');
+  expect(sitemap).not.toContain('/mentions-legales/');
+});

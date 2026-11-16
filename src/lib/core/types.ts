@@ -1,5 +1,5 @@
 /**
- * Types partagés par toute la logique de Déclic.
+ * Types partagés par toute la logique de Gafout.
  *
  * L'inventaire (`Inventory`) est le seul format que l'analyse connaît : les sources
  * d'entrée (V1 : saisie manuelle ; V2 : imports) produisent un Inventory, l'analyse

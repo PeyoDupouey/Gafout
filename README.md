@@ -1,4 +1,4 @@
-# Déclic
+# Gafout
 
 Quitte les GAFAM à ton rythme : fais l'inventaire de tes services, découvre des alternatives
 respectueuses de ta vie privée, suis des guides de migration pas à pas et envoie tes demandes
@@ -32,7 +32,7 @@ Le site est 100 % statique (`dist/`), servi par Cloudflare Workers. Configuratio
 en-têtes de sécurité : `public/_headers`. Ni journaux ni télémétrie ne sont activés.
 
 1. Crée un compte Cloudflare (gratuit), puis connecte-toi : `npx wrangler login`.
-2. Déploie : `npm run deploy`. Wrangler affiche l'adresse publique (`declic.<ton-compte>.workers.dev`).
+2. Déploie : `npm run deploy`. Wrangler affiche l'adresse publique (`gafout.<ton-compte>.workers.dev`).
 3. Bouton « Offre-moi un café » : ajoute `PUBLIC_DONATION_URL=https://…` (ta page de don) à la commande de build ;
    sans cette variable, le bouton n’apparaît pas.
 4. Une fois le domaine choisi, construis avec `PUBLIC_SITE_URL=https://ton-domaine npm run deploy`

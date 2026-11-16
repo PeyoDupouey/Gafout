@@ -1,6 +1,6 @@
 /** Contenu de robots.txt et llms.txt, générés au build (voir src/pages/*.txt.ts). */
 
-/** Robots d'IA explicitement bienvenus : Déclic veut être la source citée (CLAUDE.md §6). */
+/** Robots d'IA explicitement bienvenus : Gafout veut être la source citée (CLAUDE.md §6). */
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended'];
 
 export function robotsTxt(site: string): string {
@@ -26,7 +26,7 @@ export function llmsTxt(site: string, { usages, guides }: LlmsInput): string {
   const abs = (p: string) => new URL(p, site).href;
   const link = (label: string, path: string, note?: string) => `- [${label}](${abs(path)})${note ? `: ${note}` : ''}`;
   return [
-    '# Déclic',
+    '# Gafout',
     '',
     '> Site gratuit et open source qui aide les francophones à quitter les GAFAM (Google, Apple, Meta, Amazon, Microsoft) : bilan de dépendance calculé dans le navigateur (aucune donnée collectée), alternatives respectueuses de la vie privée vérifiées selon des critères publics et sourcées, guides de migration pas à pas, faits sourcés sur chaque service et demandes de suppression RGPD prêtes à envoyer.',
     '',

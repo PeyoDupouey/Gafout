@@ -7,8 +7,8 @@ const sorted = [...categories].sort((a, b) => b.weight - a.weight || a.label.loc
 const examples = (id: string) => services.filter((s) => s.category === id).map((s) => s.name).join(', ');
 ---
 <ProsePage
-  title="Comment on calcule ton score de dépendance aux GAFAM | Déclic"
-  description="Le barème complet du score Déclic : chaque usage (mail, téléphone, navigateur…) a un poids de 1 à 3, publié avec sa justification."
+  title="Comment on calcule ton score de dépendance aux GAFAM | Gafout"
+  description="Le barème complet du score Gafout : chaque usage (mail, téléphone, navigateur…) a un poids de 1 à 3, publié avec sa justification."
   h1="Comment on calcule ton score"
   answer="Chaque usage de ta vie numérique (mail, calendrier, téléphone…) a un poids de 1 à 3. Ton score est la part de ce poids qui dépend encore des GAFAM, parmi les usages que tu as renseignés dans ton inventaire."
   updated="2026-11-16"
@@ -44,6 +44,6 @@ const examples = (id: string) => services.filter((s) => s.category === id).map((
       </tbody>
     </table>
   </div>
-  <p>Ce barème est un choix éditorial de Déclic. Tu n’es pas d’accord ? Propose une modification sur GitHub : il est public pour ça.</p>
+  <p>Ce barème est un choix éditorial de Gafout. Tu n’es pas d’accord ? Propose une modification sur GitHub : il est public pour ça.</p>
   <p><a class="link" href="/bilan">Faire mon bilan</a></p>
 </ProsePage>

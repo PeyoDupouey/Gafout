@@ -1,5 +1,5 @@
 /**
- * Icônes d'usage dessinées pour Déclic (trait 2 px, coins arrondis, viewBox 24×24).
+ * Icônes d'usage dessinées pour Gafout (trait 2 px, coins arrondis, viewBox 24×24).
  * Partagées entre les pages Astro et les îlots Preact.
  */
 export const USAGE_ICONS: Record<string, string> = {

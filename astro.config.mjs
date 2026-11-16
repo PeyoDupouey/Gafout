@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 // Le domaine définitif n'est pas encore choisi : on le passe par variable d'environnement.
-const site = process.env.PUBLIC_SITE_URL ?? 'https://declic.example';
+const site = process.env.PUBLIC_SITE_URL ?? 'https://gafout.example';
 
 // Pages internes ou en noindex, jamais listées dans le sitemap.
 const INTERNAL_PAGES = ['/styleguide/', '/mentions-legales/'];

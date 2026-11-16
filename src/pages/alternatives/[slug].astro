@@ -70,11 +70,11 @@ const answer = alts.length
     ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
     : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
 const title = service
-  ? `Alternative à ${service.name} : ${alts.length} options comparées | Déclic`
-  : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Déclic`;
+  ? `Alternative à ${service.name} : ${alts.length} options comparées | Gafout`
+  : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Gafout`;
 const description = alts.length
   ? `Par quoi remplacer ${target} ? ${names(alts.slice(0, 4))}${alts.length > 4 ? '…' : ''} : prix, code ouvert, pays, avec leurs sources officielles.`
-  : `Alternatives à ${target} en cours de vérification sur Déclic. Fais ton bilan GAFAM en attendant.`;
+  : `Alternatives à ${target} en cours de vérification sur Gafout. Fais ton bilan GAFAM en attendant.`;
 
 const faq = [
   {
@@ -83,15 +83,15 @@ const faq = [
   },
   {
     question: 'Pourquoi aucune alternative n’est « recommandée » ?',
-    answer: 'Parce que le bon choix dépend de toi : ton budget, tes appareils, le temps que tu veux y consacrer. Déclic présente les informations vérifiées et te laisse décider.',
+    answer: 'Parce que le bon choix dépend de toi : ton budget, tes appareils, le temps que tu veux y consacrer. Gafout présente les informations vérifiées et te laisse décider.',
   },
   {
-    question: 'Comment Déclic choisit-il les alternatives ?',
+    question: 'Comment Gafout choisit-il les alternatives ?',
     answer: 'On vérifie 4 critères : indépendante des GAFAM, tes données ne sont pas le produit, aucun pisteur publicitaire connu, pratiques vérifiables. Une alternative qui n’en remplit pas un mais reste bien moins intrusive est affichée « Avec réserves », avec le problème expliqué et sourcé. Le détail est sur la page <a href="/nos-criteres">Nos critères</a>.',
   },
   {
     question: 'Pourquoi certaines cases indiquent « Non vérifié » ?',
-    answer: 'Déclic n’affiche une information que si le site officiel de l’alternative la confirme. Sinon, on préfère le dire plutôt que d’inventer.',
+    answer: 'Gafout n’affiche une information que si le site officiel de l’alternative la confirme. Sinon, on préfère le dire plutôt que d’inventer.',
   },
 ];
 ---

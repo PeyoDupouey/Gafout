@@ -33,7 +33,7 @@ test.describe('accueil', () => {
   });
 
   test('le hero montre le tableau de bord dans une fenêtre de navigateur, chiffres signalés comme exemple', async ({ page }) => {
-    await expect(page.getByRole('img', { name: /Exemple de tableau de bord Déclic/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Exemple de tableau de bord Gafout/ })).toBeVisible();
     await expect(page.locator('.browser').getByText('Exemple de bilan', { exact: true })).toBeVisible();
   });
 
@@ -71,7 +71,7 @@ test.describe('accueil', () => {
 
   test('page indexable avec un titre et une description uniques', async ({ page }) => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page).toHaveTitle('Déclic : quitte les GAFAM à ton rythme');
+    await expect(page).toHaveTitle('Gafout : quitte les GAFAM à ton rythme');
   });
 });
 

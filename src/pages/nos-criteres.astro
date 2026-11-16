@@ -10,8 +10,8 @@ const clean = alternatives.length - reserved.length;
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <ProsePage
-  title="Nos critères pour choisir une alternative aux GAFAM | Déclic"
-  description="Les 4 critères de vie privée appliqués aux alternatives de Déclic, les alternatives « avec réserves » et leurs problèmes, et les services écartés, avec leurs sources."
+  title="Nos critères pour choisir une alternative aux GAFAM | Gafout"
+  description="Les 4 critères de vie privée appliqués aux alternatives de Gafout, les alternatives « avec réserves » et leurs problèmes, et les services écartés, avec leurs sources."
   h1="Nos critères de sélection"
   answer={`Chaque alternative est passée au crible de 4 critères de vie privée. ${clean} les remplissent tous. ${reserved.length} restent bien moins intrusives que les GAFAM sans être parfaites : on les affiche « Avec réserves », en expliquant le problème. ${excluded.length} trop proche${excluded.length > 1 ? 's' : ''} des GAFAM ${excluded.length > 1 ? 'sont écartées' : 'est écartée'}.`}
   updated="2026-11-16"

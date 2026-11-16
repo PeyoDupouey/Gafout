@@ -7,8 +7,10 @@
  */
 import { EMPTY_INVENTORY, type EntryStatus, type Inventory, type InventoryEntry } from '../core/types';
 
-/** Clé historique conservée : le format est versionné à l'intérieur (champ version). */
-export const STORAGE_KEY = 'declic:v1';
+/** Clé de stockage (le format est versionné à l'intérieur, champ version). */
+export const STORAGE_KEY = 'gafout:v1';
+/** Clé utilisée avant le renommage du projet (Déclic → Gafout) : reprise puis supprimée. */
+export const LEGACY_STORAGE_KEY = 'declic:v1';
 
 const STATUSES: readonly EntryStatus[] = ['todo', 'in_progress', 'migrated'];
 const SLUG = /^[a-z0-9-]{1,64}$/;
@@ -59,7 +61,7 @@ function validAlternatives(raw: unknown): Inventory['alternatives'] {
 export function loadInventory(storage: Storage | null = defaultStorage()): Inventory {
   if (!storage) return EMPTY_INVENTORY;
   try {
-    const raw = storage.getItem(STORAGE_KEY);
+    const raw = storage.getItem(STORAGE_KEY) ?? storage.getItem(LEGACY_STORAGE_KEY);
     if (raw === null) return EMPTY_INVENTORY;
     return parseInventory(JSON.parse(raw)) ?? EMPTY_INVENTORY;
   } catch {
@@ -81,13 +83,14 @@ function parseInventory(data: unknown): Inventory | null {
  * ou le reprendre sur un autre appareil. Il ne contient que l'inventaire.
  */
 export function toBackup(inv: Inventory, now: Date): string {
-  return JSON.stringify({ app: 'declic', exportedAt: now.toISOString(), inventory: inv }, null, 2);
+  return JSON.stringify({ app: 'gafout', exportedAt: now.toISOString(), inventory: inv }, null, 2);
 }
 
 export function fromBackup(text: string): Inventory | null {
   try {
     const data = JSON.parse(text) as { app?: unknown; inventory?: unknown } | null;
-    if (data?.app !== 'declic') return null;
+    // « declic » : sauvegardes faites avant le renommage du projet, toujours acceptées.
+    if (data?.app !== 'gafout' && data?.app !== 'declic') return null;
     return parseInventory(data.inventory);
   } catch {
     return null;
@@ -98,6 +101,7 @@ export function saveInventory(inv: Inventory, storage: Storage | null = defaultS
   if (!storage) return false;
   try {
     storage.setItem(STORAGE_KEY, JSON.stringify(inv));
+    storage.removeItem(LEGACY_STORAGE_KEY);
     return true;
   } catch {
     return false;
@@ -108,6 +112,7 @@ export function clearInventory(storage: Storage | null = defaultStorage()): bool
   if (!storage) return false;
   try {
     storage.removeItem(STORAGE_KEY);
+    storage.removeItem(LEGACY_STORAGE_KEY);
     return true;
   } catch {
     return false;

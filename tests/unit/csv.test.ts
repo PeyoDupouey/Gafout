@@ -28,7 +28,7 @@ const inv: Inventory = {
 };
 
 describe('toCsv', () => {
-  const csv = toCsv(inv, catalog, 'https://declic.example');
+  const csv = toCsv(inv, catalog, 'https://gafout.example');
   const lines = csv.replace('﻿', '').split('\r\n');
 
   it('commence par un BOM UTF-8 et l’en-tête attendu', () => {
@@ -37,12 +37,12 @@ describe('toCsv', () => {
   });
 
   it('liste les services GAFAM avec leur statut et le lien vers les alternatives', () => {
-    expect(lines[1]).toBe('Service GAFAM;Gmail;Mail;À faire;;https://declic.example/alternatives/messagerie');
-    expect(lines[2]).toBe('Service GAFAM;Chrome;Navigateur;Migré;Firefox;https://declic.example/alternatives/navigateur');
+    expect(lines[1]).toBe('Service GAFAM;Gmail;Mail;À faire;;https://gafout.example/alternatives/messagerie');
+    expect(lines[2]).toBe('Service GAFAM;Chrome;Navigateur;Migré;Firefox;https://gafout.example/alternatives/navigateur');
   });
 
   it('échappe et neutralise les formules', () => {
-    expect(lines[3]).toBe(`Service GAFAM;"'=HYPERLINK(""x""); ""nom""";Navigateur;En cours;;https://declic.example/alternatives/navigateur`);
+    expect(lines[3]).toBe(`Service GAFAM;"'=HYPERLINK(""x""); ""nom""";Navigateur;En cours;;https://gafout.example/alternatives/navigateur`);
   });
 
   it('liste ensuite les alternatives déjà utilisées, et ignore les inconnus', () => {

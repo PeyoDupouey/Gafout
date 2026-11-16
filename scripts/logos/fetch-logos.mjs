@@ -17,7 +17,7 @@ import { optimize } from 'svgo';
 const require = createRequire(import.meta.url);
 const ROOT = new URL('../../', import.meta.url);
 const OUT = new URL('src/assets/logos/', ROOT);
-const UA = 'DeclicLogoFetcher/1.0 (projet etudiant open source)';
+const UA = 'GafoutLogoFetcher/1.0 (projet etudiant open source)';
 const manifest = JSON.parse(await readFile(new URL('scripts/logos/manifest.json', ROOT), 'utf8'));
 delete manifest._comment;
 const only = process.argv.slice(2);
@@ -154,10 +154,10 @@ for (const [id, from] of Object.entries(manifest)) {
       credit = 'Simple Icons';
       page = 'https://simpleicons.org/';
     } else if (kind === 'drawn') {
-      // Dessin original de Déclic (quand aucune source libre n'est disponible), versionné dans le dépôt.
+      // Dessin original de Gafout (quand aucune source libre n'est disponible), versionné dans le dépôt.
       svg = await readFile(new URL(`drawn/${ref}.svg`, import.meta.url), 'utf8');
-      license = 'dessin original de Déclic (AGPL-3.0, comme le code), d’après l’icône de la marque';
-      credit = 'Déclic';
+      license = 'dessin original de Gafout (AGPL-3.0, comme le code), d’après l’icône de la marque';
+      credit = 'Gafout';
       page = `scripts/logos/drawn/${ref}.svg`;
     } else if (kind === 'png') {
       svg = await fromPng(ref);

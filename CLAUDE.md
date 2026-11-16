@@ -1,4 +1,4 @@
-# Projet Déclic (nom provisoire)
+# Projet Gafout (anciennement « Déclic », renommé le 16/11/2026)
 
 ## 1. Produit
 Site web qui aide les gens à quitter les GAFAM : inventaire des services utilisés, alternatives
@@ -100,7 +100,7 @@ Style plat, contours --ink 2,5px, coins arrondis, remplissages blanc / dégradé
 ## 4. Pages
 
 ### Accueil (conteneur max 1200px, padding latéral 32px)
-1. En-tête : logo (carré arrondi bleu 32px avec une clé stylisée + « Déclic » 22px/800), liens
+1. En-tête : logo (carré arrondi bleu 32px avec une clé stylisée + « Gafout » 22px/800), liens
    « Comment ça marche », « Confidentialité », « Alternatives », bouton secondaire « Commencer ».
 2. Hero, 2 colonnes (padding 48 haut / 96 bas) :
    gauche : pastille « Open source · Aucune donnée collectée » ; H1 « Coupe le cordon avec les GAFAM. »
@@ -126,7 +126,7 @@ Style plat, contours --ink 2,5px, coins arrondis, remplissages blanc / dégradé
    Choisis tes alternatives / Migre pas à pas.
 6. Bloc CTA : panneau rayon 28, fond #F4F6FF avec halos, H2 « Prêt à reprendre la main ? »,
    texte, bouton « Commencer mon bilan » (fond --ink, texte blanc), illustration cadenas + clé à droite.
-7. FAQ (accordéons accessibles), puis pied de page : « Déclic · projet étudiant open source »,
+7. FAQ (accordéons accessibles), puis pied de page : « Gafout · projet étudiant open source »,
    liens Code source / Politique de confidentialité / Contact.
 
 ### /bilan (îlot interactif)
@@ -140,7 +140,7 @@ Style plat, contours --ink 2,5px, coins arrondis, remplissages blanc / dégradé
   puis une action (« Commencer le guide », « Demande de suppression RGPD ») ou un statut.
 - Panneau « Assistant IA » à droite : interrupteur désactivé par défaut, encadré « Ce qu'il reçoit
   si tu l'actives » (✓ la liste des services cochés, ✓ les questions posées, ✕ jamais ton adresse
-  mail ni tes identifiants), bouton « Activer l'assistant », note « Tout le reste de Déclic
+  mail ni tes identifiants), bouton « Activer l'assistant », note « Tout le reste de Gafout
   fonctionne sans lui ».
 - Sauvegarde locale, bouton « Exporter en CSV », bouton « Tout effacer » avec confirmation.
 
@@ -244,6 +244,11 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   Instrument Sans (texte, titres 700, letter-spacing -0.04em) + Instrument Serif italique pour 1 à 3 mots d'accent en
   violet dans les titres (classe .serif). Rayons : 16 (boutons, champs), 20 (petites cartes), 24-28 (panneaux).
   Bouton principal violet (un seul par écran), secondaire blanc à ombre, bouton sombre (encre) pour l'en-tête.
-  Plus de halos de fond. Hero : le tableau de bord dans une FENÊTRE DE NAVIGATEUR (pas de téléphone : Déclic n'est pas
+  Plus de halos de fond. Hero : le tableau de bord dans une FENÊTRE DE NAVIGATEUR (pas de téléphone : Gafout n'est pas
   une appli) + cartes flottantes inclinées. Statuts inchangés (rouge / orange / vert).
   Bouton « Offre-moi un café » : simple lien (aucun script tiers), réglé par PUBLIC_DONATION_URL, masqué si vide.
+- 16/11 (7e retour) : le projet s'appelle désormais GAFOUT (ancien nom : Déclic). Stockage : clé gafout:v1, l'ancienne
+  clé declic:v1 est reprise puis supprimée ; les fichiers de sauvegarde « declic » restent acceptés. Le dépôt GitHub
+  garde son adresse PeyoDupouey/declic tant que le porteur ne le renomme pas. Réseaux sociaux : mise en garde
+  « réseaux de substitution » ; Snapchat rangé dans les messageries. Bouton « Offre-moi un café ☕ » vert dans
+  l'en-tête, vers Liberapay (lien à fournir par le porteur).

@@ -1,8 +1,8 @@
 {
-  "name": "declic",
+  "name": "gafout",
   "version": "0.1.0",
   "private": true,
-  "description": "Déclic : quitte les GAFAM à ton rythme. Bilan, alternatives, guides et demandes RGPD.",
+  "description": "Gafout : quitte les GAFAM à ton rythme. Bilan, alternatives, guides et demandes RGPD.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "engines": {

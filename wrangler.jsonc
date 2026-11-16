@@ -1,7 +1,7 @@
 // Déploiement Cloudflare : le site est 100 % statique (dossier dist/), aucun code ne tourne côté serveur.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "declic",
+  "name": "gafout",
   // Pas de télémétrie Wrangler envoyée à Cloudflare.
   "send_metrics": false,
   "compatibility_date": "2026-11-01",

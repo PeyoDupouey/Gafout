@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { article, breadcrumbs, faqPage, itemList, organization, serialize, softwareApplication, website } from '../../src/lib/seo/jsonld';
 
-const SITE = 'https://declic.example/';
+const SITE = 'https://gafout.example/';
 const all = () => [
   website(SITE),
   organization(SITE),
@@ -37,8 +37,8 @@ describe('JSON-LD', () => {
   it('le fil d’Ariane numérote les étapes, la dernière pointe sur la page', () => {
     const b = breadcrumbs([{ label: 'Accueil', href: '/' }, { label: 'Gmail' }], SITE, '/alternatives/gmail');
     expect(b.itemListElement).toEqual([
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://declic.example/' },
-      { '@type': 'ListItem', position: 2, name: 'Gmail', item: 'https://declic.example/alternatives/gmail' },
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://gafout.example/' },
+      { '@type': 'ListItem', position: 2, name: 'Gmail', item: 'https://gafout.example/alternatives/gmail' },
     ]);
   });
 

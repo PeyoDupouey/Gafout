@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_INVENTORY, type Inventory } from '../../src/lib/core/types';
-import { STORAGE_KEY, clearInventory, fromBackup, loadInventory, saveInventory, toBackup } from '../../src/lib/storage/local';
+import { LEGACY_STORAGE_KEY, STORAGE_KEY, clearInventory, fromBackup, loadInventory, saveInventory, toBackup } from '../../src/lib/storage/local';
 
 class MemoryStorage implements Storage {
   private data = new Map<string, string>();
@@ -23,8 +23,24 @@ const sample: Inventory = {
 };
 
 describe('stockage local', () => {
-  it('utilise la clé declic:v1', () => {
-    expect(STORAGE_KEY).toBe('declic:v1');
+  it('utilise la clé gafout:v1', () => {
+    expect(STORAGE_KEY).toBe('gafout:v1');
+  });
+
+  it('reprend un bilan enregistré sous l’ancien nom (declic:v1) et le déplace sous le nouveau', () => {
+    const s = new MemoryStorage();
+    s.setItem(LEGACY_STORAGE_KEY, JSON.stringify(sample));
+    expect(loadInventory(s)).toEqual(sample);
+    saveInventory(sample, s);
+    expect(s.getItem(STORAGE_KEY)).not.toBeNull();
+    expect(s.getItem(LEGACY_STORAGE_KEY)).toBeNull();
+  });
+
+  it('tout effacer supprime aussi l’ancienne clé', () => {
+    const s = new MemoryStorage();
+    s.setItem(LEGACY_STORAGE_KEY, JSON.stringify(sample));
+    clearInventory(s);
+    expect(s.getItem(LEGACY_STORAGE_KEY)).toBeNull();
   });
 
   it('relit ce qui a été sauvegardé', () => {
@@ -133,7 +149,8 @@ describe('suivi de migration et sauvegarde dans un fichier', () => {
   it('un fichier de sauvegarde se relit à l’identique', () => {
     const withTarget: Inventory = { ...sample, entries: { ...sample.entries, gmail: { ...sample.entries.gmail!, target: 'tuta' } } };
     const file = toBackup(withTarget, new Date(at));
-    expect(JSON.parse(file)).toMatchObject({ app: 'declic', exportedAt: at });
+    expect(JSON.parse(file)).toMatchObject({ app: 'gafout', exportedAt: at });
+    expect(fromBackup(file.replace('"gafout"', '"declic"'))).toEqual(withTarget);
     expect(fromBackup(file)).toEqual(withTarget);
   });
 

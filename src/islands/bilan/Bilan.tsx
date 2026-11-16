@@ -61,12 +61,12 @@ export default function Bilan({ catalog, siteUrl, guides }: Props) {
   }
 
   function exportCsv() {
-    download(toCsv(inventory, catalog, siteUrl), 'text/csv;charset=utf-8', 'declic-bilan.csv');
+    download(toCsv(inventory, catalog, siteUrl), 'text/csv;charset=utf-8', 'gafout-bilan.csv');
     notify('Bilan exporté');
   }
 
   function backup() {
-    download(toBackup(inventory, new Date()), 'application/json', 'declic-sauvegarde.json');
+    download(toBackup(inventory, new Date()), 'application/json', 'gafout-sauvegarde.json');
     notify('Sauvegarde téléchargée');
   }
 
@@ -74,7 +74,7 @@ export default function Bilan({ catalog, siteUrl, guides }: Props) {
   async function restore(file: File) {
     const next = file.size < 1_000_000 ? fromBackup(await file.text()) : null;
     if (!next) {
-      notify('Ce fichier n’est pas une sauvegarde Déclic', true);
+      notify('Ce fichier n’est pas une sauvegarde Gafout', true);
       return;
     }
     const current = Object.keys(inventory.entries).length + Object.keys(inventory.alternatives).length;

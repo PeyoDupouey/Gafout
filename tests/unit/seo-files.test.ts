@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { llmsTxt, robotsTxt } from '../../src/lib/seo/files';
 
-const SITE = 'https://declic.example/';
+const SITE = 'https://gafout.example/';
 
 describe('robots.txt', () => {
   const txt = robotsTxt(SITE);
@@ -12,7 +12,7 @@ describe('robots.txt', () => {
   });
   it('exclut la page interne du styleguide et donne le sitemap', () => {
     expect(txt).toContain('Disallow: /styleguide');
-    expect(txt).toContain('Sitemap: https://declic.example/sitemap-index.xml');
+    expect(txt).toContain('Sitemap: https://gafout.example/sitemap-index.xml');
   });
 });
 
@@ -22,11 +22,11 @@ describe('llms.txt', () => {
     guides: [{ slug: 'gmail-vers-proton-mail', title: 'Migrer de Gmail vers Proton Mail' }],
   });
   it('suit le format llms.txt : titre, résumé, sections de liens absolus', () => {
-    expect(txt.startsWith('# Déclic\n\n> ')).toBe(true);
+    expect(txt.startsWith('# Gafout\n\n> ')).toBe(true);
     expect(txt).toContain('## Pages clés');
-    expect(txt).toContain('- [Faire mon bilan](https://declic.example/bilan)');
-    expect(txt).toContain('- [Alternatives pour Mail](https://declic.example/alternatives/messagerie)');
-    expect(txt).toContain('- [Migrer de Gmail vers Proton Mail](https://declic.example/guides/gmail-vers-proton-mail)');
-    expect(txt).toContain('https://declic.example/pourquoi-quitter-les-gafam');
+    expect(txt).toContain('- [Faire mon bilan](https://gafout.example/bilan)');
+    expect(txt).toContain('- [Alternatives pour Mail](https://gafout.example/alternatives/messagerie)');
+    expect(txt).toContain('- [Migrer de Gmail vers Proton Mail](https://gafout.example/guides/gmail-vers-proton-mail)');
+    expect(txt).toContain('https://gafout.example/pourquoi-quitter-les-gafam');
   });
 });

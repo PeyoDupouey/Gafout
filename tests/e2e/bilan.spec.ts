@@ -88,7 +88,7 @@ test.describe('bilan', () => {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Sauvegarder dans un fichier' }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe('declic-sauvegarde.json');
+    expect(file.suggestedFilename()).toBe('gafout-sauvegarde.json');
     const path = (await file.path())!;
 
     const other = await browser.newPage();
@@ -104,7 +104,7 @@ test.describe('bilan', () => {
   test('un fichier qui n’est pas une sauvegarde est refusé', async ({ page }) => {
     await openBilan(page);
     await page.locator('.inventory__restore input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
-    await expect(page.getByRole('status')).toHaveText('Ce fichier n’est pas une sauvegarde Déclic');
+    await expect(page.getByRole('status')).toHaveText('Ce fichier n’est pas une sauvegarde Gafout');
     await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
   });
 
@@ -141,7 +141,7 @@ test.describe('bilan', () => {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Exporter en CSV' }).click();
     const file = await download;
-    expect(file.suggestedFilename()).toBe('declic-bilan.csv');
+    expect(file.suggestedFilename()).toBe('gafout-bilan.csv');
     const content = await readFile((await file.path())!, 'utf8');
     expect(content).toContain('Service GAFAM;Gmail;Mail;À faire;;');
     expect(content).toContain('Alternative utilisée;Firefox;Navigateur');
@@ -162,7 +162,7 @@ test.describe('bilan', () => {
     await page.getByRole('button', { name: 'Tout effacer', exact: true }).click();
     await dialog.getByRole('button', { name: 'Oui, tout effacer' }).click();
     await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
-    expect(await page.evaluate(() => localStorage.getItem('declic:v1'))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('gafout:v1'))).toBeNull();
   });
 
 

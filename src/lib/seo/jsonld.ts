@@ -4,7 +4,7 @@
  * HowTo n'est plus exploité par Google depuis 2023 : les guides sont décrits en Article.
  */
 const CONTEXT = 'https://schema.org';
-const NAME = 'Déclic';
+const NAME = 'Gafout';
 const REPO = 'https://github.com/PeyoDupouey/declic';
 
 const abs = (path: string, site: string) => new URL(path, site).href;

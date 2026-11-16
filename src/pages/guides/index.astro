@@ -9,7 +9,7 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.title.local
 const logo = (x: { name: string; logo: string | null }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
 ---
 <ProsePage
-  title="Guides de migration pas à pas pour quitter les GAFAM | Déclic"
+  title="Guides de migration pas à pas pour quitter les GAFAM | Gafout"
   description="Guides pas à pas pour quitter Gmail, Google Photos, Google Drive, Chrome, WhatsApp… Chaque étape renvoie à l’aide officielle des services."
   h1="Guides de migration"
   answer={`${guides.length} guides pas à pas pour passer d’un service des GAFAM à une alternative, sans rien perdre. Chaque étape s’appuie sur l’aide officielle des services concernés.`}

@@ -21,6 +21,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
         <th scope="col">Open source</th>
         <th scope="col">Pays de l'éditeur</th>
         <th scope="col">Hébergement des données</th>
+        <th scope="col">Vie privée</th>
         <th scope="col">Sources</th>
       </tr>
     </thead>
@@ -37,6 +38,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
           <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
           <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction)}</td>
           <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry)}</td>
+          <td>{a.caveats ? <span class="pill pill--in-progress">Avec réserves</span> : <span class="pill pill--migrated">Nos 4 critères</span>}</td>
           <td>
             <ul class="sources">
               {a.sources.map((src, n) => (

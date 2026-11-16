@@ -13,6 +13,8 @@ export interface BilanItem {
   initials: string;
   /** Site officiel (alternatives uniquement). */
   url?: string;
+  /** Alternative « avec réserves » : imparfaite, problème expliqué sur sa fiche. */
+  reserved?: boolean;
 }
 
 export interface BilanCategory {
@@ -29,7 +31,7 @@ export interface BilanCategory {
 interface Input {
   categories: Category[];
   services: Pick<Service, 'id' | 'name' | 'company' | 'category' | 'logo'>[];
-  alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo'>[];
+  alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo' | 'caveats'>[];
 }
 
 const item = (x: { id: string; name: string; logo: string | null }): BilanItem => ({
@@ -52,7 +54,7 @@ export function buildBilanCatalog({ categories, services, alternatives }: Input)
       alternatives: alternatives
         .filter((a) => a.categories.includes(c.id))
         .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
-        .map((a) => ({ ...item(a), url: a.url })),
+        .map((a) => ({ ...item(a), url: a.url, ...(a.caveats ? { reserved: true } : {}) })),
     }))
     .filter((c) => c.services.length > 0);
 }

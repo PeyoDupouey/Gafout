@@ -20,7 +20,7 @@ test.describe('pages alternatives', () => {
     const cta = page.getByRole('link', { name: 'Aller sur le site de Proton Mail' });
     await expect(cta).toHaveAttribute('href', 'https://proton.me/mail');
     await expect(cta).toHaveAttribute('rel', /noopener noreferrer/);
-    await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Sources']);
+    await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Vie privée', 'Sources']);
   });
 
   test('page de service : Gmail renvoie au même choix et à la demande RGPD', async ({ page }) => {
@@ -39,22 +39,23 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('.alt-card h3', { hasText: 'Linux Mint' })).toHaveCount(1);
   });
 
-  test('les services écartés sont expliqués, sources à l’appui, et plus jamais proposés', async ({ page }) => {
-    await page.goto('/alternatives/achats');
-    await expect(page.locator('.alt-card')).toHaveCount(0);
-    await expect(page.locator('.direct-answer')).toContainText('Aucune alternative ne passe nos critères');
-    const cdiscount = page.locator('.excluded__item', { hasText: 'Cdiscount' });
-    await expect(cdiscount.getByText('Écartée')).toBeVisible();
-    await expect(cdiscount.getByRole('link', { name: /reports.exodus-privacy.eu.org/ })).toHaveAttribute('href', /exodus-privacy/);
-
+  test('les alternatives imparfaites restent, « avec réserves », problème expliqué ; Cdiscount reste écarté', async ({ page }) => {
     await page.goto('/alternatives/musique');
-    await expect(page.locator('.alt-card h3', { hasText: 'Qobuz' })).toHaveCount(0);
-    await expect(page.locator('.excluded__item', { hasText: 'Qobuz' })).toHaveCount(1);
+    const qobuz = page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Qobuz' }) });
+    await expect(qobuz.getByText('Avec réserves')).toBeVisible();
+    await expect(qobuz.locator('.caveat')).toContainText('pisteurs');
+    await expect(qobuz.locator('.caveat').getByRole('link').first()).toHaveAttribute('href', /exodus-privacy/);
+    await expect(page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Navidrome' }) }).getByText('Avec réserves')).toHaveCount(0);
+
+    await page.goto('/alternatives/achats');
+    await expect(page.locator('.alt-card h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);
+    await expect(page.locator('.alt-card h3', { hasText: 'Cdiscount' })).toHaveCount(0);
+    await expect(page.locator('.excluded__item', { hasText: 'Cdiscount' }).getByText('Écartée')).toBeVisible();
 
     await page.goto('/nos-criteres');
     await expect(page.locator('h1')).toHaveText('Nos critères de sélection');
     await expect(page.locator('.prose ol > li')).toHaveCount(4);
-    for (const name of ['Qobuz', 'Roole Map', 'Ecosia', 'Qwant']) await expect(page.locator('.excluded__name', { hasText: name })).toHaveCount(1);
+    for (const name of ['Le Chat (Mistral)', 'Roole Map', 'Qobuz', 'Qwant']) await expect(page.locator('.reserved strong', { hasText: name })).toHaveCount(1);
   });
 
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {

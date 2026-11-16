@@ -221,7 +221,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onE
                           <option value="">Pas encore choisi</option>
                           {category.alternatives.map((a) => (
                             <option key={a.id} value={a.id}>
-                              {a.name}
+                              {a.reserved ? `${a.name} (avec réserves)` : a.name}
                             </option>
                           ))}
                         </select>

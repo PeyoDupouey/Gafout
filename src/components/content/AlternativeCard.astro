@@ -10,6 +10,7 @@ interface Props {
 }
 const { alt } = Astro.props;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <article class="alt-card card card--sm lift">
   <div class="alt-card__head">
@@ -18,6 +19,7 @@ const host = new URL(alt.url).hostname.replace(/^www\./, '');
       <h3>{alt.name}</h3>
       <p class="alt-card__host">{host}</p>
     </div>
+    {alt.caveats && <span class="pill pill--in-progress alt-card__flag">Avec réserves</span>}
   </div>
   <ul class="badges" aria-label={`Informations sur ${alt.name}`}>
     <li class:list={['badge', alt.pricing === null && 'badge--na']}>{alt.pricing === null ? 'Prix : non vérifié' : pricingLabel(alt.pricing)}</li>
@@ -29,6 +31,29 @@ const host = new URL(alt.url).hostname.replace(/^www\./, '');
   </ul>
   <p class="alt-card__summary">{alt.summary}</p>
   {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}
+  {alt.caveats && (
+    <div class="caveat">
+      <p class="caveat__title">Pourquoi ce n’est pas parfait</p>
+      <ul class="caveat__list">
+        {alt.caveats.map((c) => (
+          <li>
+            {c.text}{' '}
+            <span class="caveat__sources">
+              (source{c.sources.length > 1 ? 's' : ''} :{' '}
+              {c.sources.map((src, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+                </>
+              ))}
+              )
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="caveat__note">Ça reste bien moins intrusif que les GAFAM : à toi de voir si ça te convient.</p>
+    </div>
+  )}
   <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} target="_blank" rel="noopener noreferrer external">
     Aller sur le site de {alt.name}
   </a>

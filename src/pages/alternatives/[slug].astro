@@ -41,11 +41,15 @@ const names = (list: { name: string }[]) =>
   list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
 const target = service ? service.name : names(replaced);
 const rejected = excluded.filter((e) => e.category === category.id);
+const reserved = alts.filter((a) => a.caveats).length;
+const reservedNote = reserved
+  ? ` ${reserved === alts.length ? (reserved > 1 ? 'Toutes ont' : 'Elle a') : `${reserved} ${reserved > 1 ? 'ont' : 'a'}`} des réserves, expliquées sur ${reserved > 1 ? 'leur' : 'sa'} fiche.`
+  : '';
 const updated = alts.length ? latestDate(alts.map((a) => a.verifiedAt)) : null;
 
 const h1 = service ? `Alternative à ${service.name}` : `Alternatives pour ${category.possessive}`;
 const answer = alts.length
-  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} qui passe${alts.length > 1 ? 'nt' : ''} nos critères de vie privée, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.`
+  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} indépendante${alts.length > 1 ? 's' : ''} des GAFAM, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.${reservedNote}`
   : rejected.length
     ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
     : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
@@ -67,7 +71,7 @@ const faq = [
   },
   {
     question: 'Comment Déclic choisit-il les alternatives ?',
-    answer: 'Chaque alternative doit être indépendante des GAFAM, ne pas vivre de tes données, ne contenir aucun pisteur publicitaire connu et pouvoir être vérifiée (code ouvert ou analyse indépendante). Le détail, et la liste des services écartés, sont sur la page <a href="/nos-criteres">Nos critères</a>.',
+    answer: 'On vérifie 4 critères : indépendante des GAFAM, tes données ne sont pas le produit, aucun pisteur publicitaire connu, pratiques vérifiables. Une alternative qui n’en remplit pas un mais reste bien moins intrusive est affichée « Avec réserves », avec le problème expliqué et sourcé. Le détail est sur la page <a href="/nos-criteres">Nos critères</a>.',
   },
   {
     question: 'Pourquoi certaines cases indiquent « Non vérifié » ?',
@@ -117,7 +121,7 @@ const faq = [
     {rejected.length > 0 && (
       <section aria-labelledby="ecartees">
         <h2 id="ecartees">Étudiées, puis écartées</h2>
-        <p>Ces services sont souvent cités comme alternatives, mais ils ne passent pas <a class="link" href="/nos-criteres">nos critères</a>.</p>
+        <p>Ces services sont souvent cités comme alternatives, mais ils restent trop proches des pratiques des GAFAM (<a class="link" href="/nos-criteres">nos critères</a>).</p>
         <ExcludedList items={rejected} />
       </section>
     )}

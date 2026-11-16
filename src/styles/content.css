@@ -213,6 +213,38 @@
   gap: var(--s-2);
 }
 
+.alt-card__flag {
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+/* Encadré « Pourquoi ce n'est pas parfait » (alternatives avec réserves). */
+.caveat {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--warning-bg);
+  font-size: var(--fs-label);
+}
+
+.caveat__title {
+  font-weight: 700;
+  color: var(--warning);
+}
+
+.caveat__list {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding-left: var(--s-2);
+}
+
+.caveat__sources,
+.caveat__note {
+  color: var(--ink-soft);
+}
+
 .alt-card__host {
   font-size: var(--fs-label);
   color: var(--ink-soft);

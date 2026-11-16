@@ -86,6 +86,11 @@ export const alternativeSchema = z.object({
     .union([countryCode, z.array(countryCode).min(2), z.enum(['device', 'self-hosted', 'choice', 'worldwide'])])
     .nullable(),
   summary: z.string().min(1),
+  /**
+   * « Avec réserves » : alternative bien moins intrusive que les GAFAM, mais qui ne remplit pas tous
+   * nos critères. Chaque problème est expliqué et sourcé (sources indépendantes acceptées ici).
+   */
+  caveats: z.array(z.object({ text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(1).optional(),
   /** Pages officielles d'où viennent les informations ci-dessus : au moins une. */
   sources: z.array(httpsUrl).min(1),
   verifiedAt: isoDate,

@@ -4,13 +4,16 @@ import ExcludedList from '../components/content/ExcludedList.astro';
 import { alternatives, categories, excluded } from '../lib/core/catalog-data';
 
 const usageLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
-const sorted = [...excluded].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name, 'fr');
+const reserved = alternatives.filter((a) => a.caveats).sort(byName);
+const clean = alternatives.length - reserved.length;
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <ProsePage
   title="Nos critères pour choisir une alternative aux GAFAM | Déclic"
-  description="Les 4 critères qu’une alternative doit remplir pour apparaître sur Déclic, et la liste publique des services écartés, avec leurs sources."
+  description="Les 4 critères de vie privée appliqués aux alternatives de Déclic, les alternatives « avec réserves » et leurs problèmes, et les services écartés, avec leurs sources."
   h1="Nos critères de sélection"
-  answer={`Une alternative n’apparaît sur Déclic que si elle remplit 4 critères : indépendante des GAFAM, sans modèle fondé sur tes données, sans pisteur publicitaire connu, et vérifiable. Aujourd’hui, ${alternatives.length} services les remplissent ; ${excluded.length} ont été étudiés puis écartés.`}
+  answer={`Chaque alternative est passée au crible de 4 critères de vie privée. ${clean} les remplissent tous. ${reserved.length} restent bien moins intrusives que les GAFAM sans être parfaites : on les affiche « Avec réserves », en expliquant le problème. ${excluded.length} trop proche${excluded.length > 1 ? 's' : ''} des GAFAM ${excluded.length > 1 ? 'sont écartées' : 'est écartée'}.`}
   updated="2026-11-16"
 >
   <h2>Les 4 critères</h2>
@@ -18,16 +21,43 @@ const sorted = [...excluded].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     <li><strong>Indépendante des GAFAM.</strong> Elle n’appartient ni à Google, ni à Apple, ni à Meta, ni à Amazon, ni à Microsoft, et ne dépend pas d’eux pour fonctionner (par exemple pour fournir ses résultats de recherche).</li>
     <li><strong>Tes données ne sont pas le produit.</strong> Pas de publicité ciblée, pas de revente de données, pas d’entraînement d’IA sur tes contenus activé par défaut.</li>
     <li><strong>Aucun pisteur publicitaire connu.</strong> On consulte les analyses d’<a class="link" href="https://reports.exodus-privacy.eu.org/fr/" target="_blank" rel="noopener noreferrer external">Exodus Privacy</a>, qui détectent les pisteurs cachés dans les applications Android.</li>
-    <li><strong>Vérifiable.</strong> Son code est ouvert, ou une source indépendante (Exodus Privacy, F-Droid, <a class="link" href="https://www.privacyguides.org/fr/" target="_blank" rel="noopener noreferrer external">Privacy Guides</a>, la presse spécialisée) a analysé ses pratiques. Sans vérification possible, on ne la propose pas.</li>
+    <li><strong>Vérifiable.</strong> Son code est ouvert, ou une source indépendante (Exodus Privacy, F-Droid, <a class="link" href="https://www.privacyguides.org/fr/" target="_blank" rel="noopener noreferrer external">Privacy Guides</a>, la presse spécialisée) a analysé ses pratiques.</li>
   </ol>
-  <p>
-    Les informations pratiques (prix, code ouvert, pays) viennent des sites officiels, avec leurs sources et la date de vérification
-    sur chaque page. Une alternative qui passe nos critères n’est pas « recommandée » pour autant : c’est à toi de choisir.
-  </p>
+
+  <h2>Trois cas possibles</h2>
+  <ul>
+    <li><span class="pill pill--migrated">Nos 4 critères</span> : elle les remplit tous ({clean} alternatives).</li>
+    <li><span class="pill pill--in-progress">Avec réserves</span> : elle en manque un, mais reste bien moins intrusive que le service GAFAM qu’elle remplace. On l’affiche, et on t’explique le problème pour que tu choisisses en connaissance de cause.</li>
+    <li><span class="pill pill--alert">Écartée</span> : ses pratiques sont trop proches de celles des GAFAM. On ne la propose pas.</li>
+  </ul>
+  <p>Dans tous les cas, aucune alternative n’est « recommandée » : c’est à toi de choisir.</p>
+
+  <h2>Les alternatives avec réserves</h2>
+  <ul class="reserved">
+    {reserved.map((a) => (
+      <li>
+        <strong>{a.name}</strong> <span class="label">({a.categories.map((c) => usageLabel[c]).join(', ')})</span> :{' '}
+        {a.caveats!.map((c) => (
+          <>
+            {c.text}{' '}
+            <span class="label">
+              (source{c.sources.length > 1 ? 's' : ''} :{' '}
+              {c.sources.map((src, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+                </>
+              ))}
+              )
+            </span>
+          </>
+        ))}
+      </li>
+    ))}
+  </ul>
 
   <h2>Étudiées, puis écartées</h2>
-  <p>Ces services sont souvent présentés comme des alternatives. On les a étudiés et on a décidé de ne pas les proposer :</p>
-  <ExcludedList items={sorted} showUsage={usageLabel} />
+  <ExcludedList items={[...excluded].sort(byName)} showUsage={usageLabel} />
 
   <h2>Tu as repéré une erreur ?</h2>
   <p>
@@ -37,3 +67,10 @@ const sorted = [...excluded].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   </p>
   <p><a class="link" href="/alternatives">Voir toutes les alternatives</a></p>
 </ProsePage>
+
+<style>
+  .reserved {
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>

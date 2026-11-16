@@ -231,5 +231,6 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   bilan) s'ouvrent dans un nouvel onglet. Bilan = tableau de suivi (C'est fait / En cours / À faire, « Gmail → Proton
   Mail » avec logos), choix de l'alternative par service, sauvegarde/reprise dans un fichier JSON local.
   Sélection des alternatives : 4 critères publics (/nos-criteres) : indépendante des GAFAM, données pas le produit,
-  aucun pisteur publicitaire connu (Exodus Privacy), vérifiable. Les services écartés sont listés avec leurs sources
-  (src/data/excluded.json). Dans le doute, on ne propose pas.
+  aucun pisteur publicitaire connu (Exodus Privacy), vérifiable. Une alternative imparfaite mais bien moins intrusive
+  que les GAFAM reste affichée « Avec réserves » (champ `caveats` : problème expliqué et sourcé, ex. Le Chat, Roole Map,
+  Qobuz). Seuls les services trop proches des GAFAM sont écartés (src/data/excluded.json, ex. Cdiscount).

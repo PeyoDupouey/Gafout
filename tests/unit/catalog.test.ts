@@ -9,7 +9,7 @@ import { excludedSchema } from '../../src/lib/core/schema';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
-const LOGOS_EN_ATTENTE = ['mailbox-org'];
+const LOGOS_EN_ATTENTE = ['mailbox-org', 'qobuz', 'roole-map', 'leslibraires'];
 
 describe('usages', () => {
   it('sont valides, uniques, avec un poids justifié de 1 à 3', () => {
@@ -83,9 +83,18 @@ describe('alternatives', () => {
     }
   });
 
-  it('existent pour chaque usage, sauf les achats en ligne (aucune ne passe nos critères)', () => {
+  it('existent pour chaque usage, achats en ligne compris', () => {
     const covered = new Set(alternatives.flatMap((a) => a.categories));
-    expect(categories.map((c) => c.id).filter((id) => !covered.has(id))).toEqual(['achats']);
+    expect(categories.map((c) => c.id).filter((id) => !covered.has(id))).toEqual([]);
+  });
+
+  it('« avec réserves » : les alternatives imparfaites restent, avec leurs problèmes expliqués et sourcés', () => {
+    const withCaveats = alternatives.filter((a) => a.caveats?.length).map((a) => a.id);
+    expect(withCaveats).toEqual(expect.arrayContaining(['le-chat', 'roole-map', 'qobuz', 'ecosia', 'qwant', 'bandcamp', 'leslibraires']));
+    for (const a of alternatives) for (const c of a.caveats ?? []) {
+      expect(c.text.length, a.id).toBeGreaterThan(20);
+      expect(c.sources.length, a.id).toBeGreaterThan(0);
+    }
   });
 
   it('couvrent les services courants demandés (Claude, DeepSeek, Deezer, SoundCloud, 1Password…)', () => {
@@ -119,7 +128,7 @@ describe('alternatives écartées', () => {
     for (const e of excluded) expect(ids.has(e.id), e.id).toBe(false);
   });
 
-  it('comprennent celles qui ont échoué à la vérification (Qobuz, Roole Map, Cdiscount…)', () => {
-    expect(excluded.map((e) => e.id)).toEqual(expect.arrayContaining(['qobuz', 'roole-map', 'cdiscount', 'ecosia', 'qwant', 'le-chat']));
+  it('ne gardent que les cas trop proches des GAFAM (Cdiscount)', () => {
+    expect(excluded.map((e) => e.id)).toEqual(['cdiscount']);
   });
 });

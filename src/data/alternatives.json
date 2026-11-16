@@ -1,23 +1,31 @@
 [
   {
-    "id": "e-os",
-    "name": "/e/OS",
-    "url": "https://e.foundation/e-os/",
+    "id": "bandcamp",
+    "name": "Bandcamp",
+    "url": "https://bandcamp.com/",
     "categories": [
-      "telephone"
+      "musique"
     ],
-    "logo": "e-os",
-    "pricing": "free",
-    "openSource": true,
-    "jurisdiction": "FR",
-    "hostingCountry": "device",
-    "summary": "Système Android « dégooglisé », sans applications ni services Google, porté par une association française. Tu peux l’installer gratuitement toi-même.",
+    "logo": "bandcamp",
+    "pricing": "paid",
+    "priceNote": "Tu paies les albums ou titres que tu achètes, au prix fixé par l’artiste.",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Achète ta musique directement aux artistes : en moyenne 82 % de l’argent leur revient.",
     "sources": [
-      "https://e.foundation/e-os/",
-      "https://e.foundation/get-e-os/",
-      "https://e.foundation/legal-notice-privacy/"
+      "https://bandcamp.com/about",
+      "https://bandcamp.com/fair_trade_music_policy"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Aucune analyse indépendante de ses pisteurs trouvée. Racheté en 2023 par Songtradr, ce qui inquiète une partie des artistes.",
+        "sources": [
+          "https://www.digitalmusicnews.com/2023/10/05/bandcamp-union-songtradr-acquisition/"
+        ]
+      }
+    ]
   },
   {
     "id": "bitwarden",
@@ -165,6 +173,56 @@
       "https://duckduckgo.com/duckduckgo-help-pages/open-source/opensource-overview"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "e-os",
+    "name": "/e/OS",
+    "url": "https://e.foundation/e-os/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "e-os",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "device",
+    "summary": "Système Android « dégooglisé », sans applications ni services Google, porté par une association française. Tu peux l’installer gratuitement toi-même.",
+    "sources": [
+      "https://e.foundation/e-os/",
+      "https://e.foundation/get-e-os/",
+      "https://e.foundation/legal-notice-privacy/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "ecosia",
+    "name": "Ecosia",
+    "url": "https://www.ecosia.org/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "ecosia",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "DE",
+    "hostingCountry": "worldwide",
+    "summary": "Moteur de recherche qui consacre ses bénéfices à des projets pour le climat, principalement la plantation d’arbres.",
+    "sources": [
+      "https://www.ecosia.org/",
+      "https://blog.ecosia.org/company-switch/",
+      "https://www.ecosia.org/imprint",
+      "https://www.ecosia.org/privacy"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Ses résultats et ses publicités viennent de Microsoft Bing (ou de Google si tu l’acceptes) : tu restes en partie dépendant des GAFAM.",
+        "sources": [
+          "https://www.ecosia.org/privacy",
+          "https://www.ethicalconsumer.org/technology/shopping-guide/ethical-search-engine"
+        ]
+      }
+    ]
   },
   {
     "id": "element",
@@ -412,6 +470,62 @@
       "https://keepassxc.org/team/"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat (Mistral)",
+    "url": "https://mistral.ai/products/vibe/",
+    "categories": [
+      "ia"
+    ],
+    "logo": "mistral",
+    "pricing": "freemium",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "EU",
+    "summary": "Assistant IA de l’entreprise Mistral AI. Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles : tu peux le désactiver.",
+    "sources": [
+      "https://mistral.ai/pricing/",
+      "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+      "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
+      "https://mistral.ai/legal/"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles de Mistral. Tu peux le désactiver dans les réglages de ton compte.",
+        "sources": [
+          "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leslibraires",
+    "name": "Leslibraires.fr",
+    "url": "https://www.leslibraires.fr/",
+    "categories": [
+      "achats"
+    ],
+    "logo": "leslibraires",
+    "pricing": null,
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Portail de plus de 400 librairies indépendantes : tu commandes un livre chez une librairie, au même prix qu’ailleurs (prix unique du livre).",
+    "sources": [
+      "https://www.leslibraires.fr/qui-sommes-nous/",
+      "https://www.leslibraires.fr/mentions-legales/"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Aucune analyse indépendante de ses pisteurs trouvée : on ne peut pas garantir ses pratiques. Ta librairie de quartier reste l’option la plus sûre.",
+        "sources": [
+          "https://www.leslibraires.fr/qui-sommes-nous/"
+        ]
+      }
+    ]
   },
   {
     "id": "libreoffice",
@@ -863,6 +977,93 @@
       "https://proton.me/mail/privacy-policy"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "qobuz",
+    "name": "Qobuz",
+    "url": "https://www.qobuz.com/fr-fr/discover",
+    "categories": [
+      "musique"
+    ],
+    "logo": "qobuz",
+    "pricing": "paid",
+    "priceNote": "Abonnement Studio à partir de 12,49 € par mois (paiement annuel), un mois d’essai gratuit.",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Streaming et téléchargement de musique en haute qualité (Hi-Res, jusqu’à 24 bits / 192 kHz).",
+    "sources": [
+      "https://www.qobuz.com/fr-fr/music/streaming/offers",
+      "https://www.qobuz.com/fr-fr/discover",
+      "https://www.qobuz.com/us-en/legal/mentions"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Son application Android a contenu jusqu’à 9 pisteurs, dont des modules de Facebook (analyses Exodus Privacy).",
+        "sources": [
+          "https://reports.exodus-privacy.eu.org/en/reports/401993",
+          "https://reports.exodus-privacy.eu.org/en/reports/191785"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qwant",
+    "name": "Qwant",
+    "url": "https://www.qwant.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "qwant",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Moteur de recherche français qui, par défaut, ne conserve pas l’historique de recherche. Une partie des résultats vient de Microsoft.",
+    "sources": [
+      "https://about.qwant.com/",
+      "https://about.qwant.com/fr/legal/cgu/qwant-search",
+      "https://about.qwant.com/legal/legal-notices/"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "Une partie des résultats et les publicités viennent de Microsoft ; une étude de 2023 a mesuré que 86 % des clics sur ses publicités passent par des redirections de suivi.",
+        "sources": [
+          "https://arxiv.org/abs/2308.15309",
+          "https://about.qwant.com/fr/legal/cgu/qwant-search"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roole-map",
+    "name": "Roole Map",
+    "url": "https://www.roole.fr/application-roole-map",
+    "categories": [
+      "cartes"
+    ],
+    "logo": "roole-map",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Appli GPS française pour conduire en France, gratuite et sans publicité ; Roole indique ne pas revendre les données.",
+    "sources": [
+      "https://www.roole.fr/application-roole-map",
+      "https://aide.roole.fr/?question=question-sur-roole-map"
+    ],
+    "verifiedAt": "2026-11-16",
+    "caveats": [
+      {
+        "text": "L’appli promet que ta position reste sur ton téléphone, mais Exodus Privacy y a relevé 4 pisteurs.",
+        "sources": [
+          "https://iphonesoft.fr/2026/03/14/roole-map-app-gps-numero-1-app-store-vaut-coup",
+          "https://community.e.foundation/t/ou-est-roole-map/80946"
+        ]
+      }
+    ]
   },
   {
     "id": "signal",

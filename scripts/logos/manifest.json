@@ -113,5 +113,11 @@
   "perplexity": "logos:perplexity-icon",
   "grok": "selfhst:grok",
   "apple-photos": "drawn:apple-photos",
-  "outlook-calendar": "drawn:outlook-calendar"
+  "outlook-calendar": "drawn:outlook-calendar",
+  "roole-map": "commons:Roole Map logo.svg",
+  "qobuz": "commons:Qobuz qbz icon.svg",
+  "ecosia": "commons:Logo Ecosia 2022.svg",
+  "qwant": "simpleicons:qwant",
+  "bandcamp": "selfhst:bandcamp",
+  "leslibraires": "commons:Leslibraires.fr logo.svg"
 }

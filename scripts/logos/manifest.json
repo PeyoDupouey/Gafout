@@ -111,5 +111,7 @@
   "claude": "logos:claude-icon",
   "deepseek": "logos:deepseek-icon",
   "perplexity": "logos:perplexity-icon",
-  "grok": "selfhst:grok"
+  "grok": "selfhst:grok",
+  "apple-photos": "drawn:apple-photos",
+  "outlook-calendar": "drawn:outlook-calendar"
 }

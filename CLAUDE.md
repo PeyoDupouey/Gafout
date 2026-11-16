@@ -227,3 +227,9 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   Migré en vert. Hero : proposition « téléphone avant / après » avec cadenas ouvert rouge et fermé vert.
   Section sombre « Ton bilan en un coup d'œil » retirée ; section « Pourquoi se dégafamiser ? » ajoutée.
   Logos du bandeau cliquables vers /alternatives/[service].
+- 16/11 (3e retour) : les liens vers d'autres pages (sites officiels, pages d'alternatives depuis l'accueil ou le
+  bilan) s'ouvrent dans un nouvel onglet. Bilan = tableau de suivi (C'est fait / En cours / À faire, « Gmail → Proton
+  Mail » avec logos), choix de l'alternative par service, sauvegarde/reprise dans un fichier JSON local.
+  Sélection des alternatives : 4 critères publics (/nos-criteres) : indépendante des GAFAM, données pas le produit,
+  aucun pisteur publicitaire connu (Exodus Privacy), vérifiable. Les services écartés sont listés avec leurs sources
+  (src/data/excluded.json). Dans le doute, on ne propose pas.

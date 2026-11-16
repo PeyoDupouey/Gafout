@@ -92,3 +92,5 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | proton | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | mistral | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | lumo | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| apple-photos | Déclic | dessin original de Déclic (AGPL-3.0, comme le code), d’après l’icône de la marque | scripts/logos/drawn/apple-photos.svg |
+| outlook-calendar | Déclic | dessin original de Déclic (AGPL-3.0, comme le code), d’après l’icône de la marque | scripts/logos/drawn/outlook-calendar.svg |

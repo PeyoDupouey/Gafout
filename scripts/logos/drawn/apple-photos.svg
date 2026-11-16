@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Fleur à 8 pétales, dessinée pour Déclic d'après l'icône de l'app Photos d'Apple. -->
+  <g fill-opacity="0.78">
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#f7a823"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#fbd230" transform="rotate(45 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#a6cf3a" transform="rotate(90 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#3fbf7f" transform="rotate(135 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#2ab3e3" transform="rotate(180 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#4a72e8" transform="rotate(225 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#a259d9" transform="rotate(270 24 24)"/>
+    <rect x="19" y="3" width="10" height="21" rx="5" fill="#ec4a7c" transform="rotate(315 24 24)"/>
+  </g>
+</svg>

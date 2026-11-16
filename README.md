@@ -31,6 +31,8 @@ npm run dev        # site en local sur http://localhost:4321
 L'assistant passe par une fonction serveur (`worker/`) qui appelle l'API Mistral. Pour l'essayer en local :
 
 1. Crée une clé sur la console Mistral, puis un fichier `.dev.vars` (ignoré par git) contenant `MISTRAL_API_KEY=ta-clé`.
+   **Avant toute mise en ligne**, désactive dans la console Mistral (Admin → Privacy) l’utilisation des appels API pour
+   améliorer leurs services : par défaut, elle peut être active.
 2. Lance `npm run dev:full` : le site construit et la fonction tournent ensemble (http://localhost:8787).
 
 Avec `npm run dev`, l'assistant affiche simplement qu'il n'est pas disponible.

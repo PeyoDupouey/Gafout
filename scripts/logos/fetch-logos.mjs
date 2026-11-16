@@ -153,6 +153,12 @@ for (const [id, from] of Object.entries(manifest)) {
       license = 'CC0 1.0';
       credit = 'Simple Icons';
       page = 'https://simpleicons.org/';
+    } else if (kind === 'drawn') {
+      // Dessin original de Déclic (quand aucune source libre n'est disponible), versionné dans le dépôt.
+      svg = await readFile(new URL(`drawn/${ref}.svg`, import.meta.url), 'utf8');
+      license = 'dessin original de Déclic (AGPL-3.0, comme le code), d’après l’icône de la marque';
+      credit = 'Déclic';
+      page = `scripts/logos/drawn/${ref}.svg`;
     } else if (kind === 'png') {
       svg = await fromPng(ref);
       license = 'icône officielle de l’application';

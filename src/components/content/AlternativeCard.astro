@@ -3,7 +3,7 @@
 import BrandLogo from '../visual/BrandLogo.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
-import { countryLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
+import { hostingLabel, jurisdictionLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
 
 interface Props {
   alt: Alternative;
@@ -21,11 +21,11 @@ const host = new URL(alt.url).hostname.replace(/^www\./, '');
   </div>
   <ul class="badges" aria-label={`Informations sur ${alt.name}`}>
     <li class:list={['badge', alt.pricing === null && 'badge--na']}>{alt.pricing === null ? 'Prix : non vérifié' : pricingLabel(alt.pricing)}</li>
-    <li class:list={['badge', alt.openSource === null && 'badge--na', alt.openSource && 'badge--yes']}>
+    <li class:list={['badge', alt.openSource === null && 'badge--na', alt.openSource === true && 'badge--yes']}>
       Open source : {openSourceLabel(alt.openSource).toLowerCase()}
     </li>
-    {alt.jurisdiction && <li class="badge">Éditeur : {countryLabel(alt.jurisdiction)}</li>}
-    {alt.hostingCountry && <li class="badge">Données : {countryLabel(alt.hostingCountry)}</li>}
+    <li class:list={['badge', alt.jurisdiction === null && 'badge--na']}>Éditeur : {alt.jurisdiction === null ? 'non vérifié' : jurisdictionLabel(alt.jurisdiction)}</li>
+    <li class:list={['badge', alt.hostingCountry === null && 'badge--na']}>Données : {alt.hostingCountry === null ? 'non vérifié' : hostingLabel(alt.hostingCountry).replace(/^S/, 's')}</li>
   </ul>
   <p class="alt-card__summary">{alt.summary}</p>
   {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}

@@ -1,0 +1,96 @@
+# Logos
+
+Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à identifier les services cités.
+
+| Logo | Source | Licence | Lien |
+|---|---|---|---|
+| gmail | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| outlook | Wikimedia Commons, File:Microsoft Outlook Icon (2025–present).svg | Public domain | https://commons.wikimedia.org/wiki/File:Microsoft_Outlook_Icon_(2025%E2%80%93present).svg |
+| icloud | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-calendar | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| apple-calendar | Wikimedia Commons, File:Apple Calendar (iOS).svg | Public domain | https://commons.wikimedia.org/wiki/File:Apple_Calendar_(iOS).svg |
+| google-drive | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| onedrive | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| google-photos | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| amazon | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-docs | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| microsoft-365 | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| apple | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-maps | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| apple-maps | Wikimedia Commons, File:Apple Maps logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:Apple_Maps_logo.svg |
+| waze | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| chrome | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| edge | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| safari | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| google | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| bing | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| apple-passwords | Wikimedia Commons, File:Passwords iOS.svg | Public domain | https://commons.wikimedia.org/wiki/File:Passwords_iOS.svg |
+| facebook | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| instagram | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| threads | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| linkedin | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| youtube | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| whatsapp | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| messenger | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| imessage | Wikimedia Commons, File:IMessage logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:IMessage_logo.svg |
+| alexa | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-assistant | Wikimedia Commons, File:Google Assistant logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:Google_Assistant_logo.svg |
+| android | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| windows | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| spotify | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| apple-music | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| amazon-music | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| x | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| tiktok | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| snapchat | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| telegram | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| discord | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| zoom | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| teams | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| google-meet | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| facetime | Wikimedia Commons, File:FaceTime iOS.svg | Public domain | https://commons.wikimedia.org/wiki/File:FaceTime_iOS.svg |
+| chatgpt | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| gemini | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| copilot | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| meta-ai | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| dropbox | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| proton-mail | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| tuta | Wikimedia Commons, File:Tuta logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:Tuta_logo.svg |
+| proton-drive | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ente | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| proton-calendar | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| cryptpad | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| firefox | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| peertube | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| f-droid | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| signal | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| olvid | olvid.io | icône officielle de l’application | https://olvid.io/assets/img/apple/app-icon@180x180.png |
+| mastodon | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| home-assistant | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| brave | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| tor-browser | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| librewolf | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| mullvad-browser | Wikimedia Commons, File:Mullvad Browser logo.svg | MPL 2 | https://commons.wikimedia.org/wiki/File:Mullvad_Browser_logo.svg |
+| duckduckgo | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| ecosia | Wikimedia Commons, File:Logo Ecosia 2022.svg | Public domain | https://commons.wikimedia.org/wiki/File:Logo_Ecosia_2022.svg |
+| bitwarden | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| proton-pass | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| keepassxc | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| grapheneos | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| linux-mint | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| ubuntu | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| fedora | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| zorin-os | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| thunderbird | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| nextcloud | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| immich | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| libreoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| element | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| bandcamp | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| navidrome | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| pixelfed | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| bluesky | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| jitsi-meet | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| proton | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| mistral | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| lumo | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

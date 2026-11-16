@@ -1,0 +1,179 @@
+/**
+ * Télécharge, nettoie et vérifie les logos listés dans manifest.json, puis les écrit dans
+ * src/assets/logos/<id>.svg avec un fichier CREDITS.md (source et licence de chaque logo).
+ *
+ * Sécurité : les SVG sont insérés tels quels dans les pages. On retire donc tout script,
+ * gestionnaire d'événement et style (bloqué par notre CSP), et on préfixe les identifiants.
+ *
+ * Usage : npm run logos            (tous)
+ *         npm run logos -- gmail    (un seul)
+ */
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { optimize } from 'svgo';
+
+const require = createRequire(import.meta.url);
+const ROOT = new URL('../../', import.meta.url);
+const OUT = new URL('src/assets/logos/', ROOT);
+const UA = 'DeclicLogoFetcher/1.0 (projet etudiant open source)';
+const manifest = JSON.parse(await readFile(new URL('scripts/logos/manifest.json', ROOT), 'utf8'));
+delete manifest._comment;
+const only = process.argv.slice(2);
+
+const sets = {
+  logos: { data: require('@iconify-json/logos/icons.json'), license: 'CC0 1.0', credit: 'SVG Logos (gilbarbara/logos)' },
+  selfhst: { data: require('@iconify-json/selfhst/icons.json'), license: 'CC BY 4.0', credit: 'selfh.st/icons' },
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const run = promisify(execFile);
+
+/** Télécharge avec fetch, et repli sur curl (qui suit le proxy du système, présent aussi sous Windows). */
+async function get(url, asText = true) {
+  for (let i = 0; i < 4; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (res.ok) return asText ? res.text() : Buffer.from(await res.arrayBuffer());
+    } catch {
+      try {
+        const { stdout } = await run('curl', ['-sfL', '-A', UA, url], { encoding: 'buffer', maxBuffer: 20 * 1024 * 1024 });
+        return asText ? stdout.toString('utf8') : stdout;
+      } catch {
+        /* nouvel essai plus bas */
+      }
+    }
+    await sleep(2000 * (i + 1));
+  }
+  throw new Error(`échec du téléchargement : ${url}`);
+}
+
+/** Plugin svgo : style="mask-type:alpha" devient l'attribut mask-type="alpha" (accepté par la CSP). */
+const maskTypeToAttribute = {
+  name: 'maskTypeToAttribute',
+  fn: () => ({
+    element: {
+      enter(node) {
+        const style = node.attributes.style;
+        if (!style) return;
+        const match = style.match(/mask-type:\s*(alpha|luminance);?/);
+        if (!match) return;
+        node.attributes['mask-type'] = match[1];
+        const rest = style.replace(match[0], '').trim();
+        if (rest) node.attributes.style = rest;
+        else delete node.attributes.style;
+      },
+    },
+  }),
+};
+
+function fromIconify(setName, name) {
+  const { data } = sets[setName];
+  const icon = data.icons[name] ?? (data.aliases?.[name] && data.icons[data.aliases[name].parent]);
+  if (!icon) throw new Error(`${setName}:${name} introuvable`);
+  const w = icon.width ?? data.width ?? 16;
+  const h = icon.height ?? data.height ?? 16;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${icon.left ?? 0} ${icon.top ?? 0} ${w} ${h}">${icon.body}</svg>`;
+}
+
+async function fromCommons(file) {
+  const api = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&titles=${encodeURIComponent('File:' + file)}`;
+  const page = Object.values(JSON.parse(await get(api)).query.pages)[0];
+  const info = page.imageinfo?.[0];
+  if (!info) throw new Error(`commons:${file} introuvable`);
+  const meta = info.extmetadata ?? {};
+  return {
+    svg: await get(info.url),
+    license: meta.LicenseShortName?.value ?? 'voir la page Commons',
+    credit: `Wikimedia Commons, ${page.title}`,
+    page: info.descriptionurl,
+  };
+}
+
+async function fromPng(url) {
+  const png = await get(url, false);
+  // Dimensions lues dans l'en-tête PNG (bloc IHDR : largeur puis hauteur, octets 16 à 23).
+  const w = png.readUInt32BE(16);
+  const h = png.readUInt32BE(20);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/png;base64,${png.toString('base64')}"/></svg>`;
+}
+
+function clean(id, svg) {
+  const { data } = optimize(svg, {
+    multipass: true,
+    plugins: [
+      'preset-default',
+      { name: 'inlineStyles', params: { onlyMatchedOnce: false } },
+      'convertStyleToAttrs',
+      maskTypeToAttribute,
+      'removeStyleElement',
+      'removeScripts',
+      'removeDimensions',
+      { name: 'removeAttrs', params: { attrs: ['on.*', 'class', 'data-.*'] } },
+      { name: 'prefixIds', params: { prefix: `logo-${id}` } },
+    ],
+  });
+  const problems = [];
+  if (/<script/i.test(data)) problems.push('script');
+  if (/\son[a-z]+=/i.test(data)) problems.push('gestionnaire d’événement');
+  if (/\sstyle=|<style/i.test(data)) problems.push('style (bloqué par la CSP)');
+  if (/(href|src)="(?!#|data:image\/png;base64,)/i.test(data)) problems.push('référence externe');
+  if (!/viewBox=/.test(data)) problems.push('viewBox absent');
+  if (problems.length) throw new Error(`${id} : ${problems.join(', ')}`);
+  return data;
+}
+
+await mkdir(OUT, { recursive: true });
+const credits = [];
+const failures = [];
+for (const [id, from] of Object.entries(manifest)) {
+  if (only.length && !only.includes(id)) continue;
+  const [kind, ...rest] = from.split(':');
+  const ref = rest.join(':');
+  try {
+    let svg, license, credit, page;
+    if (kind === 'logos' || kind === 'selfhst') {
+      svg = fromIconify(kind, ref);
+      ({ license, credit } = sets[kind]);
+      page = kind === 'logos' ? 'https://github.com/gilbarbara/logos' : 'https://selfh.st/icons/';
+    } else if (kind === 'commons') {
+      ({ svg, license, credit, page } = await fromCommons(ref));
+      await sleep(8000);
+    } else if (kind === 'url') {
+      svg = await get(ref);
+      license = 'logo officiel publié sur le site de la marque';
+      credit = new URL(ref).host;
+      page = ref;
+    } else if (kind === 'simpleicons') {
+      // Logo officiel monochrome, dans la couleur de la marque (Simple Icons, CC0).
+      const icon = require('simple-icons')[`si${ref.charAt(0).toUpperCase()}${ref.slice(1)}`];
+      if (!icon) throw new Error(`simpleicons:${ref} introuvable`);
+      svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${icon.hex}" d="${icon.path}"/></svg>`;
+      license = 'CC0 1.0';
+      credit = 'Simple Icons';
+      page = 'https://simpleicons.org/';
+    } else if (kind === 'png') {
+      svg = await fromPng(ref);
+      license = 'icône officielle de l’application';
+      credit = new URL(ref).host;
+      page = ref;
+    } else throw new Error(`source inconnue : ${from}`);
+    await writeFile(new URL(`${id}.svg`, OUT), clean(id, svg));
+    credits.push(`| ${id} | ${credit} | ${license} | ${page} |`);
+    console.log(`✓ ${id}`);
+  } catch (e) {
+    failures.push(`${id} (${from}) : ${e.message}`);
+    console.log(`✗ ${id} : ${e.message}`);
+  }
+}
+if (!only.length) {
+  await writeFile(
+    new URL('CREDITS.md', OUT),
+    `# Logos\n\nLes marques et logos appartiennent à leurs propriétaires ; ils servent ici à identifier les services cités.\n\n| Logo | Source | Licence | Lien |\n|---|---|---|---|\n${credits.join('\n')}\n`,
+  );
+}
+if (failures.length) {
+  console.log(`\n${failures.length} échec(s) :\n${failures.join('\n')}`);
+  process.exitCode = 1;
+}

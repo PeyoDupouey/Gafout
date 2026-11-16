@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countryLabel, formatDateFr, latestDate, openSourceLabel, pricingLabel } from '../../src/lib/alternatives/format';
+import { countryLabel, formatDateFr, hostingLabel, jurisdictionLabel, latestDate, openSourceLabel, pricingLabel } from '../../src/lib/alternatives/format';
 
 describe('libellés des alternatives', () => {
   it('traduit le modèle de prix, ou « Non vérifié »', () => {
@@ -19,6 +19,20 @@ describe('libellés des alternatives', () => {
     expect(countryLabel('CH')).toBe('Suisse');
     expect(countryLabel('DE')).toBe('Allemagne');
     expect(countryLabel(null)).toBe('Non vérifié');
+  });
+
+  it('explique les cas où le pays n’a pas de sens', () => {
+    expect(hostingLabel('device')).toBe('Sur ton appareil');
+    expect(hostingLabel('self-hosted')).toBe('Sur ton propre serveur');
+    expect(hostingLabel('choice')).toBe('Sur le serveur que tu choisis');
+    expect(hostingLabel('DE')).toBe('Allemagne');
+    expect(hostingLabel(null)).toBe('Non vérifié');
+    expect(hostingLabel(['CH', 'DE', 'NO'])).toBe('Suisse, Allemagne ou Norvège');
+    expect(hostingLabel('EU')).toBe('Union européenne');
+    expect(hostingLabel('worldwide')).toBe('Dans plusieurs pays');
+    expect(openSourceLabel('partial')).toBe('En partie');
+    expect(jurisdictionLabel('community')).toBe('Projet communautaire');
+    expect(jurisdictionLabel('FR')).toBe('France');
   });
 
   it('formate une date en français et trouve la plus récente', () => {

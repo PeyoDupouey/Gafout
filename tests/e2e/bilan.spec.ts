@@ -29,10 +29,10 @@ test.describe('bilan', () => {
   test('inventaire : une carte par usage, avec les logos à cocher', async ({ page }) => {
     await openBilan(page);
     await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
-    await expect(page.locator('.usage-card')).toHaveCount(16);
+    await expect(page.locator('.usage-card')).toHaveCount(19);
     const mail = usage(page, 'Mail');
     for (const name of ['Gmail', 'Outlook', 'iCloud Mail']) await expect(mail.getByRole('checkbox', { name, exact: true })).not.toBeChecked();
-    await expect(mail.locator('.brand-logo svg').first()).toBeVisible();
+    await expect(mail.locator('.brand-logo img').first()).toBeVisible();
     await expect(usage(page, "Système de l'ordinateur").getByRole('checkbox', { name: 'Windows' })).toHaveCount(1);
   });
 

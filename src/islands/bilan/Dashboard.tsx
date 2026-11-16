@@ -196,7 +196,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
                     {c.alternatives.map((a) => (
                       <li key={a.id}>
                         <a class="chip" href={a.url} rel={EXT}>
-                          <LogoTile logo={a.logo} initials={a.initials} size={28} />
+                          <LogoTile logo={a.logo} initials={a.initials} size={28} shape="round" />
                           <span>{a.name}</span>
                           <span class="visually-hidden"> (site officiel)</span>
                         </a>

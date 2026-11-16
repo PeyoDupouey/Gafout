@@ -6,16 +6,38 @@
     "categories": [
       "telephone"
     ],
-    "logo": null,
-    "pricing": null,
+    "logo": "e-os",
+    "pricing": "free",
     "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "device",
+    "summary": "Système Android « dégooglisé », sans applications ni services Google, porté par une association française. Tu peux l’installer gratuitement toi-même.",
+    "sources": [
+      "https://e.foundation/e-os/",
+      "https://e.foundation/get-e-os/",
+      "https://e.foundation/legal-notice-privacy/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "bandcamp",
+    "name": "Bandcamp",
+    "url": "https://bandcamp.com/",
+    "categories": [
+      "musique"
+    ],
+    "logo": "bandcamp",
+    "pricing": "paid",
+    "priceNote": "Tu paies les albums ou titres que tu achètes, au prix fixé par l’artiste.",
+    "openSource": null,
     "jurisdiction": null,
     "hostingCountry": null,
-    "summary": "Système Android « dégooglisé », sans applications ni services Google.",
+    "summary": "Achète ta musique directement aux artistes : en moyenne 82 % de l’argent leur revient.",
     "sources": [
-      "https://e.foundation/e-os/"
+      "https://bandcamp.com/about",
+      "https://bandcamp.com/fair_trade_music_policy"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "bitwarden",
@@ -28,12 +50,17 @@
     "pricing": "freemium",
     "priceNote": "Version gratuite sans limite de mots de passe ni d’appareils. Premium à 1,65 $ par mois (19,80 $ par an).",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Gestionnaire de mots de passe open source, synchronisé sur tous tes appareils.",
+    "jurisdiction": "US",
+    "hostingCountry": [
+      "US",
+      "EU"
+    ],
+    "summary": "Gestionnaire de mots de passe open source, synchronisé sur tous tes appareils. Tu choisis à la création du compte si tes données sont stockées aux États-Unis ou dans l’Union européenne.",
     "sources": [
       "https://bitwarden.com/pricing/",
-      "https://bitwarden.com/help/password-manager-plans/"
+      "https://bitwarden.com/help/password-manager-plans/",
+      "https://bitwarden.com/about/",
+      "https://bitwarden.com/help/choose-my-server/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -47,12 +74,13 @@
     "logo": "brave",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
     "summary": "Navigateur gratuit construit sur Chromium, dont le code est publié sous licence MPL 2.0.",
     "sources": [
       "https://brave.com/",
-      "https://brave.com/download/"
+      "https://brave.com/download/",
+      "https://brave.com/about/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -66,11 +94,13 @@
     "logo": "brave",
     "pricing": "free",
     "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Le moteur de recherche de Brave, gratuit.",
+    "jurisdiction": "US",
+    "hostingCountry": "US",
+    "summary": "Le moteur de recherche de Brave, gratuit, avec son propre index du web.",
     "sources": [
-      "https://brave.com/"
+      "https://brave.com/",
+      "https://search.brave.com/help/privacy-policy",
+      "https://brave.com/search/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -85,13 +115,35 @@
     "pricing": "freemium",
     "priceNote": "Logiciel gratuit ; instances hébergées gratuites ou payantes, et auto-hébergement possible.",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "choice",
     "summary": "Suite collaborative open source, utilisable sur une instance hébergée ou auto-hébergée.",
     "sources": [
-      "https://cryptpad.org"
+      "https://cryptpad.org",
+      "https://cryptpad.org/about/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "duck-ai",
+    "name": "Duck.ai",
+    "url": "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+    "categories": [
+      "ia"
+    ],
+    "logo": "duckduckgo",
+    "pricing": "freemium",
+    "priceNote": "Gratuit sans compte ; abonnement DuckDuckGo pour les modèles plus avancés.",
+    "openSource": null,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
+    "summary": "Accès anonymisé à plusieurs modèles d’IA, sans compte : ton adresse IP est retirée et tes conversations restent sur ton appareil.",
+    "sources": [
+      "https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy",
+      "https://duckduckgo.com/duckduckgo-help-pages/duckai",
+      "https://duckduckgo.com/duckduckgo-help-pages/company/contact-us"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "duckduckgo",
@@ -103,13 +155,15 @@
     "logo": "duckduckgo",
     "pricing": "free",
     "priceNote": "Gratuit, financé par des publicités liées à la recherche en cours, pas à un profil.",
-    "openSource": null,
-    "jurisdiction": null,
+    "openSource": "partial",
+    "jurisdiction": "US",
     "hostingCountry": null,
     "summary": "Moteur de recherche qui dit ne pas conserver ni partager l’historique des recherches.",
     "sources": [
       "https://duckduckgo.com/duckduckgo-help-pages/privacy/no-tracking",
-      "https://duckduckgo.com/privacy"
+      "https://duckduckgo.com/privacy",
+      "https://duckduckgo.com/duckduckgo-help-pages/company/contact-us",
+      "https://duckduckgo.com/duckduckgo-help-pages/open-source/opensource-overview"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -123,12 +177,14 @@
     "logo": "ecosia",
     "pricing": "free",
     "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "DE",
+    "hostingCountry": "worldwide",
     "summary": "Moteur de recherche qui consacre ses bénéfices à des projets pour le climat, principalement la plantation d’arbres.",
     "sources": [
       "https://www.ecosia.org/",
-      "https://blog.ecosia.org/company-switch/"
+      "https://blog.ecosia.org/company-switch/",
+      "https://www.ecosia.org/imprint",
+      "https://www.ecosia.org/privacy"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -142,12 +198,13 @@
     "logo": "element",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "GB",
+    "hostingCountry": "choice",
     "summary": "Messagerie chiffrée par défaut, basée sur le protocole Matrix, avec un compte possible sans numéro de téléphone.",
     "sources": [
       "https://element.io/personal",
-      "https://element.io/en/open-source"
+      "https://element.io/en/open-source",
+      "https://element.io/en/about"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -162,13 +219,19 @@
     "pricing": "freemium",
     "priceNote": "10 Go gratuits, sans limite de durée, puis offres payantes.",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications open source.",
-    "sources": [
-      "https://ente.com/"
+    "jurisdiction": "US",
+    "hostingCountry": [
+      "NL",
+      "DE",
+      "FR"
     ],
-    "verifiedAt": "2026-11-14"
+    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications open source. Trois copies chez trois hébergeurs dans l’Union européenne.",
+    "sources": [
+      "https://ente.com/",
+      "https://ente.com/reliability/",
+      "https://ente.com/privacy/"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "f-droid",
@@ -177,16 +240,17 @@
     "categories": [
       "telephone"
     ],
-    "logo": "fdroid",
+    "logo": "f-droid",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "NL",
+    "hostingCountry": "device",
     "summary": "Catalogue d'applications Android libres et open source, à utiliser à la place du Play Store.",
     "sources": [
-      "https://f-droid.org/fr/about/"
+      "https://f-droid.org/fr/about/",
+      "https://f-droid.org/donate/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "fedora",
@@ -198,8 +262,8 @@
     "logo": "fedora",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Système Linux avec le bureau GNOME, sans publicité, soutenu par Red Hat.",
     "sources": [
       "https://fedoraproject.org/",
@@ -217,12 +281,13 @@
     "logo": "firefox",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
     "summary": "Navigateur gratuit de Mozilla, avec son propre moteur (il n’est pas basé sur Chromium) et un blocage des pisteurs intégré.",
     "sources": [
       "https://www.mozilla.org/en-US/firefox/faq/",
-      "https://www.mozilla.org/en-US/about/legal/terms/firefox/"
+      "https://www.mozilla.org/en-US/about/legal/terms/firefox/",
+      "https://www.mozilla.org/en-US/privacy/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -236,12 +301,13 @@
     "logo": "freetube",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Client YouTube pour ordinateur, sans publicité, qui garde tes abonnements sur ta machine.",
     "sources": [
       "https://freetubeapp.io/",
-      "https://docs.freetubeapp.io/about/freetube"
+      "https://docs.freetubeapp.io/about/freetube",
+      "https://docs.freetubeapp.io/community/rules/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -254,13 +320,15 @@
     ],
     "logo": "grapheneos",
     "pricing": null,
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Système renforcé pour les téléphones et tablettes Google Pixel, installable depuis un navigateur.",
+    "openSource": true,
+    "jurisdiction": "CA",
+    "hostingCountry": "device",
+    "summary": "Système renforcé pour les téléphones et tablettes Google Pixel, porté par une fondation à but non lucratif canadienne, installable depuis un navigateur.",
     "sources": [
       "https://grapheneos.org/faq",
-      "https://grapheneos.org/install/web"
+      "https://grapheneos.org/install/web",
+      "https://grapheneos.org/",
+      "https://grapheneos.org/source"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -271,16 +339,18 @@
     "categories": [
       "assistants-vocaux"
     ],
-    "logo": "homeassistant",
-    "pricing": null,
+    "logo": "home-assistant",
+    "pricing": "freemium",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "CH",
+    "hostingCountry": "self-hosted",
     "summary": "Domotique open source qui privilégie le contrôle local, avec un assistant vocal.",
     "sources": [
-      "https://www.home-assistant.io/"
+      "https://www.home-assistant.io/",
+      "https://www.home-assistant.io/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16",
+    "priceNote": "Logiciel libre utilisable sans abonnement ; abonnement Home Assistant Link en option."
   },
   {
     "id": "immich",
@@ -292,12 +362,34 @@
     "logo": "immich",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "US",
+    "hostingCountry": "self-hosted",
     "summary": "Gestion de photos et vidéos à héberger toi-même, avec applis Android et iOS. Demande un serveur.",
     "sources": [
       "https://immich.app/",
-      "https://docs.immich.app/overview/quick-start/"
+      "https://docs.immich.app/overview/quick-start/",
+      "https://immich.app/blog/immich-joins-futo"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "jitsi-meet",
+    "name": "Jitsi Meet",
+    "url": "https://jitsi.org/jitsi-meet/",
+    "categories": [
+      "visio"
+    ],
+    "logo": "jitsi-meet",
+    "pricing": "free",
+    "priceNote": "Gratuit. Sur meet.jit.si, les réunions sont limitées à 95 minutes.",
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": "choice",
+    "summary": "Visio chiffrée et open source, utilisable gratuitement sur meet.jit.si ou installée sur ton propre serveur.",
+    "sources": [
+      "https://jitsi.org/jitsi-meet/",
+      "https://jitsi.org/",
+      "https://jitsi.org/about/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -308,18 +400,20 @@
     "categories": [
       "stockage"
     ],
-    "logo": "infomaniak",
+    "logo": "kdrive",
     "pricing": "freemium",
     "priceNote": "Démarrage gratuit, offres payantes pour plus d'espace.",
-    "openSource": null,
+    "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": "CH",
     "summary": "Stockage de fichiers d'Infomaniak, entreprise opérée depuis la Suisse.",
     "sources": [
       "https://www.infomaniak.com/fr/ktools/kdrive",
-      "https://www.infomaniak.com/fr/a-propos"
+      "https://www.infomaniak.com/fr/a-propos",
+      "https://www.infomaniak.com/en/ksuite/kdrive",
+      "https://www.infomaniak.com/gtl/apps.kdrive?appredirect=true"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "keepassxc",
@@ -331,12 +425,34 @@
     "logo": "keepassxc",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Gestionnaire de mots de passe hors ligne : un fichier chiffré que tu gardes où tu veux. La version 2.7.9 a obtenu un visa de sécurité de l’ANSSI.",
     "sources": [
       "https://keepassxc.org/",
-      "https://keepassxc.org/docs/"
+      "https://keepassxc.org/docs/",
+      "https://keepassxc.org/team/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "le-chat",
+    "name": "Le Chat (Mistral)",
+    "url": "https://mistral.ai/products/vibe/",
+    "categories": [
+      "ia"
+    ],
+    "logo": "mistral",
+    "pricing": "freemium",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "EU",
+    "summary": "Assistant IA de l’entreprise Mistral AI. Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles : tu peux le désactiver.",
+    "sources": [
+      "https://mistral.ai/pricing/",
+      "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+      "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
+      "https://mistral.ai/legal/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -351,7 +467,7 @@
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "DE",
-    "hostingCountry": null,
+    "hostingCountry": "device",
     "summary": "Suite bureautique gratuite qui lit et enregistre les formats Word, Excel et PowerPoint, portée par une fondation à but non lucratif.",
     "sources": [
       "https://www.libreoffice.org/",
@@ -370,13 +486,14 @@
     "logo": "librewolf",
     "pricing": null,
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Version indépendante de Firefox, sans télémétrie, renforcée contre le pistage et l’empreinte numérique.",
     "sources": [
       "https://librewolf.net/",
       "https://librewolf.net/privacy-policy/",
-      "https://librewolf.net/license-disclaimers/"
+      "https://librewolf.net/license-disclaimers/",
+      "https://librewolf.net/docs/faq/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -390,12 +507,13 @@
     "logo": "lineageos",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Système libre basé sur Android, disponible pour des appareils de plus de 20 fabricants.",
     "sources": [
       "https://lineageos.org/",
-      "https://wiki.lineageos.org/devices/"
+      "https://wiki.lineageos.org/devices/",
+      "https://wiki.lineageos.org/faq"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -406,15 +524,37 @@
     "categories": [
       "ordinateur"
     ],
-    "logo": "linuxmint",
+    "logo": "linux-mint",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Système pour ordinateur basé sur Debian et Ubuntu, conçu pour fonctionner tel quel, presque entièrement open source.",
     "sources": [
       "https://linuxmint.com/",
-      "https://linuxmint.com/about.php"
+      "https://linuxmint.com/about.php",
+      "https://linuxmint.com/getinvolved.php"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "lumo",
+    "name": "Lumo (Proton)",
+    "url": "https://proton.me/lumo",
+    "categories": [
+      "ia"
+    ],
+    "logo": "lumo",
+    "pricing": "freemium",
+    "priceNote": "Gratuit, avec une offre Lumo Plus payante.",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": "EU",
+    "summary": "Assistant IA de Proton qui ne conserve pas tes conversations et ne s’en sert pas pour entraîner ses modèles.",
+    "sources": [
+      "https://proton.me/support/lumo-privacy",
+      "https://proton.me/lumo",
+      "https://proton.me/blog/lumo-ai"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -425,16 +565,18 @@
     "categories": [
       "messagerie"
     ],
-    "logo": null,
+    "logo": "mailbox-org",
     "pricing": "paid",
     "priceNote": "À partir de 1 € par mois (formule Light, paiement annuel).",
-    "openSource": null,
-    "jurisdiction": null,
+    "openSource": "partial",
+    "jurisdiction": "DE",
     "hostingCountry": "DE",
     "summary": "Messagerie sans publicité, avec des données stockées sur ses propres serveurs en Allemagne.",
     "sources": [
       "https://mailbox.org/en/prices/",
-      "https://mailbox.org/en/product/mail/"
+      "https://mailbox.org/en/product/mail/",
+      "https://mailbox.org/en/about-us/",
+      "https://mailbox.org/en/news/spin-out-mailboxorg-separate-limited-liability-company-gmbh/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -446,15 +588,18 @@
       "reseaux-sociaux"
     ],
     "logo": "mastodon",
-    "pricing": null,
+    "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "DE",
+    "hostingCountry": "choice",
     "summary": "Réseau social libre et open source, développé par une organisation à but non lucratif.",
     "sources": [
-      "https://joinmastodon.org/fr"
+      "https://joinmastodon.org/fr",
+      "https://joinmastodon.org/about",
+      "https://docs.joinmastodon.org/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16",
+    "priceNote": "La plupart des serveurs sont gratuits ; certains proposent des comptes payants."
   },
   {
     "id": "mullvad-browser",
@@ -463,15 +608,35 @@
     "categories": [
       "navigateur"
     ],
-    "logo": "mullvad",
+    "logo": "mullvad-browser",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "SE",
+    "hostingCountry": "device",
     "summary": "Navigateur développé par les ingénieurs du Tor Project avec Mullvad : la protection contre l’empreinte numérique de Tor Browser, sans le réseau Tor.",
     "sources": [
       "https://mullvad.net/en/browser",
-      "https://mullvad.net/en/browser/mullvad-browser"
+      "https://mullvad.net/en/browser/mullvad-browser",
+      "https://mullvad.net/en/about"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "navidrome",
+    "name": "Navidrome",
+    "url": "https://www.navidrome.org/",
+    "categories": [
+      "musique"
+    ],
+    "logo": "navidrome",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Serveur de musique à installer chez toi pour écouter ta propre collection partout, même depuis un Raspberry Pi.",
+    "sources": [
+      "https://www.navidrome.org/about/",
+      "https://www.navidrome.org/docs/overview/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -483,10 +648,10 @@
       "video"
     ],
     "logo": "newpipe",
-    "pricing": null,
+    "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
     "summary": "Client YouTube libre pour Android, sans utiliser l’API de YouTube, avec abonnements locaux et usage hors ligne.",
     "sources": [
       "https://newpipe.net",
@@ -505,7 +670,7 @@
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "DE",
-    "hostingCountry": null,
+    "hostingCountry": "self-hosted",
     "summary": "Cloud open source à héberger toi-même ou chez un hébergeur, développé par Nextcloud GmbH.",
     "sources": [
       "https://nextcloud.com/files/",
@@ -520,17 +685,19 @@
     "categories": [
       "messageries-instantanees"
     ],
-    "logo": null,
+    "logo": "olvid",
     "pricing": "freemium",
     "priceNote": "Fondamentalement gratuite, avec des options payantes.",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Messagerie dont le code des applications et du serveur est public, titulaire de visas de sécurité de l’ANSSI pour ses protocoles.",
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Messagerie dont le code est public, titulaire de visas de sécurité de l’ANSSI pour ses protocoles. Serveurs en France, en partie chez AWS.",
     "sources": [
       "https://olvid.io/fr/",
       "https://olvid.io/faq/is-olvid-open-source/",
-      "https://olvid.io/technology/en/"
+      "https://olvid.io/technology/en/",
+      "https://olvid.io/privacy/en/",
+      "https://olvid.io/faq/for-administrators/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -541,16 +708,17 @@
     "categories": [
       "cartes"
     ],
-    "logo": "organicmaps",
+    "logo": "organic-maps",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "EE",
+    "hostingCountry": "device",
     "summary": "Cartes hors ligne basées sur OpenStreetMap, sans publicité ni pistage.",
     "sources": [
-      "https://organicmaps.app"
+      "https://organicmaps.app",
+      "https://organicmaps.app/donate/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "osmand",
@@ -562,14 +730,16 @@
     "logo": "osmand",
     "pricing": "freemium",
     "priceNote": "Version gratuite sans publicité, options payantes.",
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "openSource": true,
+    "jurisdiction": "NL",
+    "hostingCountry": "device",
     "summary": "Cartes détaillées entièrement hors ligne, par pays ou par région.",
     "sources": [
-      "https://www.osmand.net/"
+      "https://www.osmand.net/",
+      "https://osmand.net/docs/legal/license/",
+      "https://osmand.net/docs/legal/privacy-policy/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "peertube",
@@ -581,13 +751,34 @@
     "logo": "peertube",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "choice",
     "summary": "Plateforme vidéo libre et gratuite, portée par l'association Framasoft, à but non commercial.",
     "sources": [
-      "https://joinpeertube.org/fr"
+      "https://joinpeertube.org/fr",
+      "https://joinpeertube.org/fr_FR/faq"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "pixelfed",
+    "name": "Pixelfed",
+    "url": "https://pixelfed.org/",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": "pixelfed",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "choice",
+    "summary": "Réseau de partage de photos décentralisé, compatible avec Mastodon, financé par les dons.",
+    "sources": [
+      "https://pixelfed.org/",
+      "https://docs.pixelfed.org/project/introduction.html",
+      "https://pixelfed.org/support-our-project"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "proton-calendar",
@@ -596,19 +787,24 @@
     "categories": [
       "agenda"
     ],
-    "logo": "proton",
+    "logo": "proton-calendar",
     "pricing": "freemium",
     "priceNote": "Accessible avec l'offre Proton gratuite, options en plus dans les offres payantes.",
     "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": [
+      "CH",
+      "DE",
+      "NO"
+    ],
     "summary": "Agenda de Proton, éditeur basé à Genève.",
     "sources": [
       "https://proton.me/pricing",
       "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
+      "https://proton.me/legal/privacy",
+      "https://proton.me/mail/privacy-policy"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "proton-drive",
@@ -617,19 +813,24 @@
     "categories": [
       "stockage"
     ],
-    "logo": "protondrive",
+    "logo": "proton-drive",
     "pricing": "freemium",
     "priceNote": "Inclus dans l'offre Proton gratuite, avec plus d'espace dans les offres payantes.",
     "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": [
+      "CH",
+      "DE",
+      "NO"
+    ],
     "summary": "Stockage de fichiers de Proton, éditeur basé à Genève.",
     "sources": [
       "https://proton.me/pricing",
       "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
+      "https://proton.me/legal/privacy",
+      "https://proton.me/drive/file-storage"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "proton-mail",
@@ -638,19 +839,47 @@
     "categories": [
       "messagerie"
     ],
-    "logo": "protonmail",
+    "logo": "proton-mail",
     "pricing": "freemium",
     "priceNote": "Offre gratuite avec 1 Go. Mail Plus à 4,99 $ par mois sans engagement (tarif affiché en dollars).",
     "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": [
+      "CH",
+      "DE",
+      "NO"
+    ],
     "summary": "Messagerie chiffrée éditée par Proton AG, à Genève.",
     "sources": [
       "https://proton.me/mail/pricing",
       "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
+      "https://proton.me/legal/privacy",
+      "https://proton.me/mail/privacy-policy"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "proton-meet",
+    "name": "Proton Meet",
+    "url": "https://proton.me/meet",
+    "categories": [
+      "visio"
+    ],
+    "logo": "proton",
+    "pricing": "freemium",
+    "priceNote": "Gratuit jusqu’à 50 personnes et une heure par appel. Meet Professional à partir de 7,99 $ par personne et par mois.",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": "EU",
+    "summary": "Visio chiffrée de bout en bout, y compris dans l’offre gratuite.",
+    "sources": [
+      "https://proton.me/meet/pricing",
+      "https://proton.me/meet",
+      "https://proton.me/legal/privacy",
+      "https://proton.me/meet/security",
+      "https://proton.me/blog/meet-security-model"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "proton-pass",
@@ -659,17 +888,43 @@
     "categories": [
       "mots-de-passe"
     ],
-    "logo": "proton",
+    "logo": "proton-pass",
     "pricing": "freemium",
     "priceNote": "Offre gratuite sans limite de mots de passe ni d’appareils, options en plus dans Pass Plus.",
     "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": [
+      "CH",
+      "DE",
+      "NO"
+    ],
     "summary": "Gestionnaire de mots de passe de Proton, éditeur basé à Genève.",
     "sources": [
       "https://proton.me/pass/pricing",
       "https://proton.me/blog/pass-open-source-security-audit",
-      "https://proton.me/legal/privacy"
+      "https://proton.me/legal/privacy",
+      "https://proton.me/mail/privacy-policy"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "qobuz",
+    "name": "Qobuz",
+    "url": "https://www.qobuz.com/fr-fr/discover",
+    "categories": [
+      "musique"
+    ],
+    "logo": "qobuz",
+    "pricing": "paid",
+    "priceNote": "Abonnement Studio à partir de 12,49 € par mois (paiement annuel), un mois d’essai gratuit.",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Streaming et téléchargement de musique en haute qualité (Hi-Res, jusqu’à 24 bits / 192 kHz).",
+    "sources": [
+      "https://www.qobuz.com/fr-fr/music/streaming/offers",
+      "https://www.qobuz.com/fr-fr/discover",
+      "https://www.qobuz.com/us-en/legal/mentions"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -684,11 +939,12 @@
     "pricing": "free",
     "openSource": null,
     "jurisdiction": "FR",
-    "hostingCountry": null,
+    "hostingCountry": "FR",
     "summary": "Moteur de recherche français qui, par défaut, ne conserve pas l’historique de recherche. Une partie des résultats vient de Microsoft.",
     "sources": [
       "https://about.qwant.com/",
-      "https://about.qwant.com/fr/legal/cgu/qwant-search"
+      "https://about.qwant.com/fr/legal/cgu/qwant-search",
+      "https://about.qwant.com/legal/legal-notices/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -703,11 +959,12 @@
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "US",
-    "hostingCountry": null,
+    "hostingCountry": "worldwide",
     "summary": "Messagerie gratuite, sans publicité ni pistage, développée par une fondation à but non lucratif.",
     "sources": [
       "https://signal.org/fr/",
-      "https://signal.org/blog/signal-foundation/"
+      "https://signal.org/blog/signal-foundation/",
+      "https://signal.org/legal/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -723,11 +980,12 @@
     "priceNote": "Achat unique, prix selon le magasin d’applications et le pays.",
     "openSource": true,
     "jurisdiction": "CH",
-    "hostingCountry": null,
+    "hostingCountry": "CH",
     "summary": "Messagerie utilisable sans numéro de téléphone ni adresse mail, grâce à un identifiant aléatoire.",
     "sources": [
       "https://threema.ch/en/secure-messenger",
-      "https://threema.ch/en/support"
+      "https://threema.ch/en/support",
+      "https://threema.ch/en/security"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -742,12 +1000,13 @@
     "logo": "thunderbird",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
     "summary": "Logiciel de mail, calendrier et contacts pour ordinateur et Android, financé par les dons.",
     "sources": [
       "https://www.thunderbird.net/en-US/",
-      "https://www.thunderbird.net/en-US/desktop/"
+      "https://www.thunderbird.net/en-US/desktop/",
+      "https://www.thunderbird.net/en-US/donate/"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -758,11 +1017,11 @@
     "categories": [
       "navigateur"
     ],
-    "logo": "torbrowser",
+    "logo": "tor-browser",
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "US",
-    "hostingCountry": null,
+    "hostingCountry": "device",
     "summary": "Navigateur qui isole les sites les uns des autres et efface les cookies en fin de session, développé par le Tor Project, association à but non lucratif.",
     "sources": [
       "https://www.torproject.org/",
@@ -781,13 +1040,14 @@
     "pricing": "freemium",
     "priceNote": "Compte gratuit, et offres payantes avec plus d'options.",
     "openSource": true,
-    "jurisdiction": null,
+    "jurisdiction": "DE",
     "hostingCountry": "DE",
     "summary": "Messagerie chiffrée dont les applications sont open source et les données stockées en Allemagne.",
     "sources": [
-      "https://tuta.com/pricing"
+      "https://tuta.com/pricing",
+      "https://tuta.com/gift-cards-terms"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "ubuntu",
@@ -799,12 +1059,13 @@
     "logo": "ubuntu",
     "pricing": "free",
     "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "jurisdiction": "GB",
+    "hostingCountry": "device",
     "summary": "Système libre publié par l’entreprise Canonical, gratuit à télécharger, utiliser et partager.",
     "sources": [
       "https://ubuntu.com/download/desktop",
-      "https://ubuntu.com/community/docs/ethos/mission"
+      "https://ubuntu.com/community/docs/ethos/mission",
+      "https://ubuntu.com/community/docs/governance/canonical"
     ],
     "verifiedAt": "2026-11-16"
   },
@@ -815,16 +1076,17 @@
     "categories": [
       "ordinateur"
     ],
-    "logo": "zorin",
+    "logo": "zorin-os",
     "pricing": "freemium",
     "priceNote": "Édition Core gratuite, édition Pro payante.",
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
+    "openSource": true,
+    "jurisdiction": "IE",
+    "hostingCountry": "device",
     "summary": "Système Linux pensé pour remplacer Windows ou macOS, à essayer depuis une clé USB avant de l’installer.",
     "sources": [
       "https://zorin.com/os/",
-      "https://zorin.com/os/download/"
+      "https://zorin.com/os/download/",
+      "https://zorin.com/about/"
     ],
     "verifiedAt": "2026-11-16"
   }

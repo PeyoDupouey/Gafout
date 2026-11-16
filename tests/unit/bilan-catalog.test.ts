@@ -34,7 +34,7 @@ describe('buildBilanCatalog', () => {
 
   it('fournit le logo SVG ou des initiales', () => {
     const [gmail, outlook] = catalog[0]!.services;
-    expect(gmail!.logo?.path.length).toBeGreaterThan(20);
+    expect(gmail!.logo?.src).toMatch(/gmail.*\.svg/);
     expect(outlook!.logo).toBeNull();
     expect(outlook!.initials).toBe('Ou');
   });

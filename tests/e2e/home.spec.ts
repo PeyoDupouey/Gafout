@@ -14,12 +14,12 @@ test.describe('accueil', () => {
   test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
-      'Google, Apple, Meta, Amazon, Microsoft : 41 services que tu peux remplacer.',
+      'Google, Apple, Meta, Amazon, Microsoft et les autres : 59 services que tu peux remplacer.',
+      'Des alternatives, pas une recommandation.',
       'Toute ta vie numérique, cartographiée en 5 minutes.',
       'Par où commencer ?',
       "Un outil de vie privée doit d'abord respecter la tienne.",
       'Trois étapes, à ton rythme.',
-      'Des alternatives, pas une recommandation.',
       'Prêt à reprendre la main ?',
       'Questions fréquentes',
     ]);
@@ -45,7 +45,8 @@ test.describe('accueil', () => {
   });
 
   test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
-    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(41);
+    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(59);
+    await expect(page.locator('.logo-wall .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
     await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
     const brave = page.getByRole('link', { name: /Brave \(site officiel\)/ });
@@ -85,4 +86,14 @@ test.describe('hero sur écran de portable', () => {
       for (const b of bottoms) expect(b).toBeLessThanOrEqual(height);
     });
   }
+});
+
+test('survol d’un logo du bandeau : il remonte et affiche le nom du service', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'pas de survol sur mobile');
+  await page.goto('/');
+  const gmail = page.locator('.logo-wall .brand-logo[data-name="Gmail"]');
+  await gmail.hover();
+  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
+  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
+  expect(await gmail.evaluate((el) => getComputedStyle(el, '::after').content)).toBe('"Gmail"');
 });

@@ -134,10 +134,15 @@
 }
 
 .tile__input {
+  /* Case native invisible étendue à toute la tuile : tout clic sur la tuile la coche. */
   position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  width: 1px;
-  height: 1px;
+  cursor: pointer;
 }
 
 .tile__check {

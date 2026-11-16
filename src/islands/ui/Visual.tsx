@@ -2,22 +2,21 @@
 import type { LogoData } from '../../lib/logos';
 import { USAGE_ICONS } from '../../lib/usage-icons';
 
-export function LogoTile({ logo, initials, size = 40 }: { logo: LogoData | null; initials: string; size?: number }) {
-  const inner = Math.round(size * 0.55);
+interface LogoProps {
+  logo: LogoData | null;
+  initials: string;
+  size?: 24 | 28 | 32 | 40 | 48;
+  shape?: 'rounded' | 'round';
+}
+
+export function LogoTile({ logo, initials, size = 40, shape = 'rounded' }: LogoProps) {
   return (
-    <span class="brand-logo" aria-hidden="true">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} focusable="false">
-        <rect x="0.5" y="0.5" width={size - 1} height={size - 1} rx={size * 0.28} fill="#fff" stroke="var(--line)" />
-        {logo ? (
-          <svg x={(size - inner) / 2} y={(size - inner) / 2} width={inner} height={inner} viewBox="0 0 24 24">
-            <path d={logo.path} fill={logo.color} />
-          </svg>
-        ) : (
-          <text x="50%" y="50%" dy="0.35em" text-anchor="middle" font-size={size * 0.36} font-weight="700" fill="var(--ink-soft)">
-            {initials}
-          </text>
-        )}
-      </svg>
+    <span class={`brand-logo logo-${size}${shape === 'round' ? ' brand-logo--round' : ''}`} aria-hidden="true">
+      {logo ? (
+        <img class="brand-logo__img" src={logo.src} alt="" width={size} height={size} loading="lazy" decoding="async" />
+      ) : (
+        <span class="brand-logo__initials">{initials}</span>
+      )}
     </span>
   );
 }

@@ -23,8 +23,8 @@ const usages = ORDER.map((id) => categories.find((c) => c.id === id)!).map((c) =
         <a class="card card--sm lift usage-tile" href={`/alternatives/${u.id}`}>
           <span class="lift__icon"><UsageIcon name={u.icon} size={48} /></span>
           <span class="usage-tile__title">{u.label}</span>
-          <span class="usage-tile__logos" aria-hidden="true">
-            {u.gafam.map((s) => <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={28} />)}
+          <span class="usage-tile__logos">
+            {u.gafam.slice(0, 5).map((s) => <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={28} />)}
           </span>
           <span class="label usage-tile__count">{u.count} alternative{u.count > 1 ? 's' : ''}</span>
         </a>

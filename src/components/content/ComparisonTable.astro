@@ -2,7 +2,7 @@
 import BrandLogo from '../visual/BrandLogo.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
-import { countryLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
+import { hostingLabel, jurisdictionLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
 
 interface Props {
   alts: Alternative[];
@@ -35,8 +35,8 @@ const ext = { rel: 'noopener noreferrer external' };
           </th>
           <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing)}</td>
           <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
-          <td class:list={[a.jurisdiction === null && 'na']}>{countryLabel(a.jurisdiction)}</td>
-          <td class:list={[a.hostingCountry === null && 'na']}>{countryLabel(a.hostingCountry)}</td>
+          <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction)}</td>
+          <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry)}</td>
           <td>
             <ul class="sources">
               {a.sources.map((src, n) => (

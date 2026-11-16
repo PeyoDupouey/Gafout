@@ -1,27 +1,26 @@
 ---
 /** Bandeau des services GAFAM que Déclic aide à remplacer, groupés par entreprise. */
 import BrandLogo from '../visual/BrandLogo.astro';
-import { services } from '../../lib/core/catalog-data';
+import { companies, services } from '../../lib/core/catalog-data';
 import { getLogo, initials } from '../../lib/logos';
 
-const COMPANIES = [
-  { id: 'google', label: 'Google' },
-  { id: 'apple', label: 'Apple' },
-  { id: 'meta', label: 'Meta' },
-  { id: 'amazon', label: 'Amazon' },
-  { id: 'microsoft', label: 'Microsoft' },
-] as const;
+// Les cinq GAFAM, puis un groupe « Et aussi » pour les autres services problématiques.
+const others = new Set(companies.filter((c) => c.group === 'autre').map((c) => c.id));
+const GROUPS = [
+  ...companies.filter((c) => c.group === 'gafam').map((c) => ({ label: c.label, items: services.filter((s) => s.company === c.id) })),
+  { label: 'Et aussi', items: services.filter((s) => others.has(s.company)) },
+];
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
-  <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft : {services.length} services que tu peux remplacer.</h2>
+  <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
   <div class="logo-wall">
-    {COMPANIES.map((c) => (
+    {GROUPS.map((g) => (
       <div class="logo-wall__group">
-        <p class="label logo-wall__company">{c.label}</p>
+        <p class="label logo-wall__company">{g.label}</p>
         <ul class="logo-wall__list">
-          {services.filter((s) => s.company === c.id).map((s) => (
-            <li title={s.name}>
-              <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={40} />
+          {g.items.map((s) => (
+            <li>
+              <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={40} />
               <span class="visually-hidden">{s.name}</span>
             </li>
           ))}

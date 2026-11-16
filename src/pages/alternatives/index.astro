@@ -14,7 +14,7 @@ const usages = categories.map((c) => ({
   gafam: services.filter((s) => s.category === c.id),
   alts: alternatives.filter((a) => a.categories.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr')),
 }));
-const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
+const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name), name: x.name, tooltip: true });
 ---
 <BaseLayout
   title="Alternatives aux GAFAM : remplacer Google, Apple, Meta, Amazon et Microsoft | Déclic"
@@ -42,7 +42,7 @@ const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? get
             </span>
             <span class="usage-link__line">
               <span class="label">À quitter</span>
-              <span class="logo-stack">{u.gafam.map((s) => <BrandLogo {...logo(s)} size={28} />)}</span>
+              <span class="logo-stack">{u.gafam.slice(0, 6).map((s) => <BrandLogo {...logo(s)} size={28} />)}</span>
             </span>
             <span class="usage-link__line">
               <span class="label">{u.alts.length ? `${u.alts.length} alternative${u.alts.length > 1 ? 's' : ''}` : 'En cours de vérification'}</span>

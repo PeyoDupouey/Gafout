@@ -19,7 +19,7 @@ const shown = alternatives.filter((a) => a.logo).sort((a, b) => a.name.localeCom
       {shown.map((a) => (
         <li>
           <a class="showcase__item" href={a.url} rel="noopener noreferrer external">
-            <BrandLogo logo={getLogo(a.logo!)} initials={initials(a.name)} size={40} />
+            <BrandLogo logo={getLogo(a.logo!)} initials={initials(a.name)} size={40} shape="round" />
             <span>{a.name}<span class="visually-hidden"> (site officiel)</span></span>
           </a>
         </li>

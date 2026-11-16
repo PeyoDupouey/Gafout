@@ -305,6 +305,7 @@
 
 .usage-link__line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-1);
@@ -316,5 +317,6 @@
 
 .logo-stack {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }

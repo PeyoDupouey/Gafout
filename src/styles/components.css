@@ -369,13 +369,85 @@ textarea.field__input {
 }
 
 /* ---------- Logos et icônes ---------- */
-.brand-logo,
 .usage-icon {
   display: inline-flex;
   flex: none;
 }
 
-.brand-logo svg,
 .usage-icon svg {
   display: block;
+}
+
+.brand-logo {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 28%;
+  background: #fff;
+  transition: transform var(--dur) var(--ease);
+}
+
+.brand-logo--round {
+  border-radius: 50%;
+}
+
+.logo-24 { width: 24px; height: 24px; font-size: 24px; }
+.logo-28 { width: 28px; height: 28px; font-size: 28px; }
+.logo-32 { width: 32px; height: 32px; font-size: 32px; }
+.logo-40 { width: 40px; height: 40px; font-size: 40px; }
+.logo-48 { width: 48px; height: 48px; font-size: 48px; }
+.logo-64 { width: 64px; height: 64px; font-size: 64px; }
+
+.brand-logo__img {
+  display: block;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+}
+
+.brand-logo--round .brand-logo__img {
+  width: 58%;
+  height: 58%;
+}
+
+.brand-logo__initials {
+  font-size: 0.36em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+/* Survol : le logo remonte et son nom apparaît au-dessus.
+   L'infobulle n'existe qu'au survol : invisible mais présente, elle élargirait la page sur mobile. */
+.brand-logo--tip:hover {
+  transform: translateY(-4px);
+  z-index: 3;
+}
+
+.brand-logo--tip:hover::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 3;
+  padding: 4px var(--s-1);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: tip-in var(--dur-fast) var(--ease);
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 4px);
+  }
 }

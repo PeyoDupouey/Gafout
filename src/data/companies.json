@@ -1,0 +1,72 @@
+[
+  {
+    "id": "google",
+    "label": "Google",
+    "group": "gafam"
+  },
+  {
+    "id": "apple",
+    "label": "Apple",
+    "group": "gafam"
+  },
+  {
+    "id": "meta",
+    "label": "Meta",
+    "group": "gafam"
+  },
+  {
+    "id": "amazon",
+    "label": "Amazon",
+    "group": "gafam"
+  },
+  {
+    "id": "microsoft",
+    "label": "Microsoft",
+    "group": "gafam"
+  },
+  {
+    "id": "spotify",
+    "label": "Spotify",
+    "group": "autre"
+  },
+  {
+    "id": "x",
+    "label": "X",
+    "group": "autre"
+  },
+  {
+    "id": "bytedance",
+    "label": "TikTok (ByteDance)",
+    "group": "autre"
+  },
+  {
+    "id": "snap",
+    "label": "Snap",
+    "group": "autre"
+  },
+  {
+    "id": "telegram",
+    "label": "Telegram",
+    "group": "autre"
+  },
+  {
+    "id": "discord",
+    "label": "Discord",
+    "group": "autre"
+  },
+  {
+    "id": "zoom",
+    "label": "Zoom",
+    "group": "autre"
+  },
+  {
+    "id": "openai",
+    "label": "OpenAI",
+    "group": "autre"
+  },
+  {
+    "id": "dropbox",
+    "label": "Dropbox",
+    "group": "autre"
+  }
+]

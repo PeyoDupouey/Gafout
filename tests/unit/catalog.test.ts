@@ -3,9 +3,11 @@ import categories from '../../src/data/categories.json';
 import services from '../../src/data/services.json';
 import alternatives from '../../src/data/alternatives.json';
 import { alternativeSchema, categorySchema, serviceSchema } from '../../src/lib/core/schema';
+import companies from '../../src/data/companies.json';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
+const LOGOS_EN_ATTENTE = ['mailbox-org', 'qobuz'];
 
 describe('usages', () => {
   it('sont valides, uniques, avec un poids justifié de 1 à 3', () => {
@@ -15,7 +17,7 @@ describe('usages', () => {
   });
 
   it('couvrent les usages demandés, systèmes compris', () => {
-    for (const id of ['messagerie', 'agenda', 'stockage', 'navigateur', 'recherche', 'telephone', 'ordinateur']) {
+    for (const id of ['messagerie', 'agenda', 'stockage', 'navigateur', 'recherche', 'telephone', 'ordinateur', 'musique', 'visio', 'ia']) {
       expect(catIds.has(id), id).toBe(true);
     }
   });
@@ -29,8 +31,15 @@ describe('services GAFAM', () => {
     }
   });
 
-  it('couvrent les cinq entreprises du GAFAM', () => {
-    expect(new Set(services.map((s) => s.company))).toEqual(new Set(['google', 'apple', 'meta', 'amazon', 'microsoft']));
+  it('couvrent les cinq entreprises du GAFAM, et d’autres services problématiques', () => {
+    const companyIds = new Set(companies.map((c) => c.id));
+    for (const s of services) expect(companyIds.has(s.company), s.id).toBe(true);
+    const used = new Set(services.map((s) => s.company));
+    for (const c of ['google', 'apple', 'meta', 'amazon', 'microsoft', 'spotify']) expect(used.has(c), c).toBe(true);
+  });
+
+  it('ont tous un vrai logo', () => {
+    for (const s of services) expect(s.logo && getLogo(s.logo), s.id).toBeTruthy();
   });
 
   it('incluent Outlook et iCloud pour le mail, Windows et macOS pour l’ordinateur', () => {
@@ -57,7 +66,8 @@ describe('alternatives', () => {
     for (const a of alternatives) {
       expect(() => alternativeSchema.parse(a), a.id).not.toThrow();
       for (const c of a.categories) expect(catIds.has(c), `${a.id} : ${c}`).toBe(true);
-      if (a.logo) expect(getLogo(a.logo), a.id).not.toBeNull();
+      // Logos en attente (Wikimedia Commons limite le débit) : affichés en initiales pour l'instant.
+      if (!LOGOS_EN_ATTENTE.includes(a.id)) expect(a.logo && getLogo(a.logo), `logo de ${a.id}`).toBeTruthy();
     }
   });
 

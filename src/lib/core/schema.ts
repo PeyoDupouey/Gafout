@@ -23,8 +23,8 @@ export const categorySchema = z.object({
   weightReason: z.string().min(1),
 });
 
-/** Identifiant d'un logo Simple Icons (ex. `gmail`), ou null : pastille à initiales. */
-const logoSlug = z.string().regex(/^[a-z0-9]+$/).nullable();
+/** Identifiant d'un logo de src/assets/logos (ex. `gmail`), ou null : pastille à initiales. */
+const logoSlug = z.string().regex(/^[a-z0-9-]+$/).nullable();
 
 /** Où envoyer une demande d'effacement RGPD, d'après la politique de confidentialité du service. */
 export const gdprContactSchema = z.object({
@@ -38,10 +38,18 @@ export const gdprContactSchema = z.object({
   verifiedAt: isoDate,
 });
 
+export const companySchema = z.object({
+  id: slug,
+  label: z.string().min(1),
+  /** `gafam` : Google, Apple, Meta, Amazon, Microsoft. `autre` : autre service problématique. */
+  group: z.enum(['gafam', 'autre']),
+});
+
 export const serviceSchema = z.object({
   id: slug,
   name: z.string().min(1),
-  company: z.enum(['google', 'apple', 'meta', 'amazon', 'microsoft']),
+  /** Entreprise (src/data/companies.json) : GAFAM ou autre service problématique. */
+  company: slug,
   category: slug,
   logo: logoSlug,
   gdpr: gdprContactSchema.optional(),
@@ -65,11 +73,18 @@ export const alternativeSchema = z.object({
   /** Gratuit, gratuit avec options payantes, ou payant. */
   pricing: z.enum(['free', 'freemium', 'paid']).nullable(),
   priceNote: z.string().min(1).optional(),
-  openSource: z.boolean().nullable(),
-  /** Pays de l'entreprise ou de l'organisation qui édite le service. */
-  jurisdiction: countryCode.nullable(),
-  /** Pays où sont stockées les données, si la source le précise. */
-  hostingCountry: countryCode.nullable(),
+  /** true, false, ou `partial` quand seule une partie du code est publiée. */
+  openSource: z.union([z.boolean(), z.literal('partial')]).nullable(),
+  /** Pays de l'éditeur, ou `community` pour un projet communautaire sans entreprise. */
+  jurisdiction: z.union([countryCode, z.literal('community')]).nullable(),
+  /**
+   * Où sont tes données : un pays (`EU` accepté), plusieurs pays possibles, ou `device` (tout reste
+   * sur ton appareil), `self-hosted` (ton propre serveur), `choice` (tu choisis ton serveur),
+   * `worldwide` (serveurs répartis dans plusieurs pays).
+   */
+  hostingCountry: z
+    .union([countryCode, z.array(countryCode).min(2), z.enum(['device', 'self-hosted', 'choice', 'worldwide'])])
+    .nullable(),
   summary: z.string().min(1),
   /** Pages officielles d'où viennent les informations ci-dessus : au moins une. */
   sources: z.array(httpsUrl).min(1),
@@ -77,6 +92,7 @@ export const alternativeSchema = z.object({
 });
 
 export type Category = z.infer<typeof categorySchema>;
+export type Company = z.infer<typeof companySchema>;
 export type GdprContact = z.infer<typeof gdprContactSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Alternative = z.infer<typeof alternativeSchema>;

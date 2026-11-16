@@ -88,12 +88,28 @@
     "weightReason": "Elle connaît tes goûts et ton historique de visionnage."
   },
   {
+    "id": "musique",
+    "label": "Musique",
+    "possessive": "ta musique",
+    "icon": "music",
+    "weight": 1,
+    "weightReason": "Elle connaît tes goûts et tes habitudes d'écoute."
+  },
+  {
     "id": "messageries-instantanees",
     "label": "Messageries instantanées",
     "possessive": "tes messageries",
     "icon": "chat",
     "weight": 2,
     "weightReason": "Elles ont accès à ton carnet d'adresses et à tes conversations."
+  },
+  {
+    "id": "visio",
+    "label": "Visio",
+    "possessive": "tes visios",
+    "icon": "camera",
+    "weight": 1,
+    "weightReason": "Tes réunions et tes appels vidéo passent par elle."
   },
   {
     "id": "achats",
@@ -110,6 +126,14 @@
     "icon": "voice",
     "weight": 2,
     "weightReason": "C'est un micro installé chez toi."
+  },
+  {
+    "id": "ia",
+    "label": "Assistants IA",
+    "possessive": "ton assistant IA",
+    "icon": "sparkle",
+    "weight": 2,
+    "weightReason": "Tu lui confies des questions personnelles, parfois très intimes."
   },
   {
     "id": "telephone",

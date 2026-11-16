@@ -20,6 +20,8 @@ export default defineConfig({
   ],
   // CSS intégré dans chaque page : une requête de moins avant l'affichage (LCP).
   build: { inlineStylesheets: 'always' },
+  // Les logos restent des fichiers à part (mis en cache) au lieu d'être intégrés dans le HTML.
+  vite: { build: { assetsInlineLimit: 0 } },
   // Politique de sécurité du contenu : Astro calcule l'empreinte (hash) de chaque script et
   // style de la page ; tout le reste est bloqué. Seul notre propre domaine est autorisé.
   security: {

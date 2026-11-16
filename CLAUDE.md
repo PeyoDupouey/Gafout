@@ -234,3 +234,7 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   aucun pisteur publicitaire connu (Exodus Privacy), vérifiable. Une alternative imparfaite mais bien moins intrusive
   que les GAFAM reste affichée « Avec réserves » (champ `caveats` : problème expliqué et sourcé, ex. Le Chat, Roole Map,
   Qobuz). Seuls les services trop proches des GAFAM sont écartés (src/data/excluded.json, ex. Cdiscount).
+- 16/11 (4e retour) : ASSISTANT IA SUPPRIMÉ (décision du porteur, jugé pas pertinent). Ceci remplace toutes les
+  mentions de l'agent IA (sections 1, 2, 4, 5, 7 et Méthode) : site 100 % statique, aucune fonction serveur.
+  Engagement « L'IA, si tu veux » remplacé par « Des faits, sourcés ». Chaque service GAFAM a un dossier
+  « Pourquoi le quitter ? » : faits prouvés (amendes, fuites, pisteurs, usages des données), datés et sourcés.

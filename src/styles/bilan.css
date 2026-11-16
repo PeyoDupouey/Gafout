@@ -198,8 +198,6 @@
 /* ---------- Tableau de bord ---------- */
 .dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  align-items: start;
   gap: var(--s-4);
 }
 
@@ -457,11 +455,10 @@
 }
 
 .migration-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-1) var(--s-2);
+  /* En colonne : le service (logos + nom) en haut, les réglages en dessous. Un nom long
+     (« Mots de passe iCloud (Apple) ») passe à la ligne sans rien déformer. */
+  display: grid;
+  gap: var(--s-2);
   padding: var(--s-2);
   border: 1px solid var(--line);
   border-radius: var(--r-card-sm);
@@ -570,10 +567,10 @@
   fill: var(--success);
 }
 
+/* Les trois statuts empilés, chacun sur toute la largeur : une section pleine ne laisse plus
+   de grandes colonnes vides à côté d'elle. Les cartes se répartissent en grille. */
 .board__columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
   gap: var(--s-2);
 }
 
@@ -598,12 +595,26 @@
   color: var(--ink-soft);
 }
 
+.board-col__title {
+  justify-content: flex-start;
+  gap: var(--s-1);
+}
+
 .board-col__empty {
   color: var(--ink-soft);
 }
 
+/* Section vide : titre et message sur une seule ligne. */
+.board-col--empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+}
+
 .board-col__list {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: var(--s-1);
   padding: 0;
   list-style: none;
@@ -652,6 +663,7 @@
 }
 
 .move__placeholder {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 40px;
@@ -706,132 +718,45 @@
 
 .migration-row__name {
   display: grid;
+  min-width: 0;
   margin-left: var(--s-1);
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-/* Colonnes alignées d'une ligne à l'autre : le service à gauche, les réglages à droite. */
-@media (min-width: 1001px) {
-  .migration-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+.migration-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.migration-row {
+  align-content: start;
 }
 
 .migration-row__controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--s-2);
 }
 
 .migration-row__field {
-  min-width: 200px;
+  flex: 1 1 100%;
+}
+
+.migration-row__field select {
+  width: 100%;
+  min-width: 0;
 }
 
 .field__input--compact {
   height: 48px;
 }
 
-/* ---------- Assistant ---------- */
-.assistant {
-  position: sticky;
-  top: var(--s-3);
-  display: grid;
-  gap: var(--s-2);
-  padding: var(--s-3);
-}
-
-.assistant__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2);
-}
-
-.assistant h2 {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.assistant__box {
-  display: grid;
-  gap: var(--s-1);
-  padding: var(--s-2);
-  border-radius: var(--r-card-sm);
-  background: var(--bg-soft);
-}
-
-.assistant__box-title {
-  font-size: var(--fs-label);
-  font-weight: 600;
-}
-
-.assistant__list {
-  display: grid;
-  gap: var(--s-1);
-  padding: 0;
-  list-style: none;
-  font-size: var(--fs-label);
-}
-
-.assistant__list li {
-  display: flex;
-  gap: var(--s-1);
-}
-
-.assistant__yes::before {
-  content: '✓';
-  color: var(--success);
-  font-weight: 700;
-}
-
-.assistant__no::before {
-  content: '✕';
-  color: var(--danger);
-  font-weight: 700;
-}
-
-.assistant__note {
-  color: var(--ink-soft);
-}
-
-.assistant__form {
-  display: grid;
-  gap: var(--s-2);
-}
-
-.assistant__warning {
-  padding: var(--s-1) var(--s-2);
-  border-radius: var(--r-control);
-  background: var(--warning-bg);
-  color: var(--warning);
-  font-size: var(--fs-label);
-  font-weight: 600;
-}
-
-.assistant__answer:empty {
-  display: none;
-}
-
-.assistant__answer-text {
-  padding: var(--s-2);
-  border-radius: var(--r-card-sm);
-  background: var(--bg-soft);
-  white-space: pre-wrap;
-}
-
 @media (max-width: 1000px) {
-  .dashboard {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .board__columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .assistant {
-    position: static;
-  }
   .summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

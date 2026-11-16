@@ -6,7 +6,6 @@ import type { EntryStatus, Inventory } from '../../lib/core/types';
 import { migrationBoard, type Move } from '../../lib/bilan/progress';
 import { LogoTile, UsageIcon } from '../ui/Visual';
 import { ToastRegion, type Toast } from './Toast';
-import { AssistantPanel } from './AssistantPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface Props {
@@ -188,7 +187,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onE
             Pour chaque service, choisis l’alternative qui te tente, puis indique où tu en es. Ton suivi et ton score se mettent à jour tout de
             suite.
           </p>
-          <ul class="service-list">
+          <ul class="migration-list">
             {rows.map(({ service, category, status, target }) => {
               const chosen = category.alternatives.find((a) => a.id === target) ?? null;
               return (
@@ -301,8 +300,6 @@ export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onE
         </div>
       </div>
 
-      <AssistantPanel services={rows.map(({ service }) => ({ id: service.id, name: service.name }))} />
-
       <ConfirmDialog
         open={confirming}
         title="Effacer ton bilan ?"
@@ -331,7 +328,7 @@ const TONE_LABEL = { migrated: 'Migré', 'in-progress': 'En cours', todo: 'À fa
 
 function BoardColumn({ tone, title, moves, empty, onChoose }: { tone: keyof typeof TONE_LABEL; title: string; moves: Move[]; empty: string; onChoose: (id: string) => void }) {
   return (
-    <section class={`board-col board-col--${tone}`} aria-label={`${title} (${moves.length})`}>
+    <section class={`board-col board-col--${tone}${moves.length === 0 ? ' board-col--empty' : ''}`} aria-label={`${title} (${moves.length})`}>
       <h3 class="board-col__title">
         <span class={`pill pill--${tone}`}>{title}</span>
         <span class="num board-col__count" aria-hidden="true">{moves.length}</span>

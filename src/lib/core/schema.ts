@@ -129,6 +129,19 @@ export const recordsSchema = z.object({
   services: z.record(slug, z.array(factSchema).min(1)),
 });
 export type Fact = z.infer<typeof factSchema>;
+
+/** Guide de migration pas à pas : chaque étape renvoie à l'aide officielle qui la décrit. */
+export const guideSchema = z.object({
+  title: z.string().min(10),
+  description: z.string().min(40).max(170),
+  from: slug,
+  to: slug,
+  updated: isoDate,
+  before: z.array(z.string().min(10)).min(1),
+  steps: z.array(z.object({ title: z.string().min(5), text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(2),
+  after: z.array(z.string().min(10)).min(1),
+});
+export type Guide = z.infer<typeof guideSchema>;
 export type Records = z.infer<typeof recordsSchema>;
 export type Category = z.infer<typeof categorySchema>;
 export type Company = z.infer<typeof companySchema>;

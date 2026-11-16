@@ -4,12 +4,14 @@ import { categoryStates, dependencyScore } from '../../lib/analysis/score';
 import { summarize } from '../../lib/analysis/summary';
 import type { EntryStatus, Inventory } from '../../lib/core/types';
 import { migrationBoard, type Move } from '../../lib/bilan/progress';
+import type { GuideIndex } from '../../lib/guides';
 import { LogoTile, UsageIcon } from '../ui/Visual';
 import { ToastRegion, type Toast } from './Toast';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface Props {
   catalog: BilanCategory[];
+  guides: GuideIndex;
   inventory: Inventory;
   message: Toast | null;
   onStatus: (id: string, status: EntryStatus) => void;
@@ -44,7 +46,7 @@ interface Row {
   target?: string;
 }
 
-export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onEdit, onExport, onBackup, onRestore, onClear }: Props) {
+export function Dashboard({ catalog, guides, inventory, message, onStatus, onTarget, onEdit, onExport, onBackup, onRestore, onClear }: Props) {
   const [tab, setTab] = useState<Tab>('bilan');
   const [confirming, setConfirming] = useState(false);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ bilan: null, migrations: null, alternatives: null });
@@ -156,9 +158,9 @@ export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onE
               <p class="panel__lead">Tu peux avancer à ton rythme : tout est gardé dans ce navigateur, tu retrouveras ton suivi en revenant.</p>
 
               <div class="board__columns">
-                <BoardColumn tone="migrated" title="C’est fait" moves={board.done} empty="Ta première migration apparaîtra ici." onChoose={chooseFor} />
-                <BoardColumn tone="in-progress" title="En cours" moves={board.inProgress} empty="Choisis une alternative pour commencer." onChoose={chooseFor} />
-                <BoardColumn tone="todo" title="À faire" moves={board.todo} empty="Plus rien à commencer, bravo !" onChoose={chooseFor} />
+                <BoardColumn tone="migrated" title="C’est fait" moves={board.done} empty="Ta première migration apparaîtra ici." onChoose={chooseFor} guides={guides} />
+                <BoardColumn tone="in-progress" title="En cours" moves={board.inProgress} empty="Choisis une alternative pour commencer." onChoose={chooseFor} guides={guides} />
+                <BoardColumn tone="todo" title="À faire" moves={board.todo} empty="Plus rien à commencer, bravo !" onChoose={chooseFor} guides={guides} />
               </div>
 
               {board.remaining.length > 0 && (
@@ -239,6 +241,11 @@ export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onE
                     <a class="link label" href={category.alternativesUrl} {...NEW_TAB}>
                       Comparer<span class="visually-hidden"> les alternatives à {service.name}</span>
                     </a>
+                    {chosen && guides[service.id]?.some((g) => g.to === chosen.id) && (
+                      <a class="link label" href={`/guides/${service.id}-vers-${chosen.id}`} {...NEW_TAB}>
+                        Suivre le guide<span class="visually-hidden"> {service.name} vers {chosen.name}</span>
+                      </a>
+                    )}
                   </div>
                 </li>
               );
@@ -326,7 +333,7 @@ function SummaryCard({ label, value, tone }: { label: string; value: string; ton
 
 const TONE_LABEL = { migrated: 'Migré', 'in-progress': 'En cours', todo: 'À faire' } as const;
 
-function BoardColumn({ tone, title, moves, empty, onChoose }: { tone: keyof typeof TONE_LABEL; title: string; moves: Move[]; empty: string; onChoose: (id: string) => void }) {
+function BoardColumn({ tone, title, moves, empty, onChoose, guides }: { tone: keyof typeof TONE_LABEL; title: string; moves: Move[]; empty: string; onChoose: (id: string) => void; guides: GuideIndex }) {
   return (
     <section class={`board-col board-col--${tone}${moves.length === 0 ? ' board-col--empty' : ''}`} aria-label={`${title} (${moves.length})`}>
       <h3 class="board-col__title">
@@ -338,7 +345,7 @@ function BoardColumn({ tone, title, moves, empty, onChoose }: { tone: keyof type
       ) : (
         <ul class="board-col__list">
           {moves.map((m) => (
-            <MoveCard key={m.service.id} move={m} onChoose={onChoose} />
+            <MoveCard key={m.service.id} move={m} onChoose={onChoose} guides={guides} />
           ))}
         </ul>
       )}
@@ -346,7 +353,8 @@ function BoardColumn({ tone, title, moves, empty, onChoose }: { tone: keyof type
   );
 }
 
-function MoveCard({ move: { service, category, target, status }, onChoose }: { move: Move; onChoose: (id: string) => void }) {
+function MoveCard({ move: { service, category, target, status }, onChoose, guides }: { move: Move; onChoose: (id: string) => void; guides: GuideIndex }) {
+  const guide = target ? guides[service.id]?.find((g) => g.to === target.id) : undefined;
   return (
     <li class="move">
       <div class="move__logos">
@@ -372,6 +380,11 @@ function MoveCard({ move: { service, category, target, status }, onChoose }: { m
           </a>
         ) : (
           <>
+          {guide && (
+            <a class="link" href={`/guides/${guide.slug}`} target="_blank">
+              Suivre le guide<span class="visually-hidden"> {service.name} vers {target!.name}</span>
+            </a>
+          )}
           <a class="link" href={`/alternatives/${service.id}#pourquoi`} target="_blank">
             Pourquoi le quitter ?<span class="visually-hidden"> ({service.name})</span>
           </a>

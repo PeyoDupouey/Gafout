@@ -4,6 +4,7 @@
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BilanCategory } from '../../lib/bilan/catalog';
+import type { GuideIndex } from '../../lib/guides';
 import { toCsv } from '../../lib/export/csv';
 import type { Inventory } from '../../lib/core/types';
 import { fromBackup, toBackup } from '../../lib/storage/local';
@@ -16,11 +17,12 @@ import { useInventory } from './useInventory';
 interface Props {
   catalog: BilanCategory[];
   siteUrl: string;
+  guides: GuideIndex;
 }
 
 type View = 'inventory' | 'dashboard';
 
-export default function Bilan({ catalog, siteUrl }: Props) {
+export default function Bilan({ catalog, siteUrl, guides }: Props) {
   const { inventory, loaded, toggleService, toggleAlternative, changeStatus, chooseTarget, replace, clear } = useInventory();
   const [pending, setPending] = useState<Inventory | null>(null);
   const [view, setView] = useState<View>('inventory');
@@ -102,6 +104,7 @@ export default function Bilan({ catalog, siteUrl }: Props) {
       ) : (
         <Dashboard
           catalog={catalog}
+          guides={guides}
           inventory={inventory}
           message={message}
           onStatus={(id, status) => {

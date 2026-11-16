@@ -1,0 +1,49 @@
+---
+{
+  "title": "Migrer du gestionnaire de mots de passe Google vers Bitwarden",
+  "description": "Exporte tes mots de passe Google en fichier CSV et importe-les dans Bitwarden, puis supprime proprement le fichier.",
+  "from": "mots-de-passe-google",
+  "to": "bitwarden",
+  "updated": "2026-11-16",
+  "before": [
+    "Crée ton compte Bitwarden et choisis un mot de passe principal solide : c’est le seul à retenir.",
+    "Fais l’opération sur ton ordinateur personnel, jamais sur un ordinateur partagé."
+  ],
+  "steps": [
+    {
+      "title": "Exporte tes mots de passe Google",
+      "text": "Dans Chrome, ouvre le Gestionnaire de mots de passe Google, puis Paramètres, et à côté de « Exporter les mots de passe » choisis « Télécharger le fichier ».",
+      "sources": [
+        "https://support.google.com/chrome/answer/13068232?hl=en&co=GENIE.Platform%3DDesktop"
+      ]
+    },
+    {
+      "title": "Importe le fichier dans Bitwarden",
+      "text": "Dans le coffre web de Bitwarden, va dans Outils puis « Importer des données », choisis ton coffre et le format « Chrome (csv) », puis sélectionne le fichier.",
+      "sources": [
+        "https://bitwarden.com/help/import-from-chrome/",
+        "https://bitwarden.com/help/import-data/"
+      ]
+    },
+    {
+      "title": "Évite les doublons",
+      "text": "Bitwarden ne détecte pas les doublons : n’importe le fichier qu’une seule fois.",
+      "sources": [
+        "https://bitwarden.com/help/import-from-chrome/"
+      ]
+    },
+    {
+      "title": "Supprime le fichier exporté",
+      "text": "Le fichier CSV contient tous tes mots de passe en clair : supprime-le (et vide la corbeille) dès que l’import est vérifié.",
+      "sources": [
+        "https://bitwarden.com/help/import-from-chrome/",
+        "https://support.google.com/chrome/answer/13068232?hl=en&co=GENIE.Platform%3DDesktop"
+      ]
+    }
+  ],
+  "after": [
+    "Installe l’extension Bitwarden dans ton navigateur et l’appli sur ton téléphone.",
+    "Désactive ensuite l’enregistrement des mots de passe dans Chrome ou Android, pour ne pas en recréer chez Google."
+  ]
+}
+---

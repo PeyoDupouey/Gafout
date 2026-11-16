@@ -16,6 +16,7 @@ import UsageIcon from '../../components/visual/UsageIcon.astro';
 import { alternatives, categories, companies, excluded, records, services } from '../../lib/core/catalog-data';
 import FactList from '../../components/content/FactList.astro';
 import { recordFor } from '../../lib/records';
+import { getCollection } from 'astro:content';
 import ExcludedList from '../../components/content/ExcludedList.astro';
 import type { Category, Service } from '../../lib/core/schema';
 import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
@@ -43,6 +44,10 @@ const names = (list: { name: string }[]) =>
   list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
 const target = service ? service.name : names(replaced);
 const rejected = excluded.filter((e) => e.category === category.id);
+const allGuides = await getCollection('guides');
+const guides = allGuides
+  .filter((g) => (service ? g.data.from === service.id : replaced.some((s) => s.id === g.data.from)))
+  .map((g) => ({ slug: g.id, title: g.data.title }));
 const record = service ? recordFor(service.id, service.company, records) : null;
 const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
 // Page d'usage : les services de cet usage qui ont un dossier, avec leur nombre de faits.
@@ -166,6 +171,15 @@ const faq = [
         <h2 id="ecartees">Étudiées, puis écartées</h2>
         <p>Ces services sont souvent cités comme alternatives, mais ils restent trop proches des pratiques des GAFAM (<a class="link" href="/nos-criteres">nos critères</a>).</p>
         <ExcludedList items={rejected} />
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section aria-labelledby="guides">
+        <h2 id="guides">Guide{guides.length > 1 ? 's' : ''} pas à pas</h2>
+        <ul class="inline-links">
+          {guides.map((g) => <li><a class="link" href={`/guides/${g.slug}`}>{g.title}</a></li>)}
+        </ul>
       </section>
     )}
 

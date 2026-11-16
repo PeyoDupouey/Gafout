@@ -1,0 +1,49 @@
+---
+{
+  "title": "Migrer de Chrome vers Firefox",
+  "description": "Récupère tes favoris, ton historique et tes mots de passe Chrome dans Firefox avec l’assistant d’import intégré.",
+  "from": "chrome",
+  "to": "firefox",
+  "updated": "2026-11-16",
+  "before": [
+    "Installe Firefox depuis firefox.com.",
+    "L’import ne modifie pas Chrome : tu peux continuer à l’utiliser le temps de t’habituer."
+  ],
+  "steps": [
+    {
+      "title": "Lance l’assistant d’import",
+      "text": "Dans les Paramètres de Firefox, descends jusqu’à la section d’import et clique sur « Importer des données ».",
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/import-bookmarks-google-chrome"
+      ]
+    },
+    {
+      "title": "Choisis Chrome et ce que tu récupères",
+      "text": "Sélectionne ton profil Chrome, puis coche favoris, historique, mots de passe, extensions et données de formulaires selon tes besoins.",
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/import-bookmarks-google-chrome",
+        "https://support.mozilla.org/en-US/kb/switching-chrome-firefox"
+      ]
+    },
+    {
+      "title": "Sous Windows et Linux, passe par un fichier pour les mots de passe",
+      "text": "L’import automatique des mots de passe n’y est pas disponible : exporte-les depuis le gestionnaire de mots de passe de Chrome (fichier CSV), puis choisis « Mots de passe depuis un fichier CSV » dans l’assistant de Firefox.",
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/import-bookmarks-google-chrome",
+        "https://support.google.com/chrome/answer/13068232?hl=en&co=GENIE.Platform%3DDesktop"
+      ]
+    },
+    {
+      "title": "Fais de Firefox ton navigateur par défaut",
+      "text": "Dans les Paramètres, choisis « Définir par défaut » pour que tes liens s’ouvrent dans Firefox.",
+      "sources": [
+        "https://support.mozilla.org/en-US/kb/switching-chrome-firefox"
+      ]
+    }
+  ],
+  "after": [
+    "Supprime le fichier CSV de mots de passe dès que l’import est fini : il n’est pas chiffré.",
+    "Encore mieux pour tes mots de passe : un gestionnaire dédié comme Bitwarden (voir le guide)."
+  ]
+}
+---

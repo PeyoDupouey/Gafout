@@ -65,6 +65,7 @@ test.describe('bilan', () => {
     await select.selectOption({ label: 'Proton Mail' });
     await expect(page.getByRole('status')).toHaveText('Alternative choisie');
     await expect(page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'En cours' })).toBeChecked();
+    await expect(page.getByRole('link', { name: 'Suivre le guide Gmail vers Proton Mail' })).toHaveAttribute('href', '/guides/gmail-vers-proton-mail');
     await page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'Migré' }).check();
 
     await page.getByRole('tab', { name: 'Bilan' }).click();

@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import ProsePage from '../../components/content/ProsePage.astro';
+import BrandLogo from '../../components/visual/BrandLogo.astro';
+import { alternatives, services } from '../../lib/core/catalog-data';
+import { getLogo, initials } from '../../lib/logos';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'fr'));
+const logo = (x: { name: string; logo: string | null }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
+---
+<ProsePage
+  title="Guides de migration pas à pas pour quitter les GAFAM | Déclic"
+  description="Guides pas à pas pour quitter Gmail, Google Photos, Google Drive, Chrome, WhatsApp… Chaque étape renvoie à l’aide officielle des services."
+  h1="Guides de migration"
+  answer={`${guides.length} guides pas à pas pour passer d’un service des GAFAM à une alternative, sans rien perdre. Chaque étape s’appuie sur l’aide officielle des services concernés.`}
+  updated="2026-11-16"
+>
+  <ul class="guides-grid">
+    {guides.map((g) => {
+      const from = services.find((s) => s.id === g.data.from)!;
+      const to = alternatives.find((a) => a.id === g.data.to)!;
+      return (
+        <li>
+          <a class="card card--sm lift guide-tile" href={`/guides/${g.id}`}>
+            <span class="guide-tile__logos" aria-hidden="true">
+              <BrandLogo {...logo(from)} size={40} />
+              <span>→</span>
+              <BrandLogo {...logo(to)} size={40} shape="round" />
+            </span>
+            <span class="guide-tile__title">{g.data.title}</span>
+            <span class="label guide-tile__meta">{g.data.steps.length} étapes</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p>Ton service n’a pas encore de guide ? Les pages <a class="link" href="/alternatives">alternatives</a> comparent les options, et on ajoute des guides au fur et à mesure.</p>
+</ProsePage>
+
+<style>
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .guide-tile {
+    display: grid;
+    gap: var(--s-1);
+    height: 100%;
+    text-decoration: none;
+  }
+  .guide-tile__logos {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .guide-tile__title {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .guide-tile__meta {
+    color: var(--ink-soft);
+  }
+</style>

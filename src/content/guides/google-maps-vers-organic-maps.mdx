@@ -1,0 +1,39 @@
+---
+{
+  "title": "Migrer de Google Maps vers Organic Maps",
+  "description": "Récupère tes lieux enregistrés Google Maps avec Google Takeout et importe-les dans Organic Maps, la carte hors ligne sans pistage.",
+  "from": "google-maps",
+  "to": "organic-maps",
+  "updated": "2026-11-16",
+  "before": [
+    "Installe Organic Maps et télécharge les cartes des régions qui t’intéressent (elles marchent ensuite sans connexion)."
+  ],
+  "steps": [
+    {
+      "title": "Exporte tes lieux enregistrés",
+      "text": "Sur takeout.google.com, désélectionne tout et coche les données de Maps contenant tes lieux enregistrés, puis crée l’export et télécharge l’archive.",
+      "sources": [
+        "https://support.google.com/accounts/answer/3024190?hl=en"
+      ]
+    },
+    {
+      "title": "Repère le fichier de tes lieux",
+      "text": "Dans l’archive, cherche le fichier « Saved Places.json » (lieux enregistrés) : Organic Maps sait l’importer directement.",
+      "sources": [
+        "https://organicmaps.app/"
+      ]
+    },
+    {
+      "title": "Importe-le dans Organic Maps",
+      "text": "Ouvre le fichier depuis tes téléchargements, ton mail ou ton cloud et choisis Organic Maps. Pour plusieurs fichiers, utilise le bouton d’import de l’écran des favoris. Les formats KML, KMZ, GPX et GeoJSON sont aussi acceptés.",
+      "sources": [
+        "https://organicmaps.app/faq/bookmarks/how-to-import/"
+      ]
+    }
+  ],
+  "after": [
+    "Désactive l’historique des positions de ton compte Google si tu gardes Android.",
+    "Tu peux exporter tes favoris Organic Maps à tout moment (KMZ, GPX, GeoJSON)."
+  ]
+}
+---

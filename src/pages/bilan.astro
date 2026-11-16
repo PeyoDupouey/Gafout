@@ -3,10 +3,13 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
 import Bilan from '../islands/bilan/Bilan';
 import { buildBilanCatalog } from '../lib/bilan/catalog';
 import { alternatives, categories, services } from '../lib/core/catalog-data';
+import { getCollection } from 'astro:content';
+import { guideIndex } from '../lib/guides';
 import '../styles/bilan.css';
 
 const catalog = buildBilanCatalog({ categories, services, alternatives });
 const siteUrl = Astro.site!.href;
+const guides = guideIndex((await getCollection('guides')).map((g) => g.data));
 ---
 <BaseLayout
   title="Ton bilan GAFAM, Déclic"
@@ -22,6 +25,6 @@ const siteUrl = Astro.site!.href;
         </p>
       </div>
     </noscript>
-    <Bilan client:load catalog={catalog} siteUrl={siteUrl} />
+    <Bilan client:load catalog={catalog} siteUrl={siteUrl} guides={guides} />
   </div>
 </BaseLayout>

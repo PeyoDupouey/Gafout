@@ -1,0 +1,55 @@
+---
+{
+  "title": "Migrer de Google Photos vers Ente",
+  "description": "Exporte ta photothèque avec Google Takeout puis importe-la dans Ente, dates et albums compris, sans perdre une photo.",
+  "from": "google-photos",
+  "to": "ente",
+  "updated": "2026-11-16",
+  "before": [
+    "Installe l’application Ente sur ton ordinateur : l’import Google Takeout se fait depuis l’appli de bureau.",
+    "Prévois de la place sur ton disque : l’export de Google peut être volumineux.",
+    "Ne supprime rien chez Google avant d’avoir vérifié la copie."
+  ],
+  "steps": [
+    {
+      "title": "Exporte tes photos avec Google Takeout",
+      "text": "Sur takeout.google.com, désélectionne tout, coche seulement Google Photos, puis crée l’export. Google t’envoie un mail quand l’archive est prête (de quelques minutes à quelques jours).",
+      "sources": [
+        "https://support.google.com/accounts/answer/3024190?hl=en"
+      ]
+    },
+    {
+      "title": "Télécharge toutes les parties et décompresse-les",
+      "text": "Récupère chaque fichier ZIP : une photo et ses informations (date, lieu) peuvent se retrouver dans deux parties différentes. Décompresse-les toutes dans un même dossier.",
+      "sources": [
+        "https://ente.com/help/photos/migration/from-google-photos/"
+      ]
+    },
+    {
+      "title": "Importe dans Ente",
+      "text": "Dans l’appli de bureau, choisis Importer puis « Google Takeout » et sélectionne le dossier. Ente lit lui-même les fichiers d’informations de Google : inutile de les traiter avant.",
+      "sources": [
+        "https://ente.com/help/photos/migration/from-google-photos/"
+      ]
+    },
+    {
+      "title": "Garde tes albums",
+      "text": "Choisis « Albums séparés » pour retrouver ton organisation. Les photos présentes dans plusieurs albums ne sont stockées qu’une fois.",
+      "sources": [
+        "https://ente.com/help/photos/migration/from-google-photos/"
+      ]
+    },
+    {
+      "title": "Récupère les albums partagés à part",
+      "text": "Google Takeout n’exporte pas toujours les albums partagés : télécharge-les un par un avec « Tout télécharger », puis importe ce dossier.",
+      "sources": [
+        "https://ente.com/help/photos/migration/from-google-photos/"
+      ]
+    }
+  ],
+  "after": [
+    "Vérifie quelques photos importantes et leurs dates. Si une date est fausse, utilise l’option « Corriger l’heure » d’Ente.",
+    "Une fois la copie vérifiée, tu peux vider Google Photos."
+  ]
+}
+---

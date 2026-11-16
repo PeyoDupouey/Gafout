@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_INVENTORY, type Inventory } from '../../src/lib/core/types';
-import { STORAGE_KEY, clearInventory, loadInventory, saveInventory } from '../../src/lib/storage/local';
+import { STORAGE_KEY, clearInventory, fromBackup, loadInventory, saveInventory, toBackup } from '../../src/lib/storage/local';
 
 class MemoryStorage implements Storage {
   private data = new Map<string, string>();
@@ -107,5 +107,39 @@ describe('stockage local', () => {
 
   it('fonctionne sans localStorage global (rendu côté serveur)', () => {
     expect(loadInventory()).toEqual(EMPTY_INVENTORY);
+  });
+});
+
+describe('suivi de migration et sauvegarde dans un fichier', () => {
+  it('garde l’alternative choisie, écarte une cible mal formée', () => {
+    const s = new MemoryStorage();
+    s.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 2,
+        alternatives: {},
+        entries: {
+          gmail: { status: 'in_progress', origin: 'manual', updatedAt: at, target: 'proton-mail' },
+          chrome: { status: 'todo', origin: 'manual', updatedAt: at, target: '<script>' },
+        },
+      }),
+    );
+    expect(loadInventory(s).entries).toEqual({
+      gmail: { status: 'in_progress', origin: 'manual', updatedAt: at, target: 'proton-mail' },
+      chrome: { status: 'todo', origin: 'manual', updatedAt: at },
+    });
+  });
+
+  it('un fichier de sauvegarde se relit à l’identique', () => {
+    const withTarget: Inventory = { ...sample, entries: { ...sample.entries, gmail: { ...sample.entries.gmail!, target: 'tuta' } } };
+    const file = toBackup(withTarget, new Date(at));
+    expect(JSON.parse(file)).toMatchObject({ app: 'declic', exportedAt: at });
+    expect(fromBackup(file)).toEqual(withTarget);
+  });
+
+  it('un fichier invalide est refusé (null), sans plantage', () => {
+    expect(fromBackup('{pas du json')).toBeNull();
+    expect(fromBackup(JSON.stringify({ app: 'autre', inventory: sample }))).toBeNull();
+    expect(fromBackup(JSON.stringify({ app: 'declic', inventory: { version: 9 } }))).toBeNull();
   });
 });

@@ -1,35 +1,29 @@
 ---
-/** Bandeau des services GAFAM que Déclic aide à remplacer, groupés par entreprise. */
+/**
+ * Mur des services que Déclic aide à remplacer. Les entreprises sont mélangées
+ * (une à tour de rôle) : aucune ne forme un bloc, le mur reste équilibré.
+ */
 import BrandLogo from '../visual/BrandLogo.astro';
 import { companies, services } from '../../lib/core/catalog-data';
 import { getLogo, initials } from '../../lib/logos';
+import { interleave } from '../../lib/interleave';
 
-// Les cinq GAFAM, puis un groupe « Et aussi » pour les autres services problématiques.
-const others = new Set(companies.filter((c) => c.group === 'autre').map((c) => c.id));
-const GROUPS = [
-  ...companies.filter((c) => c.group === 'gafam').map((c) => ({ label: c.label, items: services.filter((s) => s.company === c.id) })),
-  { label: 'Et aussi', items: services.filter((s) => others.has(s.company)) },
-];
+const of = (group: string) => companies.filter((c) => c.group === group).map((c) => services.filter((s) => s.company === c.id));
+// Six files d'attente : les cinq GAFAM, puis toutes les autres entreprises (elles-mêmes mélangées).
+const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
   <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
-  <div class="logo-wall">
-    {GROUPS.map((g) => (
-      <div class="logo-wall__group">
-        <p class="label logo-wall__company">{g.label}</p>
-        <ul class="logo-wall__list">
-          {g.items.map((s) => (
-            <li>
-              <a class="logo-wall__link" href={`/alternatives/${s.id}`}>
-                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={40} />
-                <span class="visually-hidden">Alternatives à {s.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+  <ul class="logo-wall">
+    {mixed.map((s) => (
+      <li>
+        <a class="logo-wall__link" href={`/alternatives/${s.id}`} target="_blank">
+          <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={48} />
+          <span class="visually-hidden">Alternatives à {s.name}</span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
 </section>
 
 <style>
@@ -47,29 +41,14 @@ const GROUPS = [
   .logo-wall {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
     justify-content: center;
-    gap: var(--s-3) var(--s-4);
-  }
-  .logo-wall__group {
-    display: grid;
-    justify-items: center;
-    gap: var(--s-1);
-  }
-  .logo-wall__company {
-    color: var(--ink-soft);
-    font-weight: 600;
-  }
-  .logo-wall__list {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--s-1);
-    max-width: 320px;
+    gap: var(--s-2);
+    max-width: 960px;
+    margin-inline: auto;
     padding: 0;
     list-style: none;
   }
-  .logo-wall__list li {
+  .logo-wall li {
     display: flex;
   }
   .logo-wall__link {

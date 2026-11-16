@@ -48,22 +48,78 @@ test.describe('bilan', () => {
     await expect(card(page, 'Dépendance GAFAM')).toHaveText('60 %');
   });
 
-  test('statuts, filtres et lien RGPD après migration', async ({ page }) => {
+  test('suivi de migration : je choisis Proton Mail, puis Gmail → Proton Mail passe dans « C’est fait »', async ({ page }) => {
     await openBilan(page);
     await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
-    await page.getByRole('checkbox', { name: 'Chrome', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Google Agenda', exact: true }).check();
     await page.getByRole('button', { name: 'Voir mon bilan' }).click();
-    await page.getByRole('tab', { name: 'Migrations' }).click();
-    await page.getByRole('radiogroup', { name: 'Statut de Chrome' }).getByRole('radio', { name: 'Migré' }).check();
-    await expect(page.getByRole('status')).toHaveText('Statut mis à jour');
+    const board = page.locator('.board');
+    await expect(board.getByText('0 usage libéré sur 2')).toBeVisible();
+    const todo = page.getByRole('region', { name: /^À faire/ });
+    await expect(todo.locator('.move')).toHaveCount(2);
+
+    // « Choisir une alternative » mène au choix, dans l'onglet Migrations.
+    await todo.getByRole('button', { name: 'Choisir une alternative pour Gmail' }).click();
+    const select = page.getByLabel('Remplacer Gmail par');
+    await expect(select).toBeFocused();
+    await select.selectOption({ label: 'Proton Mail' });
+    await expect(page.getByRole('status')).toHaveText('Alternative choisie');
+    await expect(page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'En cours' })).toBeChecked();
+    await page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'Migré' }).check();
+
     await page.getByRole('tab', { name: 'Bilan' }).click();
-    const rows = page.locator('.service-row');
-    await expect(rows).toHaveCount(2);
-    await page.getByRole('button', { name: 'Migrés', exact: true }).click();
-    await expect(rows).toHaveCount(1);
-    await expect(rows.first().getByRole('link', { name: 'Demande de suppression RGPD' })).toHaveAttribute('href', '/suppression-compte-rgpd?service=chrome');
-    await page.getByRole('button', { name: 'À faire', exact: true }).click();
-    await expect(rows.first().getByRole('link', { name: /Voir les alternatives/ })).toHaveAttribute('href', '/alternatives/messagerie');
+    const done = page.getByRole('region', { name: /^C’est fait/ });
+    await expect(done.locator('.move__title')).toHaveText('Gmail → vers Proton Mail');
+    await expect(done.getByRole('link', { name: /Demande de suppression RGPD/ })).toHaveAttribute('href', '/suppression-compte-rgpd?service=gmail');
+    await expect(board.getByText('1 usage libéré sur 2')).toBeVisible();
+    await expect(page.locator('.board__remaining').getByRole('link')).toHaveText([/Calendrier/]);
+
+    // Revenir plus tard : tout est retrouvé.
+    await page.reload();
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await expect(page.getByRole('region', { name: /^C’est fait/ }).locator('.move__title')).toHaveText('Gmail → vers Proton Mail');
+  });
+
+  test('sauvegarde dans un fichier puis reprise sur un navigateur vide', async ({ page, browser }) => {
+    await openBilan(page);
+    await fillGmailFirefox(page);
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Sauvegarder dans un fichier' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('declic-sauvegarde.json');
+    const path = (await file.path())!;
+
+    const other = await browser.newPage();
+    await other.goto('/bilan');
+    await expect(other.locator('astro-island[ssr]')).toHaveCount(0);
+    await other.locator('.inventory__restore input[type=file]').setInputFiles(path);
+    await expect(other.locator('h1')).toHaveText('Ton bilan');
+    await expect(other.getByRole('status')).toHaveText('Bilan repris depuis ta sauvegarde');
+    await expect(other.locator('.summary-card', { hasText: 'Dépendance GAFAM' }).locator('.summary-card__value')).toHaveText('60 %');
+    await other.close();
+  });
+
+  test('un fichier qui n’est pas une sauvegarde est refusé', async ({ page }) => {
+    await openBilan(page);
+    await page.locator('.inventory__restore input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+    await expect(page.getByRole('status')).toHaveText('Ce fichier n’est pas une sauvegarde Déclic');
+    await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
+  });
+
+  test('ouvrir « J’utilise déjà une alternative » ne déplace pas les autres cartes', async ({ page }) => {
+    await openBilan(page);
+    const others = page.locator('.usage-card').filter({ hasNot: page.getByRole('heading', { name: 'Assistants IA', exact: true }) });
+    const before = await others.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+    const summary = usage(page, 'Assistants IA').locator('summary');
+    await summary.scrollIntoViewIfNeeded();
+    const top = async () => Math.round((await summary.boundingBox())!.y);
+    const y = await top();
+    await summary.click();
+    await expect(usage(page, 'Assistants IA').locator('details')).toHaveAttribute('open', '');
+    // Le bouton cliqué reste sous le doigt, et aucune carte ne change de colonne.
+    expect(await top()).toBe(y);
+    const after = await others.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(after).toEqual(before);
   });
 
   test('onglet Alternatives : liens directs vers les sites officiels', async ({ page }) => {
@@ -73,6 +129,7 @@ test.describe('bilan', () => {
     const proton = page.getByRole('link', { name: /Proton Mail/ });
     await expect(proton).toHaveAttribute('href', 'https://proton.me/mail');
     await expect(proton).toHaveAttribute('rel', /noopener noreferrer/);
+    await expect(proton).toHaveAttribute('target', '_blank');
     await expect(page.getByText('Recommandée', { exact: true })).toHaveCount(0);
   });
 
@@ -84,7 +141,7 @@ test.describe('bilan', () => {
     const file = await download;
     expect(file.suggestedFilename()).toBe('declic-bilan.csv');
     const content = await readFile((await file.path())!, 'utf8');
-    expect(content).toContain('Service GAFAM;Gmail;Mail;À faire');
+    expect(content).toContain('Service GAFAM;Gmail;Mail;À faire;;');
     expect(content).toContain('Alternative utilisée;Firefox;Navigateur');
     await expect(page.getByRole('status')).toHaveText('Bilan exporté');
   });

@@ -188,6 +188,11 @@
   font-weight: 600;
 }
 
+.toast--error {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
 /* ---------- Cartes ---------- */
 .card {
   border: 1px solid var(--line);

@@ -29,7 +29,7 @@ const host = new URL(alt.url).hostname.replace(/^www\./, '');
   </ul>
   <p class="alt-card__summary">{alt.summary}</p>
   {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}
-  <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} rel="noopener noreferrer external">
+  <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} target="_blank" rel="noopener noreferrer external">
     Aller sur le site de {alt.name}
   </a>
 </article>

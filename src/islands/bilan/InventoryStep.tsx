@@ -1,6 +1,8 @@
 import type { BilanCategory, BilanItem } from '../../lib/bilan/catalog';
+import { useRef } from 'preact/hooks';
 import type { Inventory } from '../../lib/core/types';
 import { LogoTile, UsageIcon } from '../ui/Visual';
+import { ToastRegion, type Toast } from './Toast';
 
 interface Props {
   catalog: BilanCategory[];
@@ -8,6 +10,8 @@ interface Props {
   onService: (id: string, on: boolean) => void;
   onAlternative: (id: string, on: boolean) => void;
   onDone: () => void;
+  onRestore: (file: File) => void;
+  message: Toast | null;
 }
 
 function Tile({ item, checked, onChange, small = false }: { item: BilanItem; checked: boolean; onChange: (on: boolean) => void; small?: boolean }) {
@@ -25,7 +29,8 @@ function Tile({ item, checked, onChange, small = false }: { item: BilanItem; che
   );
 }
 
-export function InventoryStep({ catalog, inventory, onService, onAlternative, onDone }: Props) {
+export function InventoryStep({ catalog, inventory, onService, onAlternative, onDone, onRestore, message }: Props) {
+  const file = useRef<HTMLInputElement>(null);
   const services = Object.keys(inventory.entries).length;
   const alternatives = Object.keys(inventory.alternatives).length;
   return (
@@ -36,6 +41,26 @@ export function InventoryStep({ catalog, inventory, onService, onAlternative, on
           Coche les services que tu utilises, usage par usage. Tu utilises déjà une alternative ? Coche-la aussi : elle
           compte dans ton score. Tout reste sur ton appareil.
         </p>
+        <p class="label inventory__restore">
+          Tu as déjà une sauvegarde ?{' '}
+          <button type="button" class="link link--button" onClick={() => file.current?.click()}>
+            Reprendre mon bilan depuis un fichier
+          </button>
+          <input
+            ref={file}
+            type="file"
+            accept="application/json,.json"
+            class="visually-hidden"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={(e) => {
+              const f = e.currentTarget.files?.[0];
+              if (f) onRestore(f);
+              e.currentTarget.value = '';
+            }}
+          />
+        </p>
+        <ToastRegion message={message} />
       </header>
 
       <div class="inventory__grid">

@@ -11,6 +11,7 @@ import { EMPTY_INVENTORY, type EntryStatus, type Inventory, type InventoryEntry 
 export const STORAGE_KEY = 'declic:v1';
 
 const STATUSES: readonly EntryStatus[] = ['todo', 'in_progress', 'migrated'];
+const SLUG = /^[a-z0-9-]{1,64}$/;
 
 function defaultStorage(): Storage | null {
   try {
@@ -34,7 +35,10 @@ function validEntries(raw: unknown): Inventory['entries'] {
   const valid: Inventory['entries'] = {};
   if (typeof raw !== 'object' || raw === null) return valid;
   for (const [id, entry] of Object.entries(raw)) {
-    if (isEntry(entry)) valid[id] = { status: entry.status, origin: entry.origin, updatedAt: entry.updatedAt };
+    if (!isEntry(entry)) continue;
+    valid[id] = { status: entry.status, origin: entry.origin, updatedAt: entry.updatedAt };
+    // Seul un identifiant du catalogue (lettres, chiffres, tirets) est repris comme cible.
+    if (typeof entry.target === 'string' && SLUG.test(entry.target)) valid[id].target = entry.target;
   }
   return valid;
 }
@@ -57,14 +61,36 @@ export function loadInventory(storage: Storage | null = defaultStorage()): Inven
   try {
     const raw = storage.getItem(STORAGE_KEY);
     if (raw === null) return EMPTY_INVENTORY;
-    const data: unknown = JSON.parse(raw);
-    if (typeof data !== 'object' || data === null) return EMPTY_INVENTORY;
-    const { version, entries, alternatives } = data as Record<string, unknown>;
-    if (version === 1) return { version: 2, entries: validEntries(entries), alternatives: {} };
-    if (version === 2) return { version: 2, entries: validEntries(entries), alternatives: validAlternatives(alternatives) };
-    return EMPTY_INVENTORY;
+    return parseInventory(JSON.parse(raw)) ?? EMPTY_INVENTORY;
   } catch {
     return EMPTY_INVENTORY;
+  }
+}
+
+/** Valide un inventaire venu de l'extérieur (stockage ou fichier). null s'il est inutilisable. */
+function parseInventory(data: unknown): Inventory | null {
+  if (typeof data !== 'object' || data === null) return null;
+  const { version, entries, alternatives } = data as Record<string, unknown>;
+  if (version === 1) return { version: 2, entries: validEntries(entries), alternatives: {} };
+  if (version === 2) return { version: 2, entries: validEntries(entries), alternatives: validAlternatives(alternatives) };
+  return null;
+}
+
+/**
+ * Fichier de sauvegarde (JSON) : pour garder son bilan si on vide son navigateur,
+ * ou le reprendre sur un autre appareil. Il ne contient que l'inventaire.
+ */
+export function toBackup(inv: Inventory, now: Date): string {
+  return JSON.stringify({ app: 'declic', exportedAt: now.toISOString(), inventory: inv }, null, 2);
+}
+
+export function fromBackup(text: string): Inventory | null {
+  try {
+    const data = JSON.parse(text) as { app?: unknown; inventory?: unknown } | null;
+    if (data?.app !== 'declic') return null;
+    return parseInventory(data.inventory);
+  } catch {
+    return null;
   }
 }
 

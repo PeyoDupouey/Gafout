@@ -5,6 +5,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BilanCategory } from '../../lib/bilan/catalog';
 import { toCsv } from '../../lib/export/csv';
+import type { Inventory } from '../../lib/core/types';
+import { fromBackup, toBackup } from '../../lib/storage/local';
+import { ConfirmDialog } from './ConfirmDialog';
+import type { Toast } from './Toast';
 import { Dashboard } from './Dashboard';
 import { InventoryStep } from './InventoryStep';
 import { useInventory } from './useInventory';
@@ -17,9 +21,10 @@ interface Props {
 type View = 'inventory' | 'dashboard';
 
 export default function Bilan({ catalog, siteUrl }: Props) {
-  const { inventory, loaded, toggleService, toggleAlternative, changeStatus, clear } = useInventory();
+  const { inventory, loaded, toggleService, toggleAlternative, changeStatus, chooseTarget, replace, clear } = useInventory();
+  const [pending, setPending] = useState<Inventory | null>(null);
   const [view, setView] = useState<View>('inventory');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState<Toast | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   // Au premier chargement, un bilan déjà commencé ouvre directement le tableau de bord.
@@ -38,21 +43,48 @@ export default function Bilan({ catalog, siteUrl }: Props) {
     window.scrollTo({ top: 0 });
   }, [view]);
 
-  function notify(text: string) {
-    setMessage('');
+  function notify(text: string, error = false) {
+    setMessage(null);
     // Vider puis remplir force la relecture du message par les lecteurs d'écran.
-    requestAnimationFrame(() => setMessage(text));
+    requestAnimationFrame(() => setMessage({ text, error }));
+  }
+
+  function download(content: string, type: string, name: string) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function exportCsv() {
-    const blob = new Blob([toCsv(inventory, catalog, siteUrl)], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'declic-bilan.csv';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    download(toCsv(inventory, catalog, siteUrl), 'text/csv;charset=utf-8', 'declic-bilan.csv');
     notify('Bilan exporté');
+  }
+
+  function backup() {
+    download(toBackup(inventory, new Date()), 'application/json', 'declic-sauvegarde.json');
+    notify('Sauvegarde téléchargée');
+  }
+
+  /** Le fichier est lu dans le navigateur : il n'est envoyé nulle part. */
+  async function restore(file: File) {
+    const next = file.size < 1_000_000 ? fromBackup(await file.text()) : null;
+    if (!next) {
+      notify('Ce fichier n’est pas une sauvegarde Déclic', true);
+      return;
+    }
+    const current = Object.keys(inventory.entries).length + Object.keys(inventory.alternatives).length;
+    if (current > 0) setPending(next);
+    else apply(next);
+  }
+
+  function apply(next: Inventory) {
+    replace(next);
+    setPending(null);
+    setView('dashboard');
+    notify('Bilan repris depuis ta sauvegarde');
   }
 
   return (
@@ -64,6 +96,8 @@ export default function Bilan({ catalog, siteUrl }: Props) {
           onService={toggleService}
           onAlternative={toggleAlternative}
           onDone={() => setView('dashboard')}
+          onRestore={restore}
+          message={message}
         />
       ) : (
         <Dashboard
@@ -74,15 +108,32 @@ export default function Bilan({ catalog, siteUrl }: Props) {
             changeStatus(id, status);
             notify('Statut mis à jour');
           }}
-          onEdit={() => setView('inventory')}
+          onTarget={(id, target) => {
+            chooseTarget(id, target);
+            notify(target ? 'Alternative choisie' : 'Choix retiré');
+          }}
+          onEdit={() => {
+            setMessage(null);
+            setView('inventory');
+          }}
           onExport={exportCsv}
+          onBackup={backup}
+          onRestore={restore}
           onClear={() => {
             clear();
-            setMessage('');
+            setMessage(null);
             setView('inventory');
           }}
         />
       )}
+      <ConfirmDialog
+        open={pending !== null}
+        title="Remplacer ton bilan actuel ?"
+        text="Ton bilan actuel sera remplacé par celui de ta sauvegarde."
+        confirmLabel="Oui, remplacer"
+        onCancel={() => setPending(null)}
+        onConfirm={() => pending && apply(pending)}
+      />
     </div>
   );
 }

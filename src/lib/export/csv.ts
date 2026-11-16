@@ -17,11 +17,13 @@ function cell(value: string): string {
 }
 
 export function toCsv(inv: Inventory, catalog: BilanCategory[], siteUrl: string): string {
-  const rows = [['Type', 'Nom', 'Usage', 'Statut', 'Alternatives']];
+  const rows = [['Type', 'Nom', 'Usage', 'Statut', 'Alternative choisie', 'Alternatives']];
   for (const c of catalog) {
     for (const s of c.services) {
       const entry = inv.entries[s.id];
-      if (entry) rows.push(['Service GAFAM', s.name, c.label, STATUS_LABELS[entry.status], new URL(c.alternativesUrl, siteUrl).href]);
+      if (!entry) continue;
+      const target = c.alternatives.find((a) => a.id === entry.target)?.name ?? '';
+      rows.push(['Service GAFAM', s.name, c.label, STATUS_LABELS[entry.status], target, new URL(c.alternativesUrl, siteUrl).href]);
     }
   }
   const seen = new Set<string>();
@@ -29,7 +31,7 @@ export function toCsv(inv: Inventory, catalog: BilanCategory[], siteUrl: string)
     for (const a of c.alternatives) {
       if (inv.alternatives[a.id] && !seen.has(a.id)) {
         seen.add(a.id);
-        rows.push(['Alternative utilisée', a.name, c.label, '', a.url ?? '']);
+        rows.push(['Alternative utilisée', a.name, c.label, '', '', a.url ?? '']);
       }
     }
   }

@@ -3,32 +3,31 @@ import { scoreModel, type BilanCategory, type BilanItem } from '../../lib/bilan/
 import { categoryStates, dependencyScore } from '../../lib/analysis/score';
 import { summarize } from '../../lib/analysis/summary';
 import type { EntryStatus, Inventory } from '../../lib/core/types';
+import { migrationBoard, type Move } from '../../lib/bilan/progress';
 import { LogoTile, UsageIcon } from '../ui/Visual';
+import { ToastRegion, type Toast } from './Toast';
 import { AssistantPanel } from './AssistantPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface Props {
   catalog: BilanCategory[];
   inventory: Inventory;
-  message: string;
+  message: Toast | null;
   onStatus: (id: string, status: EntryStatus) => void;
+  onTarget: (id: string, target: string | null) => void;
   onEdit: () => void;
   onExport: () => void;
+  onBackup: () => void;
+  onRestore: (file: File) => void;
   onClear: () => void;
 }
 
 type Tab = 'bilan' | 'migrations' | 'alternatives';
-type Filter = 'all' | 'todo' | 'migrated';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'bilan', label: 'Bilan' },
   { id: 'migrations', label: 'Migrations' },
   { id: 'alternatives', label: 'Alternatives' },
-];
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'Tous' },
-  { id: 'todo', label: 'À faire' },
-  { id: 'migrated', label: 'Migrés' },
 ];
 const STATUSES: { id: EntryStatus; label: string }[] = [
   { id: 'todo', label: 'À faire' },
@@ -36,16 +35,18 @@ const STATUSES: { id: EntryStatus; label: string }[] = [
   { id: 'migrated', label: 'Migré' },
 ];
 const EXT = 'noopener noreferrer external';
+/** Les liens du bilan s'ouvrent dans un nouvel onglet : le tableau de bord reste ouvert. */
+const NEW_TAB = { target: '_blank' } as const;
 
 interface Row {
   service: BilanItem;
   category: BilanCategory;
   status: EntryStatus;
+  target?: string;
 }
 
-export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExport, onClear }: Props) {
+export function Dashboard({ catalog, inventory, message, onStatus, onTarget, onEdit, onExport, onBackup, onRestore, onClear }: Props) {
   const [tab, setTab] = useState<Tab>('bilan');
-  const [filter, setFilter] = useState<Filter>('all');
   const [confirming, setConfirming] = useState(false);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ bilan: null, migrations: null, alternatives: null });
 
@@ -53,13 +54,21 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
   const rows: Row[] = catalog.flatMap((category) =>
     category.services.flatMap((service) => {
       const entry = inventory.entries[service.id];
-      return entry ? [{ service, category, status: entry.status }] : [];
+      return entry ? [{ service, category, status: entry.status, target: entry.target }] : [];
     }),
   );
   const summary = summarize(inventory, model);
   const score = dependencyScore(inventory, model);
   const states = categoryStates(inventory, model);
   const dependentCategories = catalog.filter((c) => states[c.id] === 'dependent');
+  const board = migrationBoard(inventory, catalog);
+  const restoreInput = useRef<HTMLInputElement>(null);
+
+  /** Depuis le tableau de suivi : ouvre l'onglet Migrations sur le choix d'alternative du service. */
+  function chooseFor(id: string) {
+    setTab('migrations');
+    requestAnimationFrame(() => document.getElementById(`cible-${id}`)?.focus());
+  }
   const empty = rows.length === 0 && summary.alternatives === 0;
 
   function onTabKey(event: KeyboardEvent, index: number) {
@@ -100,10 +109,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
         </div>
 
         <h1 tabIndex={-1} class="dashboard__title">Ton bilan</h1>
-
-        <div class="toast-region" role="status">
-          {message && <span class="toast">{message}</span>}
-        </div>
+        <ToastRegion message={message} />
 
         {empty && (
           <div class="card empty">
@@ -133,47 +139,111 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
             </p>
           )}
 
-          <section class="services" aria-labelledby="tes-services">
-            <div class="services__head">
-              <h2 id="tes-services">Tes services</h2>
-              <div class="filters" role="group" aria-label="Filtrer les services">
-                {FILTERS.map((f) => (
-                  <button key={f.id} type="button" class="filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                    {f.label}
-                  </button>
-                ))}
+          {board.total > 0 && (
+            <section class="board" aria-labelledby="ton-suivi">
+              <div class="board__head">
+                <h2 id="ton-suivi">Ton suivi de migration</h2>
+                <p class="label board__progress-text">
+                  <span class="num">{board.freed}</span> usage{board.freed > 1 ? 's' : ''} libéré{board.freed > 1 ? 's' : ''} sur{' '}
+                  <span class="num">{board.total}</span>
+                </p>
               </div>
-            </div>
-            <ul class="service-list">
-              {rows
-                .filter(({ status }) => (filter === 'all' ? true : filter === 'migrated' ? status === 'migrated' : status !== 'migrated'))
-                .map((row) => (
-                  <ServiceRow key={row.service.id} {...row} />
-                ))}
-            </ul>
-          </section>
+              <div class="progress progress--success" role="progressbar" aria-label="Usages libérés" aria-valuemin={0} aria-valuemax={board.total} aria-valuenow={board.freed}>
+                <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                  <rect class="progress__track" width="100" height="8" rx="4" />
+                  <rect class="progress__bar" width={(board.freed / board.total) * 100} height="8" rx="4" />
+                </svg>
+              </div>
+              <p class="panel__lead">Tu peux avancer à ton rythme : tout est gardé dans ce navigateur, tu retrouveras ton suivi en revenant.</p>
+
+              <div class="board__columns">
+                <BoardColumn tone="migrated" title="C’est fait" moves={board.done} empty="Ta première migration apparaîtra ici." onChoose={chooseFor} />
+                <BoardColumn tone="in-progress" title="En cours" moves={board.inProgress} empty="Choisis une alternative pour commencer." onChoose={chooseFor} />
+                <BoardColumn tone="todo" title="À faire" moves={board.todo} empty="Plus rien à commencer, bravo !" onChoose={chooseFor} />
+              </div>
+
+              {board.remaining.length > 0 && (
+                <div class="board__remaining">
+                  <h3 class="label">Il te reste à libérer</h3>
+                  <ul class="chips">
+                    {board.remaining.map((c) => (
+                      <li key={c.id}>
+                        <a class="chip" href={c.alternativesUrl} {...NEW_TAB}>
+                          <UsageIcon name={c.icon} size={28} />
+                          <span>{c.label}</span>
+                          <span class="visually-hidden"> : voir les alternatives</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          )}
         </div>
 
         <div role="tabpanel" id="panneau-migrations" aria-labelledby="onglet-migrations" hidden={tab !== 'migrations'} class="panel">
           <h2>Tes migrations</h2>
-          <p class="panel__lead">Indique où tu en es pour chaque service : ton score se met à jour tout de suite.</p>
+          <p class="panel__lead">
+            Pour chaque service, choisis l’alternative qui te tente, puis indique où tu en es. Ton suivi et ton score se mettent à jour tout de
+            suite.
+          </p>
           <ul class="service-list">
-            {rows.map(({ service, status }) => (
-              <li key={service.id} class="migration-row">
-                <span class="migration-row__name">
-                  <LogoTile logo={service.logo} initials={service.initials} size={32} />
-                  {service.name}
-                </span>
-                <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
-                  {STATUSES.map((s) => (
-                    <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>
-                      <input type="radio" name={`statut-${service.id}`} checked={status === s.id} onChange={() => onStatus(service.id, s.id)} />
-                      <span>{s.label}</span>
-                    </label>
-                  ))}
-                </div>
-              </li>
-            ))}
+            {rows.map(({ service, category, status, target }) => {
+              const chosen = category.alternatives.find((a) => a.id === target) ?? null;
+              return (
+                <li key={service.id} class="migration-row">
+                  <div class="migration-row__move">
+                    <LogoTile logo={service.logo} initials={service.initials} size={40} />
+                    <span class="move__arrow" aria-hidden="true">→</span>
+                    {chosen ? (
+                      <LogoTile logo={chosen.logo} initials={chosen.initials} size={40} shape="round" />
+                    ) : (
+                      <span class="move__placeholder" aria-hidden="true">?</span>
+                    )}
+                    <span class="migration-row__name">
+                      {service.name}
+                      <span class="migration-row__meta">{category.label}</span>
+                    </span>
+                  </div>
+                  <div class="migration-row__controls">
+                    {category.alternatives.length > 0 ? (
+                      <div class="field migration-row__field">
+                        <label class="field__label" for={`cible-${service.id}`}>
+                          Remplacer {service.name} par
+                        </label>
+                        <select
+                          id={`cible-${service.id}`}
+                          class="field__input field__input--compact"
+                          value={chosen?.id ?? ''}
+                          onChange={(e) => onTarget(service.id, e.currentTarget.value || null)}
+                        >
+                          <option value="">Pas encore choisi</option>
+                          {category.alternatives.map((a) => (
+                            <option key={a.id} value={a.id}>
+                              {a.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ) : (
+                      <p class="label migration-row__meta">Pas encore d’alternative vérifiée pour cet usage.</p>
+                    )}
+                    <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
+                      {STATUSES.map((s) => (
+                        <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>
+                          <input type="radio" name={`statut-${service.id}`} checked={status === s.id} onChange={() => onStatus(service.id, s.id)} />
+                          <span>{s.label}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <a class="link label" href={category.alternativesUrl} {...NEW_TAB}>
+                      Comparer<span class="visually-hidden"> les alternatives à {service.name}</span>
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -187,7 +257,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
                 <div class="alt-group__head">
                   <UsageIcon name={c.icon} size={40} />
                   <h3>{c.label}</h3>
-                  <a class="link alt-group__compare" href={c.alternativesUrl}>Comparer</a>
+                  <a class="link alt-group__compare" href={c.alternativesUrl} {...NEW_TAB}>Comparer</a>
                 </div>
                 {c.alternatives.length === 0 ? (
                   <p class="panel__lead">Pas encore d’alternative vérifiée pour cet usage.</p>
@@ -195,7 +265,7 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
                   <ul class="chips">
                     {c.alternatives.map((a) => (
                       <li key={a.id}>
-                        <a class="chip" href={a.url} rel={EXT}>
+                        <a class="chip" href={a.url} target="_blank" rel={EXT}>
                           <LogoTile logo={a.logo} initials={a.initials} size={28} shape="round" />
                           <span>{a.name}</span>
                           <span class="visually-hidden"> (site officiel)</span>
@@ -212,6 +282,21 @@ export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExp
         <div class="dashboard__actions cluster">
           <button type="button" class="btn btn--secondary btn--compact" onClick={onEdit}>Modifier mon inventaire</button>
           <button type="button" class="btn btn--secondary btn--compact" onClick={onExport} disabled={empty}>Exporter en CSV</button>
+          <button type="button" class="btn btn--secondary btn--compact" onClick={onBackup} disabled={empty}>Sauvegarder dans un fichier</button>
+          <button type="button" class="btn btn--secondary btn--compact" onClick={() => restoreInput.current?.click()}>Reprendre une sauvegarde</button>
+          <input
+            ref={restoreInput}
+            type="file"
+            accept="application/json,.json"
+            class="visually-hidden"
+            tabIndex={-1}
+            aria-hidden="true"
+            onChange={(e) => {
+              const file = e.currentTarget.files?.[0];
+              if (file) onRestore(file);
+              e.currentTarget.value = '';
+            }}
+          />
           <button type="button" class="btn btn--secondary btn--compact btn--danger-text" onClick={() => setConfirming(true)}>Tout effacer</button>
         </div>
       </div>
@@ -242,38 +327,57 @@ function SummaryCard({ label, value, tone }: { label: string; value: string; ton
   );
 }
 
-function ServiceRow({ service, category, status }: Row) {
-  const count = category.alternatives.length;
+const TONE_LABEL = { migrated: 'Migré', 'in-progress': 'En cours', todo: 'À faire' } as const;
+
+function BoardColumn({ tone, title, moves, empty, onChoose }: { tone: keyof typeof TONE_LABEL; title: string; moves: Move[]; empty: string; onChoose: (id: string) => void }) {
   return (
-    <li class="row service-row">
-      <LogoTile logo={service.logo} initials={service.initials} size={40} />
-      <div class="service-row__text">
-        <span class="service-row__title">{service.name}</span>
-        <span class="service-row__meta">
-          {category.label}
-          {count > 0 ? ` · ${count} alternative${count > 1 ? 's' : ''}` : ''}
-        </span>
-      </div>
-      {status !== 'migrated' && count > 0 && (
-        <span class="mini-logos" aria-hidden="true">
-          {category.alternatives.slice(0, 4).map((a) => (
-            <LogoTile key={a.id} logo={a.logo} initials={a.initials} size={24} />
+    <section class={`board-col board-col--${tone}`} aria-label={`${title} (${moves.length})`}>
+      <h3 class="board-col__title">
+        <span class={`pill pill--${tone}`}>{title}</span>
+        <span class="num board-col__count" aria-hidden="true">{moves.length}</span>
+      </h3>
+      {moves.length === 0 ? (
+        <p class="label board-col__empty">{empty}</p>
+      ) : (
+        <ul class="board-col__list">
+          {moves.map((m) => (
+            <MoveCard key={m.service.id} move={m} onChoose={onChoose} />
           ))}
-        </span>
+        </ul>
       )}
-      <div class="service-row__action">
+    </section>
+  );
+}
+
+function MoveCard({ move: { service, category, target, status }, onChoose }: { move: Move; onChoose: (id: string) => void }) {
+  return (
+    <li class="move">
+      <div class="move__logos">
+        <LogoTile logo={service.logo} initials={service.initials} size={32} />
+        <span class="move__arrow" aria-hidden="true">→</span>
+        {target ? <LogoTile logo={target.logo} initials={target.initials} size={32} shape="round" /> : <span class="move__placeholder move__placeholder--sm" aria-hidden="true">?</span>}
+      </div>
+      <p class="move__title">
+        {service.name}
+        {target && (
+          <>
+            <span aria-hidden="true"> → </span>
+            <span class="visually-hidden"> vers </span>
+            {target.name}
+          </>
+        )}
+      </p>
+      <p class="move__meta">{category.label}</p>
+      <div class="move__actions">
         {status === 'migrated' ? (
-          <>
-            <span class="pill pill--migrated">Migré</span>
-            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`}>Demande de suppression RGPD</a>
-          </>
+          <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`} target="_blank">
+            Demande de suppression RGPD<span class="visually-hidden"> pour {service.name}</span>
+          </a>
         ) : (
-          <>
-            {status === 'in_progress' && <span class="pill pill--in-progress">En cours</span>}
-            <a class="link" href={category.alternativesUrl}>
-              Voir les alternatives<span class="visually-hidden"> à {service.name}</span>
-            </a>
-          </>
+          <button type="button" class="link link--button" onClick={() => onChoose(service.id)}>
+            {target ? 'Mettre à jour' : 'Choisir une alternative'}
+            <span class="visually-hidden"> pour {service.name}</span>
+          </button>
         )}
       </div>
     </li>

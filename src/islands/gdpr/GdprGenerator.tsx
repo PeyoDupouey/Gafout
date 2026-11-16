@@ -105,7 +105,7 @@ export default function GdprGenerator({ services }: Props) {
                 ? `La politique de confidentialité de ${service.name} indique ce formulaire de contact. Colle ta demande dans le message.`
                 : `La politique de confidentialité de ${service.name} liste plusieurs formulaires dans sa section « Nous contacter » : choisis celui qui concerne la confidentialité et colle ta demande.`}
             </p>
-            <a class="link" href={service.contact.target} rel="noopener noreferrer external">
+            <a class="link" href={service.contact.target} target="_blank" rel="noopener noreferrer external">
               {service.contact.channel === 'form' ? 'Ouvrir le formulaire de contact' : 'Ouvrir la politique de confidentialité'} de {service.name}
             </a>
           </div>

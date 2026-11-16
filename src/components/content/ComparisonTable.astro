@@ -9,7 +9,7 @@ interface Props {
   caption: string;
 }
 const { alts, caption } = Astro.props;
-const ext = { rel: 'noopener noreferrer external' };
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
 ---
 <div class="table-wrap" role="region" aria-labelledby="comparatif" tabindex="0">
   <table class="compare">

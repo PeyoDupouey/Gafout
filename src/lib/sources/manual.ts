@@ -25,3 +25,17 @@ export function setStatus(inv: Inventory, id: ServiceId, status: EntryStatus, no
   if (!current) return inv;
   return { ...inv, entries: { ...inv.entries, [id]: { ...current, status, updatedAt: now.toISOString() } } };
 }
+
+/**
+ * Retient l'alternative choisie pour remplacer un service (null : retire le choix).
+ * Choisir, c'est commencer : un service « à faire » passe « en cours ».
+ */
+export function chooseAlternative(inv: Inventory, id: ServiceId, target: AlternativeId | null, now: Date): Inventory {
+  const current = inv.entries[id];
+  if (!current) return inv;
+  const { target: _previous, ...rest } = current;
+  const next = target === null
+    ? { ...rest, updatedAt: now.toISOString() }
+    : { ...rest, target, status: current.status === 'todo' ? ('in_progress' as const) : current.status, updatedAt: now.toISOString() };
+  return { ...inv, entries: { ...inv.entries, [id]: next } };
+}

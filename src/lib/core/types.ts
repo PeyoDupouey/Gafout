@@ -22,6 +22,8 @@ export interface InventoryEntry {
   origin: EntryOrigin;
   /** Date ISO 8601 de la dernière modification. */
   updatedAt: string;
+  /** Alternative choisie pour remplacer ce service (suivi de migration), ex. `proton-mail`. */
+  target?: AlternativeId;
 }
 
 /** Identifiant d'une alternative du catalogue, ex. `proton-mail`. */

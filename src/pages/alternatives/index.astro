@@ -35,7 +35,7 @@ const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? get
     <ul class="usage-grid">
       {usages.map((u) => (
         <li>
-          <a class="card card--sm lift usage-link" href={`/alternatives/${u.id}`}>
+          <a class="card card--sm lift usage-link" href={`/alternatives/${u.id}`} target="_blank">
             <span class="usage-link__head">
               <span class="lift__icon"><UsageIcon name={u.icon} size={48} /></span>
               <span class="usage-link__title">{u.label}</span>

@@ -1,0 +1,74 @@
+---
+/** Vitrine d'alternatives : chaque logo mène au site officiel. Aucune n'est mise en avant. */
+import BrandLogo from '../visual/BrandLogo.astro';
+import { alternatives } from '../../lib/core/catalog-data';
+import { getLogo, initials } from '../../lib/logos';
+
+const shown = alternatives.filter((a) => a.logo).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+---
+<section class="showcase" aria-labelledby="showcase-titre">
+  <div class="container showcase__inner">
+    <div class="showcase__head">
+      <h2 id="showcase-titre">Des alternatives, pas une recommandation.</h2>
+      <p class="intro">
+        {alternatives.length} services décrits à partir de leurs sites officiels, par ordre alphabétique. Tu choisis ce qui te
+        convient, on te dit juste ce qui est vérifié.
+      </p>
+    </div>
+    <ul class="showcase__list">
+      {shown.map((a) => (
+        <li>
+          <a class="showcase__item" href={a.url} rel="noopener noreferrer external">
+            <BrandLogo logo={getLogo(a.logo!)} initials={initials(a.name)} size={40} />
+            <span>{a.name}<span class="visually-hidden"> (site officiel)</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p><a class="link" href="/alternatives">Comparer toutes les alternatives</a></p>
+  </div>
+</section>
+
+<style>
+  .showcase {
+    background: var(--bg-soft);
+    border-block: 1px solid var(--line);
+    padding-block: var(--s-12);
+  }
+  .showcase__inner {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .showcase__head {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 40em;
+  }
+  .showcase__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1);
+    padding: 0;
+    list-style: none;
+  }
+  .showcase__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 48px;
+    padding: 4px var(--s-2) 4px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: #fff;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .showcase__item:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand);
+  }
+</style>

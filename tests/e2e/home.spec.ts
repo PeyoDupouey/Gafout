@@ -14,9 +14,12 @@ test.describe('accueil', () => {
   test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
+      'Google, Apple, Meta, Amazon, Microsoft : 41 services que tu peux remplacer.',
       'Toute ta vie numérique, cartographiée en 5 minutes.',
+      'Par où commencer ?',
       "Un outil de vie privée doit d'abord respecter la tienne.",
       'Trois étapes, à ton rythme.',
+      'Des alternatives, pas une recommandation.',
       'Prêt à reprendre la main ?',
       'Questions fréquentes',
     ]);
@@ -39,6 +42,15 @@ test.describe('accueil', () => {
     await expect(first).not.toHaveAttribute('open', '');
     await first.locator('summary').click();
     await expect(first).toHaveAttribute('open', '');
+  });
+
+  test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
+    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(41);
+    await expect(page.locator('.usage-tiles a')).toHaveCount(8);
+    await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
+    const brave = page.getByRole('link', { name: /Brave \(site officiel\)/ });
+    await expect(brave).toHaveAttribute('href', 'https://brave.com/');
+    await expect(brave).toHaveAttribute('rel', /noopener noreferrer/);
   });
 
   test('aucun script sur la page de contenu', async ({ page }) => {

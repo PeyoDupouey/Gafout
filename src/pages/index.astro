@@ -6,6 +6,9 @@ import Commitments from '../components/home/Commitments.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
 import CtaBlock from '../components/home/CtaBlock.astro';
 import Faq, { type FaqItem } from '../components/home/Faq.astro';
+import LogoWall from '../components/home/LogoWall.astro';
+import UsageTiles from '../components/home/UsageTiles.astro';
+import AltShowcase from '../components/home/AltShowcase.astro';
 
 const faq: FaqItem[] = [
   {
@@ -26,7 +29,7 @@ const faq: FaqItem[] = [
   {
     question: 'Comment est calculé mon score de dépendance ?',
     answer:
-      'Chaque service a un poids de 1 à 3 selon son importance dans ta vie numérique (ta messagerie compte plus que tes achats, par exemple). Le score est la part de ce poids qui dépend encore des GAFAM. Le barème complet est public sur la page <a href="/comment-on-calcule-ton-score">Comment on calcule ton score</a>.',
+      'Chaque usage (mail, téléphone, navigateur…) a un poids de 1 à 3 selon son importance dans ta vie numérique : ton mail compte plus que tes achats, par exemple. Le score est la part de ce poids qui dépend encore des GAFAM. Le barème complet est public sur la page <a href="/comment-on-calcule-ton-score">Comment on calcule ton score</a>.',
   },
   {
     question: 'Et l’assistant IA, il voit quoi ?',
@@ -42,12 +45,15 @@ const faq: FaqItem[] = [
 ---
 <BaseLayout
   title="Déclic : quitte les GAFAM à ton rythme"
-  description="Fais le bilan de ta dépendance à Google, Meta et Amazon, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit, sans compte."
+  description="Fais le bilan de ta dépendance à Google, Apple, Meta, Amazon et Microsoft, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit, sans compte."
 >
   <HomeHero />
+  <LogoWall />
   <Overview />
+  <UsageTiles />
   <Commitments />
   <HowItWorks />
+  <AltShowcase />
   <CtaBlock />
   <Faq items={faq} />
 </BaseLayout>

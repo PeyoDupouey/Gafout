@@ -1,0 +1,74 @@
+---
+/** Bandeau des services GAFAM que Déclic aide à remplacer, groupés par entreprise. */
+import BrandLogo from '../visual/BrandLogo.astro';
+import { services } from '../../lib/core/catalog-data';
+import { getLogo, initials } from '../../lib/logos';
+
+const COMPANIES = [
+  { id: 'google', label: 'Google' },
+  { id: 'apple', label: 'Apple' },
+  { id: 'meta', label: 'Meta' },
+  { id: 'amazon', label: 'Amazon' },
+  { id: 'microsoft', label: 'Microsoft' },
+] as const;
+---
+<section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
+  <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft : {services.length} services que tu peux remplacer.</h2>
+  <div class="logo-wall">
+    {COMPANIES.map((c) => (
+      <div class="logo-wall__group">
+        <p class="label logo-wall__company">{c.label}</p>
+        <ul class="logo-wall__list">
+          {services.filter((s) => s.company === c.id).map((s) => (
+            <li title={s.name}>
+              <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={40} />
+              <span class="visually-hidden">{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .logo-wall-section {
+    display: grid;
+    gap: var(--s-3);
+    padding-bottom: var(--s-12);
+  }
+  .logo-wall-section__title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .logo-wall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--s-3) var(--s-4);
+  }
+  .logo-wall__group {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-1);
+  }
+  .logo-wall__company {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .logo-wall__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-1);
+    max-width: 320px;
+    padding: 0;
+    list-style: none;
+  }
+  .logo-wall__list li {
+    display: flex;
+  }
+</style>

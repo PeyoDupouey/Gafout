@@ -1,5 +1,7 @@
 ---
 import ProsePage from '../components/content/ProsePage.astro';
+import DonateButton from '../components/ui/DonateButton.astro';
+import { DONATION_URL } from '../lib/site';
 ---
 <ProsePage
   title="À propos de Déclic, projet étudiant open source"
@@ -24,4 +26,11 @@ import ProsePage from '../components/content/ProsePage.astro';
   <h2>Qui est derrière Déclic</h2>
   <p>Déclic est porté par des étudiants dans le cadre d’un projet d’entrepreneuriat présenté en janvier 2027.</p>
   <p><a class="link" href="https://github.com/PeyoDupouey/declic" target="_blank" rel="noopener noreferrer external">Voir le code source</a></p>
+  {DONATION_URL && (
+    <>
+      <h2>Soutenir le projet</h2>
+      <p>Déclic est gratuit, sans publicité ni pistage. Si le site t’a aidé, tu peux soutenir son développement : ça reste entièrement facultatif.</p>
+      <p><DonateButton /></p>
+    </>
+  )}
 </ProsePage>

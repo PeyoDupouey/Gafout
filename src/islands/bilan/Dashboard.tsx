@@ -109,7 +109,7 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
           <p class="eyebrow">Tes données restent sur ton appareil</p>
         </div>
 
-        <h1 tabIndex={-1} class="dashboard__title">Ton bilan</h1>
+        <h1 tabIndex={-1} class="dashboard__title">Ton <span class="serif">bilan</span></h1>
         <ToastRegion message={message} />
 
         {empty && (

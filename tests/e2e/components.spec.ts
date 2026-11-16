@@ -10,25 +10,25 @@ test.describe('composants', () => {
   test('boutons : tailles, rayon et couleurs de la DA', async ({ page }) => {
     const primary = page.locator('.sg-primary');
     expect((await primary.boundingBox())!.height).toBe(56);
-    expect(await css(primary, 'border-radius')).toBe('12px');
-    expect(await css(primary, 'background-color')).toBe('rgb(59, 91, 253)');
-    expect(await css(primary, 'font-weight')).toBe('700');
+    expect(await css(primary, 'border-radius')).toBe('16px');
+    expect(await css(primary, 'background-color')).toBe('rgb(106, 76, 245)');
+    expect(await css(primary, 'font-weight')).toBe('600');
     expect((await page.locator('.sg-compact').boundingBox())!.height).toBe(48);
     expect(await css(page.locator('.sg-secondary'), 'background-color')).toBe('rgb(255, 255, 255)');
   });
 
-  test('bouton désactivé : fond #E9ECF5 et texte #5F6884', async ({ page }) => {
+  test('bouton désactivé : fond #E8E6F1 et texte #5F5B78', async ({ page }) => {
     const b = page.locator('.sg-disabled');
     await expect(b).toBeDisabled();
-    expect(await css(b, 'background-color')).toBe('rgb(233, 236, 245)');
-    expect(await css(b, 'color')).toBe('rgb(95, 104, 132)');
+    expect(await css(b, 'background-color')).toBe('rgb(232, 230, 241)');
+    expect(await css(b, 'color')).toBe('rgb(95, 91, 120)');
   });
 
   test('chargement : aria-busy présent', async ({ page }) => {
     await expect(page.locator('button[aria-busy="true"] .spinner')).toHaveCount(1);
   });
 
-  test('focus clavier : contour 3px #2F6FEB décalé de 3px', async ({ page, isMobile }) => {
+  test('focus clavier : contour 3px #4128C2 décalé de 3px', async ({ page, isMobile }) => {
     test.skip(isMobile, 'navigation au clavier testée sur ordinateur');
     await page.locator('.sg-link').focus();
     await page.keyboard.press('Shift+Tab');
@@ -37,7 +37,7 @@ test.describe('composants', () => {
     await expect(link).toBeFocused();
     expect(await css(link, 'outline-style')).toBe('solid');
     expect(await css(link, 'outline-width')).toBe('3px');
-    expect(await css(link, 'outline-color')).toBe('rgb(47, 111, 235)');
+    expect(await css(link, 'outline-color')).toBe('rgb(65, 40, 194)');
     expect(await css(link, 'outline-offset')).toBe('3px');
   });
 
@@ -48,10 +48,10 @@ test.describe('composants', () => {
     await expect.poll(() => css(card, 'transform')).toBe('matrix(1, 0, 0, 1, 0, -6)');
   });
 
-  test('champs : hauteur 56, bordure #8792B0, erreur reliée', async ({ page }) => {
+  test('champs : hauteur 56, bordure #8A86A3, erreur reliée', async ({ page }) => {
     const input = page.locator('#sg-nom');
     expect((await input.boundingBox())!.height).toBe(56);
-    expect(await css(input, 'border-top-color')).toBe('rgb(135, 146, 176)');
+    expect(await css(input, 'border-top-color')).toBe('rgb(138, 134, 163)');
     await expect(page.getByLabel('Ton nom')).toHaveCount(1);
     const invalid = page.locator('#sg-mail');
     await expect(invalid).toHaveAttribute('aria-invalid', 'true');
@@ -66,11 +66,11 @@ test.describe('composants', () => {
     await expect(sw).toHaveAttribute('aria-checked', 'false');
     const box = (await sw.boundingBox())!;
     expect([box.width, box.height]).toEqual([56, 32]);
-    expect(await css(sw, 'background-color')).toBe('rgb(233, 236, 245)');
+    expect(await css(sw, 'background-color')).toBe('rgb(232, 230, 241)');
     await sw.focus();
     await page.keyboard.press('Space');
     await expect(sw).toHaveAttribute('aria-checked', 'true');
-    await expect.poll(() => css(sw, 'background-color')).toBe('rgb(59, 91, 253)');
+    await expect.poll(() => css(sw, 'background-color')).toBe('rgb(106, 76, 245)');
   });
 
   test('statuts : couleurs Migré, En cours, À faire, Alerte', async ({ page }) => {

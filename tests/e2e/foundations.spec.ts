@@ -39,15 +39,16 @@ test.describe('fondations', () => {
     await expect(page.locator('h1')).toHaveText('Cette page n’existe pas (ou plus).');
   });
 
-  test('la police Inter Tight est auto-hébergée et chargée', async ({ page }) => {
+  test('les polices Instrument Sans et Instrument Serif sont auto-hébergées et chargées', async ({ page }) => {
     const fontRequests: string[] = [];
     page.on('request', (req) => {
       if (req.resourceType() === 'font') fontRequests.push(new URL(req.url()).pathname);
     });
     await page.goto('/', { waitUntil: 'networkidle' });
-    expect(fontRequests).toEqual(['/fonts/inter-tight-latin-wght.woff2']);
-    expect(await page.evaluate(() => document.fonts.check('800 64px "Inter Tight"'))).toBe(true);
-    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute('href', '/fonts/inter-tight-latin-wght.woff2');
+    expect(fontRequests.sort()).toEqual(['/fonts/instrument-sans-latin-wght.woff2', '/fonts/instrument-serif-latin-italic.woff2']);
+    expect(await page.evaluate(() => document.fonts.check('700 64px "Instrument Sans"'))).toBe(true);
+    expect(await page.evaluate(() => document.fonts.check('italic 400 64px "Instrument Serif"'))).toBe(true);
+    await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute('href', '/fonts/instrument-sans-latin-wght.woff2');
   });
 
   test('a les balises de base : canonical, description, Open Graph, lien d’évitement', async ({ page }) => {

@@ -1,31 +1,38 @@
 /*
- * Tokens « Bleu confiance » (CLAUDE.md §3). Toute valeur visuelle du site vient d'ici.
+ * Tokens de la DA « A0 violette » (CLAUDE.md, mise à jour du 16/11). Toute valeur visuelle du site vient d'ici.
  * Ne pas ajouter de couleur, de taille ou d'espacement hors de cette liste sans
  * modifier d'abord CLAUDE.md.
  */
 
 @font-face {
-  font-family: 'Inter Tight';
+  font-family: 'Instrument Sans';
   font-style: normal;
   font-display: swap;
-  font-weight: 400 800;
-  src: url('/fonts/inter-tight-latin-wght.woff2') format('woff2-variations'),
-    url('/fonts/inter-tight-latin-wght.woff2') format('woff2');
+  font-weight: 400 700;
+  src: url('/fonts/instrument-sans-latin-wght.woff2') format('woff2-variations'),
+    url('/fonts/instrument-sans-latin-wght.woff2') format('woff2');
+}
+
+/* Accent typographique des titres : italique à empattements (un mot ou deux, jamais un paragraphe). */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2');
 }
 
 /* Police de secours aux métriques proches, pour limiter le décalage au chargement. */
 @font-face {
-  font-family: 'Inter Tight Fallback';
+  font-family: 'Instrument Sans Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
-  ascent-override: 96.875%;
-  descent-override: 24.15%;
-  line-gap-override: 0%;
-  size-adjust: 98%;
+  size-adjust: 96%;
 }
 
 :root {
   /* Police */
-  --font: 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+  --font: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 
   /* Échelle (6 tailles) */
   --fs-h1: clamp(40px, 5.2vw, 64px);
@@ -36,15 +43,19 @@
   --fs-label: 14px;
 
   /* Couleurs */
-  --bg: #ffffff;
-  --bg-soft: #f7f8fc;
-  --ink: #0b1533;
-  --ink-soft: #4f5b7a;
-  --line: #e3e7f5;
-  --brand: #3b5bfd;
-  --brand-soft: #eef1ff;
-  --halo-1: #dce4ff;
-  --halo-2: #eeebff;
+  /* DA « A0 » (16/11) : fond lavande clair, cartes blanches, violet. */
+  --bg: #f4f3fa;
+  --bg-soft: #ecebf6;
+  --surface: #ffffff;
+  --ink: #17142b;
+  --ink-soft: #4a4663;
+  --ink-muted: #6b6785;
+  --line: #e4e1f1;
+  --brand: #6a4cf5;
+  --brand-strong: #4128c2;
+  --brand-soft: #ede9ff;
+  --halo-1: #e4ddff;
+  --halo-2: #ece9f8;
   --success: #1e7a4f;
   --success-bg: #e4f2ea;
   --danger: #b42318;
@@ -52,17 +63,17 @@
   /* Orange « en cours » (ajout du 16/11, demande du porteur) : contraste 4,8:1 sur son fond (AA). */
   --warning: #b54708;
   --warning-bg: #fef0c7;
-  --focus: #2f6feb;
-  --night: #0b1533;
-  --night-card: #16224a;
-  --night-line: #263466;
-  --night-text-soft: #c3cad6;
-  --field-line: #8792b0;
-  --neutral-bg: #f1f3f9;
-  --disabled-bg: #e9ecf5;
-  --disabled-ink: #5f6884;
-  --lift-line: #c9d3ff;
-  --cta-bg: #f4f6ff;
+  --focus: #4128c2;
+  --night: #17142b;
+  --night-card: #221e3d;
+  --night-line: #35305a;
+  --night-text-soft: #c9c5df;
+  --field-line: #8a86a3;
+  --neutral-bg: #efedf7;
+  --disabled-bg: #e8e6f1;
+  --disabled-ink: #5f5b78;
+  --lift-line: #d4ccff;
+  --cta-bg: #ede9ff;
 
   /* Espacements (multiples de 8) */
   --s-1: 8px;
@@ -74,17 +85,18 @@
   --s-12: 96px;
 
   /* Rayons */
-  --r-control: 12px;
-  --r-card-sm: 16px;
+  --r-control: 16px;
+  --r-card-sm: 20px;
   --r-card: 24px;
   --r-panel: 28px;
   --r-pill: 999px;
 
   /* Ombres */
-  --shadow-rest: 0 1px 2px rgba(11, 21, 51, 0.06), 0 8px 20px -10px rgba(11, 21, 51, 0.25);
-  --shadow-panel: 0 40px 80px -40px rgba(59, 91, 253, 0.45);
-  --shadow-primary: 0 8px 20px -8px rgba(59, 91, 253, 0.7);
-  --shadow-lift: 0 28px 50px -22px rgba(59, 91, 253, 0.45);
+  --shadow-rest: 0 1px 2px rgba(23, 20, 43, 0.06), 0 10px 24px -14px rgba(23, 20, 43, 0.3);
+  --shadow-panel: 0 50px 90px -40px rgba(40, 24, 120, 0.55);
+  --shadow-float: 0 30px 60px -28px rgba(40, 24, 120, 0.45);
+  --shadow-primary: 0 14px 28px -12px rgba(106, 76, 245, 0.75);
+  --shadow-lift: 0 28px 50px -22px rgba(106, 76, 245, 0.45);
 
   /* Mouvement */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);

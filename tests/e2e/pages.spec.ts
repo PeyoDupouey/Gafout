@@ -33,3 +33,8 @@ test('robots.txt, llms.txt et sitemap sont servis et cohérents', async ({ reque
   expect(sitemap).not.toContain('/styleguide/');
   expect(sitemap).not.toContain('/mentions-legales/');
 });
+
+test('sans lien de don configuré, le bouton « Offre-moi un café » n’apparaît pas', async ({ page }) => {
+  await page.goto('/a-propos');
+  await expect(page.getByRole('link', { name: 'Offre-moi un café' })).toHaveCount(0);
+});

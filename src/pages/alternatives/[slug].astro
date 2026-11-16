@@ -130,7 +130,7 @@ const faq = [
     />
     <header class="content-page__head">
       <div class="page-icon"><UsageIcon name={category.icon} size={64} /></div>
-      <h1>{h1}</h1>
+      <h1>{service ? <>Alternative à <span class="serif">{service.name}</span></> : <>Alternatives pour <span class="serif">{category.possessive}</span></>}</h1>
       <p class="direct-answer">{answer}</p>
       <div class="replaced">
         <span class="label">Remplace :</span>

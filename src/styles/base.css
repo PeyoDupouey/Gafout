@@ -1,4 +1,4 @@
-/* Styles de base : remise à zéro, typographie, fond à halos, focus, mouvement réduit. */
+/* Styles de base : remise à zéro, typographie, focus, mouvement réduit. */
 
 *,
 *::before,
@@ -23,17 +23,6 @@ body {
   overflow-x: clip;
 }
 
-/* Deux grands halos fixes derrière le contenu (dégradés radiaux : pas de filtre coûteux). */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 720px 520px at 92% 4%, var(--halo-1) 0%, rgb(220 228 255 / 0) 70%),
-    radial-gradient(ellipse 620px 480px at 0% 30%, var(--halo-2) 0%, rgb(238 235 255 / 0) 70%);
-}
 
 h1,
 h2,
@@ -49,10 +38,19 @@ dd {
 
 h1,
 h2 {
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   text-wrap: balance;
+}
+
+/* L'accent de la DA : quelques mots en italique à empattements, en violet. */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--brand);
 }
 
 h1 {

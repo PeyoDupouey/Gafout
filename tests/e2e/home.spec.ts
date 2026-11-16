@@ -32,10 +32,9 @@ test.describe('accueil', () => {
     await expect(page.locator('.btn--primary')).toHaveAttribute('href', '/bilan');
   });
 
-  test('le hero montre le téléphone avant / après, avec les deux cadenas et un exemple signalé', async ({ page }) => {
-    await expect(page.getByRole('img', { name: /Cadenas ouvert/ })).toBeVisible();
-    await expect(page.getByRole('img', { name: /Cadenas fermé/ })).toBeVisible();
-    await expect(page.getByText('Exemple de bilan', { exact: true })).toBeVisible();
+  test('le hero montre le tableau de bord dans une fenêtre de navigateur, chiffres signalés comme exemple', async ({ page }) => {
+    await expect(page.getByRole('img', { name: /Exemple de tableau de bord Déclic/ })).toBeVisible();
+    await expect(page.locator('.browser').getByText('Exemple de bilan', { exact: true })).toBeVisible();
   });
 
   test('la FAQ fonctionne sans JavaScript', async ({ page }) => {
@@ -83,7 +82,7 @@ test.describe('hero sur écran de portable', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/');
       const bottoms = await page.evaluate(() =>
-        ['.hero__text', '.hero__panel'].map((s) => document.querySelector(s)!.getBoundingClientRect().bottom),
+        ['.hero__text', '.browser'].map((s) => document.querySelector(s)!.getBoundingClientRect().bottom),
       );
       for (const b of bottoms) expect(b).toBeLessThanOrEqual(height);
     });

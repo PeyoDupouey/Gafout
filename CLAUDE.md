@@ -238,3 +238,12 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   mentions de l'agent IA (sections 1, 2, 4, 5, 7 et Méthode) : site 100 % statique, aucune fonction serveur.
   Engagement « L'IA, si tu veux » remplacé par « Des faits, sourcés ». Chaque service GAFAM a un dossier
   « Pourquoi le quitter ? » : faits prouvés (amendes, fuites, pisteurs, usages des données), datés et sourcés.
+- 16/11 (6e retour) : NOUVELLE DA « A0 violette » (choisie par le porteur sur le canevas de pistes), qui remplace les
+  valeurs de la section 3 : fond lavande #F4F3FA, cartes blanches sans bordure à ombre douce, violet --brand #6A4CF5
+  (texte de lien #4128C2, fond doux #EDE9FF), encre #17142B, texte doux #4A4663, discret #6B6785. Polices auto-hébergées :
+  Instrument Sans (texte, titres 700, letter-spacing -0.04em) + Instrument Serif italique pour 1 à 3 mots d'accent en
+  violet dans les titres (classe .serif). Rayons : 16 (boutons, champs), 20 (petites cartes), 24-28 (panneaux).
+  Bouton principal violet (un seul par écran), secondaire blanc à ombre, bouton sombre (encre) pour l'en-tête.
+  Plus de halos de fond. Hero : le tableau de bord dans une FENÊTRE DE NAVIGATEUR (pas de téléphone : Déclic n'est pas
+  une appli) + cartes flottantes inclinées. Statuts inchangés (rouge / orange / vert).
+  Bouton « Offre-moi un café » : simple lien (aucun script tiers), réglé par PUBLIC_DONATION_URL, masqué si vide.

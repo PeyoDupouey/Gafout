@@ -16,11 +16,14 @@ export const categorySchema = z.object({
   label: z.string().min(1),
 });
 
-/** Comment envoyer une demande de suppression RGPD (rempli et sourcé en phase 5). */
+/** Où envoyer une demande d'effacement RGPD, d'après la politique de confidentialité du service. */
 export const gdprContactSchema = z.object({
-  channel: z.enum(['form', 'email']),
-  /** URL du formulaire ou adresse e-mail du délégué à la protection des données. */
-  target: z.string().min(1),
+  /** `form` : formulaire de contact ; `policy` : section « contact » de la politique, qui liste plusieurs formulaires. */
+  channel: z.enum(['form', 'policy']),
+  target: httpsUrl,
+  /** Société responsable du traitement, telle que nommée dans la politique (ex. Google Ireland Limited). */
+  controller: z.string().min(1).nullable(),
+  /** Page de la politique de confidentialité qui indique ce contact. */
   source: httpsUrl,
   verifiedAt: isoDate,
 });

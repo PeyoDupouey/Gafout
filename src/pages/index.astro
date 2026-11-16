@@ -9,6 +9,8 @@ import Faq, { type FaqItem } from '../components/home/Faq.astro';
 import LogoWall from '../components/home/LogoWall.astro';
 import UsageTiles from '../components/home/UsageTiles.astro';
 import AltShowcase from '../components/home/AltShowcase.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { organization, softwareApplication, website } from '../lib/seo/jsonld';
 
 const faq: FaqItem[] = [
   {
@@ -47,6 +49,7 @@ const faq: FaqItem[] = [
   title="Déclic : quitte les GAFAM à ton rythme"
   description="Fais le bilan de ta dépendance à Google, Apple, Meta, Amazon et Microsoft, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit, sans compte."
 >
+  <JsonLd data={[website(Astro.site!.href), organization(Astro.site!.href), softwareApplication(Astro.site!.href)]} />
   <HomeHero />
   <LogoWall />
   <AltShowcase />

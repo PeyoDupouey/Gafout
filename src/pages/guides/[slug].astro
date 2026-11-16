@@ -7,6 +7,8 @@ import BrandLogo from '../../components/visual/BrandLogo.astro';
 import { alternatives, services } from '../../lib/core/catalog-data';
 import { formatDateFr } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { article } from '../../lib/seo/jsonld';
 import '../../styles/content.css';
 
 export const getStaticPaths = (async () =>
@@ -17,7 +19,8 @@ const from = services.find((s) => s.id === guide.from)!;
 const to = alternatives.find((a) => a.id === guide.to)!;
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
-<BaseLayout title={`${guide.title} : guide pas à pas | Déclic`} description={guide.description}>
+<BaseLayout title={`${guide.title} : guide pas à pas | Déclic`} description={guide.description} ogType="article">
+  <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: Astro.url.pathname }, Astro.site!.href)} />
   <div class="container content-page guide">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Guides', href: '/guides' }, { label: guide.title }]} />
     <header class="content-page__head">

@@ -17,6 +17,8 @@ import { alternatives, categories, companies, excluded, records, services } from
 import FactList from '../../components/content/FactList.astro';
 import { recordFor } from '../../lib/records';
 import { getCollection } from 'astro:content';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import { itemList } from '../../lib/seo/jsonld';
 import ExcludedList from '../../components/content/ExcludedList.astro';
 import type { Category, Service } from '../../lib/core/schema';
 import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
@@ -141,6 +143,7 @@ const faq = [
     {alts.length > 0 && (
       <section aria-labelledby="choix">
         <h2 id="choix">Les alternatives</h2>
+        <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
         <div class="alt-grid">
           {alts.map((a) => <AlternativeCard alt={a} />)}
         </div>

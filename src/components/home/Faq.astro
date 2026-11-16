@@ -1,5 +1,7 @@
 ---
-/** FAQ en <details>/<summary> : accessible au clavier et sans JavaScript. */
+/** FAQ en <details>/<summary> : accessible au clavier et sans JavaScript, doublée d'un JSON-LD FAQPage. */
+import JsonLd from '../seo/JsonLd.astro';
+import { faqPage } from '../../lib/seo/jsonld';
 export interface FaqItem {
   question: string;
   answer: string;
@@ -10,6 +12,7 @@ interface Props {
 }
 const { items, title = 'Questions fréquentes' } = Astro.props;
 ---
+<JsonLd data={faqPage(items)} />
 <section class="faq container" aria-labelledby="faq-titre">
   <h2 id="faq-titre">{title}</h2>
   <div class="faq__list">

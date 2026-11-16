@@ -1,0 +1,10 @@
+---
+/** Bloc de données structurées. Type « application/ld+json » : jamais exécuté par le navigateur. */
+import { serialize } from '../../lib/seo/jsonld';
+
+interface Props {
+  data: unknown;
+}
+const { data } = Astro.props;
+---
+<script is:inline type="application/ld+json" set:html={serialize(data)} />

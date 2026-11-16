@@ -1,51 +1,56 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import BrandLogo from '../../components/visual/BrandLogo.astro';
+import UsageIcon from '../../components/visual/UsageIcon.astro';
 import { alternatives, categories, services } from '../../lib/core/catalog-data';
 import { formatDateFr, latestDate } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
 import '../../styles/content.css';
 
-const altById = new Map(alternatives.map((a) => [a.id, a]));
 const updated = latestDate(alternatives.map((a) => a.verifiedAt));
-const groups = categories
-  .map((c) => ({ ...c, services: services.filter((s) => s.category === c.id) }))
-  .filter((g) => g.services.length > 0);
+const usages = categories.map((c) => ({
+  ...c,
+  gafam: services.filter((s) => s.category === c.id),
+  alts: alternatives.filter((a) => a.categories.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr')),
+}));
+const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
 ---
 <BaseLayout
-  title="Alternatives aux GAFAM : remplacer Google, Meta et Amazon | Déclic"
-  description="Par quoi remplacer Gmail, Google Drive, WhatsApp, Chrome et les autres services des GAFAM ? Des alternatives comparées à partir de leurs sites officiels."
+  title="Alternatives aux GAFAM : remplacer Google, Apple, Meta, Amazon et Microsoft | Déclic"
+  description={`${alternatives.length} alternatives à Gmail, Outlook, iCloud, Chrome, Windows, WhatsApp et aux autres services des GAFAM, comparées à partir de leurs sites officiels.`}
 >
   <div class="container content-page">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Alternatives' }]} />
     <header class="content-page__head">
       <h1>Alternatives aux GAFAM</h1>
       <p class="direct-answer">
-        Pour chacun des 15 services Google, Meta et Amazon les plus courants, Déclic propose des alternatives
-        et les compare à partir de leurs pages officielles : prix, code ouvert, pays de l'éditeur et
-        d'hébergement. Quand une information n'est pas confirmée par une source officielle, on l'indique.
+        {alternatives.length} alternatives aux services de Google, Apple, Meta, Amazon et Microsoft, classées par usage.
+        Chacune est décrite à partir de son site officiel : prix, code ouvert, pays de l'éditeur et d'hébergement.
+        Aucune n'est mise en avant, c'est à toi de choisir.
       </p>
       <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>
     </header>
 
-    {groups.map((group) => (
-      <section aria-labelledby={`g-${group.id}`}>
-        <h2 id={`g-${group.id}`}>{group.label}</h2>
-        <ul class="service-grid">
-          {group.services.map((s) => {
-            const first = s.alternatives.map((id) => altById.get(id)).find(Boolean);
-            return (
-              <li class="card card--sm lift">
-                <a href={`/alternatives/${s.id}`}>
-                  <span class="service-grid__name">Alternative à {s.name}</span>
-                  <span class="service-grid__meta">
-                    {first ? `Recommandée : ${first.name}` : 'Alternatives en cours de vérification'}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+    <ul class="usage-grid">
+      {usages.map((u) => (
+        <li>
+          <a class="card card--sm lift usage-link" href={`/alternatives/${u.id}`}>
+            <span class="usage-link__head">
+              <span class="lift__icon"><UsageIcon name={u.icon} size={48} /></span>
+              <span class="usage-link__title">{u.label}</span>
+            </span>
+            <span class="usage-link__line">
+              <span class="label">À quitter</span>
+              <span class="logo-stack">{u.gafam.map((s) => <BrandLogo {...logo(s)} size={28} />)}</span>
+            </span>
+            <span class="usage-link__line">
+              <span class="label">{u.alts.length ? `${u.alts.length} alternative${u.alts.length > 1 ? 's' : ''}` : 'En cours de vérification'}</span>
+              <span class="logo-stack">{u.alts.slice(0, 5).map((a) => <BrandLogo {...logo(a)} size={28} />)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </BaseLayout>

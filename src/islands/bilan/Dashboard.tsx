@@ -1,16 +1,17 @@
 import { useRef, useState } from 'preact/hooks';
-import type { BilanService } from '../../lib/bilan/catalog';
-import { dependencyScore } from '../../lib/analysis/score';
+import { scoreModel, type BilanCategory, type BilanItem } from '../../lib/bilan/catalog';
+import { categoryStates, dependencyScore } from '../../lib/analysis/score';
 import { summarize } from '../../lib/analysis/summary';
-import type { EntryStatus, Inventory, InventoryEntry, ServiceId } from '../../lib/core/types';
+import type { EntryStatus, Inventory } from '../../lib/core/types';
+import { LogoTile, UsageIcon } from '../ui/Visual';
 import { AssistantPanel } from './AssistantPanel';
 import { ConfirmDialog } from './ConfirmDialog';
 
 interface Props {
-  services: BilanService[];
+  catalog: BilanCategory[];
   inventory: Inventory;
   message: string;
-  onStatus: (id: ServiceId, status: EntryStatus) => void;
+  onStatus: (id: string, status: EntryStatus) => void;
   onEdit: () => void;
   onExport: () => void;
   onClear: () => void;
@@ -34,26 +35,33 @@ const STATUSES: { id: EntryStatus; label: string }[] = [
   { id: 'in_progress', label: 'En cours' },
   { id: 'migrated', label: 'Migré' },
 ];
+const EXT = 'noopener noreferrer external';
 
 interface Row {
-  service: BilanService;
-  entry: InventoryEntry;
+  service: BilanItem;
+  category: BilanCategory;
+  status: EntryStatus;
 }
 
-export function Dashboard({ services, inventory, message, onStatus, onEdit, onExport, onClear }: Props) {
+export function Dashboard({ catalog, inventory, message, onStatus, onEdit, onExport, onClear }: Props) {
   const [tab, setTab] = useState<Tab>('bilan');
   const [filter, setFilter] = useState<Filter>('all');
   const [confirming, setConfirming] = useState(false);
   const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ bilan: null, migrations: null, alternatives: null });
 
-  const rows: Row[] = services.flatMap((service) => {
-    const entry = inventory.entries[service.id];
-    return entry ? [{ service, entry }] : [];
-  });
-  const summary = summarize(inventory, services);
-  const score = dependencyScore(inventory, services);
+  const model = scoreModel(catalog);
+  const rows: Row[] = catalog.flatMap((category) =>
+    category.services.flatMap((service) => {
+      const entry = inventory.entries[service.id];
+      return entry ? [{ service, category, status: entry.status }] : [];
+    }),
+  );
+  const summary = summarize(inventory, model);
+  const score = dependencyScore(inventory, model);
+  const states = categoryStates(inventory, model);
+  const dependentCategories = catalog.filter((c) => states[c.id] === 'dependent');
+  const empty = rows.length === 0 && summary.alternatives === 0;
 
-  // Onglets ARIA : flèches gauche/droite, Début, Fin.
   function onTabKey(event: KeyboardEvent, index: number) {
     const keys: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: TABS.length - 1 };
     if (!(event.key in keys)) return;
@@ -97,7 +105,7 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
           {message && <span class="toast">{message}</span>}
         </div>
 
-        {rows.length === 0 && (
+        {empty && (
           <div class="card empty">
             <p>Ton inventaire est vide pour le moment. Coche les services que tu utilises pour obtenir ton bilan.</p>
           </div>
@@ -111,14 +119,7 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
             <li class="card card--sm lift summary-card">
               <p class="summary-card__label">Dépendance GAFAM</p>
               <p class="summary-card__value num">{score === null ? '–' : `${score} %`}</p>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Dépendance GAFAM"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={score ?? 0}
-              >
+              <div class="progress" role="progressbar" aria-label="Dépendance GAFAM" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score ?? 0}>
                 <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
                   <rect class="progress__track" width="100" height="8" rx="4" />
                   <rect class="progress__bar" width={score ?? 0} height="8" rx="4" />
@@ -126,19 +127,18 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
               </div>
             </li>
           </ul>
+          {summary.alternatives > 0 && (
+            <p class="label dashboard__alts-note">
+              Bravo : tu utilises déjà {summary.alternatives} alternative{summary.alternatives > 1 ? 's' : ''}, c’est compté dans ton score.
+            </p>
+          )}
 
           <section class="services" aria-labelledby="tes-services">
             <div class="services__head">
               <h2 id="tes-services">Tes services</h2>
               <div class="filters" role="group" aria-label="Filtrer les services">
                 {FILTERS.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    class="filter"
-                    aria-pressed={filter === f.id}
-                    onClick={() => setFilter(f.id)}
-                  >
+                  <button key={f.id} type="button" class="filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                     {f.label}
                   </button>
                 ))}
@@ -146,11 +146,9 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
             </div>
             <ul class="service-list">
               {rows
-                .filter(({ entry }) =>
-                  filter === 'all' ? true : filter === 'migrated' ? entry.status === 'migrated' : entry.status !== 'migrated',
-                )
-                .map(({ service, entry }) => (
-                  <ServiceRow key={service.id} service={service} status={entry.status} />
+                .filter(({ status }) => (filter === 'all' ? true : filter === 'migrated' ? status === 'migrated' : status !== 'migrated'))
+                .map((row) => (
+                  <ServiceRow key={row.service.id} {...row} />
                 ))}
             </ul>
           </section>
@@ -160,18 +158,16 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
           <h2>Tes migrations</h2>
           <p class="panel__lead">Indique où tu en es pour chaque service : ton score se met à jour tout de suite.</p>
           <ul class="service-list">
-            {rows.map(({ service, entry }) => (
+            {rows.map(({ service, status }) => (
               <li key={service.id} class="migration-row">
-                <span class="migration-row__name">{service.name}</span>
+                <span class="migration-row__name">
+                  <LogoTile logo={service.logo} initials={service.initials} size={32} />
+                  {service.name}
+                </span>
                 <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
                   {STATUSES.map((s) => (
                     <label key={s.id} class="segmented__option">
-                      <input
-                        type="radio"
-                        name={`statut-${service.id}`}
-                        checked={entry.status === s.id}
-                        onChange={() => onStatus(service.id, s.id)}
-                      />
+                      <input type="radio" name={`statut-${service.id}`} checked={status === s.id} onChange={() => onStatus(service.id, s.id)} />
                       <span>{s.label}</span>
                     </label>
                   ))}
@@ -183,33 +179,40 @@ export function Dashboard({ services, inventory, message, onStatus, onEdit, onEx
 
         <div role="tabpanel" id="panneau-alternatives" aria-labelledby="onglet-alternatives" hidden={tab !== 'alternatives'} class="panel">
           <h2>Tes alternatives</h2>
-          <ul class="service-list">
-            {rows
-              .filter(({ entry }) => entry.status !== 'migrated')
-              .map(({ service }) => (
-                <li key={service.id} class="row alt-row">
-                  <span>
-                    <strong>{service.name}</strong>
-                    {service.recommended ? ` : on te recommande ${service.recommended.name}` : ''}
-                  </span>
-                  <a class="link" href={service.alternativesUrl}>
-                    Comparer les alternatives à {service.name}
-                  </a>
-                </li>
-              ))}
+          <p class="panel__lead">Pour chaque usage qui dépend encore des GAFAM, voici des alternatives. À toi de choisir celle qui te convient.</p>
+          {dependentCategories.length === 0 && <p class="card card--sm">Aucun usage ne dépend des GAFAM dans ton inventaire. Bien joué !</p>}
+          <ul class="alt-groups">
+            {dependentCategories.map((c) => (
+              <li key={c.id} class="card card--sm alt-group">
+                <div class="alt-group__head">
+                  <UsageIcon name={c.icon} size={40} />
+                  <h3>{c.label}</h3>
+                  <a class="link alt-group__compare" href={c.alternativesUrl}>Comparer</a>
+                </div>
+                {c.alternatives.length === 0 ? (
+                  <p class="panel__lead">Pas encore d’alternative vérifiée pour cet usage.</p>
+                ) : (
+                  <ul class="chips">
+                    {c.alternatives.map((a) => (
+                      <li key={a.id}>
+                        <a class="chip" href={a.url} rel={EXT}>
+                          <LogoTile logo={a.logo} initials={a.initials} size={28} />
+                          <span>{a.name}</span>
+                          <span class="visually-hidden"> (site officiel)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
 
         <div class="dashboard__actions cluster">
-          <button type="button" class="btn btn--secondary btn--compact" onClick={onEdit}>
-            Modifier mon inventaire
-          </button>
-          <button type="button" class="btn btn--secondary btn--compact" onClick={onExport} disabled={rows.length === 0}>
-            Exporter en CSV
-          </button>
-          <button type="button" class="btn btn--secondary btn--compact btn--danger-text" onClick={() => setConfirming(true)}>
-            Tout effacer
-          </button>
+          <button type="button" class="btn btn--secondary btn--compact" onClick={onEdit}>Modifier mon inventaire</button>
+          <button type="button" class="btn btn--secondary btn--compact" onClick={onExport} disabled={empty}>Exporter en CSV</button>
+          <button type="button" class="btn btn--secondary btn--compact btn--danger-text" onClick={() => setConfirming(true)}>Tout effacer</button>
         </div>
       </div>
 
@@ -239,35 +242,37 @@ function SummaryCard({ label, value, tone }: { label: string; value: string; ton
   );
 }
 
-function ServiceRow({ service, status }: { service: BilanService; status: EntryStatus }) {
-  const title = service.recommended ? `${service.name} → ${service.recommended.name}` : service.name;
-  const meta = [service.category, service.guide ? `environ ${service.guide.durationMinutes} min` : null].filter(Boolean).join(' · ');
+function ServiceRow({ service, category, status }: Row) {
+  const count = category.alternatives.length;
   return (
     <li class="row service-row">
+      <LogoTile logo={service.logo} initials={service.initials} size={40} />
       <div class="service-row__text">
-        <span class="service-row__title">{title}</span>
-        <span class="service-row__meta">{meta}</span>
+        <span class="service-row__title">{service.name}</span>
+        <span class="service-row__meta">
+          {category.label}
+          {count > 0 ? ` · ${count} alternative${count > 1 ? 's' : ''}` : ''}
+        </span>
       </div>
+      {status !== 'migrated' && count > 0 && (
+        <span class="mini-logos" aria-hidden="true">
+          {category.alternatives.slice(0, 4).map((a) => (
+            <LogoTile key={a.id} logo={a.logo} initials={a.initials} size={24} />
+          ))}
+        </span>
+      )}
       <div class="service-row__action">
         {status === 'migrated' ? (
           <>
             <span class="pill pill--migrated">Migré</span>
-            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`}>
-              Demande de suppression RGPD
-            </a>
+            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`}>Demande de suppression RGPD</a>
           </>
         ) : (
           <>
             {status === 'in_progress' && <span class="pill pill--in-progress">En cours</span>}
-            {service.guide ? (
-              <a class="link" href={service.guide.url}>
-                {status === 'in_progress' ? 'Continuer le guide' : 'Commencer le guide'}
-              </a>
-            ) : (
-              <a class="link" href={service.alternativesUrl}>
-                Voir les alternatives
-              </a>
-            )}
+            <a class="link" href={category.alternativesUrl}>
+              Voir les alternatives<span class="visually-hidden"> à {service.name}</span>
+            </a>
           </>
         )}
       </div>

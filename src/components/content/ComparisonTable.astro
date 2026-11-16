@@ -1,0 +1,51 @@
+---
+import BrandLogo from '../visual/BrandLogo.astro';
+import type { Alternative } from '../../lib/core/schema';
+import { getLogo, initials } from '../../lib/logos';
+import { countryLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
+
+interface Props {
+  alts: Alternative[];
+  caption: string;
+}
+const { alts, caption } = Astro.props;
+const ext = { rel: 'noopener noreferrer external' };
+---
+<div class="table-wrap" role="region" aria-labelledby="comparatif" tabindex="0">
+  <table class="compare">
+    <caption class="visually-hidden">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Alternative</th>
+        <th scope="col">Prix</th>
+        <th scope="col">Open source</th>
+        <th scope="col">Pays de l'éditeur</th>
+        <th scope="col">Hébergement des données</th>
+        <th scope="col">Sources</th>
+      </tr>
+    </thead>
+    <tbody>
+      {alts.map((a) => (
+        <tr>
+          <th scope="row">
+            <span class="compare__name">
+              <BrandLogo logo={a.logo ? getLogo(a.logo) : null} initials={initials(a.name)} size={28} />
+              <a class="link" href={a.url} {...ext}>{a.name}</a>
+            </span>
+          </th>
+          <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing)}</td>
+          <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
+          <td class:list={[a.jurisdiction === null && 'na']}>{countryLabel(a.jurisdiction)}</td>
+          <td class:list={[a.hostingCountry === null && 'na']}>{countryLabel(a.hostingCountry)}</td>
+          <td>
+            <ul class="sources">
+              {a.sources.map((src, n) => (
+                <li><a class="link" href={src} {...ext}>Source {n + 1}<span class="visually-hidden"> ({a.name})</span></a></li>
+              ))}
+            </ul>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

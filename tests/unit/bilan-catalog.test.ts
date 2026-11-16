@@ -2,49 +2,44 @@ import { describe, expect, it } from 'vitest';
 import { buildBilanCatalog } from '../../src/lib/bilan/catalog';
 
 const categories = [
-  { id: 'messagerie', label: 'Messagerie' },
-  { id: 'photos', label: 'Photos' },
-  { id: 'achats', label: 'Achats' },
+  { id: 'messagerie', label: 'Mail', possessive: 'tes mails', icon: 'mail', weight: 3, weightReason: 'x' },
+  { id: 'achats', label: 'Achats en ligne', possessive: 'tes achats', icon: 'cart', weight: 1, weightReason: 'x' },
+  { id: 'vide', label: 'Vide', possessive: 'rien', icon: 'x', weight: 1, weightReason: 'x' },
 ];
 const services = [
-  { id: 'gmail', name: 'Gmail', company: 'google' as const, category: 'messagerie', weight: 3, weightReason: 'x', alternatives: ['proton-mail', 'tuta'] },
-  { id: 'google-photos', name: 'Google Photos', company: 'google' as const, category: 'photos', weight: 2, weightReason: 'x', alternatives: [] },
+  { id: 'gmail', name: 'Gmail', company: 'google' as const, category: 'messagerie', logo: 'gmail' },
+  { id: 'outlook', name: 'Outlook', company: 'microsoft' as const, category: 'messagerie', logo: null },
+  { id: 'amazon', name: 'Amazon', company: 'amazon' as const, category: 'achats', logo: null },
 ];
 const alternatives = [
-  { id: 'proton-mail', name: 'Proton Mail' },
-  { id: 'tuta', name: 'Tuta' },
+  { id: 'tuta', name: 'Tuta', url: 'https://tuta.com', categories: ['messagerie'], logo: 'tuta' },
+  { id: 'proton-mail', name: 'Proton Mail', url: 'https://proton.me/mail', categories: ['messagerie'], logo: 'protonmail' },
 ];
-const guides = [{ slug: 'gmail-vers-proton-mail', from: 'gmail', to: 'proton-mail', durationMinutes: 45 }];
 
 describe('buildBilanCatalog', () => {
-  const catalog = buildBilanCatalog({ categories, services, alternatives, guides });
+  const catalog = buildBilanCatalog({ categories, services, alternatives });
 
-  it('groupe les services par catégorie dans l’ordre des catégories, sans catégorie vide', () => {
-    expect(catalog.map((c) => c.id)).toEqual(['messagerie', 'photos']);
-    expect(catalog[0]!.services.map((s) => s.id)).toEqual(['gmail']);
+  it('garde l’ordre des usages et retire ceux sans service GAFAM', () => {
+    expect(catalog.map((c) => c.id)).toEqual(['messagerie', 'achats']);
   });
 
-  it('indique l’alternative recommandée (la première) et le guide correspondant', () => {
-    expect(catalog[0]!.services[0]).toEqual({
-      id: 'gmail',
-      name: 'Gmail',
-      weight: 3,
-      category: 'Messagerie',
-      recommended: { id: 'proton-mail', name: 'Proton Mail' },
-      guide: { url: '/guides/gmail-vers-proton-mail', durationMinutes: 45 },
-      alternativesUrl: '/alternatives/gmail',
-    });
+  it('donne pour chaque usage ses services, ses alternatives (par ordre alphabétique) et le lien vers leur page', () => {
+    const mail = catalog[0]!;
+    expect(mail.weight).toBe(3);
+    expect(mail.alternativesUrl).toBe('/alternatives/messagerie');
+    expect(mail.services.map((s) => s.id)).toEqual(['gmail', 'outlook']);
+    expect(mail.alternatives.map((a) => a.name)).toEqual(['Proton Mail', 'Tuta']);
+    expect(mail.alternatives[0]!.url).toBe('https://proton.me/mail');
   });
 
-  it('fonctionne sans alternative ni guide (contenu pas encore publié)', () => {
-    const photos = catalog[1]!.services[0]!;
-    expect(photos.recommended).toBeNull();
-    expect(photos.guide).toBeNull();
-    expect(photos.alternativesUrl).toBe('/alternatives/google-photos');
+  it('fournit le logo SVG ou des initiales', () => {
+    const [gmail, outlook] = catalog[0]!.services;
+    expect(gmail!.logo?.path.length).toBeGreaterThan(20);
+    expect(outlook!.logo).toBeNull();
+    expect(outlook!.initials).toBe('Ou');
   });
 
-  it('ignore une alternative référencée mais absente des données', () => {
-    const c = buildBilanCatalog({ categories, services, alternatives: [], guides: [] });
-    expect(c[0]!.services[0]!.recommended).toBeNull();
+  it('accepte un usage sans alternative', () => {
+    expect(catalog[1]!.alternatives).toEqual([]);
   });
 });

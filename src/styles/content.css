@@ -166,3 +166,155 @@
 .prose code {
   font-size: 0.95em;
 }
+
+/* ---------- Pages alternatives (refonte à logos) ---------- */
+.page-icon {
+  margin-bottom: var(--s-1);
+}
+
+.replaced {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+}
+
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.logo-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.alt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s-2);
+}
+
+.alt-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.alt-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.alt-card__host {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}
+
+.alt-card__summary {
+  color: var(--ink-soft);
+}
+
+.alt-card__note {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}
+
+.alt-card__cta {
+  margin-top: auto;
+  align-self: flex-start;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  min-height: 48px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: 4px var(--s-1);
+  border-radius: var(--r-pill);
+  background: var(--neutral-bg);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.badge--yes {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.badge--na {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.compare__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.inline-links {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.usage-link {
+  display: grid;
+  gap: var(--s-2);
+  height: 100%;
+  text-decoration: none;
+}
+
+.usage-link__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.usage-link__title {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.usage-link__line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+}
+
+.usage-link__line .label {
+  color: var(--ink-soft);
+}
+
+.logo-stack {
+  display: flex;
+  gap: 4px;
+}

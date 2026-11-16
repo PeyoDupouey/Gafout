@@ -24,12 +24,19 @@ export interface InventoryEntry {
   updatedAt: string;
 }
 
+/** Identifiant d'une alternative du catalogue, ex. `proton-mail`. */
+export type AlternativeId = string;
+
 export interface Inventory {
-  version: 1;
+  version: 2;
+  /** Services GAFAM cochés, avec leur statut de migration. */
   entries: Record<ServiceId, InventoryEntry>;
+  /** Alternatives que la personne utilise déjà. */
+  alternatives: Record<AlternativeId, { updatedAt: string }>;
 }
 
 export const EMPTY_INVENTORY: Inventory = Object.freeze({
-  version: 1,
-  entries: Object.freeze({}) as Record<ServiceId, InventoryEntry>,
+  version: 2,
+  entries: Object.freeze({}) as Inventory['entries'],
+  alternatives: Object.freeze({}) as Inventory['alternatives'],
 }) as Inventory;

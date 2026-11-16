@@ -1,0 +1,18 @@
+---
+/** Icône d'usage dans un disque --brand-soft (taille par défaut 48 px). */
+import { USAGE_ICONS } from '../../lib/usage-icons';
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 48, class: extra } = Astro.props;
+---
+<span class:list={['usage-icon', extra]} aria-hidden="true">
+  <svg width={size} height={size} viewBox="0 0 48 48" focusable="false">
+    <circle cx="24" cy="24" r="24" fill="var(--brand-soft)" />
+    <g transform="translate(12 12)">
+      <path d={USAGE_ICONS[name] ?? USAGE_ICONS.mail} fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+</span>

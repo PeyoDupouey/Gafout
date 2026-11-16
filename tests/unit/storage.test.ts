@@ -14,11 +14,12 @@ class MemoryStorage implements Storage {
 
 const at = '2026-11-13T10:00:00.000Z';
 const sample: Inventory = {
-  version: 1,
+  version: 2,
   entries: {
     gmail: { status: 'todo', origin: 'manual', updatedAt: at },
     chrome: { status: 'migrated', origin: 'manual', updatedAt: at },
   },
+  alternatives: { firefox: { updatedAt: at } },
 };
 
 describe('stockage local', () => {
@@ -44,8 +45,20 @@ describe('stockage local', () => {
 
   it('renvoie un inventaire vide pour une version inconnue', () => {
     const s = new MemoryStorage();
-    s.setItem(STORAGE_KEY, JSON.stringify({ ...sample, version: 2 }));
+    s.setItem(STORAGE_KEY, JSON.stringify({ ...sample, version: 3 }));
     expect(loadInventory(s)).toEqual(EMPTY_INVENTORY);
+  });
+
+  it('reprend un bilan de l’ancienne version (v1) sans rien perdre', () => {
+    const s = new MemoryStorage();
+    s.setItem(STORAGE_KEY, JSON.stringify({ version: 1, entries: sample.entries }));
+    expect(loadInventory(s)).toEqual({ version: 2, entries: sample.entries, alternatives: {} });
+  });
+
+  it('écarte les alternatives mal formées', () => {
+    const s = new MemoryStorage();
+    s.setItem(STORAGE_KEY, JSON.stringify({ version: 2, entries: {}, alternatives: { firefox: { updatedAt: at }, brave: 'oui' } }));
+    expect(loadInventory(s).alternatives).toEqual({ firefox: { updatedAt: at } });
   });
 
   it('écarte les entrées invalides et garde les autres', () => {
@@ -53,7 +66,8 @@ describe('stockage local', () => {
     s.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        version: 1,
+        version: 2,
+        alternatives: {},
         entries: {
           gmail: { status: 'todo', origin: 'manual', updatedAt: at },
           chrome: { status: 'done', origin: 'manual', updatedAt: at },
@@ -63,7 +77,7 @@ describe('stockage local', () => {
         },
       }),
     );
-    expect(loadInventory(s)).toEqual({ version: 1, entries: { gmail: sample.entries.gmail } });
+    expect(loadInventory(s)).toEqual({ version: 2, entries: { gmail: sample.entries.gmail }, alternatives: {} });
   });
 
   it('ne plante pas si la lecture lève une exception', () => {

@@ -7,6 +7,7 @@
  */
 import { EMPTY_INVENTORY, type EntryStatus, type Inventory, type InventoryEntry } from '../core/types';
 
+/** Clé historique conservée : le format est versionné à l'intérieur (champ version). */
 export const STORAGE_KEY = 'declic:v1';
 
 const STATUSES: readonly EntryStatus[] = ['todo', 'in_progress', 'migrated'];
@@ -29,6 +30,28 @@ function isEntry(value: unknown): value is InventoryEntry {
   );
 }
 
+function validEntries(raw: unknown): Inventory['entries'] {
+  const valid: Inventory['entries'] = {};
+  if (typeof raw !== 'object' || raw === null) return valid;
+  for (const [id, entry] of Object.entries(raw)) {
+    if (isEntry(entry)) valid[id] = { status: entry.status, origin: entry.origin, updatedAt: entry.updatedAt };
+  }
+  return valid;
+}
+
+function validAlternatives(raw: unknown): Inventory['alternatives'] {
+  const valid: Inventory['alternatives'] = {};
+  if (typeof raw !== 'object' || raw === null) return valid;
+  for (const [id, value] of Object.entries(raw)) {
+    const updatedAt = (value as { updatedAt?: unknown } | null)?.updatedAt;
+    if (typeof updatedAt === 'string') valid[id] = { updatedAt };
+  }
+  return valid;
+}
+
+/**
+ * Lit le bilan. Version 1 (ancienne, sans alternatives) : reprise telle quelle, sans perte.
+ */
 export function loadInventory(storage: Storage | null = defaultStorage()): Inventory {
   if (!storage) return EMPTY_INVENTORY;
   try {
@@ -36,13 +59,10 @@ export function loadInventory(storage: Storage | null = defaultStorage()): Inven
     if (raw === null) return EMPTY_INVENTORY;
     const data: unknown = JSON.parse(raw);
     if (typeof data !== 'object' || data === null) return EMPTY_INVENTORY;
-    const { version, entries } = data as Record<string, unknown>;
-    if (version !== 1 || typeof entries !== 'object' || entries === null) return EMPTY_INVENTORY;
-    const valid: Inventory['entries'] = {};
-    for (const [id, entry] of Object.entries(entries)) {
-      if (isEntry(entry)) valid[id] = { status: entry.status, origin: entry.origin, updatedAt: entry.updatedAt };
-    }
-    return { version: 1, entries: valid };
+    const { version, entries, alternatives } = data as Record<string, unknown>;
+    if (version === 1) return { version: 2, entries: validEntries(entries), alternatives: {} };
+    if (version === 2) return { version: 2, entries: validEntries(entries), alternatives: validAlternatives(alternatives) };
+    return EMPTY_INVENTORY;
   } catch {
     return EMPTY_INVENTORY;
   }

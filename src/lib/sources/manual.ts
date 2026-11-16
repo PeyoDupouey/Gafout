@@ -1,43 +1,27 @@
 /**
- * Source d'entrée V1 : la saisie manuelle.
- *
- * Toutes les fonctions sont pures : elles renvoient un nouvel inventaire et ne
- * modifient jamais celui qu'elles reçoivent (indispensable pour l'interface Preact,
- * qui détecte un changement en comparant les références).
+ * Source d'entrée V1 : la saisie manuelle (cases à cocher de l'inventaire).
+ * Fonctions pures : elles renvoient un nouvel inventaire sans jamais modifier celui reçu.
  */
-import type { EntryStatus, Inventory, ServiceId } from '../core/types';
+import type { AlternativeId, EntryStatus, Inventory, ServiceId } from '../core/types';
 
-/** Ce que la personne coche à l'inventaire. */
-export type InventoryChoice = 'uses' | 'left' | null;
-
-export function setChoice(inv: Inventory, id: ServiceId, choice: InventoryChoice, now: Date): Inventory {
+/** Coche (ou décoche) un service GAFAM. Recocher garde le statut de migration en cours. */
+export function toggleService(inv: Inventory, id: ServiceId, on: boolean, now: Date): Inventory {
   const entries = { ...inv.entries };
-  if (choice === null) {
-    delete entries[id];
-    return { version: 1, entries };
-  }
-  const current = entries[id];
-  // Recocher « Je l'utilise » ne doit pas effacer une migration en cours.
-  if (choice === 'uses' && current && current.status !== 'migrated') return inv;
-  entries[id] = {
-    status: choice === 'uses' ? 'todo' : 'migrated',
-    origin: 'manual',
-    updatedAt: now.toISOString(),
-  };
-  return { version: 1, entries };
+  if (!on) delete entries[id];
+  else if (!entries[id]) entries[id] = { status: 'todo', origin: 'manual', updatedAt: now.toISOString() };
+  return { ...inv, entries };
+}
+
+/** Coche (ou décoche) une alternative déjà utilisée. */
+export function toggleAlternative(inv: Inventory, id: AlternativeId, on: boolean, now: Date): Inventory {
+  const alternatives = { ...inv.alternatives };
+  if (on) alternatives[id] = { updatedAt: now.toISOString() };
+  else delete alternatives[id];
+  return { ...inv, alternatives };
 }
 
 export function setStatus(inv: Inventory, id: ServiceId, status: EntryStatus, now: Date): Inventory {
   const current = inv.entries[id];
   if (!current) return inv;
-  return {
-    version: 1,
-    entries: { ...inv.entries, [id]: { ...current, status, updatedAt: now.toISOString() } },
-  };
-}
-
-export function choiceOf(inv: Inventory, id: ServiceId): InventoryChoice {
-  const entry = inv.entries[id];
-  if (!entry) return null;
-  return entry.status === 'migrated' ? 'left' : 'uses';
+  return { ...inv, entries: { ...inv.entries, [id]: { ...current, status, updatedAt: now.toISOString() } } };
 }

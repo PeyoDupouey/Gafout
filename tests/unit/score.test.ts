@@ -1,49 +1,64 @@
 import { describe, expect, it } from 'vitest';
 import type { EntryStatus, Inventory } from '../../src/lib/core/types';
-import { dependencyScore } from '../../src/lib/analysis/score';
+import { categoryStates, dependencyScore } from '../../src/lib/analysis/score';
 
-const SERVICES = [
-  { id: 'gmail', weight: 3 },
-  { id: 'chrome', weight: 2 },
-  { id: 'youtube', weight: 1 },
-  { id: 'amazon', weight: 1 },
-];
+const MODEL = {
+  categories: [
+    { id: 'messagerie', weight: 3 },
+    { id: 'navigateur', weight: 2 },
+    { id: 'video', weight: 1 },
+  ],
+  services: [
+    { id: 'gmail', category: 'messagerie' },
+    { id: 'outlook', category: 'messagerie' },
+    { id: 'chrome', category: 'navigateur' },
+    { id: 'youtube', category: 'video' },
+  ],
+  alternatives: [
+    { id: 'proton-mail', categories: ['messagerie'] },
+    { id: 'firefox', categories: ['navigateur'] },
+  ],
+};
+const at = '2026-11-16T10:00:00.000Z';
 
-function inv(statuses: Record<string, EntryStatus>): Inventory {
+function inv(statuses: Record<string, EntryStatus>, alts: string[] = []): Inventory {
   const entries: Inventory['entries'] = {};
-  for (const [id, status] of Object.entries(statuses)) {
-    entries[id] = { status, origin: 'manual', updatedAt: '2026-11-13T10:00:00.000Z' };
-  }
-  return { version: 1, entries };
+  for (const [id, status] of Object.entries(statuses)) entries[id] = { status, origin: 'manual', updatedAt: at };
+  return { version: 2, entries, alternatives: Object.fromEntries(alts.map((a) => [a, { updatedAt: at }])) };
 }
 
-describe('dependencyScore', () => {
-  it('renvoie null pour un inventaire vide', () => {
-    expect(dependencyScore(inv({}), SERVICES)).toBeNull();
+describe('score de dépendance par usage', () => {
+  it('vaut null quand rien n’est coché', () => {
+    expect(dependencyScore(inv({}), MODEL)).toBeNull();
   });
 
-  it('vaut 100 quand tout est encore utilisé', () => {
-    expect(dependencyScore(inv({ gmail: 'todo' }), SERVICES)).toBe(100);
+  it('vaut 100 quand chaque usage coché dépend d’un GAFAM', () => {
+    expect(dependencyScore(inv({ gmail: 'todo', chrome: 'todo' }), MODEL)).toBe(100);
   });
 
-  it('pondère les services : 3 / (3 + 1 + 1) = 60', () => {
-    expect(dependencyScore(inv({ gmail: 'todo', youtube: 'migrated', amazon: 'migrated' }), SERVICES)).toBe(60);
+  it('pondère par usage : mail (3) dépendant, navigateur (2) libre grâce à Firefox → 60', () => {
+    expect(dependencyScore(inv({ gmail: 'todo' }, ['firefox']), MODEL)).toBe(60);
   });
 
-  it('compte « en cours » comme encore utilisé', () => {
-    expect(dependencyScore(inv({ gmail: 'in_progress', chrome: 'migrated' }), SERVICES)).toBe(60);
+  it('un usage reste dépendant tant qu’un de ses services GAFAM n’est pas migré', () => {
+    const i = inv({ gmail: 'migrated', outlook: 'in_progress', chrome: 'migrated' });
+    expect(categoryStates(i, MODEL)).toEqual({ messagerie: 'dependent', navigateur: 'free', video: 'none' });
+    expect(dependencyScore(i, MODEL)).toBe(60);
   });
 
-  it('arrondit à l’entier : 1 / 3 → 33', () => {
-    expect(dependencyScore(inv({ youtube: 'todo', chrome: 'migrated' }), SERVICES)).toBe(33);
+  it('cocher Gmail et Proton Mail : le mail reste dépendant', () => {
+    expect(categoryStates(inv({ gmail: 'todo' }, ['proton-mail']), MODEL).messagerie).toBe('dependent');
   });
 
-  it('vaut 0 quand tout est migré', () => {
-    expect(dependencyScore(inv({ gmail: 'migrated', chrome: 'migrated' }), SERVICES)).toBe(0);
+  it('arrondit : vidéo (1) dépendante, navigateur (2) libre → 33', () => {
+    expect(dependencyScore(inv({ youtube: 'todo' }, ['firefox']), MODEL)).toBe(33);
   });
 
-  it('ignore les services inconnus du catalogue', () => {
-    expect(dependencyScore(inv({ 'ancien-service': 'migrated', gmail: 'todo' }), SERVICES)).toBe(100);
-    expect(dependencyScore(inv({ 'ancien-service': 'todo' }), SERVICES)).toBeNull();
+  it('vaut 0 quand tout est migré ou remplacé', () => {
+    expect(dependencyScore(inv({ gmail: 'migrated' }, ['firefox']), MODEL)).toBe(0);
+  });
+
+  it('ignore services et alternatives inconnus du catalogue', () => {
+    expect(dependencyScore(inv({ 'ancien-service': 'todo' }, ['ancienne-alt']), MODEL)).toBeNull();
   });
 });

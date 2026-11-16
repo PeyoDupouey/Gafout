@@ -1,14 +1,130 @@
 [
-  { "id": "messagerie", "label": "Messagerie" },
-  { "id": "photos", "label": "Photos" },
-  { "id": "stockage", "label": "Stockage" },
-  { "id": "documents", "label": "Documents" },
-  { "id": "agenda", "label": "Agenda" },
-  { "id": "cartes", "label": "Cartes" },
-  { "id": "navigateur", "label": "Navigateur" },
-  { "id": "reseaux-sociaux", "label": "Réseaux sociaux" },
-  { "id": "messageries-instantanees", "label": "Messageries instantanées" },
-  { "id": "achats", "label": "Achats" },
-  { "id": "assistants-vocaux", "label": "Assistants vocaux" },
-  { "id": "telephone", "label": "Téléphone" }
+  {
+    "id": "messagerie",
+    "label": "Mail",
+    "possessive": "tes mails",
+    "icon": "mail",
+    "weight": 3,
+    "weightReason": "Ton adresse mail sert à récupérer presque tous tes autres comptes."
+  },
+  {
+    "id": "agenda",
+    "label": "Calendrier",
+    "possessive": "ton calendrier",
+    "icon": "calendar",
+    "weight": 1,
+    "weightReason": "Il connaît ton emploi du temps."
+  },
+  {
+    "id": "stockage",
+    "label": "Stockage en ligne",
+    "possessive": "ton stockage en ligne",
+    "icon": "cloud",
+    "weight": 2,
+    "weightReason": "Il garde tes fichiers personnels et administratifs."
+  },
+  {
+    "id": "photos",
+    "label": "Photos",
+    "possessive": "tes photos",
+    "icon": "photo",
+    "weight": 2,
+    "weightReason": "Tes photos racontent ta vie, souvent avec le lieu de prise de vue."
+  },
+  {
+    "id": "documents",
+    "label": "Bureautique",
+    "possessive": "ta bureautique",
+    "icon": "document",
+    "weight": 1,
+    "weightReason": "Elle contient tes documents de travail."
+  },
+  {
+    "id": "cartes",
+    "label": "Cartes et GPS",
+    "possessive": "tes cartes et ton GPS",
+    "icon": "map",
+    "weight": 2,
+    "weightReason": "Ils peuvent retracer tes déplacements."
+  },
+  {
+    "id": "navigateur",
+    "label": "Navigateur",
+    "possessive": "ton navigateur",
+    "icon": "browser",
+    "weight": 2,
+    "weightReason": "Tout ton historique de navigation passe par lui."
+  },
+  {
+    "id": "recherche",
+    "label": "Moteur de recherche",
+    "possessive": "ton moteur de recherche",
+    "icon": "search",
+    "weight": 2,
+    "weightReason": "Tes recherches révèlent tes questions, ta santé, tes projets."
+  },
+  {
+    "id": "mots-de-passe",
+    "label": "Mots de passe",
+    "possessive": "tes mots de passe",
+    "icon": "key",
+    "weight": 3,
+    "weightReason": "Il détient les clés de tous tes comptes."
+  },
+  {
+    "id": "reseaux-sociaux",
+    "label": "Réseaux sociaux",
+    "possessive": "tes réseaux sociaux",
+    "icon": "people",
+    "weight": 2,
+    "weightReason": "Ils gardent ton réseau, tes publications et des années d'historique."
+  },
+  {
+    "id": "video",
+    "label": "Vidéo",
+    "possessive": "tes vidéos",
+    "icon": "video",
+    "weight": 1,
+    "weightReason": "Elle connaît tes goûts et ton historique de visionnage."
+  },
+  {
+    "id": "messageries-instantanees",
+    "label": "Messageries instantanées",
+    "possessive": "tes messageries",
+    "icon": "chat",
+    "weight": 2,
+    "weightReason": "Elles ont accès à ton carnet d'adresses et à tes conversations."
+  },
+  {
+    "id": "achats",
+    "label": "Achats en ligne",
+    "possessive": "tes achats en ligne",
+    "icon": "cart",
+    "weight": 1,
+    "weightReason": "Il connaît tes achats."
+  },
+  {
+    "id": "assistants-vocaux",
+    "label": "Assistants vocaux",
+    "possessive": "ton assistant vocal",
+    "icon": "voice",
+    "weight": 2,
+    "weightReason": "C'est un micro installé chez toi."
+  },
+  {
+    "id": "telephone",
+    "label": "Système du téléphone",
+    "possessive": "le système de ton téléphone",
+    "icon": "phone",
+    "weight": 3,
+    "weightReason": "Il voit tes applis, tes contacts et ta position."
+  },
+  {
+    "id": "ordinateur",
+    "label": "Système de l'ordinateur",
+    "possessive": "le système de ton ordinateur",
+    "icon": "laptop",
+    "weight": 3,
+    "weightReason": "Tout ce que tu fais sur ton ordinateur passe par lui."
+  }
 ]

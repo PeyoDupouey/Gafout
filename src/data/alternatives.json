@@ -1,69 +1,314 @@
 [
   {
-    "id": "proton-mail",
-    "name": "Proton Mail",
-    "url": "https://proton.me/mail",
-    "replaces": [
-      "gmail"
+    "id": "e-os",
+    "name": "/e/OS",
+    "url": "https://e.foundation/e-os/",
+    "categories": [
+      "telephone"
     ],
-    "pricing": "freemium",
-    "priceNote": "Offre gratuite avec 1 Go. Mail Plus à 4,99 $ par mois sans engagement (tarif affiché en dollars).",
-    "openSource": true,
-    "jurisdiction": "CH",
-    "hostingCountry": null,
-    "summary": "Messagerie chiffrée éditée par Proton AG, à Genève.",
-    "sources": [
-      "https://proton.me/mail/pricing",
-      "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
-    ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
-    "id": "tuta",
-    "name": "Tuta",
-    "url": "https://tuta.com",
-    "replaces": [
-      "gmail"
-    ],
-    "pricing": "freemium",
-    "priceNote": "Compte gratuit, et offres payantes avec plus d'options.",
+    "logo": null,
+    "pricing": null,
     "openSource": true,
     "jurisdiction": null,
-    "hostingCountry": "DE",
-    "summary": "Messagerie chiffrée dont les applications sont open source et les données stockées en Allemagne.",
+    "hostingCountry": null,
+    "summary": "Système Android « dégooglisé », sans applications ni services Google.",
     "sources": [
-      "https://tuta.com/pricing"
+      "https://e.foundation/e-os/"
     ],
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "proton-drive",
-    "name": "Proton Drive",
-    "url": "https://proton.me/drive",
-    "replaces": [
-      "google-drive"
+    "id": "bitwarden",
+    "name": "Bitwarden",
+    "url": "https://bitwarden.com/",
+    "categories": [
+      "mots-de-passe"
     ],
+    "logo": "bitwarden",
     "pricing": "freemium",
-    "priceNote": "Inclus dans l'offre Proton gratuite, avec plus d'espace dans les offres payantes.",
+    "priceNote": "Version gratuite sans limite de mots de passe ni d’appareils. Premium à 1,65 $ par mois (19,80 $ par an).",
     "openSource": true,
-    "jurisdiction": "CH",
+    "jurisdiction": null,
     "hostingCountry": null,
-    "summary": "Stockage de fichiers de Proton, éditeur basé à Genève.",
+    "summary": "Gestionnaire de mots de passe open source, synchronisé sur tous tes appareils.",
     "sources": [
-      "https://proton.me/pricing",
-      "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
+      "https://bitwarden.com/pricing/",
+      "https://bitwarden.com/help/password-manager-plans/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "brave",
+    "name": "Brave",
+    "url": "https://brave.com/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "brave",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Navigateur gratuit construit sur Chromium, dont le code est publié sous licence MPL 2.0.",
+    "sources": [
+      "https://brave.com/",
+      "https://brave.com/download/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "brave-search",
+    "name": "Brave Search",
+    "url": "https://search.brave.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "brave",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Le moteur de recherche de Brave, gratuit.",
+    "sources": [
+      "https://brave.com/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "cryptpad",
+    "name": "CryptPad",
+    "url": "https://cryptpad.org",
+    "categories": [
+      "documents"
+    ],
+    "logo": "cryptpad",
+    "pricing": "freemium",
+    "priceNote": "Logiciel gratuit ; instances hébergées gratuites ou payantes, et auto-hébergement possible.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Suite collaborative open source, utilisable sur une instance hébergée ou auto-hébergée.",
+    "sources": [
+      "https://cryptpad.org"
     ],
     "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "duckduckgo",
+    "name": "DuckDuckGo",
+    "url": "https://duckduckgo.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "duckduckgo",
+    "pricing": "free",
+    "priceNote": "Gratuit, financé par des publicités liées à la recherche en cours, pas à un profil.",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Moteur de recherche qui dit ne pas conserver ni partager l’historique des recherches.",
+    "sources": [
+      "https://duckduckgo.com/duckduckgo-help-pages/privacy/no-tracking",
+      "https://duckduckgo.com/privacy"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "ecosia",
+    "name": "Ecosia",
+    "url": "https://www.ecosia.org/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "ecosia",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Moteur de recherche qui consacre ses bénéfices à des projets pour le climat, principalement la plantation d’arbres.",
+    "sources": [
+      "https://www.ecosia.org/",
+      "https://blog.ecosia.org/company-switch/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "element",
+    "name": "Element",
+    "url": "https://element.io/en",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": "element",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Messagerie chiffrée par défaut, basée sur le protocole Matrix, avec un compte possible sans numéro de téléphone.",
+    "sources": [
+      "https://element.io/personal",
+      "https://element.io/en/open-source"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "ente",
+    "name": "Ente Photos",
+    "url": "https://ente.com",
+    "categories": [
+      "photos"
+    ],
+    "logo": "ente",
+    "pricing": "freemium",
+    "priceNote": "10 Go gratuits, sans limite de durée, puis offres payantes.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications open source.",
+    "sources": [
+      "https://ente.com/"
+    ],
+    "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "f-droid",
+    "name": "F-Droid",
+    "url": "https://f-droid.org/fr/about/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "fdroid",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Catalogue d'applications Android libres et open source, à utiliser à la place du Play Store.",
+    "sources": [
+      "https://f-droid.org/fr/about/"
+    ],
+    "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "fedora",
+    "name": "Fedora Workstation",
+    "url": "https://fedoraproject.org/workstation/",
+    "categories": [
+      "ordinateur"
+    ],
+    "logo": "fedora",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Système Linux avec le bureau GNOME, sans publicité, soutenu par Red Hat.",
+    "sources": [
+      "https://fedoraproject.org/",
+      "https://fedoraproject.org/workstation/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "firefox",
+    "name": "Firefox",
+    "url": "https://www.mozilla.org/fr/firefox/new/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "firefox",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Navigateur gratuit de Mozilla, avec son propre moteur (il n’est pas basé sur Chromium) et un blocage des pisteurs intégré.",
+    "sources": [
+      "https://www.mozilla.org/en-US/firefox/faq/",
+      "https://www.mozilla.org/en-US/about/legal/terms/firefox/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "freetube",
+    "name": "FreeTube",
+    "url": "https://freetubeapp.io/",
+    "categories": [
+      "video"
+    ],
+    "logo": "freetube",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Client YouTube pour ordinateur, sans publicité, qui garde tes abonnements sur ta machine.",
+    "sources": [
+      "https://freetubeapp.io/",
+      "https://docs.freetubeapp.io/about/freetube"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "grapheneos",
+    "name": "GrapheneOS",
+    "url": "https://grapheneos.org/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "grapheneos",
+    "pricing": null,
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Système renforcé pour les téléphones et tablettes Google Pixel, installable depuis un navigateur.",
+    "sources": [
+      "https://grapheneos.org/faq",
+      "https://grapheneos.org/install/web"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "home-assistant",
+    "name": "Home Assistant",
+    "url": "https://www.home-assistant.io",
+    "categories": [
+      "assistants-vocaux"
+    ],
+    "logo": "homeassistant",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Domotique open source qui privilégie le contrôle local, avec un assistant vocal.",
+    "sources": [
+      "https://www.home-assistant.io/"
+    ],
+    "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "immich",
+    "name": "Immich",
+    "url": "https://immich.app/",
+    "categories": [
+      "photos"
+    ],
+    "logo": "immich",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Gestion de photos et vidéos à héberger toi-même, avec applis Android et iOS. Demande un serveur.",
+    "sources": [
+      "https://immich.app/",
+      "https://docs.immich.app/overview/quick-start/"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "kdrive",
     "name": "kDrive (Infomaniak)",
     "url": "https://www.infomaniak.com/fr/ktools/kdrive",
-    "replaces": [
-      "google-drive"
+    "categories": [
+      "stockage"
     ],
+    "logo": "infomaniak",
     "pricing": "freemium",
     "priceNote": "Démarrage gratuit, offres payantes pour plus d'espace.",
     "openSource": null,
@@ -77,68 +322,226 @@
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "ente",
-    "name": "Ente Photos",
-    "url": "https://ente.com",
-    "replaces": [
-      "google-photos"
+    "id": "keepassxc",
+    "name": "KeePassXC",
+    "url": "https://keepassxc.org/",
+    "categories": [
+      "mots-de-passe"
     ],
-    "pricing": "freemium",
-    "priceNote": "10 Go gratuits, sans limite de durée, puis offres payantes.",
+    "logo": "keepassxc",
+    "pricing": "free",
     "openSource": true,
     "jurisdiction": null,
     "hostingCountry": null,
-    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications open source.",
+    "summary": "Gestionnaire de mots de passe hors ligne : un fichier chiffré que tu gardes où tu veux. La version 2.7.9 a obtenu un visa de sécurité de l’ANSSI.",
     "sources": [
-      "https://ente.com/"
+      "https://keepassxc.org/",
+      "https://keepassxc.org/docs/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "libreoffice",
+    "name": "LibreOffice",
+    "url": "https://www.libreoffice.org/",
+    "categories": [
+      "documents"
+    ],
+    "logo": "libreoffice",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "DE",
+    "hostingCountry": null,
+    "summary": "Suite bureautique gratuite qui lit et enregistre les formats Word, Excel et PowerPoint, portée par une fondation à but non lucratif.",
+    "sources": [
+      "https://www.libreoffice.org/",
+      "https://www.libreoffice.org/about-us/who-are-we/",
+      "https://www.libreoffice.org/discover/libreoffice-vs-openoffice/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "librewolf",
+    "name": "LibreWolf",
+    "url": "https://librewolf.net/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "librewolf",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Version indépendante de Firefox, sans télémétrie, renforcée contre le pistage et l’empreinte numérique.",
+    "sources": [
+      "https://librewolf.net/",
+      "https://librewolf.net/privacy-policy/",
+      "https://librewolf.net/license-disclaimers/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "lineageos",
+    "name": "LineageOS",
+    "url": "https://lineageos.org/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "lineageos",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Système libre basé sur Android, disponible pour des appareils de plus de 20 fabricants.",
+    "sources": [
+      "https://lineageos.org/",
+      "https://wiki.lineageos.org/devices/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "linux-mint",
+    "name": "Linux Mint",
+    "url": "https://linuxmint.com/",
+    "categories": [
+      "ordinateur"
+    ],
+    "logo": "linuxmint",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Système pour ordinateur basé sur Debian et Ubuntu, conçu pour fonctionner tel quel, presque entièrement open source.",
+    "sources": [
+      "https://linuxmint.com/",
+      "https://linuxmint.com/about.php"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "mailbox-org",
+    "name": "mailbox.org",
+    "url": "https://mailbox.org/en/",
+    "categories": [
+      "messagerie"
+    ],
+    "logo": null,
+    "pricing": "paid",
+    "priceNote": "À partir de 1 € par mois (formule Light, paiement annuel).",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": "DE",
+    "summary": "Messagerie sans publicité, avec des données stockées sur ses propres serveurs en Allemagne.",
+    "sources": [
+      "https://mailbox.org/en/prices/",
+      "https://mailbox.org/en/product/mail/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "mastodon",
+    "name": "Mastodon",
+    "url": "https://joinmastodon.org/fr",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": "mastodon",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Réseau social libre et open source, développé par une organisation à but non lucratif.",
+    "sources": [
+      "https://joinmastodon.org/fr"
     ],
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "proton-calendar",
-    "name": "Proton Calendar",
-    "url": "https://proton.me/calendar",
-    "replaces": [
-      "google-agenda"
+    "id": "mullvad-browser",
+    "name": "Mullvad Browser",
+    "url": "https://mullvad.net/en/browser",
+    "categories": [
+      "navigateur"
     ],
-    "pricing": "freemium",
-    "priceNote": "Accessible avec l'offre Proton gratuite, options en plus dans les offres payantes.",
-    "openSource": true,
-    "jurisdiction": "CH",
-    "hostingCountry": null,
-    "summary": "Agenda de Proton, éditeur basé à Genève.",
-    "sources": [
-      "https://proton.me/pricing",
-      "https://proton.me/community/open-source",
-      "https://proton.me/legal/privacy"
-    ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
-    "id": "cryptpad",
-    "name": "CryptPad",
-    "url": "https://cryptpad.org",
-    "replaces": [
-      "google-docs"
-    ],
-    "pricing": "freemium",
-    "priceNote": "Logiciel gratuit ; instances hébergées gratuites ou payantes, et auto-hébergement possible.",
+    "logo": "mullvad",
+    "pricing": "free",
     "openSource": true,
     "jurisdiction": null,
     "hostingCountry": null,
-    "summary": "Suite collaborative open source, utilisable sur une instance hébergée ou auto-hébergée.",
+    "summary": "Navigateur développé par les ingénieurs du Tor Project avec Mullvad : la protection contre l’empreinte numérique de Tor Browser, sans le réseau Tor.",
     "sources": [
-      "https://cryptpad.org"
+      "https://mullvad.net/en/browser",
+      "https://mullvad.net/en/browser/mullvad-browser"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "newpipe",
+    "name": "NewPipe",
+    "url": "https://newpipe.net",
+    "categories": [
+      "video"
+    ],
+    "logo": "newpipe",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Client YouTube libre pour Android, sans utiliser l’API de YouTube, avec abonnements locaux et usage hors ligne.",
+    "sources": [
+      "https://newpipe.net",
+      "https://newpipe.net/press/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "url": "https://nextcloud.com/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "nextcloud",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "DE",
+    "hostingCountry": null,
+    "summary": "Cloud open source à héberger toi-même ou chez un hébergeur, développé par Nextcloud GmbH.",
+    "sources": [
+      "https://nextcloud.com/files/",
+      "https://nextcloud.com/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "olvid",
+    "name": "Olvid",
+    "url": "https://olvid.io/fr/",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Fondamentalement gratuite, avec des options payantes.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Messagerie dont le code des applications et du serveur est public, titulaire de visas de sécurité de l’ANSSI pour ses protocoles.",
+    "sources": [
+      "https://olvid.io/fr/",
+      "https://olvid.io/faq/is-olvid-open-source/",
+      "https://olvid.io/technology/en/"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "organic-maps",
     "name": "Organic Maps",
     "url": "https://organicmaps.app",
-    "replaces": [
-      "google-maps"
+    "categories": [
+      "cartes"
     ],
+    "logo": "organicmaps",
     "pricing": "free",
     "openSource": true,
     "jurisdiction": null,
@@ -153,9 +556,10 @@
     "id": "osmand",
     "name": "OsmAnd",
     "url": "https://www.osmand.net",
-    "replaces": [
-      "google-maps"
+    "categories": [
+      "cartes"
     ],
+    "logo": "osmand",
     "pricing": "freemium",
     "priceNote": "Version gratuite sans publicité, options payantes.",
     "openSource": null,
@@ -168,46 +572,13 @@
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "firefox",
-    "name": "Firefox",
-    "url": "https://www.firefox.com/fr/",
-    "replaces": [
-      "chrome"
-    ],
-    "pricing": null,
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Navigateur web de Mozilla.",
-    "sources": [
-      "https://www.firefox.com/fr/"
-    ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
-    "id": "newpipe",
-    "name": "NewPipe",
-    "url": "https://newpipe.net",
-    "replaces": [
-      "youtube"
-    ],
-    "pricing": null,
-    "openSource": null,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Client YouTube libre, avec abonnements locaux et usage hors ligne.",
-    "sources": [
-      "https://newpipe.net"
-    ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
     "id": "peertube",
     "name": "PeerTube",
     "url": "https://joinpeertube.org/fr",
-    "replaces": [
-      "youtube"
+    "categories": [
+      "video"
     ],
+    "logo": "peertube",
     "pricing": "free",
     "openSource": true,
     "jurisdiction": null,
@@ -219,108 +590,242 @@
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "e-os",
-    "name": "/e/OS",
-    "url": "https://e.foundation/e-os/",
-    "replaces": [
-      "android"
+    "id": "proton-calendar",
+    "name": "Proton Calendar",
+    "url": "https://proton.me/calendar",
+    "categories": [
+      "agenda"
     ],
-    "pricing": null,
+    "logo": "proton",
+    "pricing": "freemium",
+    "priceNote": "Accessible avec l'offre Proton gratuite, options en plus dans les offres payantes.",
     "openSource": true,
-    "jurisdiction": null,
+    "jurisdiction": "CH",
     "hostingCountry": null,
-    "summary": "Système Android « dégooglisé », sans applications ni services Google.",
+    "summary": "Agenda de Proton, éditeur basé à Genève.",
     "sources": [
-      "https://e.foundation/e-os/"
+      "https://proton.me/pricing",
+      "https://proton.me/community/open-source",
+      "https://proton.me/legal/privacy"
     ],
     "verifiedAt": "2026-11-14"
   },
   {
-    "id": "f-droid",
-    "name": "F-Droid",
-    "url": "https://f-droid.org/fr/about/",
-    "replaces": [
-      "android"
+    "id": "proton-drive",
+    "name": "Proton Drive",
+    "url": "https://proton.me/drive",
+    "categories": [
+      "stockage"
     ],
-    "pricing": "free",
+    "logo": "protondrive",
+    "pricing": "freemium",
+    "priceNote": "Inclus dans l'offre Proton gratuite, avec plus d'espace dans les offres payantes.",
     "openSource": true,
-    "jurisdiction": null,
+    "jurisdiction": "CH",
     "hostingCountry": null,
-    "summary": "Catalogue d'applications Android libres et open source, à utiliser à la place du Play Store.",
+    "summary": "Stockage de fichiers de Proton, éditeur basé à Genève.",
     "sources": [
-      "https://f-droid.org/fr/about/"
+      "https://proton.me/pricing",
+      "https://proton.me/community/open-source",
+      "https://proton.me/legal/privacy"
     ],
     "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "proton-mail",
+    "name": "Proton Mail",
+    "url": "https://proton.me/mail",
+    "categories": [
+      "messagerie"
+    ],
+    "logo": "protonmail",
+    "pricing": "freemium",
+    "priceNote": "Offre gratuite avec 1 Go. Mail Plus à 4,99 $ par mois sans engagement (tarif affiché en dollars).",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "Messagerie chiffrée éditée par Proton AG, à Genève.",
+    "sources": [
+      "https://proton.me/mail/pricing",
+      "https://proton.me/community/open-source",
+      "https://proton.me/legal/privacy"
+    ],
+    "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "proton-pass",
+    "name": "Proton Pass",
+    "url": "https://proton.me/pass",
+    "categories": [
+      "mots-de-passe"
+    ],
+    "logo": "proton",
+    "pricing": "freemium",
+    "priceNote": "Offre gratuite sans limite de mots de passe ni d’appareils, options en plus dans Pass Plus.",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "Gestionnaire de mots de passe de Proton, éditeur basé à Genève.",
+    "sources": [
+      "https://proton.me/pass/pricing",
+      "https://proton.me/blog/pass-open-source-security-audit",
+      "https://proton.me/legal/privacy"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "qwant",
+    "name": "Qwant",
+    "url": "https://www.qwant.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "qwant",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Moteur de recherche français qui, par défaut, ne conserve pas l’historique de recherche. Une partie des résultats vient de Microsoft.",
+    "sources": [
+      "https://about.qwant.com/",
+      "https://about.qwant.com/fr/legal/cgu/qwant-search"
+    ],
+    "verifiedAt": "2026-11-16"
   },
   {
     "id": "signal",
     "name": "Signal",
     "url": "https://signal.org/fr/",
-    "replaces": [
-      "whatsapp",
-      "messenger"
+    "categories": [
+      "messageries-instantanees"
     ],
+    "logo": "signal",
     "pricing": "free",
-    "openSource": null,
-    "jurisdiction": null,
+    "openSource": true,
+    "jurisdiction": "US",
     "hostingCountry": null,
-    "summary": "Messagerie gratuite pour textes, messages vocaux, photos et vidéos.",
+    "summary": "Messagerie gratuite, sans publicité ni pistage, développée par une fondation à but non lucratif.",
     "sources": [
-      "https://signal.org/fr/"
+      "https://signal.org/fr/",
+      "https://signal.org/blog/signal-foundation/"
     ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   },
   {
-    "id": "olvid",
-    "name": "Olvid",
-    "url": "https://olvid.io/fr/",
-    "replaces": [
-      "whatsapp",
-      "messenger"
+    "id": "threema",
+    "name": "Threema",
+    "url": "https://threema.ch/en/secure-messenger",
+    "categories": [
+      "messageries-instantanees"
     ],
+    "logo": "threema",
+    "pricing": "paid",
+    "priceNote": "Achat unique, prix selon le magasin d’applications et le pays.",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "Messagerie utilisable sans numéro de téléphone ni adresse mail, grâce à un identifiant aléatoire.",
+    "sources": [
+      "https://threema.ch/en/secure-messenger",
+      "https://threema.ch/en/support"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "thunderbird",
+    "name": "Thunderbird",
+    "url": "https://www.thunderbird.net/",
+    "categories": [
+      "messagerie",
+      "agenda"
+    ],
+    "logo": "thunderbird",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Logiciel de mail, calendrier et contacts pour ordinateur et Android, financé par les dons.",
+    "sources": [
+      "https://www.thunderbird.net/en-US/",
+      "https://www.thunderbird.net/en-US/desktop/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "tor-browser",
+    "name": "Tor Browser",
+    "url": "https://www.torproject.org/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "torbrowser",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": null,
+    "summary": "Navigateur qui isole les sites les uns des autres et efface les cookies en fin de session, développé par le Tor Project, association à but non lucratif.",
+    "sources": [
+      "https://www.torproject.org/",
+      "https://www.torproject.org/download/"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "tuta",
+    "name": "Tuta",
+    "url": "https://tuta.com",
+    "categories": [
+      "messagerie"
+    ],
+    "logo": "tuta",
     "pricing": "freemium",
-    "priceNote": "Fondamentalement gratuite, avec des options payantes.",
+    "priceNote": "Compte gratuit, et offres payantes avec plus d'options.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "DE",
+    "summary": "Messagerie chiffrée dont les applications sont open source et les données stockées en Allemagne.",
+    "sources": [
+      "https://tuta.com/pricing"
+    ],
+    "verifiedAt": "2026-11-14"
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu",
+    "url": "https://ubuntu.com/desktop",
+    "categories": [
+      "ordinateur"
+    ],
+    "logo": "ubuntu",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Système libre publié par l’entreprise Canonical, gratuit à télécharger, utiliser et partager.",
+    "sources": [
+      "https://ubuntu.com/download/desktop",
+      "https://ubuntu.com/community/docs/ethos/mission"
+    ],
+    "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "zorin-os",
+    "name": "Zorin OS",
+    "url": "https://zorin.com/os/",
+    "categories": [
+      "ordinateur"
+    ],
+    "logo": "zorin",
+    "pricing": "freemium",
+    "priceNote": "Édition Core gratuite, édition Pro payante.",
     "openSource": null,
     "jurisdiction": null,
     "hostingCountry": null,
-    "summary": "Messagerie qui ne se finance pas par l'exploitation des données échangées.",
+    "summary": "Système Linux pensé pour remplacer Windows ou macOS, à essayer depuis une clé USB avant de l’installer.",
     "sources": [
-      "https://olvid.io/fr/"
+      "https://zorin.com/os/",
+      "https://zorin.com/os/download/"
     ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
-    "id": "mastodon",
-    "name": "Mastodon",
-    "url": "https://joinmastodon.org/fr",
-    "replaces": [
-      "facebook"
-    ],
-    "pricing": null,
-    "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Réseau social libre et open source, développé par une organisation à but non lucratif.",
-    "sources": [
-      "https://joinmastodon.org/fr"
-    ],
-    "verifiedAt": "2026-11-14"
-  },
-  {
-    "id": "home-assistant",
-    "name": "Home Assistant",
-    "url": "https://www.home-assistant.io",
-    "replaces": [
-      "alexa"
-    ],
-    "pricing": null,
-    "openSource": true,
-    "jurisdiction": null,
-    "hostingCountry": null,
-    "summary": "Domotique open source qui privilégie le contrôle local, avec un assistant vocal.",
-    "sources": [
-      "https://www.home-assistant.io/"
-    ],
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-16"
   }
 ]

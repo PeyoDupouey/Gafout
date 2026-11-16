@@ -5,13 +5,12 @@ import { buildBilanCatalog } from '../lib/bilan/catalog';
 import { alternatives, categories, services } from '../lib/core/catalog-data';
 import '../styles/bilan.css';
 
-// Les guides arrivent en phase 4 : liste vide pour l'instant.
-const catalog = buildBilanCatalog({ categories, services, alternatives, guides: [] });
+const catalog = buildBilanCatalog({ categories, services, alternatives });
 const siteUrl = Astro.site!.href;
 ---
 <BaseLayout
   title="Ton bilan GAFAM, Déclic"
-  description="Coche les services Google, Meta et Amazon que tu utilises et obtiens ton score de dépendance, tes alternatives et tes prochaines étapes. Tout reste sur ton appareil."
+  description="Coche les services Google, Apple, Meta, Amazon et Microsoft que tu utilises et obtiens ton score de dépendance, tes alternatives et tes prochaines étapes. Tout reste sur ton appareil."
 >
   <div class="container bilan-page">
     <noscript>

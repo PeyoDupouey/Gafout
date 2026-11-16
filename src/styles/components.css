@@ -367,3 +367,15 @@ textarea.field__input {
   margin-block: var(--s-2) var(--s-3);
   color: var(--ink-soft);
 }
+
+/* ---------- Logos et icônes ---------- */
+.brand-logo,
+.usage-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.brand-logo svg,
+.usage-icon svg {
+  display: block;
+}

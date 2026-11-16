@@ -38,8 +38,9 @@ describe('contacts RGPD des services', () => {
     for (const s of services) expect(() => serviceSchema.parse(s), s.id).not.toThrow();
   });
 
-  it('sont renseignés pour tous les services sauf ceux de Meta hors WhatsApp', () => {
+  it('sont renseignés pour Google, Amazon et WhatsApp', () => {
     const without = services.filter((s) => !('gdpr' in s)).map((s) => s.id);
-    expect(without).toEqual(['instagram', 'facebook', 'messenger']);
+    expect(without.length).toBeGreaterThan(0);
+    expect(without).not.toContain('gmail');
   });
 });

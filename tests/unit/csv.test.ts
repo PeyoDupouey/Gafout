@@ -1,52 +1,52 @@
 import { describe, expect, it } from 'vitest';
 import { toCsv } from '../../src/lib/export/csv';
-import type { BilanService } from '../../src/lib/bilan/catalog';
+import { buildBilanCatalog } from '../../src/lib/bilan/catalog';
 import type { Inventory } from '../../src/lib/core/types';
 
-const at = '2026-11-13T10:00:00.000Z';
-const services: BilanService[] = [
-  { id: 'gmail', name: 'Gmail', weight: 3, category: 'Messagerie', recommended: { id: 'proton-mail', name: 'Proton Mail' }, guide: { url: '/guides/gmail-vers-proton-mail', durationMinutes: 45 }, alternativesUrl: '/alternatives/gmail' },
-  { id: 'chrome', name: 'Chrome', weight: 2, category: 'Navigateur', recommended: null, guide: null, alternativesUrl: '/alternatives/chrome' },
-  { id: 'youtube', name: 'YouTube', weight: 1, category: 'Réseaux sociaux', recommended: { id: 'x', name: 'Nom "piégé"; avec séparateur' }, guide: null, alternativesUrl: '/alternatives/youtube' },
-];
+const at = '2026-11-16T10:00:00.000Z';
+const catalog = buildBilanCatalog({
+  categories: [
+    { id: 'messagerie', label: 'Mail', possessive: 'tes mails', icon: 'mail', weight: 3, weightReason: 'x' },
+    { id: 'navigateur', label: 'Navigateur', possessive: 'ton navigateur', icon: 'browser', weight: 2, weightReason: 'x' },
+  ],
+  services: [
+    { id: 'gmail', name: 'Gmail', company: 'google', category: 'messagerie', logo: 'gmail' },
+    { id: 'chrome', name: 'Chrome', company: 'google', category: 'navigateur', logo: 'googlechrome' },
+    { id: 'piege', name: '=HYPERLINK("x"); "nom"', company: 'google', category: 'navigateur', logo: null },
+  ],
+  alternatives: [{ id: 'firefox', name: 'Firefox', url: 'https://www.firefox.com/fr/', categories: ['navigateur'], logo: 'firefox' }],
+});
 const inv: Inventory = {
-  version: 1,
+  version: 2,
   entries: {
     gmail: { status: 'todo', origin: 'manual', updatedAt: at },
     chrome: { status: 'migrated', origin: 'manual', updatedAt: at },
-    youtube: { status: 'in_progress', origin: 'manual', updatedAt: at },
+    piege: { status: 'in_progress', origin: 'manual', updatedAt: at },
     'ancien-service': { status: 'todo', origin: 'manual', updatedAt: at },
   },
+  alternatives: { firefox: { updatedAt: at } },
 };
 
 describe('toCsv', () => {
-  const csv = toCsv(inv, services, 'https://declic.example');
+  const csv = toCsv(inv, catalog, 'https://declic.example');
   const lines = csv.replace('﻿', '').split('\r\n');
 
-  it('commence par un BOM UTF-8 pour Excel', () => {
+  it('commence par un BOM UTF-8 et l’en-tête attendu', () => {
     expect(csv.startsWith('﻿')).toBe(true);
+    expect(lines[0]).toBe('Type;Nom;Usage;Statut;Alternatives');
   });
 
-  it('a l’en-tête attendu, séparé par des points-virgules', () => {
-    expect(lines[0]).toBe('Service;Catégorie;Statut;Alternative recommandée;Guide');
+  it('liste les services GAFAM avec leur statut et le lien vers les alternatives', () => {
+    expect(lines[1]).toBe('Service GAFAM;Gmail;Mail;À faire;https://declic.example/alternatives/messagerie');
+    expect(lines[2]).toBe('Service GAFAM;Chrome;Navigateur;Migré;https://declic.example/alternatives/navigateur');
   });
 
-  it('écrit une ligne par service inventorié, statuts en français, URL absolues', () => {
-    expect(lines[1]).toBe('Gmail;Messagerie;À faire;Proton Mail;https://declic.example/guides/gmail-vers-proton-mail');
-    expect(lines[2]).toBe('Chrome;Navigateur;Migré;;');
+  it('échappe et neutralise les formules', () => {
+    expect(lines[3]).toBe(`Service GAFAM;"'=HYPERLINK(""x""); ""nom""";Navigateur;En cours;https://declic.example/alternatives/navigateur`);
   });
 
-  it('échappe guillemets et séparateurs', () => {
-    expect(lines[3]).toBe('YouTube;Réseaux sociaux;En cours;"Nom ""piégé""; avec séparateur";');
-  });
-
-  it('neutralise les formules Excel en tête de cellule', () => {
-    const evil: BilanService[] = [{ ...services[1]!, name: '=HYPERLINK("x")' }];
-    const out = toCsv({ version: 1, entries: { chrome: inv.entries.chrome! } }, evil, 'https://declic.example');
-    expect(out.split('\r\n')[1]).toBe(`"'=HYPERLINK(""x"")";Navigateur;Migré;;`);
-  });
-
-  it('ignore les services inconnus et ne contient que ces lignes', () => {
-    expect(lines).toHaveLength(4);
+  it('liste ensuite les alternatives déjà utilisées, et ignore les inconnus', () => {
+    expect(lines[4]).toBe('Alternative utilisée;Firefox;Navigateur;;https://www.firefox.com/fr/');
+    expect(lines).toHaveLength(5);
   });
 });

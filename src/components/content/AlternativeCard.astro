@@ -1,0 +1,35 @@
+---
+/** Fiche d'une alternative : logo, badges factuels, résumé, lien vers le site officiel. */
+import BrandLogo from '../visual/BrandLogo.astro';
+import type { Alternative } from '../../lib/core/schema';
+import { getLogo, initials } from '../../lib/logos';
+import { countryLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
+
+interface Props {
+  alt: Alternative;
+}
+const { alt } = Astro.props;
+const host = new URL(alt.url).hostname.replace(/^www\./, '');
+---
+<article class="alt-card card card--sm lift">
+  <div class="alt-card__head">
+    <span class="lift__icon"><BrandLogo logo={alt.logo ? getLogo(alt.logo) : null} initials={initials(alt.name)} size={48} /></span>
+    <div>
+      <h3>{alt.name}</h3>
+      <p class="alt-card__host">{host}</p>
+    </div>
+  </div>
+  <ul class="badges" aria-label={`Informations sur ${alt.name}`}>
+    <li class:list={['badge', alt.pricing === null && 'badge--na']}>{alt.pricing === null ? 'Prix : non vérifié' : pricingLabel(alt.pricing)}</li>
+    <li class:list={['badge', alt.openSource === null && 'badge--na', alt.openSource && 'badge--yes']}>
+      Open source : {openSourceLabel(alt.openSource).toLowerCase()}
+    </li>
+    {alt.jurisdiction && <li class="badge">Éditeur : {countryLabel(alt.jurisdiction)}</li>}
+    {alt.hostingCountry && <li class="badge">Données : {countryLabel(alt.hostingCountry)}</li>}
+  </ul>
+  <p class="alt-card__summary">{alt.summary}</p>
+  {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}
+  <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} rel="noopener noreferrer external">
+    Aller sur le site de {alt.name}
+  </a>
+</article>

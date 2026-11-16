@@ -1,64 +1,69 @@
 /**
- * Prépare, au moment du build, les données dont l'îlot du bilan a besoin : services
- * groupés par catégorie, alternative recommandée et guide. L'îlot reçoit ce résultat
- * en props et n'a donc pas à embarquer tout le catalogue ni sa validation.
+ * Prépare au build les données de l'îlot du bilan : pour chaque usage, ses services GAFAM
+ * et les alternatives (ordre alphabétique, aucune n'est mise en avant), avec leurs logos.
+ * L'îlot reçoit ce résultat en props : il n'embarque ni le catalogue complet ni Simple Icons.
  */
 import type { Alternative, Category, Service } from '../core/schema';
-import type { ServiceId } from '../core/types';
+import { getLogo, initials, type LogoData } from '../logos';
 
-/** Résumé d'un guide (frontmatter MDX, phase 4). */
-export interface GuideSummary {
-  slug: string;
-  from: ServiceId;
-  to: string;
-  durationMinutes: number;
-}
-
-export interface BilanService {
-  id: ServiceId;
+export interface BilanItem {
+  id: string;
   name: string;
-  weight: number;
-  /** Libellé de la catégorie, ex. « Messagerie ». */
-  category: string;
-  recommended: { id: string; name: string } | null;
-  guide: { url: string; durationMinutes: number } | null;
-  alternativesUrl: string;
+  logo: LogoData | null;
+  initials: string;
+  /** Site officiel (alternatives uniquement). */
+  url?: string;
 }
 
 export interface BilanCategory {
   id: string;
   label: string;
-  services: BilanService[];
+  possessive: string;
+  icon: string;
+  weight: number;
+  alternativesUrl: string;
+  services: BilanItem[];
+  alternatives: BilanItem[];
 }
 
 interface Input {
   categories: Category[];
-  services: Service[];
-  alternatives: Pick<Alternative, 'id' | 'name'>[];
-  guides: GuideSummary[];
+  services: Pick<Service, 'id' | 'name' | 'company' | 'category' | 'logo'>[];
+  alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo'>[];
 }
 
-export function buildBilanCatalog({ categories, services, alternatives, guides }: Input): BilanCategory[] {
-  const altById = new Map(alternatives.map((a) => [a.id, a]));
+const item = (x: { id: string; name: string; logo: string | null }): BilanItem => ({
+  id: x.id,
+  name: x.name,
+  logo: x.logo ? getLogo(x.logo) : null,
+  initials: initials(x.name),
+});
+
+export function buildBilanCatalog({ categories, services, alternatives }: Input): BilanCategory[] {
   return categories
-    .map((category) => ({
-      id: category.id,
-      label: category.label,
-      services: services
-        .filter((s) => s.category === category.id)
-        .map((s): BilanService => {
-          const first = s.alternatives.map((id) => altById.get(id)).find((a) => a !== undefined);
-          const guide = first ? guides.find((g) => g.from === s.id && g.to === first.id) : undefined;
-          return {
-            id: s.id,
-            name: s.name,
-            weight: s.weight,
-            category: category.label,
-            recommended: first ? { id: first.id, name: first.name } : null,
-            guide: guide ? { url: `/guides/${guide.slug}`, durationMinutes: guide.durationMinutes } : null,
-            alternativesUrl: `/alternatives/${s.id}`,
-          };
-        }),
+    .map((c) => ({
+      id: c.id,
+      label: c.label,
+      possessive: c.possessive,
+      icon: c.icon,
+      weight: c.weight,
+      alternativesUrl: `/alternatives/${c.id}`,
+      services: services.filter((s) => s.category === c.id).map(item),
+      alternatives: alternatives
+        .filter((a) => a.categories.includes(c.id))
+        .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+        .map((a) => ({ ...item(a), url: a.url })),
     }))
     .filter((c) => c.services.length > 0);
+}
+
+/** Modèle minimal pour le score, déduit du catalogue du bilan. */
+export function scoreModel(catalog: BilanCategory[]) {
+  const alternatives = new Map<string, string[]>();
+  for (const c of catalog) for (const a of c.alternatives) alternatives.set(a.id, [...(alternatives.get(a.id) ?? []), c.id]);
+  return {
+    categories: catalog.map((c) => ({ id: c.id, weight: c.weight })),
+    services: catalog.flatMap((c) => c.services.map((s) => ({ id: s.id, category: c.id }))),
+    alternatives: [...alternatives].map(([id, categories]) => ({ id, categories })),
+  };
 }

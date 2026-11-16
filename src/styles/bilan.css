@@ -17,110 +17,156 @@
 .inventory__intro {
   display: grid;
   gap: var(--s-2);
-  max-width: 40em;
+  max-width: 44em;
 }
 
-.inventory__categories {
-  /* Colonnes « maçonnerie » : les catégories longues ne laissent pas de trous. */
-  column-width: 280px;
-  column-gap: var(--s-2);
+.inventory__grid {
+  /* Colonnes « maçonnerie » : les usages avec beaucoup d'alternatives ne laissent pas de trous. */
+  column-width: 340px;
+  column-gap: var(--s-3);
 }
 
-.inventory__category {
+.usage-card {
   display: grid;
   gap: var(--s-2);
+  margin-bottom: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow: var(--shadow-rest);
   break-inside: avoid;
-  padding-bottom: var(--s-4);
 }
 
-.inventory__category-title {
+.usage-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.usage-card__head h2 {
   font-size: var(--fs-h3);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.inventory__grid {
-  display: grid;
-  gap: var(--s-2);
-}
-
-.choice-card {
-  display: grid;
-  gap: var(--s-2);
-  margin: 0;
-  padding: var(--s-3);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card-sm);
-  background: #fff;
-  box-shadow: var(--shadow-rest);
-  transition:
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.choice-card--uses {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  box-shadow: 0 0 0 1px var(--brand), var(--shadow-rest);
-}
-
-.choice-card--left {
-  border-color: var(--success);
-  background: var(--success-bg);
-  box-shadow: 0 0 0 1px var(--success), var(--shadow-rest);
-}
-
-.choice-card__name {
-  float: left;
-  padding: 0;
-  font-size: var(--fs-body);
-  font-weight: 700;
-}
-
-.choice-card__options {
-  clear: both;
+.usage-card__group {
   display: grid;
   gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
-.choice-option {
-  position: relative;
+.usage-card__group legend {
+  margin-bottom: var(--s-1);
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.usage-card__alts summary {
   display: flex;
   align-items: center;
   gap: var(--s-1);
   min-height: 44px;
-  padding: var(--s-1) var(--s-2);
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+
+.usage-card__alts summary::-webkit-details-marker {
+  display: none;
+}
+
+.usage-card__alts summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.usage-card__alts[open] summary::before {
+  content: '–';
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s-1);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 56px;
+  padding: var(--s-1);
+  padding-right: 32px;
   border: 1px solid var(--line);
   border-radius: var(--r-control);
   background: #fff;
   font-size: var(--fs-label);
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
-.choice-option:hover {
-  border-color: var(--field-line);
+.tile:hover {
+  border-color: var(--lift-line);
+  transform: translateY(-2px);
 }
 
-.choice-option input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--brand);
+.tile--small {
+  min-height: 48px;
 }
 
-.choice-option:has(input:checked) {
-  border-color: var(--ink);
+.tile__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
 }
 
-/* « Je ne l'utilise pas » est l'état par défaut : on ne le met pas en avant. */
-.choice-card--none .choice-option:has(input:checked) {
-  border-color: var(--line);
+.tile__check {
+  position: absolute;
+  top: 50%;
+  right: var(--s-1);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 6px;
+  color: transparent;
+  background: #fff;
 }
 
-.choice-option:has(input:focus-visible) {
+.tile--checked {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.tile--checked .tile__check {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.tile:has(.tile__input:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -128,6 +174,7 @@
 .inventory__footer {
   position: sticky;
   bottom: var(--s-2);
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -302,6 +349,10 @@
   list-style: none;
 }
 
+.service-row {
+  gap: var(--s-2);
+}
+
 .service-row,
 .alt-row {
   display: flex;
@@ -316,6 +367,70 @@
 
 .service-row__text {
   display: grid;
+  flex: 1;
+  min-width: 140px;
+}
+
+.mini-logos {
+  display: flex;
+  gap: 4px;
+}
+
+.dashboard__alts-note {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.alt-groups {
+  display: grid;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.alt-group {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.alt-group__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.alt-group__head h3 {
+  flex: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 44px;
+  padding: 4px var(--s-2) 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: #fff;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
 }
 
 .service-row__title {
@@ -348,6 +463,9 @@
 }
 
 .migration-row__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
   font-weight: 700;
 }
 

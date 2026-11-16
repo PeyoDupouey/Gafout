@@ -11,10 +11,20 @@ const slug = z.string().regex(/^[a-z0-9-]+$/, 'identifiant en minuscules avec ti
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date au format AAAA-MM-JJ');
 const httpsUrl = z.url({ protocol: /^https$/ });
 
+/** Usage (mail, calendrier…). Le poids du score de dépendance porte sur l'usage. */
 export const categorySchema = z.object({
   id: slug,
   label: z.string().min(1),
+  /** Forme utilisée dans les phrases : « Alternatives pour tes mails ». */
+  possessive: z.string().min(1),
+  /** Nom de l'icône d'usage (src/components/icons). */
+  icon: z.string().min(1),
+  weight: z.number().int().min(1).max(3),
+  weightReason: z.string().min(1),
 });
+
+/** Identifiant d'un logo Simple Icons (ex. `gmail`), ou null : pastille à initiales. */
+const logoSlug = z.string().regex(/^[a-z0-9]+$/).nullable();
 
 /** Où envoyer une demande d'effacement RGPD, d'après la politique de confidentialité du service. */
 export const gdprContactSchema = z.object({
@@ -31,14 +41,9 @@ export const gdprContactSchema = z.object({
 export const serviceSchema = z.object({
   id: slug,
   name: z.string().min(1),
-  company: z.enum(['google', 'meta', 'amazon']),
+  company: z.enum(['google', 'apple', 'meta', 'amazon', 'microsoft']),
   category: slug,
-  /** Poids dans le score de dépendance : 1 (faible) à 3 (critique). */
-  weight: z.number().int().min(1).max(3),
-  /** Pourquoi ce poids, en une phrase publiée sur la page du barème. */
-  weightReason: z.string().min(1),
-  /** Alternatives recommandées, la première étant la recommandation principale. */
-  alternatives: z.array(slug),
+  logo: logoSlug,
   gdpr: gdprContactSchema.optional(),
 });
 
@@ -54,8 +59,9 @@ export const alternativeSchema = z.object({
   id: slug,
   name: z.string().min(1),
   url: httpsUrl,
-  /** Services du catalogue que cette alternative remplace. */
-  replaces: z.array(slug).min(1),
+  /** Usages couverts (ex. `messagerie`). Aucune alternative n'est « recommandée » : ordre alphabétique. */
+  categories: z.array(slug).min(1),
+  logo: logoSlug,
   /** Gratuit, gratuit avec options payantes, ou payant. */
   pricing: z.enum(['free', 'freemium', 'paid']).nullable(),
   priceNote: z.string().min(1).optional(),

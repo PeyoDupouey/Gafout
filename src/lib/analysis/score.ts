@@ -1,23 +1,50 @@
 /**
- * Score de dépendance aux GAFAM (document de conception §2).
+ * Score de dépendance aux GAFAM, par usage (mail, navigateur…).
  *
- *   score = Σ poids des services encore utilisés (à faire + en cours)
- *         ÷ Σ poids de tous les services inventoriés
+ * Un usage est :
+ *  - « dépendant » si au moins un de ses services GAFAM est coché et pas encore migré ;
+ *  - « libre » si on y a coché quelque chose mais plus rien de dépendant
+ *    (service migré, ou alternative déjà utilisée) ;
+ *  - absent du calcul si rien n'y est coché.
  *
- * Renvoie un pourcentage entier, ou null si rien n'est inventorié.
- * Les services absents du catalogue (retirés depuis la sauvegarde) sont ignorés.
+ *   score = Σ poids des usages dépendants ÷ Σ poids des usages renseignés
+ *
+ * Renvoie un pourcentage entier, ou null si rien n'est renseigné.
  */
-import type { Service } from '../core/schema';
 import type { Inventory } from '../core/types';
 
-export function dependencyScore(inv: Inventory, services: Pick<Service, 'id' | 'weight'>[]): number | null {
-  let used = 0;
-  let total = 0;
-  for (const { id, weight } of services) {
-    const entry = inv.entries[id];
-    if (!entry) continue;
-    total += weight;
-    if (entry.status !== 'migrated') used += weight;
+export interface ScoreModel {
+  categories: { id: string; weight: number }[];
+  services: { id: string; category: string }[];
+  alternatives: { id: string; categories: string[] }[];
+}
+
+export type CategoryState = 'dependent' | 'free' | 'none';
+
+export function categoryStates(inv: Inventory, model: ScoreModel): Record<string, CategoryState> {
+  const states: Record<string, CategoryState> = Object.fromEntries(model.categories.map((c) => [c.id, 'none']));
+  const mark = (category: string, state: CategoryState) => {
+    if (!(category in states)) return;
+    if (state === 'dependent' || states[category] === 'none') states[category] = state;
+  };
+  for (const s of model.services) {
+    const entry = inv.entries[s.id];
+    if (entry) mark(s.category, entry.status === 'migrated' ? 'free' : 'dependent');
   }
-  return total === 0 ? null : Math.round((100 * used) / total);
+  for (const a of model.alternatives) {
+    if (inv.alternatives[a.id]) for (const c of a.categories) mark(c, 'free');
+  }
+  return states;
+}
+
+export function dependencyScore(inv: Inventory, model: ScoreModel): number | null {
+  const states = categoryStates(inv, model);
+  let dependent = 0;
+  let total = 0;
+  for (const { id, weight } of model.categories) {
+    if (states[id] === 'none') continue;
+    total += weight;
+    if (states[id] === 'dependent') dependent += weight;
+  }
+  return total === 0 ? null : Math.round((100 * dependent) / total);
 }

@@ -1,0 +1,135 @@
+---
+/**
+ * Deux types de pages, générées depuis les données :
+ *  - par usage : /alternatives/messagerie (« Alternatives pour tes mails ») ;
+ *  - par service, pour le référencement : /alternatives/gmail (« Alternative à Gmail »).
+ * Présentation neutre : ordre alphabétique, aucune alternative « recommandée ».
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import AlternativeCard from '../../components/content/AlternativeCard.astro';
+import ComparisonTable from '../../components/content/ComparisonTable.astro';
+import Faq from '../../components/home/Faq.astro';
+import BrandLogo from '../../components/visual/BrandLogo.astro';
+import UsageIcon from '../../components/visual/UsageIcon.astro';
+import { alternatives, categories, services } from '../../lib/core/catalog-data';
+import type { Category, Service } from '../../lib/core/schema';
+import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
+import '../../styles/content.css';
+
+export const getStaticPaths = (() => [
+  ...categories.map((category) => ({ params: { slug: category.id }, props: { category, service: null } })),
+  ...services.map((service) => ({
+    params: { slug: service.id },
+    props: { category: categories.find((c) => c.id === service.category)!, service },
+  })),
+]) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+  service: Service | null;
+}
+const { category, service } = Astro.props;
+const alts = alternatives
+  .filter((a) => a.categories.includes(category.id))
+  .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+const replaced = services.filter((s) => s.category === category.id);
+const names = (list: { name: string }[]) =>
+  list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
+const target = service ? service.name : names(replaced);
+const updated = alts.length ? latestDate(alts.map((a) => a.verifiedAt)) : null;
+
+const h1 = service ? `Alternative à ${service.name}` : `Alternatives pour ${category.possessive}`;
+const answer = alts.length
+  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''}, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare ce que disent leurs sites officiels et choisis selon tes besoins.`
+  : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
+const title = service
+  ? `Alternative à ${service.name} : ${alts.length} options comparées | Déclic`
+  : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Déclic`;
+const description = alts.length
+  ? `Par quoi remplacer ${target} ? ${names(alts.slice(0, 4))}${alts.length > 4 ? '…' : ''} : prix, code ouvert, pays, avec leurs sources officielles.`
+  : `Alternatives à ${target} en cours de vérification sur Déclic. Fais ton bilan GAFAM en attendant.`;
+
+const faq = [
+  {
+    question: `Puis-je garder mes données en quittant ${target} ?`,
+    answer: 'Oui : le RGPD te donne un droit à la portabilité. Exporte tes données avant de supprimer ton compte, puis importe-les dans l’alternative quand c’est possible.',
+  },
+  {
+    question: 'Pourquoi aucune alternative n’est « recommandée » ?',
+    answer: 'Parce que le bon choix dépend de toi : ton budget, tes appareils, le temps que tu veux y consacrer. Déclic présente les informations vérifiées et te laisse décider.',
+  },
+  {
+    question: 'Pourquoi certaines cases indiquent « Non vérifié » ?',
+    answer: 'Déclic n’affiche une information que si le site officiel de l’alternative la confirme. Sinon, on préfère le dire plutôt que d’inventer.',
+  },
+];
+---
+<BaseLayout title={title} description={description} noindex={alts.length === 0}>
+  <div class="container content-page">
+    <Breadcrumbs
+      items={service
+        ? [{ label: 'Accueil', href: '/' }, { label: 'Alternatives', href: '/alternatives' }, { label: category.label, href: `/alternatives/${category.id}` }, { label: service.name }]
+        : [{ label: 'Accueil', href: '/' }, { label: 'Alternatives', href: '/alternatives' }, { label: category.label }]}
+    />
+    <header class="content-page__head">
+      <div class="page-icon"><UsageIcon name={category.icon} size={64} /></div>
+      <h1>{h1}</h1>
+      <p class="direct-answer">{answer}</p>
+      <div class="replaced">
+        <span class="label">Remplace :</span>
+        <ul class="logo-row">
+          {(service ? [service] : replaced).map((s) => (
+            <li><BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} /><span>{s.name}</span></li>
+          ))}
+        </ul>
+      </div>
+      {updated && <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>}
+    </header>
+
+    {alts.length > 0 && (
+      <section aria-labelledby="choix">
+        <h2 id="choix">Les alternatives</h2>
+        <div class="alt-grid">
+          {alts.map((a) => <AlternativeCard alt={a} />)}
+        </div>
+      </section>
+    )}
+
+    {alts.length > 0 && (
+      <section aria-labelledby="comparatif">
+        <h2 id="comparatif">Comparatif</h2>
+        <ComparisonTable alts={alts} caption={`Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`} />
+        <p class="updated">« {NOT_VERIFIED} » : l'information n'est pas confirmée par le site officiel à la date de vérification.</p>
+      </section>
+    )}
+
+    <section aria-labelledby="et-ensuite">
+      <h2 id="et-ensuite">Et ensuite ?</h2>
+      <div class="next-steps">
+        <div class="card card--sm">
+          <p><strong>Fais ton bilan</strong></p>
+          <p>Vois en 5 minutes ce qui dépend des GAFAM dans ta vie numérique.</p>
+          <a class="link" href="/bilan">Faire mon bilan</a>
+        </div>
+        {service ? (
+          <div class="card card--sm">
+            <p><strong>Quitte {service.name} proprement</strong></p>
+            <p>Une fois tes données récupérées, demande l'effacement de ton ancien compte.</p>
+            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`}>Demander la suppression de ton compte {service.name}</a>
+          </div>
+        ) : (
+          <div class="card card--sm">
+            <p><strong>Une page par service</strong></p>
+            <ul class="inline-links">
+              {replaced.map((s) => <li><a class="link" href={`/alternatives/${s.id}`}>Alternative à {s.name}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+  <Faq items={faq} />
+</BaseLayout>

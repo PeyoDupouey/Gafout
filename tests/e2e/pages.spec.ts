@@ -15,8 +15,8 @@ for (const path of PROSE) {
   });
 }
 
-test('le barème publié correspond aux données (Gmail : 3)', async ({ page }) => {
+test('le barème publié correspond aux données (Mail : 3)', async ({ page }) => {
   await page.goto('/comment-on-calcule-ton-score');
-  await expect(page.getByRole('row', { name: /Gmail/ })).toContainText('3');
-  await expect(page.getByRole('row')).toHaveCount(16);
+  await expect(page.getByRole('row', { name: /^Mail/ })).toContainText('3');
+  await expect(page.getByRole('row')).toHaveCount(17);
 });

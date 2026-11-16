@@ -17,15 +17,14 @@ interface Props {
 type View = 'inventory' | 'dashboard';
 
 export default function Bilan({ catalog, siteUrl }: Props) {
-  const { inventory, loaded, choose, changeStatus, clear } = useInventory();
+  const { inventory, loaded, toggleService, toggleAlternative, changeStatus, clear } = useInventory();
   const [view, setView] = useState<View>('inventory');
   const [message, setMessage] = useState('');
   const root = useRef<HTMLDivElement>(null);
-  const services = catalog.flatMap((c) => c.services);
 
   // Au premier chargement, un bilan déjà commencé ouvre directement le tableau de bord.
   useEffect(() => {
-    if (loaded && Object.keys(inventory.entries).length > 0) setView('dashboard');
+    if (loaded && Object.keys(inventory.entries).length + Object.keys(inventory.alternatives).length > 0) setView('dashboard');
   }, [loaded]);
 
   // À chaque changement de vue, le focus va au titre (utile aux lecteurs d'écran).
@@ -46,7 +45,7 @@ export default function Bilan({ catalog, siteUrl }: Props) {
   }
 
   function exportCsv() {
-    const blob = new Blob([toCsv(inventory, services, siteUrl)], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob([toCsv(inventory, catalog, siteUrl)], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -59,10 +58,16 @@ export default function Bilan({ catalog, siteUrl }: Props) {
   return (
     <div ref={root} class="bilan">
       {view === 'inventory' ? (
-        <InventoryStep catalog={catalog} inventory={inventory} onChoose={choose} onDone={() => setView('dashboard')} />
+        <InventoryStep
+          catalog={catalog}
+          inventory={inventory}
+          onService={toggleService}
+          onAlternative={toggleAlternative}
+          onDone={() => setView('dashboard')}
+        />
       ) : (
         <Dashboard
-          services={services}
+          catalog={catalog}
           inventory={inventory}
           message={message}
           onStatus={(id, status) => {

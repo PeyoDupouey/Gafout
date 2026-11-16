@@ -60,3 +60,17 @@ test.describe('accueil', () => {
     await expect(page).toHaveTitle('Déclic : quitte les GAFAM à ton rythme');
   });
 });
+
+test.describe('hero sur écran de portable', () => {
+  for (const [width, height] of [[1366, 768], [1440, 900], [1280, 720]] as const) {
+    test(`tout le hero tient dans ${width}×${height}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, 'tailles d’ordinateur');
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const bottoms = await page.evaluate(() =>
+        ['.hero__text', '.hero__panel'].map((s) => document.querySelector(s)!.getBoundingClientRect().bottom),
+      );
+      for (const b of bottoms) expect(b).toBeLessThanOrEqual(height);
+    });
+  }
+});

@@ -206,3 +206,20 @@ Gemini) pour « alternative à [service] », « comment quitter Google », « su
 - Conception (décisions qui complètent ce fichier) : `docs/superpowers/specs/2026-11-13-declic-design.md`
 - Plan d'implémentation : `docs/superpowers/plans/2026-11-13-declic-plan.md`
 - Commandes : `npm run check`, `npm test`, `npm run test:e2e` (voir README).
+
+## Mise à jour du 16/11/2026 (retours du porteur après le premier essai en local)
+Ces points remplacent les passages correspondants des sections 2 à 4.
+- GAFAM complet : Google, Apple, Meta, Amazon ET Microsoft (Outlook, OneDrive, Windows, Edge, Bing, LinkedIn…).
+  Les « 15 services de départ » sont remplacés par environ 40 services rangés par usage.
+- Inventaire : par usage (Mail, Calendrier, Stockage…), une grille de logos à cocher (services GAFAM ET
+  alternatives déjà utilisées). Plus de « Je l'utilise / Je l'ai quitté / Je ne l'utilise pas ».
+- Score : le poids (1 à 3) porte sur l'usage. Un usage est « dépendant » tant qu'un service GAFAM y est
+  utilisé et pas encore migré ; il compte dans le total dès qu'on y a coché quelque chose.
+- Alternatives : pages par usage (/alternatives/[usage]) + pages par service pour le SEO ; AUCUNE
+  alternative « recommandée » : présentation neutre, ordre alphabétique. Beaucoup plus d'alternatives,
+  toujours sourcées (champ null = « Non vérifié »). Ajout des systèmes : téléphone (GrapheneOS, /e/OS…)
+  et ordinateur (Linux…), du moteur de recherche et des mots de passe.
+- Logos partout (Simple Icons, CC0, auto-hébergés en SVG inline ; pastille à initiales quand le logo
+  n'est pas disponible, ex. Microsoft et Amazon), icônes d'usage dessinées dans la DA.
+- Hero : tout le texte doit tenir dans le premier écran (rien de coupé en bas sur un portable).
+- Accueil plus engageant : logos des services à quitter, accès direct aux usages.

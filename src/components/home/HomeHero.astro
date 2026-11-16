@@ -37,15 +37,17 @@ import Hero from '../illustrations/Hero.astro';
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
+    /* Texte calé en haut : tout le hero tient dans le premier écran d'un portable. */
+    align-items: start;
     gap: var(--s-6);
-    padding-top: var(--s-6);
+    padding-top: var(--s-4);
     padding-bottom: var(--s-12);
   }
   .hero__text {
     display: grid;
     justify-items: start;
     gap: var(--s-3);
+    padding-top: var(--s-6);
   }
   .hero__text .intro {
     max-width: 34em;
@@ -81,6 +83,13 @@ import Hero from '../illustrations/Hero.astro';
       radial-gradient(ellipse 60% 50% at 10% 90%, var(--halo-2), transparent 70%),
       var(--brand-soft);
     box-shadow: var(--shadow-panel);
+  }
+  /* L'illustration s'adapte à la hauteur de l'écran (768 px de haut : environ 350 px). */
+  .hero__panel :global(.hero-art) {
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(260px, calc(100svh - 420px), 430px);
+    margin-inline: auto;
   }
   .glass {
     display: grid;
@@ -131,12 +140,25 @@ import Hero from '../illustrations/Hero.astro';
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
+    .hero__text {
+      padding-top: var(--s-2);
+    }
+    .hero__panel :global(.hero-art) {
+      max-height: none;
+    }
   }
   @media (max-width: 480px) {
     .hero__panel {
       padding: var(--s-2);
     }
-    .glass {
+    /* L'illustration s'adapte à la hauteur de l'écran (768 px de haut : environ 350 px). */
+  .hero__panel :global(.hero-art) {
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(260px, calc(100svh - 420px), 430px);
+    margin-inline: auto;
+  }
+  .glass {
       padding: var(--s-2);
     }
     .glass__stats > div {

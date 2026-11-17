@@ -50,7 +50,7 @@ export function llmsTxt(site: string, { usages, guides }: LlmsInput): string {
     '## Optional',
     link('Confidentialité', '/confidentialite'),
     link('À propos', '/a-propos'),
-    link('Code source', 'https://github.com/PeyoDupouey/declic'),
+    link('Code source', 'https://github.com/PeyoDupouey/Gafout'),
     '',
   ].join('\n');
 }

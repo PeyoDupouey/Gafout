@@ -263,3 +263,4 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   des logos de l'accueil défile en 3 rangées (tapis roulant), avec pause au survol/clavier, case « Mettre le défilement en
   pause » (sans JS) et arrêt complet si prefers-reduced-motion. Sur mobile, bande à faire glisser, sans défilement auto.
 - 17/11 : section « Trois étapes, à ton rythme » retirée de l'accueil (décision du porteur).
+- 17/11 : dépôt GitHub renommé PeyoDupouey/Gafout (liens du site mis à jour).

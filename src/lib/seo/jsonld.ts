@@ -5,7 +5,7 @@
  */
 const CONTEXT = 'https://schema.org';
 const NAME = 'Gafout';
-const REPO = 'https://github.com/PeyoDupouey/declic';
+const REPO = 'https://github.com/PeyoDupouey/Gafout';
 
 const abs = (path: string, site: string) => new URL(path, site).href;
 const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();

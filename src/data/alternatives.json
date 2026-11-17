@@ -1407,5 +1407,77 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mailfence",
+    "name": "Mailfence",
+    "url": "https://mailfence.com/",
+    "categories": [
+      "messagerie"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Petite offre gratuite ; offres payantes à partir de 2,50 € par mois.",
+    "openSource": null,
+    "jurisdiction": "BE",
+    "hostingCountry": "BE",
+    "summary": "Messagerie belge indépendante, avec chiffrement OpenPGP intégré, compatible avec toute personne qui utilise PGP.",
+    "sources": [
+      "https://mailfence.com/",
+      "https://blog.mailfence.com/best-free-email-providers/"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "posteo",
+    "name": "Posteo",
+    "url": "https://posteo.de/fr",
+    "categories": [
+      "messagerie",
+      "agenda"
+    ],
+    "logo": null,
+    "pricing": "paid",
+    "priceNote": "1 € par mois, 4 Go inclus.",
+    "openSource": null,
+    "jurisdiction": "DE",
+    "hostingCountry": "DE",
+    "summary": "Messagerie allemande sans publicité ni pistage, financée uniquement par ses abonnés, inscription sans données personnelles.",
+    "sources": [
+      "https://posteo.de/en/site/features",
+      "https://posteo.de/en/site/about_posteo",
+      "https://posteo.de/en/blog/new-posteo-doubles-storage-space-to-4-gb"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "zaclys",
+    "name": "Zaclys",
+    "url": "https://www.zaclys.com/",
+    "categories": [
+      "messagerie",
+      "stockage"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Cloud gratuit de 2 Go ; mail et 10 Go de cloud pour environ 1 € par mois.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Petit hébergeur français de services libres : mail, cloud Nextcloud, agenda.",
+    "sources": [
+      "https://www.zaclys.com/zmail/",
+      "https://wiki.zaclys.com/index.php/Cloud",
+      "https://wiki.zaclys.com/index.php/Zmail"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "Ses serveurs sont loués chez OVH, à Roubaix : hébergement français, mais pas sur ses propres machines. Les tarifs diffèrent d’une page à l’autre de son site.",
+        "sources": [
+          "https://wiki.zaclys.com/index.php/Cloud"
+        ]
+      }
+    ]
   }
 ]

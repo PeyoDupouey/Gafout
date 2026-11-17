@@ -112,6 +112,46 @@
     "verifiedAt": "2026-11-16"
   },
   {
+    "id": "cartes-app",
+    "name": "Cartes.app",
+    "url": "https://cartes.app/",
+    "categories": [
+      "cartes"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Carte web française et libre, basée sur OpenStreetMap, avec itinéraires en vélo et en transports en commun. Couvre la France pour l’instant.",
+    "sources": [
+      "https://cartes.app/presentation",
+      "https://cartes.app/a-propos",
+      "https://cartes.app/verso"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "comaps",
+    "name": "CoMaps",
+    "url": "https://www.comaps.app/",
+    "categories": [
+      "cartes"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Cartes hors ligne libres, nées en 2025 d’un projet communautaire issu d’Organic Maps : sans pistage, sans compte, cartes téléchargées sur ton téléphone.",
+    "sources": [
+      "https://www.comaps.app/",
+      "https://www.comaps.app/about-us/",
+      "https://www.comaps.app/news/2025-05-12/3/"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
     "id": "cryptpad",
     "name": "CryptPad",
     "url": "https://cryptpad.org",
@@ -652,6 +692,34 @@
     "verifiedAt": "2026-11-16"
   },
   {
+    "id": "mailo",
+    "name": "Mailo",
+    "url": "https://www.mailo.com/",
+    "categories": [
+      "messagerie"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Gratuit avec 1 Go et des bandeaux publicitaires ; Premium sans publicité à partir de 1,50 € par mois.",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Messagerie française qui dit ne pas lire tes messages, ne pas utiliser ni vendre tes données, avec des serveurs en France.",
+    "sources": [
+      "https://www.mailo.com/en/",
+      "https://www.mailo.com/mailo/fr/qui-sommes-nous.php"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "L’offre gratuite est financée par des bandeaux publicitaires, et nous n’avons trouvé aucune analyse indépendante de ses pisteurs. L’offre Premium est sans publicité.",
+        "sources": [
+          "https://www.mailo.com/en/"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mastodon",
     "name": "Mastodon",
     "url": "https://joinmastodon.org/fr",
@@ -811,6 +879,35 @@
       "https://osmand.net/docs/legal/privacy-policy/"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "pcloud",
+    "name": "pCloud",
+    "url": "https://www.pcloud.com/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Jusqu’à 10 Go gratuits ; abonnements ou paiement unique « à vie ».",
+    "openSource": null,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "Stockage en ligne édité par une société suisse (pCloud International AG, à Baar).",
+    "sources": [
+      "https://www.pcloud.com/",
+      "https://www.pcloud.com/cloud-storage-pricing-plans.html",
+      "https://www.pcloud.com/encrypted-cloud-storage"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "Le chiffrement de bout en bout (pCloud Encryption) est une option payante en plus : sans elle, tes fichiers sont chiffrés sur leurs serveurs mais pCloud détient les clés.",
+        "sources": [
+          "https://www.pcloud.com/encrypted-cloud-storage"
+        ]
+      }
+    ]
   },
   {
     "id": "peertube",
@@ -1170,6 +1267,27 @@
     "verifiedAt": "2026-11-16"
   },
   {
+    "id": "twake",
+    "name": "Twake Workplace (ex-Cozy)",
+    "url": "https://cozy.io/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "twake",
+    "pricing": "freemium",
+    "priceNote": "Jusqu’à 5 Go gratuits, options payantes pour plus d’espace.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Cloud personnel français et libre (fichiers, mots de passe, notes), anciennement Cozy Cloud, rejoint par l’éditeur LINAGORA en 2025.",
+    "sources": [
+      "https://cozy.io/",
+      "https://blog.cozy.io/fr/grande-nouvelle/",
+      "https://blog.cozy.io/fr/a-partir-du-7-juillet-votre-cozy-cloud-entame-sa-transformation-en-twake-workplace/"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
     "id": "ubuntu",
     "name": "Ubuntu",
     "url": "https://ubuntu.com/desktop",
@@ -1188,6 +1306,27 @@
       "https://ubuntu.com/community/docs/governance/canonical"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "vivaldi",
+    "name": "Vivaldi",
+    "url": "https://vivaldi.com/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "vivaldi",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "NO",
+    "hostingCountry": "IS",
+    "summary": "Navigateur très personnalisable, édité à Oslo, qui dit ne pas suivre ni profiler ses utilisateurs et ne collecter aucune donnée de navigation.",
+    "sources": [
+      "https://vivaldi.com/compare/",
+      "https://vivaldi.com/we-respect-your-privacy/",
+      "https://vivaldi.com/company/",
+      "https://vivaldi.com/privacy/browser/"
+    ],
+    "verifiedAt": "2026-11-17"
   },
   {
     "id": "zorin-os",
@@ -1209,5 +1348,64 @@
       "https://zorin.com/about/"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "infomaniak-mail",
+    "name": "Infomaniak Mail",
+    "url": "https://www.infomaniak.com/fr/ksuite/myksuite",
+    "categories": [
+      "messagerie",
+      "agenda"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Adresse gratuite à vie (@ik.me, @etik.com ou @ikmail.com) avec 20 Go, sans publicité ; offres payantes pour plus d’espace ou ton propre domaine.",
+    "openSource": null,
+    "jurisdiction": "CH",
+    "hostingCountry": "CH",
+    "summary": "Messagerie, agenda et contacts d’Infomaniak, entreprise suisse indépendante, sans publicité et hébergés en Suisse.",
+    "sources": [
+      "https://news.infomaniak.com/en/free-swiss-email-address/",
+      "https://www.infomaniak.com/en/support/faq/2920/discover-the-different-infomaniak-mail-plans",
+      "https://news.infomaniak.com/en/leave-gmail/"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "L’adresse gratuite n’est ouverte que dans certains pays et demande un numéro de téléphone. Les messages ne sont pas chiffrés de bout en bout par défaut, contrairement à Proton Mail ou Tuta.",
+        "sources": [
+          "https://www.infomaniak.com/en/support/faq/2920/discover-the-different-infomaniak-mail-plans"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kmeet",
+    "name": "kMeet (Infomaniak)",
+    "url": "https://www.infomaniak.com/fr/ksuite/kmeet",
+    "categories": [
+      "visio"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "priceNote": "Gratuit et illimité, sans inscription. L’enregistrement demande un kDrive payant.",
+    "openSource": null,
+    "jurisdiction": "CH",
+    "hostingCountry": "CH",
+    "summary": "Visio gratuite d’Infomaniak, sans compte, avec des échanges qui passent uniquement par des serveurs en Suisse.",
+    "sources": [
+      "https://www.infomaniak.com/en/ksuite/kmeet",
+      "https://news.infomaniak.com/en/free-videoconferencing-solution/",
+      "https://www.infomaniak.com/en/support/faq/2474/kmeet-getting-started-guide"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "Le chiffrement de bout en bout est une option à activer en créant la réunion, et il n’est pas disponible sur mobile.",
+        "sources": [
+          "https://www.infomaniak.com/en/support/faq/2474/kmeet-getting-started-guide"
+        ]
+      }
+    ]
   }
 ]

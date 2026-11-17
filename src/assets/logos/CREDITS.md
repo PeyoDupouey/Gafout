@@ -96,3 +96,5 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | outlook-calendar | Gafout | dessin original de Gafout (AGPL-3.0, comme le code), d’après l’icône de la marque | scripts/logos/drawn/outlook-calendar.svg |
 | ecosia | Wikimedia Commons, File:Logo Ecosia 2022.svg | Public domain | https://commons.wikimedia.org/wiki/File:Logo_Ecosia_2022.svg |
 | bandcamp | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| vivaldi | SVG Logos | CC0 | https://github.com/gilbarbara/logos |
+| twake | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

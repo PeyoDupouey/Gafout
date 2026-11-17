@@ -31,6 +31,8 @@
 
 .usage-card {
   display: grid;
+  /* Colonne bornée : une bande d'icônes ne peut pas élargir la carte (débordement sur mobile). */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-1);
   min-width: 0;
   padding: var(--s-2) var(--s-3);
@@ -61,7 +63,8 @@
   font-weight: 700;
 }
 
-.usage-card__group {
+.usage-card__group,
+.usage-card__alts {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -100,12 +103,6 @@
 }
 
 /* Icônes d'applis : une ligne qui passe à la ligne sur ordinateur, une bande qu'on fait glisser sur mobile. */
-.tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
 .tile {
   position: relative;
   display: flex;
@@ -227,6 +224,12 @@
   margin-top: var(--s-2);
 }
 
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 @media (max-width: 720px) {
   .inventory {
     gap: var(--s-3);
@@ -252,6 +255,7 @@
     min-width: 0;
     /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
     position: relative;
+    width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -319,35 +323,60 @@
   letter-spacing: -0.02em;
 }
 
-/* 1. En un coup d'œil */
-.overview {
+/* Mise en page : le score et la prochaine étape à gauche (collés au défilement),
+   la liste des migrations à droite. Même DA que l'aperçu de l'accueil. */
+.dash-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-4);
+}
+
+.dash-side {
+  position: sticky;
+  top: var(--s-3);
+  display: grid;
   gap: var(--s-2);
 }
 
+.dash-main {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+/* 1. Le score, en carte violette */
 .overview__score {
   display: grid;
-  align-content: start;
+  justify-items: center;
   gap: var(--s-1);
-  padding: var(--s-3);
-  border-radius: var(--r-card);
+  padding: var(--s-4) var(--s-3) var(--s-3);
+  border-radius: var(--r-panel);
   background: var(--brand);
+  box-shadow: var(--shadow-float);
   color: #fff;
+  text-align: center;
 }
 
 .overview__label {
-  font-weight: 600;
+  font-size: var(--fs-intro);
+  font-weight: 500;
 }
 
 .overview__value {
-  font-size: clamp(48px, 7vw, 72px);
+  font-size: clamp(64px, 8vw, 88px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }
 
+.overview .progress {
+  width: 100%;
+  margin-block: var(--s-1);
+}
+
 .overview .progress svg {
+  display: block;
   width: 100%;
   height: 8px;
 }
@@ -360,52 +389,61 @@
   fill: #fff;
 }
 
-.overview__how {
-  justify-self: start;
-  color: #fff;
-  font-size: var(--fs-label);
-}
-
 .overview__stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-2);
-  padding: 0;
+  gap: var(--s-2) var(--s-1);
+  width: 100%;
+  padding: var(--s-2);
+  border-radius: var(--r-card-sm);
+  background: rgb(23 20 43 / 0.2);
   list-style: none;
 }
 
 .stat {
   display: grid;
-  align-content: center;
   gap: 2px;
-  padding: var(--s-2) var(--s-3);
-  border-radius: var(--r-card-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-rest);
 }
 
 .stat__value {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h3);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .stat__label {
-  color: var(--ink-soft);
-  font-weight: 600;
+  font-size: var(--fs-label);
 }
 
-.stat--todo .stat__value {
-  color: var(--danger);
+/* Un point de couleur rappelle le statut, sans sacrifier le contraste sur le violet. */
+.stat--todo .stat__label::before,
+.stat--in-progress .stat__label::before,
+.stat--migrated .stat__label::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
 }
 
-.stat--in-progress .stat__value {
-  color: var(--warning);
+.stat--todo .stat__label::before {
+  background: #ffb4ab;
 }
 
-.stat--migrated .stat__value {
-  color: var(--success);
+.stat--in-progress .stat__label::before {
+  background: #fec84b;
+}
+
+.stat--migrated .stat__label::before {
+  background: #75e0a7;
+}
+
+.overview__how {
+  color: #fff;
+  font-size: var(--fs-label);
 }
 
 /* 2. Prochaine étape */
@@ -502,38 +540,37 @@
 
 .svc-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  grid-auto-rows: 1fr;
-  gap: var(--s-2);
+  gap: var(--s-1);
   padding: 0;
   list-style: none;
 }
 
+/* Une ligne blanche par service ; on la déplie pour agir. */
 .svc {
-  display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  gap: var(--s-2);
   min-width: 0;
-  padding: var(--s-3);
-  border-radius: var(--r-card);
-  border-top: 4px solid var(--danger);
+  border-radius: var(--r-card-sm);
   background: var(--surface);
   box-shadow: var(--shadow-rest);
+  transition: box-shadow var(--dur) var(--ease);
 }
 
-.svc--in-progress {
-  border-top-color: var(--warning);
+.svc:hover {
+  box-shadow: var(--shadow-float);
 }
 
-.svc--migrated {
-  border-top-color: var(--success);
-}
-
-.svc__head {
+.svc__summary {
   display: flex;
   align-items: center;
   gap: var(--s-2);
   min-width: 0;
+  padding: 12px var(--s-2);
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+.svc__summary::-webkit-details-marker {
+  display: none;
 }
 
 .svc__logos {
@@ -543,7 +580,14 @@
   gap: var(--s-1);
 }
 
+.svc__logos .move__placeholder {
+  width: 32px;
+  height: 32px;
+}
+
 .svc__title {
+  display: grid;
+  flex: 1;
   min-width: 0;
 }
 
@@ -556,9 +600,41 @@
   white-space: nowrap;
 }
 
-.svc__title p {
+.svc__target {
+  font-weight: 600;
+}
+
+.svc__cat {
   color: var(--ink-muted);
   font-size: var(--fs-label);
+}
+
+.svc__summary .pill {
+  flex: none;
+}
+
+.svc__chevron {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: rotate(45deg) translateY(-3px);
+  transition: transform var(--dur) var(--ease);
+}
+
+.svc__details[open] .svc__chevron {
+  transform: rotate(225deg) translateY(-3px);
+}
+
+.svc__body {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-2) var(--s-2);
+  border-top: 1px solid var(--line);
+  margin-inline: var(--s-2);
+  padding-inline: 0;
+  padding-top: var(--s-2);
 }
 
 .svc__field .field__label {
@@ -575,13 +651,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  align-self: end;
   gap: var(--s-1) var(--s-2);
   font-size: var(--fs-label);
-}
-
-.svc__links .btn--soft {
-  flex: 1 1 100%;
 }
 
 .svc__why {
@@ -724,10 +795,16 @@
   cursor: pointer;
 }
 
-@media (max-width: 760px) {
-  .overview {
+@media (max-width: 960px) {
+  .dash-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+  .dash-side {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
   .next {
     padding: var(--s-2);
   }
@@ -735,7 +812,14 @@
   .next__actions .btn {
     width: 100%;
   }
-  .svc {
-    padding: var(--s-2);
+  .svc__summary {
+    gap: var(--s-1);
+    padding: 12px;
+  }
+  .svc__cat {
+    display: none;
+  }
+  .svc__body {
+    margin-inline: 12px;
   }
 }

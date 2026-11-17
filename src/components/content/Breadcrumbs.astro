@@ -7,8 +7,9 @@ interface Props {
   items: { label: string; href?: string }[];
 }
 const { items } = Astro.props;
+import { publicPath } from '../../lib/seo/path';
 ---
-<JsonLd data={breadcrumbs(items, Astro.site!.href, Astro.url.pathname)} />
+<JsonLd data={breadcrumbs(items, Astro.site!.href, publicPath(Astro.url.pathname))} />
 <nav class="breadcrumbs" aria-label="Fil d'Ariane">
   <ol>
     {items.map((item, i) => (

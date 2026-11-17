@@ -18,9 +18,10 @@ const { guide } = Astro.props;
 const from = services.find((s) => s.id === guide.from)!;
 const to = alternatives.find((a) => a.id === guide.to)!;
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+import { publicPath } from '../../lib/seo/path';
 ---
 <BaseLayout title={`${guide.title} : guide pas à pas | Gafout`} description={guide.description} ogType="article">
-  <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: Astro.url.pathname }, Astro.site!.href)} />
+  <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: publicPath(Astro.url.pathname) }, Astro.site!.href)} />
   <div class="container content-page guide">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Guides', href: '/guides' }, { label: guide.title }]} />
     <header class="content-page__head">

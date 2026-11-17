@@ -1316,7 +1316,7 @@
     ],
     "logo": "vivaldi",
     "pricing": "free",
-    "openSource": null,
+    "openSource": "partial",
     "jurisdiction": "NO",
     "hostingCountry": "IS",
     "summary": "Navigateur très personnalisable, édité à Oslo, qui dit ne pas suivre ni profiler ses utilisateurs et ne collecter aucune donnée de navigation.",
@@ -1324,7 +1324,8 @@
       "https://vivaldi.com/compare/",
       "https://vivaldi.com/we-respect-your-privacy/",
       "https://vivaldi.com/company/",
-      "https://vivaldi.com/privacy/browser/"
+      "https://vivaldi.com/privacy/browser/",
+      "https://help.vivaldi.com/desktop/privacy/is-vivaldi-open-source/"
     ],
     "verifiedAt": "2026-11-17"
   },
@@ -1418,13 +1419,14 @@
     "logo": null,
     "pricing": "freemium",
     "priceNote": "Petite offre gratuite ; offres payantes à partir de 2,50 € par mois.",
-    "openSource": null,
+    "openSource": false,
     "jurisdiction": "BE",
     "hostingCountry": "BE",
     "summary": "Messagerie belge indépendante, avec chiffrement OpenPGP intégré, compatible avec toute personne qui utilise PGP.",
     "sources": [
       "https://mailfence.com/",
-      "https://blog.mailfence.com/best-free-email-providers/"
+      "https://blog.mailfence.com/best-free-email-providers/",
+      "https://kb.mailfence.com/kb/is-mailfence-open-source/"
     ],
     "verifiedAt": "2026-11-17"
   },

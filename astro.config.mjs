@@ -9,18 +9,21 @@ import sitemap from '@astrojs/sitemap';
 const site = process.env.PUBLIC_SITE_URL ?? 'https://gafout.com';
 
 // Pages internes ou en noindex, jamais listées dans le sitemap.
-const INTERNAL_PAGES = ['/styleguide/', '/mentions-legales/'];
+const INTERNAL_PAGES = ['/styleguide', '/mentions-legales'];
 
 export default defineConfig({
   site,
   output: 'static',
+  // Adresses sans barre finale (/alternatives/gmail), comme tous les liens internes : sans ça,
+  // Cloudflare redirigeait chaque clic vers /alternatives/gmail/ (une requête de plus).
+  trailingSlash: 'never',
   integrations: [
     preact(),
     mdx(),
     sitemap({ filter: (page) => !INTERNAL_PAGES.some((p) => new URL(page).pathname === p) }),
   ],
   // CSS intégré dans chaque page : une requête de moins avant l'affichage (LCP).
-  build: { inlineStylesheets: 'always' },
+  build: { inlineStylesheets: 'always', format: 'file' },
   // Les logos restent des fichiers à part (mis en cache) au lieu d'être intégrés dans le HTML.
   vite: { build: { assetsInlineLimit: 0 } },
   // Politique de sécurité du contenu : Astro calcule l'empreinte (hash) de chaque script et

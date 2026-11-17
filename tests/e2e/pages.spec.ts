@@ -28,18 +28,22 @@ test('robots.txt, llms.txt et sitemap sont servis et cohérents', async ({ reque
   expect(llms.headers()['content-type']).toContain('text/plain');
   expect(await llms.text()).toContain('## Guides de migration');
   const sitemap = await (await request.get('/sitemap-0.xml')).text();
-  expect(sitemap).toContain('/guides/gmail-vers-proton-mail/');
-  expect(sitemap).toContain('/pourquoi-quitter-les-gafam/');
-  expect(sitemap).not.toContain('/styleguide/');
-  expect(sitemap).not.toContain('/mentions-legales/');
+  // Adresses sans barre finale ni .html, comme les liens internes (aucune redirection).
+  expect(sitemap).toContain('<loc>https://gafout.com/guides/gmail-vers-proton-mail</loc>');
+  expect(sitemap).toContain('<loc>https://gafout.com/pourquoi-quitter-les-gafam</loc>');
+  expect(sitemap).not.toContain('.html');
+  expect(sitemap).not.toContain('/styleguide');
+  expect(sitemap).not.toContain('/mentions-legales');
 });
 
-test('« Offre-moi un café » est dans l’en-tête, en vert ; sans lien configuré il mène à « Soutenir le projet »', async ({ page }) => {
+test('« Offre-moi un café » est dans l’en-tête, en vert, et mène à la page Liberapay (nouvel onglet, sans script)', async ({ page }) => {
   await page.goto('/');
   const donate = page.locator('.site-header').getByRole('link', { name: 'Offre-moi un café' });
   await expect(donate).toBeVisible();
-  await expect(donate).toHaveAttribute('href', '/a-propos#soutenir');
+  await expect(donate).toHaveAttribute('href', 'https://liberapay.com/Peyo/donate');
+  await expect(donate).toHaveAttribute('target', '_blank');
   expect(await donate.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(30, 122, 79)');
-  await donate.click();
-  await expect(page.locator('#soutenir')).toBeVisible();
+  await expect(page.locator('script[src*="liberapay"], img[src*="liberapay"]')).toHaveCount(0);
+  await page.goto('/a-propos');
+  await expect(page.locator('#soutenir ~ p').getByRole('link', { name: 'Offre-moi un café' })).toHaveAttribute('href', 'https://liberapay.com/Peyo/donate');
 });

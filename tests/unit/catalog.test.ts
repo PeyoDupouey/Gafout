@@ -9,7 +9,7 @@ import { excludedSchema } from '../../src/lib/core/schema';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
-const LOGOS_EN_ATTENTE = ['roole-map', 'mailfence', 'zaclys'];
+const LOGOS_EN_ATTENTE = ['roole-map', 'mailfence', 'zaclys', 'leviia'];
 
 describe('usages', () => {
   it('sont valides, uniques, avec un poids justifié de 1 à 3', () => {

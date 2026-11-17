@@ -129,5 +129,8 @@
   "infomaniak-mail": "selfhst:ksuite-mail",
   "kmeet": "selfhst:ksuite-kmeet",
   "mailfence": "commonsimg:Mailfence logo.png",
-  "posteo": "commonsimg:Posteo.png"
+  "posteo": "commonsimg:Posteo.png",
+  "searxng": "selfhst:searxng",
+  "onlyoffice": "selfhst:onlyoffice",
+  "debian": "logos:debian"
 }

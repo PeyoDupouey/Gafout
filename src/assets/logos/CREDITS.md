@@ -108,3 +108,6 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | kmeet | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | posteo | Wikimedia Commons, File:Posteo.png | Public domain | https://commons.wikimedia.org/wiki/File:Posteo.png |
 | mailo | Wikimedia Commons, File:Mailo logo.png (symbole recadré) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mailo_logo.png |
+| searxng | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| onlyoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| debian | SVG Logos | CC0 | https://github.com/gilbarbara/logos |

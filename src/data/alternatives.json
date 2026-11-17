@@ -1481,5 +1481,95 @@
         ]
       }
     ]
+  },
+  {
+    "id": "searxng",
+    "name": "SearXNG",
+    "url": "https://docs.searxng.org/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "searxng",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "choice",
+    "summary": "Méta-moteur libre qui interroge d’autres moteurs à ta place, sans te pister ni te profiler. À utiliser sur une instance publique ou à installer toi-même.",
+    "sources": [
+      "https://docs.searxng.org/",
+      "https://docs.searxng.org/user/about.html"
+    ],
+    "verifiedAt": "2026-11-17",
+    "caveats": [
+      {
+        "text": "Ses résultats viennent d’autres moteurs, dont Google et Bing (interrogés sans te pister) : tu restes dépendant de leurs résultats. Sur une instance publique, c’est son administrateur qui voit tes recherches : choisis-en une de confiance.",
+        "sources": [
+          "https://docs.searxng.org/user/about.html",
+          "https://searx.space/"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leviia",
+    "name": "Leviia",
+    "url": "https://www.leviia.com/leviia-drive/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": null,
+    "pricing": "paid",
+    "priceNote": "À partir de 2,40 € par mois, sans engagement.",
+    "openSource": null,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Cloud français de stockage et de partage de fichiers, hébergé dans trois datacenters en France ; offre collaborative basée sur Nextcloud.",
+    "sources": [
+      "https://www.leviia.com/leviia-drive/",
+      "https://www.leviia.com/en/why-leviia/",
+      "https://www.leviia.com/en/leviia-next/"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "onlyoffice",
+    "name": "ONLYOFFICE",
+    "url": "https://www.onlyoffice.com/download-desktop",
+    "categories": [
+      "documents"
+    ],
+    "logo": "onlyoffice",
+    "pricing": "free",
+    "priceNote": "Logiciel pour ordinateur gratuit ; offres payantes pour les entreprises.",
+    "openSource": true,
+    "jurisdiction": "LV",
+    "hostingCountry": "device",
+    "summary": "Suite bureautique libre (AGPLv3) très compatible avec les fichiers Word, Excel et PowerPoint, à installer sur ton ordinateur.",
+    "sources": [
+      "https://www.onlyoffice.com/download-desktop",
+      "https://www.onlyoffice.com/about",
+      "https://www.onlyoffice.com/blog/2026/05/onlyoffice-license-and-trademark-policy"
+    ],
+    "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "debian",
+    "name": "Debian",
+    "url": "https://www.debian.org/",
+    "categories": [
+      "ordinateur"
+    ],
+    "logo": "debian",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Système Linux libre et communautaire, réputé pour sa stabilité, porté par une association de bénévoles liée par un contrat social.",
+    "sources": [
+      "https://www.debian.org/",
+      "https://www.debian.org/intro/about",
+      "https://www.debian.org/social_contract.fr.html"
+    ],
+    "verifiedAt": "2026-11-17"
   }
 ]

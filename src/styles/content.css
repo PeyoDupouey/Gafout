@@ -45,6 +45,16 @@
   max-width: 48em;
 }
 
+.prose--wide {
+  max-width: none;
+  gap: var(--s-6);
+}
+
+/* Sans min-width: 0, une bande qui défile (sommaire mobile) élargirait toute la page. */
+.prose--wide > * {
+  min-width: 0;
+}
+
 .prose ul {
   display: grid;
   gap: var(--s-1);

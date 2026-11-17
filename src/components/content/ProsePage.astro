@@ -12,8 +12,10 @@ interface Props {
   answer: string;
   updated: string;
   noindex?: boolean;
+  /** Pleine largeur (grilles de cartes) au lieu de la colonne de lecture. */
+  wide?: boolean;
 }
-const { title, description, h1, answer, updated, noindex = false } = Astro.props;
+const { title, description, h1, answer, updated, noindex = false, wide = false } = Astro.props;
 ---
 <BaseLayout title={title} description={description} noindex={noindex}>
   <div class="container content-page">
@@ -23,7 +25,7 @@ const { title, description, h1, answer, updated, noindex = false } = Astro.props
       <p class="direct-answer">{answer}</p>
       <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>
     </header>
-    <div class="prose">
+    <div class:list={['prose', wide && 'prose--wide']}>
       <slot />
     </div>
   </div>

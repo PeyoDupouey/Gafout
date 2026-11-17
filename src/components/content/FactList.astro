@@ -6,8 +6,10 @@ import { FACT_LABELS, monthYear } from '../../lib/records';
 
 interface Props {
   facts: (Fact | TaggedFact)[];
+  /** Deux colonnes sur grand écran (page « Pourquoi les quitter »). */
+  grid?: boolean;
 }
-const { facts } = Astro.props;
+const { facts, grid = false } = Astro.props;
 const TONE: Record<Fact['kind'], string> = {
   collecte: 'pill--in-progress',
   sanction: 'pill--alert',
@@ -18,7 +20,7 @@ const TONE: Record<Fact['kind'], string> = {
 };
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
-<ul class="facts">
+<ul class:list={['facts', grid && 'facts--grid']}>
   {facts.map((f) => (
     <li class="fact">
       <p class="fact__meta">
@@ -46,6 +48,28 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     gap: var(--s-2);
     padding: 0;
     list-style: none;
+  }
+  .facts--grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    align-items: start;
+  }
+  /* Mobile : les faits d'une entreprise deviennent une bande qu'on fait glisser. */
+  @media (max-width: 720px) {
+    .facts--grid {
+      position: relative;
+      width: 100%;
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 85%;
+      align-items: stretch;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-bottom: var(--s-1);
+    }
+    .facts--grid > .fact {
+      scroll-snap-align: start;
+    }
   }
   .fact {
     display: grid;

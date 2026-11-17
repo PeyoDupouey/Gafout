@@ -247,6 +247,12 @@ const rows = [
     border-radius: 50%;
     background: var(--success-bg);
   }
+  /* Téléphone : l'aperçu prenait tout un écran sous le bouton sans rien apprendre de plus. On le masque. */
+  @media (max-width: 720px) {
+    .browser-scene {
+      display: none;
+    }
+  }
   @media (max-width: 640px) {
     .browser-scene {
       padding: 0;

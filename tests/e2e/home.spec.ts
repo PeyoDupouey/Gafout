@@ -31,7 +31,11 @@ test.describe('accueil', () => {
     await expect(page.locator('.btn--primary')).toHaveAttribute('href', '/bilan');
   });
 
-  test('le hero montre le tableau de bord dans une fenêtre de navigateur, chiffres signalés comme exemple', async ({ page }) => {
+  test('le hero montre le tableau de bord dans une fenêtre de navigateur, chiffres signalés comme exemple (ordinateur seulement)', async ({ page, isMobile }) => {
+    if (isMobile) {
+      await expect(page.locator('.browser-scene')).toBeHidden();
+      return;
+    }
     await expect(page.getByRole('img', { name: /Exemple de tableau de bord Gafout/ })).toBeVisible();
     await expect(page.locator('.browser').getByText('Exemple de bilan', { exact: true })).toBeVisible();
   });

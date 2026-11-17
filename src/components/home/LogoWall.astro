@@ -18,7 +18,7 @@ const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
   <ul class="logo-wall">
     {mixed.map((s) => (
       <li>
-        <a class="logo-wall__link" href={`/alternatives/${s.id}`} target="_blank">
+        <a class="logo-wall__link" href={`/alternatives/${s.id}`}>
           <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={48} />
           <span class="visually-hidden">Alternatives à {s.name}</span>
         </a>

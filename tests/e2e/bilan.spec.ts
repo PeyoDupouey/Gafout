@@ -23,7 +23,9 @@ async function fillGmailFirefox(page: Page) {
   await expect(page.locator('h1')).toHaveText('Ton bilan');
 }
 
-const card = (page: Page, label: string) => page.locator('.summary-card', { hasText: label }).locator('.summary-card__value');
+const score = (page: Page) => page.locator('.overview__value');
+const stat = (page: Page, tone: string) => page.locator(`.stat--${tone} .stat__value`);
+const freed = (page: Page) => page.locator('.stat:not([class*="--"]) .stat__value');
 
 test.describe('bilan', () => {
   test('inventaire : une carte par usage, avec les logos à cocher', async ({ page }) => {
@@ -43,48 +45,51 @@ test.describe('bilan', () => {
   test('score par usage : Gmail (mail, 3) et Firefox déjà utilisé (navigateur, 2) → 60 %, gardé après rechargement', async ({ page }) => {
     await openBilan(page);
     await fillGmailFirefox(page);
-    await expect(card(page, 'Services GAFAM')).toHaveText('1');
-    await expect(card(page, 'À remplacer')).toHaveText('1');
-    await expect(card(page, 'Dépendance GAFAM')).toHaveText('60 %');
-    await expect(page.getByText(/tu utilises déjà 1 alternative/)).toBeVisible();
+    await expect(score(page)).toHaveText('60 %');
+    await expect(stat(page, 'todo')).toHaveText('1');
+    await expect(stat(page, 'migrated')).toHaveText('0');
+    await expect(page.getByRole('heading', { name: 'Tu utilises déjà' })).toBeVisible();
     await page.reload();
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-    await expect(card(page, 'Dépendance GAFAM')).toHaveText('60 %');
+    await expect(score(page)).toHaveText('60 %');
   });
 
-  test('suivi de migration : je choisis Proton Mail, puis Gmail → Proton Mail passe dans « C’est fait »', async ({ page }) => {
+  test('tableau de bord sur une page : prochaine étape, choix de l’alternative, statut, suppression du compte', async ({ page }) => {
     await openBilan(page);
     await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
     await page.locator('.inventory__more > summary').click(); // l'agenda est dans « Autres usages »
     await page.getByRole('checkbox', { name: 'Google Agenda', exact: true }).check();
     await page.getByRole('button', { name: 'Voir mon bilan' }).click();
-    const board = page.locator('.board');
-    await expect(board.getByText('0 usage libéré sur 2')).toBeVisible();
-    const todo = page.getByRole('region', { name: /^À faire/ });
-    await expect(todo.locator('.move')).toHaveCount(2);
 
-    // « Voir les alternatives » mène à la comparaison ; « Indiquer mon choix » au choix, dans l'onglet Migrations.
-    await expect(todo.getByRole('link', { name: 'Voir les alternatives à Gmail' })).toHaveAttribute('href', '/alternatives/messagerie');
-    await todo.getByRole('button', { name: 'Indiquer mon choix pour Gmail' }).click();
-    const select = page.getByLabel('Remplacer Gmail par');
-    await expect(select).toBeFocused();
-    await select.selectOption({ label: 'Proton Mail' });
+    // Plus d'onglets : la prochaine étape propose l'usage qui pèse le plus (le mail, poids 3).
+    await expect(page.getByRole('tab')).toHaveCount(0);
+    const next = page.locator('.next');
+    await expect(next.locator('.next__title')).toHaveText('Remplacer Gmail');
+    const seeAlts = next.getByRole('link', { name: 'Voir les alternatives à Gmail' });
+    await expect(seeAlts).toHaveAttribute('href', '/alternatives/gmail');
+    await expect(seeAlts).not.toHaveAttribute('target', '_blank');
+    await expect(freed(page)).toHaveText('0/2');
+
+    // Choisir Proton Mail sur la carte de Gmail : la migration passe « en cours », le guide est proposé.
+    await page.getByLabel('Remplacer Gmail par').selectOption({ label: 'Proton Mail' });
     await expect(page.getByRole('status')).toHaveText('Alternative choisie');
     await expect(page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'En cours' })).toBeChecked();
-    await expect(page.getByRole('link', { name: 'Suivre le guide Gmail vers Proton Mail' })).toHaveAttribute('href', '/guides/gmail-vers-proton-mail');
-    await page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'Migré' }).check();
+    await expect(next.locator('.next__title')).toHaveText('Termine : Gmail → Proton Mail');
+    await expect(next.getByRole('link', { name: 'Suivre le guide' })).toHaveAttribute('href', '/guides/gmail-vers-proton-mail');
 
-    await page.getByRole('tab', { name: 'Bilan' }).click();
-    const done = page.getByRole('region', { name: /^C’est fait/ });
-    await expect(done.locator('.move__title')).toHaveText('Gmail → vers Proton Mail');
-    await expect(done.getByRole('link', { name: /Demande de suppression RGPD/ })).toHaveAttribute('href', '/suppression-compte-rgpd?service=gmail');
-    await expect(board.getByText('1 usage libéré sur 2')).toBeVisible();
-    await expect(page.locator('.board__remaining').getByRole('link')).toHaveText([/Calendrier/]);
+    // Migré : la carte propose la suppression du compte, les compteurs suivent.
+    await page.getByRole('radiogroup', { name: 'Statut de Gmail' }).getByRole('radio', { name: 'Migré' }).check();
+    await expect(page.getByRole('link', { name: 'Supprimer mon compte Gmail' })).toHaveAttribute('href', '/suppression-compte-rgpd?service=gmail');
+    await expect(stat(page, 'migrated')).toHaveText('1');
+    await expect(freed(page)).toHaveText('1/2');
+    await page.getByRole('button', { name: /^Migrés/ }).click();
+    await expect(page.locator('.svc')).toHaveCount(1);
 
     // Revenir plus tard : tout est retrouvé.
     await page.reload();
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-    await expect(page.getByRole('region', { name: /^C’est fait/ }).locator('.move__title')).toHaveText('Gmail → vers Proton Mail');
+    await expect(stat(page, 'migrated')).toHaveText('1');
+    await expect(page.getByLabel('Remplacer Gmail par')).toHaveValue('proton-mail');
   });
 
   test('sauvegarde dans un fichier puis reprise sur un navigateur vide', async ({ page, browser }) => {
@@ -102,7 +107,7 @@ test.describe('bilan', () => {
     await other.locator('.inventory__restore input[type=file]').setInputFiles(path);
     await expect(other.locator('h1')).toHaveText('Ton bilan');
     await expect(other.getByRole('status')).toHaveText('Bilan repris depuis ta sauvegarde');
-    await expect(other.locator('.summary-card', { hasText: 'Dépendance GAFAM' }).locator('.summary-card__value')).toHaveText('60 %');
+    await expect(other.locator('.overview__value')).toHaveText('60 %');
     await other.close();
   });
 
@@ -129,14 +134,15 @@ test.describe('bilan', () => {
     expect(after).toEqual(before);
   });
 
-  test('onglet Alternatives : liens directs vers les sites officiels', async ({ page }) => {
+  test('liens : le site officiel s’ouvre dans un nouvel onglet, les pages de Gafout dans la même', async ({ page }) => {
     await openBilan(page);
     await fillGmailFirefox(page);
-    await page.getByRole('tab', { name: 'Alternatives' }).click();
-    const proton = page.getByRole('link', { name: /Proton Mail/ });
-    await expect(proton).toHaveAttribute('href', 'https://proton.me/mail');
-    await expect(proton).toHaveAttribute('rel', /noopener noreferrer/);
-    await expect(proton).toHaveAttribute('target', '_blank');
+    const firefox = page.locator('.already').getByRole('link', { name: /Firefox/ });
+    await expect(firefox).toHaveAttribute('href', /^https:\/\//);
+    await expect(firefox).toHaveAttribute('target', '_blank');
+    await expect(firefox).toHaveAttribute('rel', /noopener noreferrer/);
+    const internalInNewTab = await page.locator('.dashboard a[href^="/"]').evaluateAll((as) => as.filter((a) => a.getAttribute('target')).length);
+    expect(internalInNewTab).toBe(0);
     await expect(page.getByText('Recommandée', { exact: true })).toHaveCount(0);
   });
 
@@ -194,7 +200,6 @@ test('les statuts ont chacun leur couleur : rouge, orange, vert', async ({ page 
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
   await page.getByRole('button', { name: 'Voir mon bilan' }).click();
-  await page.getByRole('tab', { name: 'Migrations' }).click();
   const group = page.getByRole('radiogroup', { name: 'Statut de Gmail' });
   const colorOf = (label: string) => group.locator('.segmented__option', { hasText: label }).locator('span').evaluate((el) => getComputedStyle(el).color);
   await expect.poll(() => colorOf('À faire')).toBe('rgb(180, 35, 24)');

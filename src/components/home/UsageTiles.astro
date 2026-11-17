@@ -20,7 +20,7 @@ const usages = ORDER.map((id) => categories.find((c) => c.id === id)!).map((c) =
   <ul class="usage-tiles rail">
     {usages.map((u) => (
       <li>
-        <a class="card card--sm lift usage-tile" href={`/alternatives/${u.id}`} target="_blank">
+        <a class="card card--sm lift usage-tile" href={`/alternatives/${u.id}`}>
           <span class="lift__icon"><UsageIcon name={u.icon} size={48} /></span>
           <span class="usage-tile__title">{u.label}</span>
           <span class="usage-tile__logos">

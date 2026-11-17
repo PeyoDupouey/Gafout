@@ -250,13 +250,13 @@ const faq = [
           <div class="card card--sm">
             <p><strong>Quitte {service.name} proprement</strong></p>
             <p>Une fois tes données récupérées, demande l'effacement de ton ancien compte.</p>
-            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`} target="_blank">Demander la suppression de ton compte {service.name}</a>
+            <a class="link" href={`/suppression-compte-rgpd?service=${service.id}`}>Demander la suppression de ton compte {service.name}</a>
           </div>
         ) : (
           <div class="card card--sm">
             <p><strong>Une page par service</strong></p>
             <ul class="inline-links">
-              {replaced.map((s) => <li><a class="link" href={`/alternatives/${s.id}`} target="_blank">Alternative à {s.name}</a></li>)}
+              {replaced.map((s) => <li><a class="link" href={`/alternatives/${s.id}`}>Alternative à {s.name}</a></li>)}
             </ul>
           </div>
         )}

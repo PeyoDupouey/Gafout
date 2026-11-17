@@ -11,6 +11,9 @@ interface Props {
   title?: string;
 }
 const { items, title = 'Questions fréquentes' } = Astro.props;
+/** Les liens externes des réponses s'ouvrent dans un nouvel onglet ; les liens internes restent dans la page. */
+const withTargets = (html: string) =>
+  html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer external"');
 ---
 <JsonLd data={faqPage(items)} />
 <section class="faq container" aria-labelledby="faq-titre">
@@ -19,7 +22,7 @@ const { items, title = 'Questions fréquentes' } = Astro.props;
     {items.map((item) => (
       <details class="faq__item">
         <summary><span>{item.question}</span></summary>
-        <p set:html={item.answer} />
+        <p set:html={withTargets(item.answer)} />
       </details>
     ))}
   </div>

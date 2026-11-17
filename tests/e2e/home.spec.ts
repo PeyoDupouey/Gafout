@@ -19,11 +19,10 @@ test.describe('accueil', () => {
       'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
       "Un outil de vie privée doit d'abord respecter la tienne.",
-      'Trois étapes, à ton rythme.',
       'Prêt à reprendre la main ?',
       'Questions fréquentes',
     ]);
-    await expect(page.locator('#comment-ca-marche')).toHaveCount(1);
+    await expect(page.locator('#comment-ca-marche')).toHaveCount(0); // section retirée le 17/11
   });
 
   test('un seul bouton principal sur la page', async ({ page }) => {

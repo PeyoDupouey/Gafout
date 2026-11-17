@@ -6,8 +6,8 @@ Ce fichier décrit le site TEL QU'IL EST (mis à jour le 17/11/2026). Les docume
 ## 1. Produit
 Site qui aide les gens à quitter les GAFAM (Google, Apple, Meta, Amazon, Microsoft) et d'autres géants :
 inventaire des services utilisés, score de dépendance, alternatives sourcées, dossiers « Pourquoi le quitter ? »,
-guides de migration, demandes de suppression RGPD prêtes à envoyer. Projet d'entrepreneuriat étudiant
-(présentation en janvier 2027), open source (AGPL-3.0), gratuit. Cible : des non-experts. Ton : tutoiement,
+guides de migration, demandes de suppression RGPD prêtes à envoyer. Projet étudiant (présentation en
+janvier 2027 ; ne pas le présenter comme « entrepreneurial » sur le site), open source (AGPL-3.0), gratuit. Cible : des non-experts. Ton : tutoiement,
 bienveillant, jamais culpabilisant. Le porteur du projet communique en français : réponds en français.
 
 ### Contraintes non négociables

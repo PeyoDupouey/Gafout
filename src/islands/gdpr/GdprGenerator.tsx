@@ -3,12 +3,12 @@
  * n'est ni enregistré (pas de localStorage) ni envoyé. On copie la lettre, c'est tout.
  */
 import { useEffect, useState } from 'preact/hooks';
-import { buildErasureRequest } from '../../lib/gdpr/request';
+import { buildErasureRequest, mailtoLink } from '../../lib/gdpr/request';
 
 export interface GdprService {
   id: string;
   name: string;
-  contact: { channel: 'form' | 'policy'; target: string; controller: string | null; source: string } | null;
+  contact: { channel: 'email' | 'form' | 'policy'; email: string | null; target: string; controller: string | null; source: string } | null;
 }
 
 interface Props {
@@ -39,6 +39,16 @@ export default function GdprGenerator({ services }: Props) {
     date: new Date(),
   });
   const emailInvalid = emailTouched && email.trim() !== '' && !EMAIL.test(email.trim());
+
+  async function copyAddress(address: string) {
+    setMessage('');
+    try {
+      await navigator.clipboard.writeText(address);
+      requestAnimationFrame(() => setMessage('Adresse copiée'));
+    } catch {
+      requestAnimationFrame(() => setMessage('La copie automatique a échoué : sélectionne l’adresse et copie-la.'));
+    }
+  }
 
   async function copy() {
     const text = `Objet : ${letter.subject}\n\n${letter.body}`;
@@ -98,7 +108,31 @@ export default function GdprGenerator({ services }: Props) {
         </div>
 
         <h2>Où l’envoyer</h2>
-        {service.contact ? (
+        {service.contact?.channel === 'email' && service.contact.email ? (
+          <div class="card card--sm gdpr__where">
+            <p>
+              La politique de confidentialité de {service.name} indique cette adresse pour exercer tes droits
+              {service.contact.controller ? ` (${service.contact.controller})` : ''} :
+            </p>
+            <p class="gdpr__email">
+              <strong>{service.contact.email}</strong>
+            </p>
+            <div class="cluster">
+              <a class="btn btn--secondary btn--compact" href={mailtoLink(service.contact.email, letter)}>
+                Ouvrir dans ma messagerie
+              </a>
+              <button type="button" class="btn btn--secondary btn--compact" onClick={() => copyAddress(service.contact!.email!)}>
+                Copier l’adresse
+              </button>
+            </div>
+            <p class="label">
+              Envoie-la depuis l’adresse de ton compte {service.name}, pour qu’ils puissent te reconnaître.{' '}
+              <a class="link" href={service.contact.source} target="_blank" rel="noopener noreferrer external">
+                Voir la source
+              </a>
+            </p>
+          </div>
+        ) : service.contact ? (
           <div class="card card--sm gdpr__where">
             <p>
               {service.contact.channel === 'form'

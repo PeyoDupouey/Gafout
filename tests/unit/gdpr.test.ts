@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildErasureRequest } from '../../src/lib/gdpr/request';
+import { buildErasureRequest, mailtoLink } from '../../src/lib/gdpr/request';
 import services from '../../src/data/services.json';
 import { serviceSchema } from '../../src/lib/core/schema';
 
@@ -38,9 +38,27 @@ describe('contacts RGPD des services', () => {
     for (const s of services) expect(() => serviceSchema.parse(s), s.id).not.toThrow();
   });
 
-  it('sont renseignés pour Google, Amazon et WhatsApp', () => {
+  it('sont renseignés pour presque tous les services, par e-mail quand la politique en donne un', () => {
     const without = services.filter((s) => !('gdpr' in s)).map((s) => s.id);
-    expect(without.length).toBeGreaterThan(0);
     expect(without).not.toContain('gmail');
+    expect(without.length).toBeLessThanOrEqual(3);
+    const spotify = services.find((s) => s.id === 'spotify')!;
+    expect(spotify.gdpr).toMatchObject({ channel: 'email', email: 'privacy@spotify.com' });
+    const tiktok = services.find((s) => s.id === 'tiktok')!;
+    expect(tiktok.gdpr).toMatchObject({ channel: 'form' });
+  });
+
+  it('refuse un canal « email » sans adresse', () => {
+    const bad = { ...services.find((s) => s.id === 'spotify')!, gdpr: { channel: 'email', target: 'https://example.com/', controller: null, source: 'https://example.com/', verifiedAt: '2026-11-17' } };
+    expect(() => serviceSchema.parse(bad)).toThrow();
+  });
+});
+
+describe('lien mailto', () => {
+  it('pré-remplit le destinataire, l’objet et le texte, encodés', () => {
+    const link = mailtoLink('privacy@spotify.com', { subject: 'Demande d’effacement', body: 'Bonjour & merci\nLigne 2' });
+    expect(link.startsWith('mailto:privacy@spotify.com?subject=')).toBe(true);
+    expect(link).toContain('Demande%20d%E2%80%99effacement');
+    expect(link).toContain('body=Bonjour%20%26%20merci%0D%0ALigne%202');
   });
 });

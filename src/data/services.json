@@ -18,21 +18,43 @@
     "name": "Outlook",
     "company": "microsoft",
     "category": "messagerie",
-    "logo": "outlook"
+    "logo": "outlook",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "icloud-mail",
     "name": "iCloud Mail",
     "company": "apple",
     "category": "messagerie",
-    "logo": "icloud"
+    "logo": "icloud",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "yahoo-mail",
     "name": "Yahoo Mail",
     "company": "yahoo",
     "category": "messagerie",
-    "logo": "yahoo"
+    "logo": "yahoo",
+    "gdpr": {
+      "channel": "email",
+      "email": "dpo-contact@yahooinc.com",
+      "target": "https://legal.yahoo.com/emea/en/yahoo/privacy/index.html",
+      "controller": "Yahoo EMEA Limited",
+      "source": "https://legal.yahoo.com/emea/en/yahoo/privacy/index.html",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-agenda",
@@ -53,14 +75,28 @@
     "name": "Calendrier (Apple)",
     "company": "apple",
     "category": "agenda",
-    "logo": "apple-calendar"
+    "logo": "apple-calendar",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "calendrier-outlook",
     "name": "Calendrier Outlook",
     "company": "microsoft",
     "category": "agenda",
-    "logo": "outlook-calendar"
+    "logo": "outlook-calendar",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-drive",
@@ -81,21 +117,43 @@
     "name": "OneDrive",
     "company": "microsoft",
     "category": "stockage",
-    "logo": "onedrive"
+    "logo": "onedrive",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "icloud-drive",
     "name": "iCloud Drive",
     "company": "apple",
     "category": "stockage",
-    "logo": "icloud"
+    "logo": "icloud",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "dropbox",
     "name": "Dropbox",
     "company": "dropbox",
     "category": "stockage",
-    "logo": "dropbox"
+    "logo": "dropbox",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@dropbox.com",
+      "target": "https://www.dropbox.com/privacy",
+      "controller": "Dropbox International Unlimited Company",
+      "source": "https://www.dropbox.com/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-photos",
@@ -116,7 +174,14 @@
     "name": "Photos iCloud",
     "company": "apple",
     "category": "photos",
-    "logo": "apple-photos"
+    "logo": "apple-photos",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "amazon-photos",
@@ -151,14 +216,28 @@
     "name": "Microsoft 365 (Word, Excel)",
     "company": "microsoft",
     "category": "documents",
-    "logo": "microsoft-365"
+    "logo": "microsoft-365",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "iwork",
     "name": "Pages et Numbers (Apple)",
     "company": "apple",
     "category": "documents",
-    "logo": "apple"
+    "logo": "apple",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-maps",
@@ -179,7 +258,14 @@
     "name": "Plans (Apple)",
     "company": "apple",
     "category": "cartes",
-    "logo": "apple-maps"
+    "logo": "apple-maps",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "waze",
@@ -214,14 +300,28 @@
     "name": "Edge",
     "company": "microsoft",
     "category": "navigateur",
-    "logo": "edge"
+    "logo": "edge",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "safari",
     "name": "Safari",
     "company": "apple",
     "category": "navigateur",
-    "logo": "safari"
+    "logo": "safari",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-recherche",
@@ -242,7 +342,14 @@
     "name": "Bing",
     "company": "microsoft",
     "category": "recherche",
-    "logo": "bing"
+    "logo": "bing",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "mots-de-passe-google",
@@ -263,49 +370,101 @@
     "name": "Mots de passe iCloud (Apple)",
     "company": "apple",
     "category": "mots-de-passe",
-    "logo": "apple-passwords"
+    "logo": "apple-passwords",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "lastpass",
     "name": "LastPass",
     "company": "lastpass",
     "category": "mots-de-passe",
-    "logo": "lastpass"
+    "logo": "lastpass",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@lastpass.com",
+      "target": "https://www.lastpass.com/legal-center/privacy-notice",
+      "controller": "LastPass Ireland Limited",
+      "source": "https://www.lastpass.com/legal-center/privacy-notice",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "1password",
     "name": "1Password",
     "company": "agilebits",
     "category": "mots-de-passe",
-    "logo": "1password"
+    "logo": "1password",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@1password.com",
+      "target": "https://1password.com/legal/privacy",
+      "controller": null,
+      "source": "https://1password.com/legal/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "dashlane",
     "name": "Dashlane",
     "company": "dashlane",
     "category": "mots-de-passe",
-    "logo": "dashlane"
+    "logo": "dashlane",
+    "gdpr": {
+      "channel": "email",
+      "email": "dpo@dashlane.com",
+      "target": "https://www.dashlane.com/privacy",
+      "controller": "Dashlane SAS",
+      "source": "https://www.dashlane.com/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "facebook",
     "name": "Facebook",
     "company": "meta",
     "category": "reseaux-sociaux",
-    "logo": "facebook"
+    "logo": "facebook",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://www.facebook.com/privacy/policy/",
+      "controller": "Meta Platforms Ireland Limited",
+      "source": "https://www.facebook.com/privacy/policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "instagram",
     "name": "Instagram",
     "company": "meta",
     "category": "reseaux-sociaux",
-    "logo": "instagram"
+    "logo": "instagram",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://www.facebook.com/privacy/policy/",
+      "controller": "Meta Platforms Ireland Limited",
+      "source": "https://www.facebook.com/privacy/policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "threads",
     "name": "Threads",
     "company": "meta",
     "category": "reseaux-sociaux",
-    "logo": "threads"
+    "logo": "threads",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://www.facebook.com/privacy/policy/",
+      "controller": "Meta Platforms Ireland Limited",
+      "source": "https://www.facebook.com/privacy/policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "linkedin",
@@ -319,28 +478,57 @@
     "name": "X (Twitter)",
     "company": "x",
     "category": "reseaux-sociaux",
-    "logo": "x"
+    "logo": "x",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://x.com/en/privacy",
+      "controller": "X Internet Unlimited Company",
+      "source": "https://x.com/en/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "tiktok",
     "name": "TikTok",
     "company": "bytedance",
     "category": "reseaux-sociaux",
-    "logo": "tiktok"
+    "logo": "tiktok",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.tiktok.com/legal/report/DPO",
+      "controller": "TikTok Technology Limited",
+      "source": "https://www.tiktok.com/legal/page/eea/privacy-policy/en",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "snapchat",
     "name": "Snapchat",
     "company": "snap",
     "category": "messageries-instantanees",
-    "logo": "snapchat"
+    "logo": "snapchat",
+    "gdpr": {
+      "channel": "email",
+      "email": "dpo@snap.com",
+      "target": "https://values.snap.com/privacy/privacy-policy/eea-uk-privacy-notice",
+      "controller": null,
+      "source": "https://values.snap.com/privacy/privacy-policy/eea-uk-privacy-notice",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "pinterest",
     "name": "Pinterest",
     "company": "pinterest",
     "category": "reseaux-sociaux",
-    "logo": "pinterest"
+    "logo": "pinterest",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://help.pinterest.com/en/data-protection-officer-contact-form",
+      "controller": "Pinterest Europe Ltd.",
+      "source": "https://policy.pinterest.com/en/privacy-policy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "reddit",
@@ -382,14 +570,29 @@
     "name": "Spotify",
     "company": "spotify",
     "category": "musique",
-    "logo": "spotify"
+    "logo": "spotify",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@spotify.com",
+      "target": "https://www.spotify.com/is-en/legal/privacy-policy/",
+      "controller": "Spotify AB",
+      "source": "https://www.spotify.com/is-en/legal/privacy-policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "apple-music",
     "name": "Apple Music",
     "company": "apple",
     "category": "musique",
-    "logo": "apple-music"
+    "logo": "apple-music",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "youtube-music",
@@ -424,14 +627,30 @@
     "name": "Deezer",
     "company": "deezer",
     "category": "musique",
-    "logo": "deezer"
+    "logo": "deezer",
+    "gdpr": {
+      "channel": "email",
+      "email": "dpo@deezer.com",
+      "target": "https://zen.deezer.com/politique-de-protection-des-donnees/",
+      "controller": null,
+      "source": "https://zen.deezer.com/politique-de-protection-des-donnees/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "soundcloud",
     "name": "SoundCloud",
     "company": "soundcloud",
     "category": "musique",
-    "logo": "soundcloud"
+    "logo": "soundcloud",
+    "gdpr": {
+      "channel": "email",
+      "email": "dataprotection@soundcloud.com",
+      "target": "https://m.soundcloud.com/pages/privacy/02-2026",
+      "controller": "SoundCloud Global Limited & Co. KG",
+      "source": "https://m.soundcloud.com/pages/privacy/02-2026",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "whatsapp",
@@ -452,42 +671,86 @@
     "name": "Messenger",
     "company": "meta",
     "category": "messageries-instantanees",
-    "logo": "messenger"
+    "logo": "messenger",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://www.facebook.com/privacy/policy/",
+      "controller": "Meta Platforms Ireland Limited",
+      "source": "https://www.facebook.com/privacy/policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "imessage",
     "name": "iMessage",
     "company": "apple",
     "category": "messageries-instantanees",
-    "logo": "imessage"
+    "logo": "imessage",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "telegram",
     "name": "Telegram",
     "company": "telegram",
     "category": "messageries-instantanees",
-    "logo": "telegram"
+    "logo": "telegram",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://telegram.org/privacy",
+      "controller": null,
+      "source": "https://telegram.org/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "discord",
     "name": "Discord",
     "company": "discord",
     "category": "messageries-instantanees",
-    "logo": "discord"
+    "logo": "discord",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@discord.com",
+      "target": "https://discord.com/privacy",
+      "controller": "Discord Netherlands BV",
+      "source": "https://discord.com/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "zoom",
     "name": "Zoom",
     "company": "zoom",
     "category": "visio",
-    "logo": "zoom"
+    "logo": "zoom",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@zoom.us",
+      "target": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+      "controller": null,
+      "source": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "teams",
     "name": "Microsoft Teams",
     "company": "microsoft",
     "category": "visio",
-    "logo": "teams"
+    "logo": "teams",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "google-meet",
@@ -508,7 +771,14 @@
     "name": "FaceTime",
     "company": "apple",
     "category": "visio",
-    "logo": "facetime"
+    "logo": "facetime",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "amazon",
@@ -557,14 +827,29 @@
     "name": "Siri",
     "company": "apple",
     "category": "assistants-vocaux",
-    "logo": "siri"
+    "logo": "siri",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "chatgpt",
     "name": "ChatGPT",
     "company": "openai",
     "category": "ia",
-    "logo": "chatgpt"
+    "logo": "chatgpt",
+    "gdpr": {
+      "channel": "email",
+      "email": "dsar@openai.com",
+      "target": "https://openai.com/policies/eu-privacy-policy/",
+      "controller": "OpenAI Ireland Limited",
+      "source": "https://openai.com/policies/eu-privacy-policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "gemini",
@@ -585,42 +870,87 @@
     "name": "Copilot",
     "company": "microsoft",
     "category": "ia",
-    "logo": "copilot"
+    "logo": "copilot",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "meta-ai",
     "name": "Meta AI",
     "company": "meta",
     "category": "ia",
-    "logo": "meta-ai"
+    "logo": "meta-ai",
+    "gdpr": {
+      "channel": "policy",
+      "target": "https://www.facebook.com/privacy/policy/",
+      "controller": "Meta Platforms Ireland Limited",
+      "source": "https://www.facebook.com/privacy/policy/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "claude",
     "name": "Claude",
     "company": "anthropic",
     "category": "ia",
-    "logo": "claude"
+    "logo": "claude",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@anthropic.com",
+      "target": "https://www.anthropic.com/legal/privacy",
+      "controller": "Anthropic Ireland, Limited",
+      "source": "https://www.anthropic.com/legal/privacy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "deepseek",
     "name": "DeepSeek",
     "company": "deepseek",
     "category": "ia",
-    "logo": "deepseek"
+    "logo": "deepseek",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@deepseek.com",
+      "target": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "controller": null,
+      "source": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "perplexity",
     "name": "Perplexity",
     "company": "perplexity",
     "category": "ia",
-    "logo": "perplexity"
+    "logo": "perplexity",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://perplexity.typeform.com/datarequest",
+      "controller": null,
+      "source": "https://www.perplexity.ai/hub/legal/privacy-notice",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "grok",
     "name": "Grok",
     "company": "xai",
     "category": "ia",
-    "logo": "grok"
+    "logo": "grok",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@x.ai",
+      "target": "https://x.ai/legal/privacy-policy",
+      "controller": null,
+      "source": "https://x.ai/legal/privacy-policy",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "android",
@@ -641,20 +971,41 @@
     "name": "iOS (iPhone)",
     "company": "apple",
     "category": "telephone",
-    "logo": "apple"
+    "logo": "apple",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "windows",
     "name": "Windows",
     "company": "microsoft",
     "category": "ordinateur",
-    "logo": "windows"
+    "logo": "windows",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   },
   {
     "id": "macos",
     "name": "macOS",
     "company": "apple",
     "category": "ordinateur",
-    "logo": "apple"
+    "logo": "apple",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
   }
 ]

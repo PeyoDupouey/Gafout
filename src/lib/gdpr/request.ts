@@ -43,3 +43,12 @@ export function buildErasureRequest({ serviceName, controller, fullName, account
     body: lines.join('\n'),
   };
 }
+
+/**
+ * Lien mailto: qui ouvre la messagerie avec le destinataire, l'objet et la lettre déjà remplis.
+ * Les retours à la ligne sont encodés en CRLF, comme le demande la norme des liens mailto (RFC 6068).
+ */
+export function mailtoLink(to: string, { subject, body }: ErasureRequest): string {
+  const enc = (text: string) => encodeURIComponent(text.replace(/\r?\n/g, '\r\n'));
+  return `mailto:${to}?subject=${enc(subject)}&body=${enc(body)}`;
+}

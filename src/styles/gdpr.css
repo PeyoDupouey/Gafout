@@ -52,3 +52,9 @@ select.field__input {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Adresse e-mail du délégué à la protection des données : lisible, et coupée proprement sur mobile. */
+.gdpr__email {
+  font-size: var(--fs-intro);
+  overflow-wrap: anywhere;
+}

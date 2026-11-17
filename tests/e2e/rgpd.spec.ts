@@ -42,8 +42,24 @@ test.describe('générateur de demande RGPD', () => {
     await expect(page.locator('#rgpd-email-erreur')).toHaveText('Cette adresse ne semble pas complète, vérifie-la.');
   });
 
-  test('explique quand le contact n’est pas vérifié (Facebook)', async ({ page }) => {
-    await page.goto('/suppression-compte-rgpd?service=facebook');
+  test('par e-mail : adresse du DPO, messagerie pré-remplie, adresse copiable (Spotify)', async ({ page, isMobile }) => {
+    await page.goto('/suppression-compte-rgpd?service=spotify');
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+    await page.getByLabel('Ton nom et prénom').fill('Camille Martin');
+    await expect(page.locator('.letter')).toContainText('À l’attention de Spotify AB');
+    await expect(page.locator('.gdpr__email')).toHaveText('privacy@spotify.com');
+    const mail = page.getByRole('link', { name: 'Ouvrir dans ma messagerie' });
+    const href = (await mail.getAttribute('href'))!;
+    expect(href.startsWith('mailto:privacy@spotify.com?subject=')).toBe(true);
+    expect(decodeURIComponent(href)).toContain('Camille Martin');
+    await expect(mail).not.toHaveAttribute('target', /.*/);
+    await page.getByRole('button', { name: 'Copier l’adresse' }).click();
+    await expect(page.getByRole('status')).toHaveText('Adresse copiée');
+    if (!isMobile) expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('privacy@spotify.com');
+  });
+
+  test('explique quand le contact n’est pas vérifié (Reddit)', async ({ page }) => {
+    await page.goto('/suppression-compte-rgpd?service=reddit');
     await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
     await expect(page.locator('.letter')).not.toContainText('À l’attention de');
     await expect(page.getByText(/pas encore pu vérifier le contact officiel/)).toBeVisible();

@@ -10,7 +10,7 @@ import '../styles/gdpr.css';
 const gdprServices: GdprService[] = services.map((s) => ({
   id: s.id,
   name: s.name,
-  contact: s.gdpr ? { channel: s.gdpr.channel, target: s.gdpr.target, controller: s.gdpr.controller, source: s.gdpr.source } : null,
+  contact: s.gdpr ? { channel: s.gdpr.channel, email: s.gdpr.email ?? null, target: s.gdpr.target, controller: s.gdpr.controller, source: s.gdpr.source } : null,
 }));
 const CNIL = 'https://www.cnil.fr/fr/le-droit-leffacement-supprimer-vos-donnees-en-ligne';
 const faq = [

@@ -1,6 +1,7 @@
 ---
 /** Fiche d'une alternative : logo, badges factuels, résumé, lien vers le site officiel. */
 import BrandLogo from '../visual/BrandLogo.astro';
+import EuropeNote from './EuropeNote.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
 import { hostingLabel, jurisdictionLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
@@ -26,10 +27,11 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     <li class:list={['badge', alt.openSource === null && 'badge--na', alt.openSource === true && 'badge--yes']}>
       Open source : {openSourceLabel(alt.openSource).toLowerCase()}
     </li>
-    <li class:list={['badge', alt.jurisdiction === null && 'badge--na']}>Éditeur : {alt.jurisdiction === null ? 'non vérifié' : jurisdictionLabel(alt.jurisdiction)}</li>
-    <li class:list={['badge', alt.hostingCountry === null && 'badge--na']}>Données : {alt.hostingCountry === null ? 'non vérifié' : hostingLabel(alt.hostingCountry).replace(/^S/, 's')}</li>
+    <li class:list={['badge', alt.jurisdiction === null && 'badge--na']}>Éditeur : {alt.jurisdiction === null ? 'non vérifié' : jurisdictionLabel(alt.jurisdiction, { flags: true })}</li>
+    <li class:list={['badge', alt.hostingCountry === null && 'badge--na']}>Données : {alt.hostingCountry === null ? 'non vérifié' : hostingLabel(alt.hostingCountry, { flags: true }).replace(/^S/, 's')}</li>
   </ul>
   <p class="alt-card__summary">{alt.summary}</p>
+  <EuropeNote alt={alt} />
   {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}
   {alt.caveats && (
     <div class="caveat">

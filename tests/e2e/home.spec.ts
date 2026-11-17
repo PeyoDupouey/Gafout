@@ -52,9 +52,13 @@ test.describe('accueil', () => {
     await expect(page.locator('.logo-wall .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
     await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
-    const brave = page.getByRole('link', { name: /Brave \(site officiel\)/ });
-    await expect(brave).toHaveAttribute('href', 'https://brave.com/');
-    await expect(brave).toHaveAttribute('rel', /noopener noreferrer/);
+    // Un aperçu des alternatives (sites officiels, nouvel onglet), puis « … Découvrir les N alternatives ».
+    const official = page.locator('.showcase__item[target="_blank"]');
+    await expect(official).toHaveCount(18);
+    await expect(official.first()).toHaveAttribute('rel', /noopener noreferrer/);
+    const more = page.getByRole('link', { name: /^… Découvrir les \d+ alternatives$|^Découvrir les \d+ alternatives$/ });
+    await expect(more).toHaveAttribute('href', '/alternatives');
+    await expect(more).not.toHaveAttribute('target', /.*/);
   });
 
   test('aucun script sur la page de contenu', async ({ page }) => {

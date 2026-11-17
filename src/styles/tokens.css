@@ -23,6 +23,15 @@
 }
 
 /* Police de secours aux métriques proches, pour limiter le décalage au chargement. */
+/* Drapeaux (Twemoji, CC-BY 4.0) : Windows n'affiche pas les emojis drapeaux, on fournit les nôtres.
+   unicode-range : la police n'est téléchargée que sur les pages qui affichent un drapeau. */
+@font-face {
+  font-family: 'Twemoji Country Flags';
+  font-display: swap;
+  unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E0063, U+E0065, U+E0067, U+E006C, U+E006E, U+E0073-E0074, U+E0077, U+E007F;
+  src: url('/fonts/twemoji-country-flags.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Instrument Sans Fallback';
   src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
@@ -31,7 +40,7 @@
 
 :root {
   /* Police */
-  --font: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
+  --font: 'Twemoji Country Flags', 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
 
   /* Échelle (6 tailles) */

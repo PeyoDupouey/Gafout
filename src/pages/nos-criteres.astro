@@ -2,11 +2,15 @@
 import ProsePage from '../components/content/ProsePage.astro';
 import ExcludedList from '../components/content/ExcludedList.astro';
 import { alternatives, categories, excluded } from '../lib/core/catalog-data';
+import { EUROPE_SOURCES, europeStatus, flagEmoji } from '../lib/alternatives/europe';
 
 const usageLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
 const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name, 'fr');
 const reserved = alternatives.filter((a) => a.caveats).sort(byName);
 const clean = alternatives.length - reserved.length;
+const inEU = alternatives.filter((a) => europeStatus(a.jurisdiction) === 'eu').length;
+const adequate = alternatives.filter((a) => europeStatus(a.jurisdiction) === 'adequate').length;
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 ---
 <ProsePage
@@ -14,7 +18,7 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   description="Les 4 critères de vie privée appliqués aux alternatives de Gafout, les alternatives « avec réserves » et leurs problèmes, et les services écartés, avec leurs sources."
   h1="Nos critères de sélection"
   answer={`Chaque alternative est passée au crible de 4 critères de vie privée. ${clean} les remplissent tous. ${reserved.length} restent bien moins intrusives que les GAFAM sans être parfaites : on les affiche « Avec réserves », en expliquant le problème. ${excluded.length} trop proche${excluded.length > 1 ? 's' : ''} des GAFAM ${excluded.length > 1 ? 'sont écartées' : 'est écartée'}.`}
-  updated="2026-11-16"
+  updated="2026-11-17"
 >
   <h2>Les 4 critères</h2>
   <ol>
@@ -31,6 +35,36 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     <li><span class="pill pill--alert">Écartée</span> : ses pratiques sont trop proches de celles des GAFAM. On ne la propose pas.</li>
   </ul>
   <p>Dans tous les cas, aucune alternative n’est « recommandée » : c’est à toi de choisir.</p>
+
+  <h2 id="europe"><span aria-hidden="true">{flagEmoji('EU')}</span> Alternative européenne : ce que ça implique</h2>
+  <p>
+    Sur chaque fiche, une mention indique si l’éditeur est européen. {inEU} alternatives sont éditées dans l’Union européenne
+    (ou dans l’Espace économique européen : Norvège, Islande, Liechtenstein), et {adequate} en Suisse ou au Royaume-Uni.
+  </p>
+  <ul>
+    <li>
+      <strong>{flagEmoji('EU')} Alternative européenne.</strong> Le RGPD s’applique à l’entreprise pour tout ce qu’elle fait de tes données,
+      où qu’elles soient stockées (<a class="link" href={EUROPE_SOURCES.gdprScope} {...ext}>RGPD, article 3</a>). Tu peux exercer
+      tes droits (accès, suppression…) et, en cas de problème, <a class="link" href="https://www.cnil.fr/fr/adresser-une-plainte" {...ext}>te plaindre à la CNIL</a>.
+    </li>
+    <li>
+      <strong>Le CLOUD Act ne la vise pas, en principe.</strong> Cette loi américaine oblige les entreprises soumises à la justice des
+      États-Unis à livrer les données qu’elles contrôlent, même stockées en Europe
+      (<a class="link" href={EUROPE_SOURCES.cloudAct} {...ext}>ministère de la Justice américain</a>).
+      Une entreprise européenne sans maison mère ni activité aux États-Unis n’y est pas soumise. C’est la principale différence
+      avec Gmail, Google Drive ou OneDrive, même quand leurs serveurs sont en Europe.
+    </li>
+    <li>
+      <strong>{flagEmoji('CH')} {flagEmoji('GB')} Européenne, hors UE.</strong> La Suisse et le Royaume-Uni n’appliquent pas le RGPD, mais la
+      Commission européenne reconnaît que leur protection des données est équivalente
+      (<a class="link" href={EUROPE_SOURCES.adequacy} {...ext}>décisions d’adéquation</a>).
+    </li>
+  </ul>
+  <p>
+    Ce n’est pas un cinquième critère : européenne ne veut pas dire parfaite (Le Chat, de Mistral AI, reste « avec réserves »), et
+    une alternative non européenne peut très bien protéger ta vie privée, comme Signal, édité par une fondation américaine mais
+    chiffré de bout en bout. Regarde aussi la ligne « Données » de chaque fiche : c’est là que tes fichiers sont stockés.
+  </p>
 
   <h2>Les alternatives avec réserves</h2>
   <ul class="reserved">

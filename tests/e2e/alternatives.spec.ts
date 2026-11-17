@@ -23,6 +23,18 @@ test.describe('pages alternatives', () => {
     await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Vie privée', 'Sources']);
   });
 
+  test('drapeaux des pays et mention « Alternative européenne », expliquée sur /nos-criteres', async ({ page }) => {
+    await page.goto('/alternatives/messagerie');
+    const card = (name: string) => page.locator('.alt-card', { has: page.getByRole('heading', { name, exact: true }) });
+    await expect(card('Mailo').locator('.badges')).toContainText('🇫🇷 France');
+    await expect(card('Mailo').locator('.europe-note')).toContainText('Alternative européenne');
+    await expect(card('Proton Mail').locator('.europe-note')).toContainText('Européenne, hors UE (Suisse)');
+    await expect(page.getByRole('table')).toContainText('🇩🇪 Allemagne');
+    await card('Mailo').getByRole('link', { name: 'Ce que ça implique' }).click();
+    await expect(page).toHaveURL(/\/nos-criteres#europe$/);
+    await expect(page.locator('#europe')).toContainText('Alternative européenne : ce que ça implique');
+  });
+
   test('page de service : Gmail renvoie au même choix et à la demande RGPD', async ({ page }) => {
     await page.goto('/alternatives/gmail');
     await expect(page.locator('h1')).toHaveText('Alternative à Gmail');

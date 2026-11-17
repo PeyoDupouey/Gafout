@@ -1,0 +1,58 @@
+---
+/**
+ * Mention « Alternative européenne » d'une fiche : ce que le pays de l'éditeur change pour tes données.
+ * Explication complète et sources : /nos-criteres#europe.
+ */
+import type { Alternative } from '../../lib/core/schema';
+import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
+import { countryLabel } from '../../lib/alternatives/format';
+
+interface Props {
+  alt: Alternative;
+}
+const { alt } = Astro.props;
+const status = europeStatus(alt.jurisdiction);
+const country = alt.jurisdiction && alt.jurisdiction !== 'community' ? alt.jurisdiction : null;
+---
+{status && country && (
+  <div class:list={['europe-note', `europe-note--${status}`]}>
+    <p class="europe-note__title">
+      <span class="europe-note__flag" aria-hidden="true">{status === 'eu' ? flagEmoji('EU') : flagEmoji(country)}</span>
+      {status === 'eu' ? 'Alternative européenne' : `Européenne, hors UE (${countryLabel(country)})`}
+    </p>
+    <p class="europe-note__text">
+      {status === 'eu'
+        ? 'Éditeur établi dans l’Union européenne : le RGPD s’applique à tout ce qu’il fait de tes données, et tu peux te plaindre à la CNIL. Sans maison mère américaine, il échappe en principe au CLOUD Act.'
+        : `Hors de l’Union européenne, mais l’UE reconnaît que ${countryLabel(country) === 'Royaume-Uni' ? 'le Royaume-Uni protège' : 'la Suisse protège'} les données aussi bien que le RGPD.`}{' '}
+      <a class="link" href="/nos-criteres#europe">Ce que ça implique</a>
+    </p>
+  </div>
+)}
+
+<style>
+  .europe-note {
+    display: grid;
+    gap: 4px;
+    padding: 12px var(--s-2);
+    border-radius: var(--r-control);
+    background: #eef2ff;
+    font-size: var(--fs-label);
+  }
+  .europe-note--adequate {
+    background: var(--bg);
+  }
+  .europe-note__title {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .europe-note__flag {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .europe-note__text {
+    color: var(--ink-soft);
+  }
+</style>

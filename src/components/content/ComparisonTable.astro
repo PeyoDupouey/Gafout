@@ -36,8 +36,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
           </th>
           <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing)}</td>
           <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
-          <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction)}</td>
-          <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry)}</td>
+          <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction, { flags: true })}</td>
+          <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry, { flags: true })}</td>
           <td>{a.caveats ? <span class="pill pill--in-progress">Avec réserves</span> : <span class="pill pill--migrated">Nos 4 critères</span>}</td>
           <td>
             <ul class="sources">

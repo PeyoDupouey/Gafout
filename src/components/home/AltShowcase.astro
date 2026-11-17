@@ -12,19 +12,22 @@ const seen = new Set<string>();
 const shown = interleave(
   categories.map((c) => alternatives.filter((a) => a.categories[0] === c.id).sort(byName)),
 ).filter((a) => !seen.has(a.id) && seen.add(a.id));
+// Un aperçu seulement (un par usage, ou presque) ; le reste est sur /alternatives.
+const PREVIEW = 18;
+const preview = shown.slice(0, PREVIEW);
 ---
 <section class="showcase" aria-labelledby="showcase-titre">
   <div class="container showcase__inner">
     <div class="showcase__head">
       <h2 id="showcase-titre">Des alternatives, pas une recommandation.</h2>
       <p class="intro">
-        {alternatives.length} services indépendants des GAFAM, mélangés sans classement et passés au crible de
+        {alternatives.length} services indépendants des GAFAM, mélangés sans classement et passés au crible de{' '}
         <a class="link" href="/nos-criteres">nos 4 critères de vie privée</a>. Quand l’un n’est pas parfait, on te dit pourquoi.
       </p>
     </div>
-    <p class="label swipe-hint" aria-hidden="true">Fais glisser pour toutes les voir →</p>
+    <p class="label swipe-hint" aria-hidden="true">Fais glisser pour en voir plus →</p>
     <ul class="showcase__list">
-      {shown.map((a) => (
+      {preview.map((a) => (
         <li>
           <a class="showcase__item" href={a.url} target="_blank" rel="noopener noreferrer external">
             <BrandLogo logo={a.logo ? getLogo(a.logo) : null} initials={initials(a.name)} size={40} shape="round" />
@@ -32,8 +35,13 @@ const shown = interleave(
           </a>
         </li>
       ))}
+      <li>
+        <a class="showcase__item showcase__more" href="/alternatives">
+          <span class="showcase__dots" aria-hidden="true">…</span>
+          <span>Découvrir les {alternatives.length} alternatives</span>
+        </a>
+      </li>
     </ul>
-    <p><a class="link" href="/alternatives">Comparer toutes les alternatives</a></p>
   </div>
 </section>
 
@@ -78,6 +86,24 @@ const shown = interleave(
   .showcase__item:hover {
     transform: translateY(-2px);
     border-color: var(--brand);
+  }
+
+  /* Dernière pastille : la suite, sur la page des alternatives. */
+  .showcase__more {
+    border-color: var(--brand-soft);
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+    font-weight: 700;
+  }
+  .showcase__dots {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: var(--fs-intro);
+    line-height: 1;
   }
 
   .swipe-hint {

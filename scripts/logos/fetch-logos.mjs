@@ -91,6 +91,25 @@ async function fromCommons(file) {
   };
 }
 
+/** Logo matriciel (PNG/JPEG) de Commons : vignette de 256 px intégrée dans un SVG. */
+async function fromCommonsImage(file) {
+  const api = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=256&titles=${encodeURIComponent('File:' + file)}`;
+  const page = Object.values(JSON.parse(await get(api)).query.pages)[0];
+  const info = page.imageinfo?.[0];
+  if (!info) throw new Error(`commonsimg:${file} introuvable`);
+  const mime = info.mime === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+  // thumb.wikimedia.org n'est pas toujours joignable : les mêmes vignettes sont servies par upload.wikimedia.org.
+  const bytes = await get((info.thumburl ?? info.url).replace('//thumb.wikimedia.org/', '//upload.wikimedia.org/'), false);
+  const w = info.thumbwidth ?? info.width;
+  const h = info.thumbheight ?? info.height;
+  return {
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:${mime};base64,${bytes.toString('base64')}"/></svg>`,
+    license: info.extmetadata?.LicenseShortName?.value ?? 'voir la page Commons',
+    credit: `Wikimedia Commons, ${page.title}`,
+    page: info.descriptionurl,
+  };
+}
+
 async function fromPng(url) {
   const png = await get(url, false);
   // Dimensions lues dans l'en-tête PNG (bloc IHDR : largeur puis hauteur, octets 16 à 23).
@@ -118,7 +137,7 @@ function clean(id, svg) {
   if (/<script/i.test(data)) problems.push('script');
   if (/\son[a-z]+=/i.test(data)) problems.push('gestionnaire d’événement');
   if (/\sstyle=|<style/i.test(data)) problems.push('style (bloqué par la CSP)');
-  if (/(href|src)="(?!#|data:image\/png;base64,)/i.test(data)) problems.push('référence externe');
+  if (/(href|src)="(?!#|data:image\/(png|jpeg);base64,)/i.test(data)) problems.push('référence externe');
   if (!/viewBox=/.test(data)) problems.push('viewBox absent');
   if (problems.length) throw new Error(`${id} : ${problems.join(', ')}`);
   return data;
@@ -129,7 +148,9 @@ const credits = [];
 const failures = [];
 for (const [id, from] of Object.entries(manifest)) {
   if (only.length && !only.includes(id)) continue;
-  const [kind, ...rest] = from.split(':');
+  // « source|viewBox=x y w h » : recadre le logo (ex. garder le symbole d'un logo avec texte).
+  const [source, crop] = from.split('|viewBox=');
+  const [kind, ...rest] = source.split(':');
   const ref = rest.join(':');
   try {
     let svg, license, credit, page;
@@ -139,6 +160,9 @@ for (const [id, from] of Object.entries(manifest)) {
       page = kind === 'logos' ? 'https://github.com/gilbarbara/logos' : 'https://selfh.st/icons/';
     } else if (kind === 'commons') {
       ({ svg, license, credit, page } = await fromCommons(ref));
+      await sleep(8000);
+    } else if (kind === 'commonsimg') {
+      ({ svg, license, credit, page } = await fromCommonsImage(ref));
       await sleep(8000);
     } else if (kind === 'url') {
       svg = await get(ref);
@@ -165,9 +189,10 @@ for (const [id, from] of Object.entries(manifest)) {
       credit = new URL(ref).host;
       page = ref;
     } else throw new Error(`source inconnue : ${from}`);
+    if (crop) svg = svg.replace(/viewBox="[^"]*"/, `viewBox="${crop}"`);
     await writeFile(new URL(`${id}.svg`, OUT), clean(id, svg));
     credits.push(`| ${id} | ${credit} | ${license} | ${page} |`);
-    console.log(`✓ ${id}`);
+    console.log(`✓ ${id} | ${credit} | ${license} | ${page}`);
   } catch (e) {
     failures.push(`${id} (${from}) : ${e.message}`);
     console.log(`✗ ${id} : ${e.message}`);

@@ -198,6 +198,8 @@
 .alt-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* Une fiche dépliée s'allonge seule, sans étirer ses voisines. */
+  align-items: start;
   gap: var(--s-2);
 }
 
@@ -211,6 +213,83 @@
   display: flex;
   align-items: center;
   gap: var(--s-2);
+}
+
+.alt-card__id {
+  min-width: 0;
+}
+
+.alt-card__id h3 {
+  overflow-wrap: anywhere;
+}
+
+/* « En savoir plus » : le détail qui faisait varier la hauteur des fiches. */
+.alt-card__more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 44px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--brand-strong);
+  cursor: pointer;
+  list-style: none;
+}
+
+.alt-card__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.alt-card__more summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--dur) var(--ease);
+}
+
+.alt-card__more[open] summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.alt-card__details {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-1);
+}
+
+.alt-card__facts {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  font-size: var(--fs-label);
+}
+
+.alt-card__facts div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--s-1);
+}
+
+.alt-card__facts dt {
+  font-weight: 700;
+}
+
+.alt-card__facts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.alt-card__sources {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}
+
+.badge--eu {
+  color: #1d3a8a;
+  background: #e5ebff;
 }
 
 .alt-card__flag {

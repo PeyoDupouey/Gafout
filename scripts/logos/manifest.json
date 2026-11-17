@@ -84,7 +84,7 @@
   "ubuntu": "selfhst:ubuntu",
   "fedora": "selfhst:fedora",
   "zorin-os": "selfhst:zorin-os",
-  "mailbox-org": "commons:Mailbox 2025 logo.svg",
+  "mailbox-org": "simpleicons:mailbox",
   "thunderbird": "selfhst:thunderbird",
   "nextcloud": "selfhst:nextcloud",
   "immich": "selfhst:immich",
@@ -119,7 +119,15 @@
   "ecosia": "commons:Logo Ecosia 2022.svg",
   "qwant": "simpleicons:qwant",
   "bandcamp": "selfhst:bandcamp",
-  "leslibraires": "commons:Leslibraires.fr logo.svg",
+  "leslibraires": "simpleicons:leslibraires",
   "vivaldi": "logos:vivaldi-icon",
-  "twake": "selfhst:twake-drive"
+  "twake": "selfhst:twake-drive",
+  "mailo": "commonsimg:Mailo logo.png|viewBox=0 0 84 79",
+  "comaps": "url:https://raw.githubusercontent.com/comaps/comaps/main/qt/res/logo-scalable.svg",
+  "cartes-app": "url:https://raw.githubusercontent.com/laem/cartes/master/public/logo.svg",
+  "pcloud": "commonsimg:Pcloud-logo.svg",
+  "infomaniak-mail": "selfhst:ksuite-mail",
+  "kmeet": "selfhst:ksuite-kmeet",
+  "mailfence": "commonsimg:Mailfence logo.png",
+  "posteo": "commonsimg:Posteo.png"
 }

@@ -1,0 +1,201 @@
+---
+/**
+ * Tapis roulant de logos (accueil) : plusieurs rangées qui défilent en sens alternés sur ordinateur,
+ * une bande à faire glisser sur mobile, un mur immobile si le mouvement réduit est demandé.
+ * Sans JavaScript : la pause passe par une vraie case à cocher (critère WCAG 2.2.2), le survol et le focus.
+ */
+import BrandLogo from './BrandLogo.astro';
+import { getLogo, initials } from '../../lib/logos';
+
+export interface MarqueeItem {
+  key: string;
+  name: string;
+  logo: string | null;
+  href: string;
+  /** Texte lu par les lecteurs d'écran, en plus du nom (ex. « Alternatives à Gmail »). */
+  label: string;
+  external?: boolean;
+}
+
+interface Props {
+  items: MarqueeItem[];
+  rows?: number;
+  pauseLabel: string;
+  /** Pastille ronde (alternatives) ou carré arrondi (services). */
+  shape?: 'rounded' | 'round';
+}
+const { items, rows: rowCount = 3, pauseLabel, shape = 'rounded' } = Astro.props;
+// Un élément sur N dans chaque rangée : l'ordre (déjà mélangé) est conservé.
+const rows = Array.from({ length: rowCount }, (_, r) => items.filter((_, i) => i % rowCount === r));
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+---
+<div class="marquee">
+  <label class="marquee__pause label">
+    <input type="checkbox" class="marquee__pause-input" />
+    <span>{pauseLabel}</span>
+  </label>
+  <div class="marquee__rows">
+    {rows.map((row, r) => (
+      <div class={`marquee__row marquee__row--${(r % 3) + 1}`}>
+        <ul class="marquee__track">
+          {row.map((it) => (
+            <li>
+              <a class="marquee__link" href={it.href} {...(it.external ? ext : {})}>
+                <BrandLogo logo={it.logo ? getLogo(it.logo) : null} initials={initials(it.name)} name={it.name} tooltip size={48} shape={shape} />
+                <span class="visually-hidden">{it.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {/* Copie qui suit la première pour que la boucle soit continue : ignorée au clavier et par les lecteurs d'écran. */}
+        <ul class="marquee__track marquee__clone" aria-hidden="true" inert>
+          {row.map((it) => (
+            <li>
+              <span class="marquee__link">
+                <BrandLogo logo={it.logo ? getLogo(it.logo) : null} initials={initials(it.name)} name={it.name} size={48} shape={shape} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    display: grid;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+  .marquee__rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
+    min-width: 0;
+  }
+  .marquee__track {
+    display: flex;
+    flex: none;
+    gap: var(--s-2);
+    margin: 0;
+    padding: 0 var(--s-2) 0 0;
+    list-style: none;
+  }
+  .marquee li {
+    display: flex;
+  }
+  .marquee__link {
+    display: flex;
+    border-radius: 12px;
+  }
+  /* Au clavier aussi, le logo remonte et son nom s'affiche. */
+  .marquee__link:focus-visible :global(.brand-logo--tip) {
+    transform: translateY(-4px);
+  }
+
+  /* Ordinateur : les rangées défilent comme un tapis roulant, en sens alternés. */
+  .marquee__row {
+    /* Cadre de référence des textes masqués (position absolue) : ils restent coupés avec la rangée. */
+    position: relative;
+    display: flex;
+    min-width: 0;
+    /* La bulle du nom dépasse en haut : on ne coupe qu'à gauche et à droite. */
+    overflow-x: clip;
+    padding-top: 36px;
+    margin-top: -28px;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__track {
+    animation: marquee-roll 70s linear infinite;
+  }
+  .marquee__row--2 .marquee__track {
+    animation-direction: reverse;
+    animation-duration: 80s;
+  }
+  .marquee__row--3 .marquee__track {
+    animation-duration: 64s;
+  }
+  /* Pause au survol, au clavier ou avec la case. */
+  .marquee__rows:hover .marquee__track,
+  .marquee__rows:focus-within .marquee__track,
+  .marquee:has(.marquee__pause-input:checked) .marquee__track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee-roll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  .marquee__pause {
+    display: inline-flex;
+    justify-self: center;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 44px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .marquee__pause input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand);
+  }
+
+  /* Mouvement réduit demandé : un mur immobile, sans copie. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__rows {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--s-2);
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    .marquee__row,
+    .marquee__track {
+      display: contents;
+    }
+    .marquee__clone,
+    .marquee__pause {
+      display: none;
+    }
+  }
+
+  /* Mobile : une bande qu'on fait glisser du doigt, sans défilement automatique. */
+  @media (max-width: 720px) {
+    .marquee__rows {
+      position: relative;
+      display: grid;
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: var(--s-1) 0 var(--s-2);
+      scrollbar-width: none;
+    }
+    .marquee__rows::-webkit-scrollbar {
+      display: none;
+    }
+    .marquee__row {
+      display: flex;
+      overflow: visible;
+      padding-top: 0;
+      margin-top: 0;
+      mask-image: none;
+    }
+    .marquee__track {
+      display: flex;
+      gap: var(--s-1);
+      padding: 0;
+      animation: none;
+    }
+    .marquee__clone,
+    .marquee__pause {
+      display: none;
+    }
+  }
+</style>

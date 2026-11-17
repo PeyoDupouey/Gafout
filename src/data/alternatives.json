@@ -118,7 +118,7 @@
     "categories": [
       "cartes"
     ],
-    "logo": null,
+    "logo": "cartes-app",
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "FR",
@@ -138,7 +138,7 @@
     "categories": [
       "cartes"
     ],
-    "logo": null,
+    "logo": "comaps",
     "pricing": "free",
     "openSource": true,
     "jurisdiction": "community",
@@ -698,7 +698,7 @@
     "categories": [
       "messagerie"
     ],
-    "logo": null,
+    "logo": "mailo",
     "pricing": "freemium",
     "priceNote": "Gratuit avec 1 Go et des bandeaux publicitaires ; Premium sans publicité à partir de 1,50 € par mois.",
     "openSource": null,
@@ -887,7 +887,7 @@
     "categories": [
       "stockage"
     ],
-    "logo": null,
+    "logo": "pcloud",
     "pricing": "freemium",
     "priceNote": "Jusqu’à 10 Go gratuits ; abonnements ou paiement unique « à vie ».",
     "openSource": null,
@@ -1357,7 +1357,7 @@
       "messagerie",
       "agenda"
     ],
-    "logo": null,
+    "logo": "infomaniak-mail",
     "pricing": "freemium",
     "priceNote": "Adresse gratuite à vie (@ik.me, @etik.com ou @ikmail.com) avec 20 Go, sans publicité ; offres payantes pour plus d’espace ou ton propre domaine.",
     "openSource": null,
@@ -1386,7 +1386,7 @@
     "categories": [
       "visio"
     ],
-    "logo": null,
+    "logo": "kmeet",
     "pricing": "free",
     "priceNote": "Gratuit et illimité, sans inscription. L’enregistrement demande un kDrive payant.",
     "openSource": null,
@@ -1436,7 +1436,7 @@
       "messagerie",
       "agenda"
     ],
-    "logo": null,
+    "logo": "posteo",
     "pricing": "paid",
     "priceNote": "1 € par mois, 4 Go inclus.",
     "openSource": null,

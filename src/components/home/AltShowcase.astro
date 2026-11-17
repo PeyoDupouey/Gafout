@@ -1,20 +1,17 @@
 ---
-/** Vitrine d'alternatives : chaque logo mène au site officiel. Aucune n'est mise en avant. */
-import BrandLogo from '../visual/BrandLogo.astro';
+/** Vitrine d'alternatives en tapis roulant : chaque logo mène au site officiel. Aucune n'est mise en avant. */
+import LogoMarquee from '../visual/LogoMarquee.astro';
 import { alternatives, categories } from '../../lib/core/catalog-data';
-import { getLogo, initials } from '../../lib/logos';
 import { interleave } from '../../lib/interleave';
 
 // Mélangées par usage (un usage à tour de rôle, ordre alphabétique dans chaque usage) :
-// pas de classement, et le mur alterne mail, navigateur, musique…
+// pas de classement, et le tapis alterne mail, navigateur, musique…
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'fr');
 const seen = new Set<string>();
 const shown = interleave(
   categories.map((c) => alternatives.filter((a) => a.categories[0] === c.id).sort(byName)),
 ).filter((a) => !seen.has(a.id) && seen.add(a.id));
-// Un aperçu seulement (un par usage, ou presque) ; le reste est sur /alternatives.
-const PREVIEW = 18;
-const preview = shown.slice(0, PREVIEW);
+const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a.url, label: `${a.name} (site officiel)`, external: true }));
 ---
 <section class="showcase" aria-labelledby="showcase-titre">
   <div class="container showcase__inner">
@@ -26,22 +23,13 @@ const preview = shown.slice(0, PREVIEW);
       </p>
     </div>
     <p class="label swipe-hint" aria-hidden="true">Fais glisser pour en voir plus →</p>
-    <ul class="showcase__list">
-      {preview.map((a) => (
-        <li>
-          <a class="showcase__item" href={a.url} target="_blank" rel="noopener noreferrer external">
-            <BrandLogo logo={a.logo ? getLogo(a.logo) : null} initials={initials(a.name)} size={40} shape="round" />
-            <span>{a.name}<span class="visually-hidden"> (site officiel)</span></span>
-          </a>
-        </li>
-      ))}
-      <li>
-        <a class="showcase__item showcase__more" href="/alternatives">
-          <span class="showcase__dots" aria-hidden="true">…</span>
-          <span>Découvrir les {alternatives.length} alternatives</span>
-        </a>
-      </li>
-    </ul>
+    <LogoMarquee items={items} shape="round" pauseLabel="Mettre en pause le défilement des alternatives" />
+    <p class="showcase__more-wrap">
+      <a class="showcase__more" href="/alternatives">
+        <span class="showcase__dots" aria-hidden="true">…</span>
+        <span>Découvrir les {alternatives.length} alternatives</span>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -53,47 +41,36 @@ const preview = shown.slice(0, PREVIEW);
   }
   .showcase__inner {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-3);
   }
   .showcase__head {
     display: grid;
+    justify-items: center;
     gap: var(--s-2);
     max-width: 40em;
+    margin-inline: auto;
+    text-align: center;
   }
-  .showcase__list {
+  .showcase__more-wrap {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-1);
-    padding: 0;
-    list-style: none;
+    justify-content: center;
   }
-  .showcase__item {
+  /* Pastille « … Découvrir les N alternatives » : la suite, sur la page des alternatives. */
+  .showcase__more {
     display: inline-flex;
     align-items: center;
     gap: var(--s-1);
     min-height: 48px;
     padding: 4px var(--s-2) 4px 4px;
-    border: 1px solid var(--line);
     border-radius: var(--r-pill);
-    background: #fff;
-    font-size: var(--fs-label);
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      transform var(--dur-fast) var(--ease),
-      border-color var(--dur-fast) var(--ease);
-  }
-  .showcase__item:hover {
-    transform: translateY(-2px);
-    border-color: var(--brand);
-  }
-
-  /* Dernière pastille : la suite, sur la page des alternatives. */
-  .showcase__more {
-    border-color: var(--brand-soft);
     background: var(--brand-soft);
     color: var(--brand-strong);
     font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease);
+  }
+  .showcase__more:hover {
+    transform: translateY(-2px);
   }
   .showcase__dots {
     display: inline-grid;
@@ -105,40 +82,12 @@ const preview = shown.slice(0, PREVIEW);
     font-size: var(--fs-intro);
     line-height: 1;
   }
-
   .swipe-hint {
     display: none;
     color: var(--ink-muted);
-    text-align: left;
+    text-align: center;
   }
-
-  /* Mobile : bande horizontale de 2 rangées qu'on fait glisser, au lieu d'un mur qui s'étire en hauteur. */
   @media (max-width: 720px) {
-    .showcase__list {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(2, auto);
-      grid-auto-columns: max-content;
-      justify-content: start;
-      gap: var(--s-1);
-      width: 100%;
-      min-width: 0;
-      max-width: none;
-      margin-inline: 0;
-    /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
-    position: relative;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x proximity;
-      padding: var(--s-1) 0 var(--s-2);
-      scrollbar-width: none;
-    }
-    .showcase__list::-webkit-scrollbar {
-      display: none;
-    }
-    .showcase__list > li {
-      scroll-snap-align: start;
-    }
     .swipe-hint {
       display: block;
     }

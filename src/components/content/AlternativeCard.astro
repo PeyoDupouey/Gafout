@@ -1,10 +1,14 @@
 ---
-/** Fiche d'une alternative : logo, badges factuels, résumé, lien vers le site officiel. */
+/**
+ * Fiche d'une alternative, compacte : logo, badges factuels et résumé toujours visibles ;
+ * le détail (hébergement, prix, Europe, réserves, sources) se déplie dans « En savoir plus ».
+ */
 import BrandLogo from '../visual/BrandLogo.astro';
 import EuropeNote from './EuropeNote.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
-import { hostingLabel, jurisdictionLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
+import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
+import { hostingLabel, jurisdictionLabel } from '../../lib/alternatives/format';
 
 interface Props {
   alt: Alternative;
@@ -12,51 +16,97 @@ interface Props {
 const { alt } = Astro.props;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+// Plusieurs sources sur le même site : on les numérote (« mailo.com 1, mailo.com 2 »).
+const sourceLabels = alt.sources.map((src, i) => {
+  const same = alt.sources.filter((s) => site(s) === site(src));
+  return same.length > 1 ? `${site(src)} ${same.indexOf(src) + 1}` : site(src);
+});
+
+const price = alt.pricing === null ? null : { free: 'Gratuit', freemium: 'Gratuit + options', paid: 'Payant' }[alt.pricing];
+const code =
+  alt.openSource === true ? 'Open source' : alt.openSource === 'partial' ? 'En partie open source' : alt.openSource === false ? 'Code fermé' : null;
+const europe = europeStatus(alt.jurisdiction);
 ---
 <article class="alt-card card card--sm lift">
   <div class="alt-card__head">
     <span class="lift__icon"><BrandLogo logo={alt.logo ? getLogo(alt.logo) : null} initials={initials(alt.name)} size={48} /></span>
-    <div>
+    <div class="alt-card__id">
       <h3>{alt.name}</h3>
       <p class="alt-card__host">{host}</p>
     </div>
     {alt.caveats && <span class="pill pill--in-progress alt-card__flag">Avec réserves</span>}
   </div>
-  <ul class="badges" aria-label={`Informations sur ${alt.name}`}>
-    <li class:list={['badge', alt.pricing === null && 'badge--na']}>{alt.pricing === null ? 'Prix : non vérifié' : pricingLabel(alt.pricing)}</li>
-    <li class:list={['badge', alt.openSource === null && 'badge--na', alt.openSource === true && 'badge--yes']}>
-      Open source : {openSourceLabel(alt.openSource).toLowerCase()}
-    </li>
-    <li class:list={['badge', alt.jurisdiction === null && 'badge--na']}>Éditeur : {alt.jurisdiction === null ? 'non vérifié' : jurisdictionLabel(alt.jurisdiction, { flags: true })}</li>
-    <li class:list={['badge', alt.hostingCountry === null && 'badge--na']}>Données : {alt.hostingCountry === null ? 'non vérifié' : hostingLabel(alt.hostingCountry, { flags: true }).replace(/^S/, 's')}</li>
+
+  <ul class="badges" aria-label={`En bref : ${alt.name}`}>
+    <li class:list={['badge', price === null && 'badge--na']}>{price ?? 'Prix non vérifié'}</li>
+    <li class:list={['badge', code === null && 'badge--na', alt.openSource === true && 'badge--yes']}>{code ?? 'Code non vérifié'}</li>
+    {alt.jurisdiction !== null && (
+      <li class="badge">
+        <span class="visually-hidden">Éditeur : </span>{jurisdictionLabel(alt.jurisdiction, { flags: true })}
+      </li>
+    )}
+    {europe === 'eu' && <li class="badge badge--eu">{flagEmoji('EU')} Européenne</li>}
   </ul>
+
   <p class="alt-card__summary">{alt.summary}</p>
-  <EuropeNote alt={alt} />
-  {alt.priceNote && <p class="alt-card__note">{alt.priceNote}</p>}
-  {alt.caveats && (
-    <div class="caveat">
-      <p class="caveat__title">Pourquoi ce n’est pas parfait</p>
-      <ul class="caveat__list">
-        {alt.caveats.map((c) => (
-          <li>
-            {c.text}{' '}
-            <span class="caveat__sources">
-              (source{c.sources.length > 1 ? 's' : ''} :{' '}
-              {c.sources.map((src, i) => (
-                <>
-                  {i > 0 && ', '}
-                  <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
-                </>
-              ))}
-              )
-            </span>
-          </li>
+
+  <details class="alt-card__more">
+    <summary>{alt.caveats ? 'En savoir plus, et pourquoi « avec réserves »' : 'En savoir plus'}</summary>
+    <div class="alt-card__details">
+      <dl class="alt-card__facts">
+        <div>
+          <dt>Éditeur</dt>
+          <dd>{alt.jurisdiction === null ? 'Non vérifié' : jurisdictionLabel(alt.jurisdiction, { flags: true })}</dd>
+        </div>
+        <div>
+          <dt>Tes données</dt>
+          <dd>{alt.hostingCountry === null ? 'Non vérifié' : hostingLabel(alt.hostingCountry, { flags: true })}</dd>
+        </div>
+        {alt.priceNote && (
+          <div>
+            <dt>Prix</dt>
+            <dd>{alt.priceNote}</dd>
+          </div>
+        )}
+      </dl>
+      <EuropeNote alt={alt} />
+      {alt.caveats && (
+        <div class="caveat">
+          <p class="caveat__title">Pourquoi ce n’est pas parfait</p>
+          <ul class="caveat__list">
+            {alt.caveats.map((c) => (
+              <li>
+                {c.text}{' '}
+                <span class="caveat__sources">
+                  (source{c.sources.length > 1 ? 's' : ''} :{' '}
+                  {c.sources.map((src, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a class="link" href={src} {...ext}>{site(src)}</a>
+                    </>
+                  ))}
+                  )
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="caveat__note">Ça reste bien moins intrusif que les GAFAM : à toi de voir si ça te convient.</p>
+        </div>
+      )}
+      <p class="alt-card__sources">
+        Vérifié le {new Date(`${alt.verifiedAt}T00:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC' })} · Sources :{' '}
+        {alt.sources.map((src, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="link" href={src} {...ext}>{sourceLabels[i]}<span class="visually-hidden"> ({alt.name}, source {i + 1})</span></a>
+          </>
         ))}
-      </ul>
-      <p class="caveat__note">Ça reste bien moins intrusif que les GAFAM : à toi de voir si ça te convient.</p>
+      </p>
     </div>
-  )}
-  <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} target="_blank" rel="noopener noreferrer external">
+  </details>
+
+  <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} {...ext}>
     Aller sur le site de {alt.name}
   </a>
 </article>

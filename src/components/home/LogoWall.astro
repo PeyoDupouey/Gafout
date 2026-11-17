@@ -1,53 +1,21 @@
 ---
 /**
- * Mur des services que Gafout aide à remplacer. Les entreprises sont mélangées
+ * Mur des services que Gafout aide à remplacer, en tapis roulant. Les entreprises sont mélangées
  * (une à tour de rôle) : aucune ne forme un bloc, le mur reste équilibré.
  */
-import BrandLogo from '../visual/BrandLogo.astro';
+import LogoMarquee from '../visual/LogoMarquee.astro';
 import { companies, services } from '../../lib/core/catalog-data';
-import { getLogo, initials } from '../../lib/logos';
 import { interleave } from '../../lib/interleave';
 
 const of = (group: string) => companies.filter((c) => c.group === group).map((c) => services.filter((s) => s.company === c.id));
 // Six files d'attente : les cinq GAFAM, puis toutes les autres entreprises (elles-mêmes mélangées).
 const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
-// Trois rangées pour le tapis roulant : un service sur trois dans chacune, le mélange est conservé.
-const rows = [0, 1, 2].map((r) => mixed.filter((_, i) => i % 3 === r));
+const items = mixed.map((s) => ({ key: s.id, name: s.name, logo: s.logo, href: `/alternatives/${s.id}`, label: `Alternatives à ${s.name}` }));
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
   <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
   <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {services.length} →</p>
-  <!-- Sans JavaScript : une vraie case à cocher met le tapis roulant en pause (critère WCAG 2.2.2). -->
-  <label class="logo-wall__pause label">
-    <input type="checkbox" class="logo-wall__pause-input" />
-    <span>Mettre le défilement en pause</span>
-  </label>
-  <div class="logo-wall">
-    {rows.map((row, r) => (
-      <div class={`logo-wall__row logo-wall__row--${r + 1}`}>
-        <ul class="logo-wall__track">
-          {row.map((s) => (
-            <li>
-              <a class="logo-wall__link" href={`/alternatives/${s.id}`}>
-                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} tooltip size={48} />
-                <span class="visually-hidden">Alternatives à {s.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {/* Copie qui suit la première pour que la boucle soit continue : ignorée au clavier et par les lecteurs d'écran. */}
-        <ul class="logo-wall__track logo-wall__clone" aria-hidden="true" inert>
-          {row.map((s) => (
-            <li>
-              <span class="logo-wall__link">
-                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} name={s.name} size={48} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
+  <LogoMarquee items={items} pauseLabel="Mettre en pause le défilement des services" />
 </section>
 
 <style>
@@ -62,145 +30,12 @@ const rows = [0, 1, 2].map((r) => mixed.filter((_, i) => i % 3 === r));
     letter-spacing: -0.02em;
     text-align: center;
   }
-  .logo-wall {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-1);
-    min-width: 0;
-  }
-  .logo-wall__track {
-    display: flex;
-    flex: none;
-    gap: var(--s-2);
-    margin: 0;
-    padding: 0 var(--s-2) 0 0;
-    list-style: none;
-  }
-  .logo-wall li {
-    display: flex;
-  }
-  .logo-wall__link {
-    display: flex;
-    border-radius: 12px;
-  }
-  /* Au clavier aussi, le logo remonte et son nom s'affiche. */
-  .logo-wall__link:focus-visible :global(.brand-logo--tip) {
-    transform: translateY(-4px);
-  }
-
-  /* Ordinateur : trois rangées qui défilent comme un tapis roulant, en sens alternés. */
-  .logo-wall__row {
-    /* Cadre de référence des textes masqués (position absolue) : ils restent coupés avec la rangée. */
-    position: relative;
-    display: flex;
-    min-width: 0;
-    /* La bulle du nom dépasse en haut : on ne coupe qu'à gauche et à droite. */
-    overflow-x: clip;
-    padding-top: 36px;
-    margin-top: -28px;
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .logo-wall__track {
-    animation: logo-wall-roll 70s linear infinite;
-  }
-  .logo-wall__row--2 .logo-wall__track {
-    animation-direction: reverse;
-    animation-duration: 80s;
-  }
-  .logo-wall__row--3 .logo-wall__track {
-    animation-duration: 64s;
-  }
-  /* Pause au survol, au clavier ou avec la case. */
-  .logo-wall:hover .logo-wall__track,
-  .logo-wall:focus-within .logo-wall__track,
-  .logo-wall-section:has(.logo-wall__pause-input:checked) .logo-wall__track {
-    animation-play-state: paused;
-  }
-  @keyframes logo-wall-roll {
-    to {
-      transform: translateX(-100%);
-    }
-  }
-
-  .logo-wall__pause {
-    display: inline-flex;
-    justify-self: center;
-    align-items: center;
-    gap: var(--s-1);
-    min-height: 44px;
-    color: var(--ink-soft);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .logo-wall__pause input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--brand);
-  }
-
   .swipe-hint {
     display: none;
     color: var(--ink-muted);
     text-align: center;
   }
-
-  /* Mouvement réduit demandé : un mur immobile, sans copie. */
-  @media (prefers-reduced-motion: reduce) {
-    .logo-wall {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--s-2);
-      max-width: 960px;
-      margin-inline: auto;
-    }
-    .logo-wall__row {
-      display: contents;
-    }
-    .logo-wall__track {
-      display: contents;
-      animation: none;
-    }
-    .logo-wall__clone,
-    .logo-wall__pause {
-      display: none;
-    }
-  }
-
-  /* Mobile : une bande de 3 rangées qu'on fait glisser du doigt, sans défilement automatique. */
   @media (max-width: 720px) {
-    .logo-wall {
-      /* Cadre de référence des textes masqués (position absolue) : ils restent dans la bande. */
-      position: relative;
-      display: grid;
-      width: 100%;
-      max-width: none;
-      margin-inline: 0;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      padding: var(--s-1) 0 var(--s-2);
-      scrollbar-width: none;
-    }
-    .logo-wall::-webkit-scrollbar {
-      display: none;
-    }
-    .logo-wall__row {
-      display: flex;
-      overflow: visible;
-      padding-top: 0;
-      margin-top: 0;
-      mask-image: none;
-    }
-    .logo-wall__track {
-      display: flex;
-      gap: var(--s-1);
-      padding: 0;
-      animation: none;
-    }
-    .logo-wall__clone,
-    .logo-wall__pause {
-      display: none;
-    }
     .swipe-hint {
       display: block;
     }

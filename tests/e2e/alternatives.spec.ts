@@ -29,7 +29,14 @@ test.describe('pages alternatives', () => {
     await expect(card('Mailo').locator('.badges')).toContainText('🇫🇷 France');
     await expect(card('Mailo').locator('.europe-note')).toContainText('Alternative européenne');
     await expect(card('Proton Mail').locator('.europe-note')).toContainText('Européenne, hors UE (Suisse)');
+    await expect(card('Mailo').locator('.badge--eu')).toHaveText('🇪🇺 Européenne');
+    await expect(card('Proton Mail').locator('.badge--eu')).toHaveCount(0);
     await expect(page.getByRole('table')).toContainText('🇩🇪 Allemagne');
+    // Le détail est replié : on le déplie pour lire la mention et suivre le lien.
+    const more = card('Mailo').locator('details.alt-card__more');
+    await expect(more).not.toHaveAttribute('open', '');
+    await more.locator('summary').click();
+    await expect(more.locator('.caveat')).toBeVisible();
     await card('Mailo').getByRole('link', { name: 'Ce que ça implique' }).click();
     await expect(page).toHaveURL(/\/nos-criteres#europe$/);
     await expect(page.locator('#europe')).toContainText('Alternative européenne : ce que ça implique');
@@ -54,10 +61,11 @@ test.describe('pages alternatives', () => {
   test('les alternatives imparfaites restent, « avec réserves », problème expliqué ; Cdiscount reste écarté', async ({ page }) => {
     await page.goto('/alternatives/musique');
     const qobuz = page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Qobuz' }) });
-    await expect(qobuz.getByText('Avec réserves')).toBeVisible();
+    await expect(qobuz.getByText('Avec réserves', { exact: true })).toBeVisible();
+    await qobuz.locator('details.alt-card__more > summary').click();
     await expect(qobuz.locator('.caveat')).toContainText('pisteurs');
     await expect(qobuz.locator('.caveat').getByRole('link').first()).toHaveAttribute('href', /exodus-privacy/);
-    await expect(page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Navidrome' }) }).getByText('Avec réserves')).toHaveCount(0);
+    await expect(page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Navidrome' }) }).getByText('Avec réserves', { exact: true })).toHaveCount(0);
 
     await page.goto('/alternatives/achats');
     await expect(page.locator('.alt-card h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);

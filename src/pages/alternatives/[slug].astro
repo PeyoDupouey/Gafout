@@ -156,7 +156,12 @@ const faq = [
         <span class="label">Remplace :</span>
         <ul class="logo-row">
           {(service ? [service] : replaced).map((s) => (
-            <li><BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} /><span>{s.name}</span></li>
+            <li>
+              <a class="logo-row__link" href={service ? '#pourquoi' : `/alternatives/${s.id}#pourquoi`}>
+                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} />
+                <span>{s.name}<span class="visually-hidden"> : pourquoi le quitter ?</span></span>
+              </a>
+            </li>
           ))}
         </ul>
       </div>

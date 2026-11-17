@@ -13,6 +13,10 @@ test.describe('pages alternatives', () => {
     await page.goto('/alternatives/messagerie');
     await expect(page.locator('h1')).toHaveText('Alternatives pour tes mails');
     await expect(page.locator('.direct-answer')).toContainText('Gmail, Outlook, iCloud Mail et Yahoo Mail');
+    // « Remplace : » chaque service mène à son dossier « Pourquoi le quitter ? », dans le même onglet.
+    const outlook = page.getByRole('link', { name: 'Outlook : pourquoi le quitter ?' });
+    await expect(outlook).toHaveAttribute('href', '/alternatives/outlook#pourquoi');
+    await expect(outlook).not.toHaveAttribute('target', /.*/);
     const names = await page.locator('.alt-card h3').allTextContents();
     expect(names.length).toBeGreaterThanOrEqual(4);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'fr')));

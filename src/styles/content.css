@@ -205,6 +205,32 @@
   font-weight: 600;
 }
 
+.logo-row__link {
+  /* Chaque service remplacé mène à son dossier « Pourquoi le quitter ? ». */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 4px var(--s-2) 4px 4px;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.logo-row__link:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.logo-row__link:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 .alt-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

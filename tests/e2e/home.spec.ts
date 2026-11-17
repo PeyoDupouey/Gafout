@@ -45,7 +45,9 @@ test.describe('accueil', () => {
   });
 
   test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
-    await expect(page.locator('.logo-wall .brand-logo')).toHaveCount(72);
+    await expect(page.locator('.logo-wall__track:not(.logo-wall__clone) .brand-logo')).toHaveCount(72);
+    // La copie qui rend la boucle continue est invisible au clavier et aux lecteurs d'écran.
+    await expect(page.locator('.logo-wall__clone').first()).toHaveAttribute('inert', '');
     await expect(page.getByRole('link', { name: 'Alternatives à Siri' })).toHaveAttribute('href', '/alternatives/siri');
     await expect(page.locator('.logo-wall .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
@@ -93,6 +95,10 @@ test('survol d’un logo du bandeau : il remonte et affiche le nom du service', 
   test.skip(isMobile, 'pas de survol sur mobile');
   await page.goto('/');
   const gmail = page.locator('.logo-wall .brand-logo[data-name="Gmail"]');
+  // Le tapis roulant se met en pause avec la case prévue (sans JavaScript).
+  const pause = page.getByRole('checkbox', { name: 'Mettre le défilement en pause' });
+  await pause.check();
+  await expect.poll(() => page.locator('.logo-wall__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
   await gmail.hover();
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');

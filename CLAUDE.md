@@ -258,3 +258,7 @@ Ces points remplacent les passages correspondants des sections 2 à 4.
   horizontales qu'on fait glisser (classe .rail, sans JS ; une bande doit avoir position: relative et width 100 %).
   Marges latérales 16 px et grands espacements réduits à 64 px sur mobile. Inventaire du bilan : icônes d'applis,
   10 usages courants dépliés (champ `primary`), les autres sous « Autres usages ». Proton Drive compte aussi pour les photos.
+- 17/11 : tableau de bord du bilan dans la DA de l'aperçu de l'accueil (carte violette du score + lignes « Gmail → Proton Mail »
+  dépliables avec pastille de statut). Exception voulue par le porteur à « aucune animation en boucle » : sur ordinateur, le mur
+  des logos de l'accueil défile en 3 rangées (tapis roulant), avec pause au survol/clavier, case « Mettre le défilement en
+  pause » (sans JS) et arrêt complet si prefers-reduced-motion. Sur mobile, bande à faire glisser, sans défilement auto.

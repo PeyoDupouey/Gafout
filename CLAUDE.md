@@ -46,8 +46,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - Échelle : H1 clamp(40px, 5.2vw, 64px) · H2 clamp(32px, 3.4vw, 40px) · H3 22 · intro 18 · texte 16 · libellés 14.
 - Rayons : 16 (boutons, champs), 20 (petites cartes), 24-28 (panneaux), 999 (pilules). Espacements multiples de 8.
 - Bouton principal violet (UN SEUL par écran), secondaire blanc à ombre, bouton sombre (encre) dans l'en-tête.
-- Logo : mot-symbole « gaf » (Instrument Sans 700) + « out » (Instrument Serif italique violet) ;
-  favicon : « g » italique blanc sur carré violet arrondi.
+- Logo (18/11, choix du porteur) : « gaf » + pictogramme de sortie de secours en violet --brand (ISO 7010 E002, domaine
+  public, src/lib/brand/exit-sign.ts) à la place du « o » + « ut », en Instrument Sans 700 ;
+  favicon et image de partage reprennent le même panneau.
 - Interactions : transitions cubic-bezier(.2,.8,.2,1) 180-280 ms ; focus clavier visible partout ;
   prefers-reduced-motion coupe tout. Seule animation en boucle autorisée : les tapis roulants de logos
   de l'accueil (ordinateur uniquement, pause au survol/clavier + case « Mettre en pause… » sans JS).

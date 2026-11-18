@@ -1,34 +1,44 @@
 ---
 /**
- * Logo de Gafout : un mot-symbole, « gaf » en Instrument Sans gras et « out » en Instrument Serif
- * italique violet (comme les accents des titres). Icône d'onglet : public/favicon.svg (« g » italique).
+ * Logo de Gafout : « gaf », le pictogramme de sortie de secours à la place du « o », puis « ut ».
+ * Tout est en SVG (lettres d'Instrument Sans converties en tracés par scripts/brand/make-wordmark.py),
+ * comme un vrai fichier de logo : le lien qui l'entoure porte le nom « Gafout » (aria-label).
+ * Pictogramme : ISO 7010 E002, domaine public. Icône d'onglet : public/favicon.svg (le même panneau).
  */
+import { EXIT_COLOR, EXIT_PATH, EXIT_VIEWBOX } from '../../lib/brand/exit-sign';
+import { WORDMARK } from '../../lib/brand/wordmark';
+
 interface Props {
   size?: 'header' | 'footer';
 }
 const { size = 'header' } = Astro.props;
+const [vx, vy, vw, vh] = EXIT_VIEWBOX.split(' ').map(Number);
+const { width, height, letters, sign } = WORDMARK;
 ---
-<span class:list={['wordmark', `wordmark--${size}`]} aria-hidden="true">gaf<span class="wordmark__out">out</span></span>
+<svg
+  class:list={['wordmark', `wordmark--${size}`]}
+  viewBox={`0 0 ${width} ${height}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path fill="currentColor" d={letters} />
+  <svg x={sign.x} y={sign.y} width={sign.size} height={sign.size} viewBox={EXIT_VIEWBOX}>
+    <rect x={vx} y={vy} width={vw} height={vh} rx="16" fill={EXIT_COLOR} />
+    <path fill="#fff" d={EXIT_PATH} />
+  </svg>
+</svg>
 
 <style>
   .wordmark {
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1;
+    display: block;
+    width: auto;
     color: var(--ink);
-    white-space: nowrap;
   }
+  /* Même taille qu'avant : hauteur d'une ligne de 32 px (en-tête) ou 24 px (pied de page). */
   .wordmark--header {
-    font-size: 32px;
+    height: 39px;
   }
   .wordmark--footer {
-    font-size: 24px;
-  }
-  .wordmark__out {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    color: var(--brand);
+    height: 30px;
   }
 </style>

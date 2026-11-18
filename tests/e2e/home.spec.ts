@@ -18,7 +18,6 @@ test.describe('accueil', () => {
       'Des alternatives, pas une recommandation.',
       'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
-      "Un outil de vie privée doit d'abord respecter la tienne.",
       'Prêt à reprendre la main ?',
       'Questions fréquentes',
     ]);
@@ -104,9 +103,12 @@ test('survol d’un logo du bandeau : il remonte et affiche le nom du service', 
   await page.goto('/');
   const gmail = page.locator('.logo-wall-section .brand-logo[data-name="Gmail"]');
   // Le tapis roulant se met en pause avec la case prévue (sans JavaScript).
-  const pause = page.getByRole('checkbox', { name: 'Mettre en pause le défilement des services' });
+  const pause = page.getByRole('checkbox', { name: 'Mettre en pause le défilement des logos' });
+  await expect(page.getByRole('checkbox', { name: /Mettre en pause/ })).toHaveCount(1);
   await pause.check();
   await expect.poll(() => page.locator('.logo-wall-section .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+  // La même case arrête aussi le tapis roulant des alternatives.
+  await expect.poll(() => page.locator('.showcase .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
   await gmail.hover();
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');

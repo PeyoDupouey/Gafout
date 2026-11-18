@@ -8,7 +8,6 @@ import { guideIndex } from '../lib/guides';
 import '../styles/bilan.css';
 
 const catalog = buildBilanCatalog({ categories, services, alternatives });
-const siteUrl = Astro.site!.href;
 const guides = guideIndex((await getCollection('guides')).map((g) => g.data));
 ---
 <BaseLayout
@@ -25,6 +24,6 @@ const guides = guideIndex((await getCollection('guides')).map((g) => g.data));
         </p>
       </div>
     </noscript>
-    <Bilan client:load catalog={catalog} siteUrl={siteUrl} guides={guides} />
+    <Bilan client:load catalog={catalog} guides={guides} />
   </div>
 </BaseLayout>

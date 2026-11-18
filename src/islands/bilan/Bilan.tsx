@@ -5,7 +5,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { BilanCategory } from '../../lib/bilan/catalog';
 import type { GuideIndex } from '../../lib/guides';
-import { toCsv } from '../../lib/export/csv';
 import type { Inventory } from '../../lib/core/types';
 import { fromBackup, toBackup } from '../../lib/storage/local';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -16,13 +15,12 @@ import { useInventory } from './useInventory';
 
 interface Props {
   catalog: BilanCategory[];
-  siteUrl: string;
   guides: GuideIndex;
 }
 
 type View = 'inventory' | 'dashboard';
 
-export default function Bilan({ catalog, siteUrl, guides }: Props) {
+export default function Bilan({ catalog, guides }: Props) {
   const { inventory, loaded, toggleService, toggleAlternative, changeStatus, chooseTarget, replace, clear } = useInventory();
   const [pending, setPending] = useState<Inventory | null>(null);
   const [view, setView] = useState<View>('inventory');
@@ -58,11 +56,6 @@ export default function Bilan({ catalog, siteUrl, guides }: Props) {
     a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function exportCsv() {
-    download(toCsv(inventory, catalog, siteUrl), 'text/csv;charset=utf-8', 'gafout-bilan.csv');
-    notify('Bilan exporté');
   }
 
   function backup() {
@@ -119,7 +112,6 @@ export default function Bilan({ catalog, siteUrl, guides }: Props) {
             setMessage(null);
             setView('inventory');
           }}
-          onExport={exportCsv}
           onBackup={backup}
           onRestore={restore}
           onClear={() => {

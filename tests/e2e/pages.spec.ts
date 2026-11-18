@@ -32,7 +32,6 @@ test('robots.txt, llms.txt et sitemap sont servis et cohérents', async ({ reque
   expect(sitemap).toContain('<loc>https://gafout.com/guides/gmail-vers-proton-mail</loc>');
   expect(sitemap).toContain('<loc>https://gafout.com/pourquoi-quitter-les-gafam</loc>');
   expect(sitemap).not.toContain('.html');
-  expect(sitemap).not.toContain('/styleguide');
   expect(sitemap).not.toContain('/mentions-legales');
 });
 

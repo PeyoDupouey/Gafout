@@ -2,7 +2,7 @@
 import type { Alternative } from '../core/schema';
 import { flagEmoji } from './europe';
 
-/** `flags: true` ajoute le drapeau devant chaque pays (fiches et tableaux ; pas l'export CSV). */
+/** `flags: true` ajoute le drapeau devant chaque pays (fiches et tableaux). */
 type Options = { flags?: boolean };
 
 export const NOT_VERIFIED = 'Non vérifié';

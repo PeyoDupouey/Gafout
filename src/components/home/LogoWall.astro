@@ -15,7 +15,7 @@ const items = mixed.map((s) => ({ key: s.id, name: s.name, logo: s.logo, href: `
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
   <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
   <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {services.length} →</p>
-  <LogoMarquee items={items} pauseLabel="Mettre en pause le défilement des services" />
+  <LogoMarquee items={items} pauseLabel="Mettre en pause le défilement des logos" />
 </section>
 
 <style>

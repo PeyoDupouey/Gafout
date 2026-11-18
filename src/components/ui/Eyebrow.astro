@@ -1,7 +1,0 @@
----
-interface Props {
-  tone?: 'light' | 'dark';
-}
-const { tone = 'light' } = Astro.props;
----
-<p class:list={['eyebrow', tone === 'dark' && 'eyebrow--dark eyebrow--brand']}><slot /></p>

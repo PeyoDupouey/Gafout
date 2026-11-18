@@ -23,17 +23,21 @@ interface Props {
   pauseLabel: string;
   /** Pastille ronde (alternatives) ou carré arrondi (services). */
   shape?: 'rounded' | 'round';
+  /** Afficher la case « pause » (une seule sur la page : elle arrête tous les tapis roulants). */
+  pauseControl?: boolean;
 }
-const { items, rows: rowCount = 3, pauseLabel, shape = 'rounded' } = Astro.props;
+const { items, rows: rowCount = 3, pauseLabel, shape = 'rounded', pauseControl = true } = Astro.props;
 // Un élément sur N dans chaque rangée : l'ordre (déjà mélangé) est conservé.
 const rows = Array.from({ length: rowCount }, (_, r) => items.filter((_, i) => i % rowCount === r));
 const ext = { target: '_blank', rel: 'noopener noreferrer external' };
 ---
 <div class="marquee">
-  <label class="marquee__pause label">
-    <input type="checkbox" class="marquee__pause-input" />
-    <span>{pauseLabel}</span>
-  </label>
+  {pauseControl && (
+    <label class="marquee__pause label">
+      <input type="checkbox" class="marquee__pause-input" />
+      <span>{pauseLabel}</span>
+    </label>
+  )}
   <div class="marquee__rows">
     {rows.map((row, r) => (
       <div class={`marquee__row marquee__row--${(r % 3) + 1}`}>
@@ -119,7 +123,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
   /* Pause au survol, au clavier ou avec la case. */
   .marquee__rows:hover .marquee__track,
   .marquee__rows:focus-within .marquee__track,
-  .marquee:has(.marquee__pause-input:checked) .marquee__track {
+  :global(body:has(.marquee__pause-input:checked)) .marquee__track {
     animation-play-state: paused;
   }
   @keyframes marquee-roll {

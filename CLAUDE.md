@@ -64,7 +64,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /bilan : inventaire par usage (grille d'icônes, 10 usages `primary` dépliés, autres sous « Autres usages »),
   puis tableau de bord : carte violette du score + prochaine étape à gauche, « Tes migrations » à droite
   (lignes « Gmail → Proton Mail » dépliables : choix de l'alternative, statut, guide, RGPD), outils
-  (CSV, sauvegarde/reprise JSON, tout effacer).
+  (sauvegarde/reprise JSON, tout effacer).
 - /alternatives, /alternatives/[usage], /alternatives/[service] : fiches compactes (badges prix, code, pays avec
   drapeau, 🇪🇺 Européenne ; « En savoir plus » à déplier), tableau comparatif, ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;

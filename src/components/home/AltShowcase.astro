@@ -23,7 +23,7 @@ const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a
       </p>
     </div>
     <p class="label swipe-hint" aria-hidden="true">Fais glisser pour en voir plus →</p>
-    <LogoMarquee items={items} shape="round" pauseLabel="Mettre en pause le défilement des alternatives" />
+    <LogoMarquee items={items} shape="round" pauseLabel="Mettre en pause le défilement des logos" pauseControl={false} />
     <p class="showcase__more-wrap">
       <a class="showcase__more" href="/alternatives">
         <span class="showcase__dots" aria-hidden="true">…</span>

@@ -23,7 +23,6 @@ interface Props {
   onStatus: (id: string, status: EntryStatus) => void;
   onTarget: (id: string, target: string | null) => void;
   onEdit: () => void;
-  onExport: () => void;
   onBackup: () => void;
   onRestore: (file: File) => void;
   onClear: () => void;
@@ -54,7 +53,7 @@ interface Row {
   guide: string | null;
 }
 
-export function Dashboard({ catalog, guides, inventory, message, onStatus, onTarget, onEdit, onExport, onBackup, onRestore, onClear }: Props) {
+export function Dashboard({ catalog, guides, inventory, message, onStatus, onTarget, onEdit, onBackup, onRestore, onClear }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const [confirming, setConfirming] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
@@ -288,9 +287,6 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
       <section class="tools" aria-labelledby="outils">
         <h2 id="outils">Tes outils</h2>
         <div class="cluster">
-          <button type="button" class="btn btn--secondary btn--compact" onClick={onExport} disabled={empty}>
-            Exporter en CSV
-          </button>
           <button type="button" class="btn btn--secondary btn--compact" onClick={onBackup} disabled={empty}>
             Sauvegarder dans un fichier
           </button>

@@ -10,8 +10,8 @@ describe('robots.txt', () => {
       expect(txt).toMatch(new RegExp(`User-agent: ${bot}\\nAllow: /`));
     }
   });
-  it('exclut la page interne du styleguide et donne le sitemap', () => {
-    expect(txt).toContain('Disallow: /styleguide');
+  it('n’interdit rien et donne le sitemap', () => {
+    expect(txt).not.toContain('Disallow');
     expect(txt).toContain('Sitemap: https://gafout.example/sitemap-index.xml');
   });
 });

@@ -506,3 +506,11 @@
     scroll-snap-align: start;
   }
 }
+
+/* Mobile : le tableau comparatif répète les fiches (prix, code, pays) ; on le masque.
+   Il reste dans la page pour les ordinateurs, Google et les moteurs IA. */
+@media (max-width: 720px) {
+  .content-page > .compare-section {
+    display: none;
+  }
+}

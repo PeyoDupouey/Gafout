@@ -8,9 +8,8 @@ export function robotsTxt(site: string): string {
   return [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /styleguide',
     '',
-    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /styleguide', '']),
+    ...AI_BOTS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
     `Sitemap: ${abs('/sitemap-index.xml')}`,
     '',
   ].join('\n');

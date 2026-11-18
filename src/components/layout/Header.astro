@@ -27,7 +27,7 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
     </nav>
     <div class="site-header__actions">
       <DonateButton variant="header" />
-      <a class="btn btn--dark btn--compact" href="/bilan">Faire mon bilan</a>
+      {here !== '/' && <a class="btn btn--dark btn--compact" href="/bilan">Faire mon bilan</a>}
     </div>
   </div>
 </header>

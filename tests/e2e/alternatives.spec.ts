@@ -9,7 +9,7 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('.usage-grid .brand-logo').first()).toBeVisible();
   });
 
-  test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page }) => {
+  test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page, isMobile }) => {
     await page.goto('/alternatives/messagerie');
     await expect(page.locator('h1')).toHaveText('Alternatives pour tes mails');
     await expect(page.locator('.direct-answer')).toContainText('Gmail, Outlook, iCloud Mail et Yahoo Mail');
@@ -24,7 +24,8 @@ test.describe('pages alternatives', () => {
     const cta = page.getByRole('link', { name: 'Aller sur le site de Proton Mail' });
     await expect(cta).toHaveAttribute('href', 'https://proton.me/mail');
     await expect(cta).toHaveAttribute('rel', /noopener noreferrer/);
-    await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Vie privée', 'Sources']);
+    if (isMobile) await expect(page.locator('.compare-section')).toBeHidden();
+    else await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Vie privée', 'Sources']);
   });
 
   test('drapeaux des pays et mention « Alternative européenne », expliquée sur /nos-criteres', async ({ page }) => {
@@ -35,7 +36,7 @@ test.describe('pages alternatives', () => {
     await expect(card('Proton Mail').locator('.europe-note')).toContainText('Européenne, hors UE (Suisse)');
     await expect(card('Mailo').locator('.badge--eu')).toHaveText('🇪🇺 Européenne');
     await expect(card('Proton Mail').locator('.badge--eu')).toHaveCount(0);
-    await expect(page.getByRole('table')).toContainText('🇩🇪 Allemagne');
+    await expect(page.locator('.compare-section table')).toContainText('🇩🇪 Allemagne');
     // Le détail est replié : on le déplie pour lire la mention et suivre le lien.
     const more = card('Mailo').locator('details.alt-card__more');
     await expect(more).not.toHaveAttribute('open', '');

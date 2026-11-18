@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { readFile } from 'node:fs/promises';
 
 async function openBilan(page: Page) {
   await page.goto('/bilan');
@@ -144,19 +143,6 @@ test.describe('bilan', () => {
     const internalInNewTab = await page.locator('.dashboard a[href^="/"]').evaluateAll((as) => as.filter((a) => a.getAttribute('target')).length);
     expect(internalInNewTab).toBe(0);
     await expect(page.getByText('Recommandée', { exact: true })).toHaveCount(0);
-  });
-
-  test('exporte le bilan en CSV', async ({ page }) => {
-    await openBilan(page);
-    await fillGmailFirefox(page);
-    const download = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Exporter en CSV' }).click();
-    const file = await download;
-    expect(file.suggestedFilename()).toBe('gafout-bilan.csv');
-    const content = await readFile((await file.path())!, 'utf8');
-    expect(content).toContain('Service GAFAM;Gmail;Mail;À faire;;');
-    expect(content).toContain('Alternative utilisée;Firefox;Navigateur');
-    await expect(page.getByRole('status')).toHaveText('Bilan exporté');
   });
 
   test('efface tout après confirmation, et l’inventaire se modifie sans perte', async ({ page }) => {

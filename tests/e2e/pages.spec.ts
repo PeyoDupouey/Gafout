@@ -47,3 +47,16 @@ test('« Offre-moi un café » est dans l’en-tête, en vert, et mène à la pa
   await page.goto('/a-propos');
   await expect(page.locator('#soutenir ~ p').getByRole('link', { name: 'Offre-moi un café' })).toHaveAttribute('href', 'https://liberapay.com/Peyo/donate');
 });
+
+test('le menu reste accessible sur mobile et signale la rubrique en cours', async ({ page }) => {
+  await page.goto('/alternatives/gmail');
+  const nav = page.getByRole('navigation', { name: 'Navigation principale' });
+  for (const name of ['Alternatives', 'Guides', 'Pourquoi les quitter', 'Supprimer un compte']) {
+    await expect(nav.getByRole('link', { name })).toHaveCount(1);
+  }
+  await expect(nav.getByRole('link', { name: 'Alternatives' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Alternatives' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Guides' })).not.toHaveAttribute('aria-current', /.*/);
+  // Le pied de page donne aussi accès aux pages principales.
+  await expect(page.getByRole('navigation', { name: 'Le site' }).getByRole('link', { name: 'Supprimer un compte' })).toHaveAttribute('href', '/suppression-compte-rgpd');
+});

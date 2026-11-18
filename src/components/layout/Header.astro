@@ -1,6 +1,17 @@
 ---
 import Logo from '../illustrations/Logo.astro';
 import DonateButton from '../ui/DonateButton.astro';
+import { publicPath } from '../../lib/seo/path';
+
+// Menu principal : la page (ou la rubrique) en cours est signalée par aria-current.
+const NAV = [
+  { href: '/alternatives', label: 'Alternatives' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/pourquoi-quitter-les-gafam', label: 'Pourquoi les quitter' },
+  { href: '/suppression-compte-rgpd', label: 'Supprimer un compte' },
+];
+const here = publicPath(Astro.url.pathname);
+const current = (href: string) => here === href || here.startsWith(`${href}/`);
 ---
 <header class="site-header">
   <div class="container site-header__inner">
@@ -9,9 +20,9 @@ import DonateButton from '../ui/DonateButton.astro';
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
       <ul>
-        <li><a class="link" href="/alternatives">Alternatives</a></li>
-        <li><a class="link" href="/guides">Guides</a></li>
-        <li><a class="link" href="/pourquoi-quitter-les-gafam">Pourquoi les quitter</a></li>
+        {NAV.map((n) => (
+          <li><a class="site-nav__link" href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
       </ul>
     </nav>
     <div class="site-header__actions">
@@ -45,18 +56,57 @@ import DonateButton from '../ui/DonateButton.astro';
   }
   .site-nav ul {
     display: flex;
-    gap: var(--s-4);
+    gap: var(--s-1);
     list-style: none;
     padding: 0;
-    font-size: var(--fs-body);
-    font-weight: 500;
+    font-size: var(--fs-label);
+    font-weight: 600;
   }
-  @media (max-width: 860px) {
-    .site-nav {
-      display: none;
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .site-nav__link:hover {
+    background: var(--surface);
+  }
+  /* Rubrique en cours : pastille violette douce. */
+  .site-nav__link[aria-current='page'] {
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+  }
+  /* Écran moyen ou petit : le menu passe sur une deuxième ligne qu'on fait glisser (il ne disparaît plus). */
+  @media (max-width: 1100px) {
+    .site-header__inner {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-top: var(--s-1);
     }
     .site-header__actions {
       margin-left: auto;
+    }
+    .site-nav {
+      order: 3;
+      position: relative;
+      width: 100%;
+      margin: 0 0 var(--s-1);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .site-nav::-webkit-scrollbar {
+      display: none;
+    }
+    .site-nav ul {
+      padding-bottom: 4px;
+    }
+    .site-nav__link {
+      background: var(--surface);
     }
   }
   /* Petit écran : logo, café (icône) et « Faire mon bilan » tiennent sur une ligne. */

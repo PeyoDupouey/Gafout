@@ -97,17 +97,7 @@ export default function GdprGenerator({ services }: Props) {
       </form>
 
       <div class="gdpr__result">
-        <h2>Ta demande</h2>
-        <div class="letter card" aria-live="polite">
-          <p class="letter__subject"><strong>Objet :</strong> {letter.subject}</p>
-          <pre class="letter__body">{letter.body}</pre>
-        </div>
-        <div class="cluster">
-          <button type="button" class="btn btn--primary" onClick={copy}>Copier la demande</button>
-          <p class="toast-region" role="status">{message && <span class="toast">{message}</span>}</p>
-        </div>
-
-        <h2>Où l’envoyer</h2>
+        <h2><span class="gdpr__step">1</span> Où l’envoyer</h2>
         {service.contact?.channel === 'email' && service.contact.email ? (
           <div class="card card--sm gdpr__where">
             <p>
@@ -151,6 +141,16 @@ export default function GdprGenerator({ services }: Props) {
             </p>
           </div>
         )}
+        <h2><span class="gdpr__step">2</span> Ta demande, prête à copier</h2>
+        <div class="letter card" aria-live="polite">
+          <p class="letter__subject"><strong>Objet :</strong> {letter.subject}</p>
+          <pre class="letter__body">{letter.body}</pre>
+        </div>
+        <div class="cluster">
+          <button type="button" class="btn btn--primary" onClick={copy}>Copier la demande</button>
+          <p class="toast-region" role="status">{message && <span class="toast">{message}</span>}</p>
+        </div>
+
       </div>
     </div>
   );

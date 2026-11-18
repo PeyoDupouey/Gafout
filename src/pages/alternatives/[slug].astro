@@ -172,6 +172,7 @@ const faq = [
       <section aria-labelledby="choix">
         <h2 id="choix">Les alternatives</h2>
         <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
+        <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {alts.length} alternatives →</p>
         <div class="alt-grid">
           {alts.map((a) => <AlternativeCard alt={a} />)}
         </div>
@@ -200,13 +201,13 @@ const faq = [
             {split.uses.length > 0 && (
               <>
                 <h3>Ce qu’ils font de tes données</h3>
-                <FactList facts={split.uses} />
+                <FactList facts={split.uses} grid />
               </>
             )}
             {split.cases.length > 0 && (
               <>
                 <h3>Sanctions, accords et fuites</h3>
-                <FactList facts={split.cases} />
+                <FactList facts={split.cases} grid />
               </>
             )}
           </>

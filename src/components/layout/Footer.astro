@@ -6,9 +6,19 @@ const REPO_URL = 'https://github.com/PeyoDupouey/Gafout';
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__about">
-      <p class="site-footer__brand"><Logo size="footer" /><span class="visually-hidden">Gafout</span> · projet étudiant open source</p>
+      <p class="site-footer__brand"><Logo size="footer" /><span class="visually-hidden">Gafout : </span><span>projet étudiant, gratuit et open source</span></p>
     </div>
-    <nav aria-label="Liens de bas de page">
+    <nav aria-label="Le site">
+      <ul>
+        <li><a class="link" href="/bilan">Faire mon bilan</a></li>
+        <li><a class="link" href="/alternatives">Alternatives</a></li>
+        <li><a class="link" href="/guides">Guides</a></li>
+        <li><a class="link" href="/pourquoi-quitter-les-gafam">Pourquoi les quitter</a></li>
+        <li><a class="link" href="/suppression-compte-rgpd">Supprimer un compte</a></li>
+        <li><a class="link" href="/comment-on-calcule-ton-score">Calcul du score</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Informations">
       <ul>
         <li><a class="link" href={REPO_URL} target="_blank" rel="noopener noreferrer external">Code source</a></li>
         <li><a class="link" href="/confidentialite">Politique de confidentialité</a></li>
@@ -22,6 +32,11 @@ const REPO_URL = 'https://github.com/PeyoDupouey/Gafout';
 </footer>
 
 <style>
+  .site-footer__brand {
+    display: grid;
+    gap: var(--s-1);
+    justify-items: start;
+  }
   .site-footer__about {
     display: flex;
     flex-wrap: wrap;
@@ -35,11 +50,21 @@ const REPO_URL = 'https://github.com/PeyoDupouey/Gafout';
     color: var(--ink-soft);
   }
   .site-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: start;
+    gap: var(--s-3) var(--s-6);
+  }
+  .site-footer nav ul {
+    flex-direction: column;
+  }
+  @media (max-width: 760px) {
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .site-footer__about {
+      grid-column: 1 / -1;
+    }
   }
   .site-footer ul {
     display: flex;

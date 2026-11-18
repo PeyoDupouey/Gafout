@@ -58,3 +58,22 @@ select.field__input {
   font-size: var(--fs-intro);
   overflow-wrap: anywhere;
 }
+
+/* Étapes numérotées : où l'envoyer, puis la lettre. */
+.gdpr__result h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+.gdpr__step {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}

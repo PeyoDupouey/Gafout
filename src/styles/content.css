@@ -247,11 +247,13 @@
 
 .alt-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-2);
+  gap: var(--s-1) var(--s-2);
 }
 
 .alt-card__id {
+  flex: 1 1 140px;
   min-width: 0;
 }
 
@@ -466,4 +468,41 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+/* Mobile : les fiches d'alternatives deviennent une bande qu'on fait glisser (au lieu d'une colonne
+   de 9 fiches à faire défiler). Chaque fiche garde son « En savoir plus ». */
+/* Indication « fais glisser », visible seulement sur mobile. */
+.content-page .swipe-hint {
+  display: none;
+  color: var(--ink-muted);
+}
+
+/* Une bande qui défile ne doit jamais élargir sa section. */
+.content-page > section > * {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .content-page .swipe-hint {
+    display: block;
+  }
+  .alt-grid {
+    position: relative;
+    width: 100%;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: var(--s-2);
+    scrollbar-width: none;
+  }
+  .alt-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .alt-grid > * {
+    scroll-snap-align: start;
+  }
 }

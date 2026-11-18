@@ -31,10 +31,15 @@ const usages = ORDER.map((id) => categories.find((c) => c.id === id)!).map((c) =
       </li>
     ))}
   </ul>
-  <p><a class="link" href="/alternatives">Voir tous les usages</a></p>
+  <p class="usage-links"><a class="link" href="/alternatives">Voir tous les usages</a><a class="link" href="/guides">Les guides de migration pas à pas</a></p>
 </section>
 
 <style>
+  .usage-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+  }
   .usages {
     display: grid;
     gap: var(--s-4);

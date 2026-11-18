@@ -47,15 +47,32 @@ test('« Offre-moi un café » est dans l’en-tête, en vert, et mène à la pa
   await expect(page.locator('#soutenir ~ p').getByRole('link', { name: 'Offre-moi un café' })).toHaveAttribute('href', 'https://liberapay.com/Peyo/donate');
 });
 
-test('le menu reste accessible sur mobile et signale la rubrique en cours', async ({ page }) => {
+test('menu : liens sur ordinateur, burger sur mobile, rubrique en cours signalée', async ({ page, isMobile }) => {
   await page.goto('/alternatives/gmail');
-  const nav = page.getByRole('navigation', { name: 'Navigation principale' });
-  for (const name of ['Alternatives', 'Guides', 'Pourquoi les quitter', 'Supprimer un compte']) {
-    await expect(nav.getByRole('link', { name })).toHaveCount(1);
+  const NAV = ['Alternatives', 'Guides', 'Pourquoi les quitter', 'Supprimer un compte'];
+  let nav;
+  if (isMobile) {
+    await expect(page.getByRole('navigation', { name: 'Navigation principale' })).toBeHidden();
+    const burger = page.locator('.burger');
+    await expect(burger).not.toHaveAttribute('open', '');
+    await burger.locator('summary').click();
+    await expect(burger).toHaveAttribute('open', '');
+    nav = page.getByRole('navigation', { name: 'Menu' });
+    await expect(nav.getByRole('link', { name: 'Faire mon bilan' })).toBeVisible();
+  } else {
+    await expect(page.locator('.burger')).toBeHidden();
+    nav = page.getByRole('navigation', { name: 'Navigation principale' });
   }
-  await expect(nav.getByRole('link', { name: 'Alternatives' })).toBeVisible();
+  for (const name of NAV) await expect(nav.getByRole('link', { name })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Alternatives' })).toHaveAttribute('aria-current', 'page');
   await expect(nav.getByRole('link', { name: 'Guides' })).not.toHaveAttribute('aria-current', /.*/);
-  // Le pied de page donne aussi accès aux pages principales.
   await expect(page.getByRole('navigation', { name: 'Le site' }).getByRole('link', { name: 'Supprimer un compte' })).toHaveAttribute('href', '/suppression-compte-rgpd');
+});
+
+test('chaque entrée du menu a sa section sur l’accueil', async ({ page }) => {
+  await page.goto('/');
+  const main = page.locator('main');
+  for (const href of ['/bilan', '/alternatives', '/guides', '/pourquoi-quitter-les-gafam', '/suppression-compte-rgpd']) {
+    expect(await main.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);
+  }
 });

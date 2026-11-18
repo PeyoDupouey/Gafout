@@ -4,7 +4,7 @@ import { expect, test, type Locator } from '@playwright/test';
 const css = (l: Locator, prop: string) => l.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
 
 test.describe('composants', () => {
-  test('boutons : tailles, rayon et couleurs de la DA', async ({ page }) => {
+  test('boutons : tailles, rayon et couleurs de la DA', async ({ page, isMobile }) => {
     await page.goto('/');
     const primary = page.locator('.hero .btn--primary');
     expect((await primary.boundingBox())!.height).toBe(56);
@@ -12,6 +12,7 @@ test.describe('composants', () => {
     expect(await css(primary, 'background-color')).toBe('rgb(106, 76, 245)');
     expect(await css(primary, 'font-weight')).toBe('600');
     expect(await css(page.locator('.hero .btn--secondary'), 'background-color')).toBe('rgb(255, 255, 255)');
+    if (isMobile) return; // sur mobile, le bouton compact de l'en-tête est dans le menu burger
     await page.goto('/alternatives');
     expect((await page.locator('.site-header .btn--compact').boundingBox())!.height).toBe(48);
   });

@@ -85,7 +85,7 @@ export function InventoryStep({ catalog, inventory, onService, onAlternative, on
         <h1 tabIndex={-1}>
           Fais ton <span class="serif">inventaire</span>
         </h1>
-        <p class="intro">Touche les services que tu utilises. Les plus courants d’abord, le reste est un peu plus bas. Tout reste sur ton appareil.</p>
+        <p class="intro">Coche les applis et services que tu utilises au quotidien. Rien n’est envoyé : ta liste reste sur ton appareil.</p>
         <p class="label inventory__restore">
           Tu as déjà une sauvegarde ?{' '}
           <button type="button" class="link link--button" onClick={() => file.current?.click()}>

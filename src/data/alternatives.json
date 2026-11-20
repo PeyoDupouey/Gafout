@@ -1571,5 +1571,33 @@
       "https://www.debian.org/social_contract.fr.html"
     ],
     "verifiedAt": "2026-11-17"
+  },
+  {
+    "id": "ecosia-browser",
+    "name": "Ecosia Browser",
+    "url": "https://www.ecosia.org/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "ecosia",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "DE",
+    "hostingCountry": "device",
+    "summary": "Le navigateur d’Ecosia, sur ordinateur et téléphone : il bloque les pisteurs et utilise la recherche Ecosia, qui consacre ses bénéfices au climat.",
+    "sources": [
+      "https://blog.ecosia.org/desktop-browser/",
+      "https://support.ecosia.org/article/572-setting-up-the-ecosia-desktop-browser",
+      "https://support.ecosia.org/article/651-private-browsing"
+    ],
+    "verifiedAt": "2026-11-20",
+    "caveats": [
+      {
+        "text": "Sa recherche par défaut (Ecosia) affiche des résultats et des publicités de Microsoft Bing (ou de Google si tu l’acceptes) : tu restes en partie dépendant des GAFAM.",
+        "sources": [
+          "https://www.ecosia.org/privacy"
+        ]
+      }
+    ]
   }
 ]

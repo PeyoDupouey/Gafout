@@ -40,14 +40,21 @@ const reasons = [
         </li>
       ))}
     </ul>
-    <p class="cluster">
-      <a class="link" href="/pourquoi-quitter-les-gafam">Les faits, service par service (amendes, fuites, pistage)</a>
-      <a class="link" href="/suppression-compte-rgpd">Exercer ton droit à l’effacement avec une demande RGPD</a>
+    <p class="cluster why__actions">
+      <a class="btn btn--secondary" href="/pourquoi-quitter-les-gafam">Voir les faits, service par service <span aria-hidden="true">→</span></a>
+      <a class="btn btn--secondary" href="/suppression-compte-rgpd">Demander la suppression d’un compte <span aria-hidden="true">→</span></a>
     </p>
   </div>
 </section>
 
 <style>
+  /* Mobile : deux vrais boutons pleine largeur, flèche à droite. */
+  @media (max-width: 720px) {
+    .why__actions .btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
   .why {
     padding-block: var(--s-12);
   }

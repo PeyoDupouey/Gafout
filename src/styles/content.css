@@ -325,6 +325,27 @@
   color: var(--ink-soft);
 }
 
+.badge--eco {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+/* Encadré « Engagement écologique » dans « En savoir plus ». */
+.eco-note {
+  display: grid;
+  gap: 4px;
+  padding: 12px var(--s-2);
+  border-radius: var(--r-control);
+  background: var(--success-bg);
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}
+
+.eco-note__title {
+  font-weight: 700;
+  color: var(--success);
+}
+
 .badge--eu {
   color: #1d3a8a;
   background: #e5ebff;

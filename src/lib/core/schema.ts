@@ -103,6 +103,10 @@ export const alternativeSchema = z.object({
    * nos critères. Chaque problème est expliqué et sourcé (sources indépendantes acceptées ici).
    */
   caveats: z.array(z.object({ text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(1).optional(),
+  /** Badge « Engagement écologique » : engagement concret et sourcé (voir src/lib/alternatives/ecology.ts). */
+  ecology: z
+    .object({ level: z.enum(['certified', 'declared']), text: z.string().min(20), sources: z.array(httpsUrl).min(1) })
+    .optional(),
   /** Pages officielles d'où viennent les informations ci-dessus : au moins une. */
   sources: z.array(httpsUrl).min(1),
   verifiedAt: isoDate,

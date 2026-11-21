@@ -32,6 +32,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
             <span class="compare__name">
               <BrandLogo logo={a.logo ? getLogo(a.logo) : null} initials={initials(a.name)} size={28} />
               <a class="link" href={a.url} {...ext}>{a.name}</a>
+              {a.ecology && <span class="compare__eco"><span aria-hidden="true">🌱</span><span class="visually-hidden">(engagement écologique)</span></span>}
             </span>
           </th>
           <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing)}</td>

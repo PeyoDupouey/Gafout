@@ -262,7 +262,15 @@
           "https://www.ethicalconsumer.org/technology/shopping-guide/ethical-search-engine"
         ]
       }
-    ]
+    ],
+    "ecology": {
+      "level": "certified",
+      "text": "Certifiée B Corp depuis 2014. Tous ses bénéfices vont à des projets pour le climat, surtout la plantation d’arbres : un engagement juridiquement contraignant depuis 2018, avec des rapports financiers publiés chaque mois.",
+      "sources": [
+        "https://www.bcorporation.net/en-us/find-a-b-corp/company/ecosia-gmbh/",
+        "https://support.ecosia.org/article/33-how-does-ecosia-make-money"
+      ]
+    }
   },
   {
     "id": "element",
@@ -489,7 +497,15 @@
       "https://www.infomaniak.com/en/ksuite/kdrive",
       "https://www.infomaniak.com/gtl/apps.kdrive?appredirect=true"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "ecology": {
+      "level": "declared",
+      "text": "Centres de données suisses alimentés en électricité renouvelable locale, refroidis à l’air extérieur ; le plus récent réinjecte sa chaleur dans le chauffage urbain de Genève. Serveurs gardés jusqu’à 15 ans.",
+      "sources": [
+        "https://www.infomaniak.com/en/ecology",
+        "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
+      ]
+    }
   },
   {
     "id": "keepassxc",
@@ -1264,7 +1280,14 @@
       "https://tuta.com/pricing",
       "https://tuta.com/gift-cards-terms"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "ecology": {
+      "level": "declared",
+      "text": "Ses serveurs, hébergés en Allemagne, et ses bureaux fonctionnent à l’électricité 100 % renouvelable depuis 2019.",
+      "sources": [
+        "https://tuta.com/sustainability"
+      ]
+    }
   },
   {
     "id": "twake",
@@ -1378,7 +1401,15 @@
           "https://www.infomaniak.com/en/support/faq/2920/discover-the-different-infomaniak-mail-plans"
         ]
       }
-    ]
+    ],
+    "ecology": {
+      "level": "declared",
+      "text": "Centres de données suisses alimentés en électricité renouvelable locale, refroidis à l’air extérieur ; le plus récent réinjecte sa chaleur dans le chauffage urbain de Genève. Serveurs gardés jusqu’à 15 ans.",
+      "sources": [
+        "https://www.infomaniak.com/en/ecology",
+        "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
+      ]
+    }
   },
   {
     "id": "kmeet",
@@ -1407,7 +1438,15 @@
           "https://www.infomaniak.com/en/support/faq/2474/kmeet-getting-started-guide"
         ]
       }
-    ]
+    ],
+    "ecology": {
+      "level": "declared",
+      "text": "Centres de données suisses alimentés en électricité renouvelable locale, refroidis à l’air extérieur ; le plus récent réinjecte sa chaleur dans le chauffage urbain de Genève. Serveurs gardés jusqu’à 15 ans.",
+      "sources": [
+        "https://www.infomaniak.com/en/ecology",
+        "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
+      ]
+    }
   },
   {
     "id": "mailfence",
@@ -1450,7 +1489,14 @@
       "https://posteo.de/en/site/about_posteo",
       "https://posteo.de/en/blog/new-posteo-doubles-storage-space-to-4-gb"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "ecology": {
+      "level": "declared",
+      "text": "Serveurs et bureaux alimentés à 100 % par l’électricité verte de Green Planet Energy (barrages et éoliennes en Allemagne et en Autriche).",
+      "sources": [
+        "https://posteo.de/en/site/sustainability"
+      ]
+    }
   },
   {
     "id": "zaclys",
@@ -1598,6 +1644,14 @@
           "https://www.ecosia.org/privacy"
         ]
       }
-    ]
+    ],
+    "ecology": {
+      "level": "certified",
+      "text": "Certifiée B Corp depuis 2014. Tous ses bénéfices vont à des projets pour le climat, surtout la plantation d’arbres : un engagement juridiquement contraignant depuis 2018, avec des rapports financiers publiés chaque mois.",
+      "sources": [
+        "https://www.bcorporation.net/en-us/find-a-b-corp/company/ecosia-gmbh/",
+        "https://support.ecosia.org/article/33-how-does-ecosia-make-money"
+      ]
+    }
   }
 ]

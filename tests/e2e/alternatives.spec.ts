@@ -117,3 +117,17 @@ test.describe('pages alternatives', () => {
     }
   });
 });
+
+test('badge « Engagement écologique » : visible, sourcé, expliqué sur /nos-criteres#ecologie', async ({ page }) => {
+  await page.goto('/alternatives/recherche');
+  const ecosia = page.locator('.alt-card', { has: page.getByRole('heading', { name: 'Ecosia', exact: true }) });
+  await expect(ecosia.locator('.badge--eco')).toHaveText('🌱 Engagement écologique');
+  // Indépendant de la vie privée : Ecosia reste « avec réserves ».
+  await expect(ecosia.getByText('Avec réserves', { exact: true })).toBeVisible();
+  await ecosia.locator('details.alt-card__more > summary').click();
+  await expect(ecosia.locator('.eco-note')).toContainText('certifié');
+  await expect(ecosia.locator('.eco-note').getByRole('link', { name: 'bcorporation.net' })).toHaveAttribute('target', '_blank');
+  await ecosia.locator('.eco-note').getByRole('link', { name: 'Notre critère' }).click();
+  await expect(page).toHaveURL(/\/nos-criteres#ecologie$/);
+  await expect(page.locator('#ecologie')).toBeVisible();
+});

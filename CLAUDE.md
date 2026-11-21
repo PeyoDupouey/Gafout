@@ -69,6 +69,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   drapeau, 🇪🇺 Européenne ; « En savoir plus » à déplier), tableau comparatif, ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;
   services trop proches des GAFAM écartés dans `excluded.json`. Dossier « Pourquoi quitter X ? » (#pourquoi).
+  Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
+  indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos.

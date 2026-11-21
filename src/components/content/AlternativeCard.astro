@@ -9,6 +9,7 @@ import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
 import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
 import { hostingLabel, jurisdictionLabel } from '../../lib/alternatives/format';
+import { ECOLOGY_LABEL } from '../../lib/alternatives/ecology';
 
 interface Props {
   alt: Alternative;
@@ -47,6 +48,7 @@ const europe = europeStatus(alt.jurisdiction);
       </li>
     )}
     {europe === 'eu' && <li class="badge badge--eu">{flagEmoji('EU')} Européenne</li>}
+    {alt.ecology && <li class="badge badge--eco"><span aria-hidden="true">🌱</span> Engagement écologique</li>}
   </ul>
 
   <p class="alt-card__summary">{alt.summary}</p>
@@ -71,6 +73,22 @@ const europe = europeStatus(alt.jurisdiction);
         )}
       </dl>
       <EuropeNote alt={alt} />
+      {alt.ecology && (
+        <div class="eco-note">
+          <p class="eco-note__title"><span aria-hidden="true">🌱</span> Engagement écologique ({ECOLOGY_LABEL[alt.ecology.level]})</p>
+          <p>
+            {alt.ecology.text}{' '}
+            (source{alt.ecology.sources.length > 1 ? 's' : ''} :{' '}
+            {alt.ecology.sources.map((src, i) => (
+              <>
+                {i > 0 && ', '}
+                <a class="link" href={src} {...ext}>{site(src)}</a>
+              </>
+            ))}
+            ) <a class="link" href="/nos-criteres#ecologie">Notre critère</a>
+          </p>
+        </div>
+      )}
       {alt.caveats && (
         <div class="caveat">
           <p class="caveat__title">Pourquoi ce n’est pas parfait</p>

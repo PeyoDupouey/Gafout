@@ -78,6 +78,14 @@
     "weightReason": "Il détient les clés de tous tes comptes."
   },
   {
+    "id": "double-authentification",
+    "label": "Double authentification",
+    "possessive": "tes codes de connexion",
+    "icon": "shield",
+    "weight": 2,
+    "weightReason": "Il génère les codes qui protègent tes comptes."
+  },
+  {
     "id": "reseaux-sociaux",
     "label": "Réseaux sociaux",
     "possessive": "tes réseaux sociaux",

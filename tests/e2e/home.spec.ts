@@ -14,7 +14,7 @@ test.describe('accueil', () => {
   test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
-      'Google, Apple, Meta, Amazon, Microsoft et les autres : 72 services que tu peux remplacer.',
+      'Google, Apple, Meta, Amazon, Microsoft et les autres : 74 services que tu peux remplacer.',
       'Des alternatives, pas une recommandation.',
       'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
@@ -47,7 +47,7 @@ test.describe('accueil', () => {
   });
 
   test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
-    await expect(page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo')).toHaveCount(72);
+    await expect(page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo')).toHaveCount(74);
     // La copie qui rend la boucle continue est invisible au clavier et aux lecteurs d'écran.
     await expect(page.locator('.logo-wall-section .marquee__clone').first()).toHaveAttribute('inert', '');
     await expect(page.getByRole('link', { name: 'Alternatives à Siri' })).toHaveAttribute('href', '/alternatives/siri');

@@ -425,6 +425,34 @@
     }
   },
   {
+    "id": "google-authenticator",
+    "name": "Google Authenticator",
+    "company": "google",
+    "category": "double-authentification",
+    "logo": "google-authenticator",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "microsoft-authenticator",
+    "name": "Microsoft Authenticator",
+    "company": "microsoft",
+    "category": "double-authentification",
+    "logo": "microsoft",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
     "id": "facebook",
     "name": "Facebook",
     "company": "meta",

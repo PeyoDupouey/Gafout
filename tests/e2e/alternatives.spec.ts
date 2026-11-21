@@ -2,10 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('pages alternatives', () => {
-  test('l’index présente les 19 usages avec leurs logos', async ({ page }) => {
+  test('l’index présente les 20 usages avec leurs logos', async ({ page }) => {
     await page.goto('/alternatives');
     await expect(page.locator('h1')).toHaveText('Alternatives aux GAFAM');
-    await expect(page.locator('.usage-grid a')).toHaveCount(19);
+    await expect(page.locator('.usage-grid a')).toHaveCount(20);
     await expect(page.locator('.usage-grid .brand-logo').first()).toBeVisible();
   });
 

@@ -301,7 +301,7 @@
     ],
     "logo": "ente",
     "pricing": "freemium",
-    "priceNote": "10 Go gratuits, sans limite de durée, puis offres payantes.",
+    "priceNote": "10 Go gratuits, sans limite de durée ; offres payantes à partir de 50 Go.",
     "openSource": true,
     "jurisdiction": "US",
     "hostingCountry": [
@@ -309,13 +309,15 @@
       "DE",
       "FR"
     ],
-    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications open source. Trois copies chez trois hébergeurs dans l’Union européenne.",
+    "summary": "Sauvegarde de photos chiffrée de bout en bout, avec des applications et un serveur open source. Données stockées chez des hébergeurs européens (Amsterdam, Paris, Francfort).",
     "sources": [
       "https://ente.com/",
-      "https://ente.com/reliability/",
+      "https://ente.com/help/photos/faq/storage-and-plans",
+      "https://ente.com/help/photos/faq/security-and-privacy",
+      "https://ente.com/blog/open-sourcing-our-server/",
       "https://ente.com/privacy/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-21"
   },
   {
     "id": "f-droid",
@@ -1653,5 +1655,69 @@
         "https://support.ecosia.org/article/33-how-does-ecosia-make-money"
       ]
     }
+  },
+  {
+    "id": "ente-auth",
+    "name": "Ente Auth",
+    "url": "https://ente.com/auth/",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": "ente-auth",
+    "pricing": "free",
+    "priceNote": "Gratuit, annoncé comme gratuit pour toujours.",
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": [
+      "NL",
+      "DE",
+      "FR"
+    ],
+    "summary": "Application de double authentification open source, sur téléphone et ordinateur, avec sauvegarde chiffrée de bout en bout et synchronisation entre appareils. Cryptographie auditée par des experts externes.",
+    "sources": [
+      "https://ente.com/auth/",
+      "https://ente.com/help/auth/",
+      "https://ente.com/help/auth/migration/export"
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "aegis",
+    "name": "Aegis Authenticator",
+    "url": "https://getaegis.app/",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": "aegis",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Application Android libre et gratuite pour tes codes de double authentification, rangés dans un coffre chiffré sur ton téléphone. Aucune donnée collectée ; disponible aussi sur F-Droid.",
+    "sources": [
+      "https://getaegis.app/",
+      "https://getaegis.app/aegis/privacy.html"
+    ],
+    "verifiedAt": "2026-11-21"
+  },
+  {
+    "id": "2fas",
+    "name": "2FAS Auth",
+    "url": "https://2fas.com/auth/",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": "2fas",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
+    "summary": "Application de double authentification libre (GPLv3) pour iPhone et Android. Les codes restent sur ton téléphone ; la synchronisation est facultative et chiffrée.",
+    "sources": [
+      "https://2fas.com/auth/",
+      "https://2fas.com/about-us/",
+      "https://2fas.com/privacy-policy/"
+    ],
+    "verifiedAt": "2026-11-21"
   }
 ]

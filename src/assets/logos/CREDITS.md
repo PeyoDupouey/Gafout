@@ -111,3 +111,8 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | searxng | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | onlyoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | debian | SVG Logos | CC0 | https://github.com/gilbarbara/logos |
+| google-authenticator | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| microsoft | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ente-auth | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| aegis | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| 2fas | Simple Icons | CC0 1.0 | https://simpleicons.org/ |

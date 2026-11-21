@@ -132,5 +132,10 @@
   "posteo": "commonsimg:Posteo.png",
   "searxng": "selfhst:searxng",
   "onlyoffice": "selfhst:onlyoffice",
-  "debian": "logos:debian"
+  "debian": "logos:debian",
+  "google-authenticator": "simpleicons:googleauthenticator",
+  "microsoft": "selfhst:microsoft",
+  "ente-auth": "selfhst:ente-auth",
+  "aegis": "simpleicons:aegisauthenticator",
+  "2fas": "simpleicons:2fas"
 }

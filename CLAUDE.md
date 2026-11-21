@@ -71,6 +71,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   services trop proches des GAFAM écartés dans `excluded.json`. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.
+  « + / − » (champ `tradeoffs` : gains / losses, 4 points max, ≤ 110 caractères) : ce qu'on gagne et perd par rapport
+  au service GAFAM, d'après le site officiel (sans lien par point, choix du porteur) ; affiché sur la fiche et dans le bilan.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos.

@@ -13,8 +13,10 @@ import { ECOLOGY_LABEL } from '../../lib/alternatives/ecology';
 
 interface Props {
   alt: Alternative;
+  /** Service GAFAM de référence pour les « + / − » (page d'un service), sinon « les services des GAFAM ». */
+  versus?: string;
 }
-const { alt } = Astro.props;
+const { alt, versus } = Astro.props;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const ext = { target: '_blank', rel: 'noopener noreferrer external' };
@@ -72,6 +74,19 @@ const europe = europeStatus(alt.jurisdiction);
           </div>
         )}
       </dl>
+      {alt.tradeoffs && (
+        <div class="tradeoffs">
+          <p class="tradeoffs__title">Par rapport à {versus ?? 'un service des GAFAM'}</p>
+          <ul class="tradeoffs__list tradeoffs__list--gains" aria-label="Ce que tu gagnes">
+            {alt.tradeoffs.gains.map((g) => <li>{g}</li>)}
+          </ul>
+          {alt.tradeoffs.losses.length > 0 && (
+            <ul class="tradeoffs__list tradeoffs__list--losses" aria-label="Ce que tu perds">
+              {alt.tradeoffs.losses.map((l) => <li>{l}</li>)}
+            </ul>
+          )}
+        </div>
+      )}
       <EuropeNote alt={alt} />
       {alt.ecology && (
         <div class="eco-note">

@@ -518,3 +518,47 @@ textarea.field__input {
     outline-offset: -3px;
   }
 }
+
+/* « + / − » : ce qu'on gagne (vert) et ce qu'on perd (rouge) par rapport au service GAFAM.
+   Partagé par les fiches d'alternatives et le bilan. */
+.tradeoffs {
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--fs-label);
+}
+.tradeoffs__title {
+  font-weight: 700;
+  color: var(--ink);
+}
+.tradeoffs__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tradeoffs__list li {
+  display: flex;
+  gap: var(--s-1);
+  color: var(--ink-soft);
+}
+.tradeoffs__list li::before {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+}
+.tradeoffs__list--gains li::before {
+  content: '+';
+  color: var(--success);
+  background: var(--success-bg);
+}
+.tradeoffs__list--losses li::before {
+  content: '−';
+  color: var(--danger);
+  background: var(--danger-bg);
+}

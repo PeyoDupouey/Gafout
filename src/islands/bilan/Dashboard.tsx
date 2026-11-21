@@ -389,6 +389,26 @@ function ServiceCard({
             <p class="label svc__none">Pas encore d’alternative vérifiée pour cet usage.</p>
           )}
 
+          {target?.tradeoffs && (
+            <div class="tradeoffs">
+              <p class="tradeoffs__title">
+                {target.name} par rapport à {service.name}
+              </p>
+              <ul class="tradeoffs__list tradeoffs__list--gains" aria-label="Ce que tu gagnes">
+                {target.tradeoffs.gains.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+              {target.tradeoffs.losses.length > 0 && (
+                <ul class="tradeoffs__list tradeoffs__list--losses" aria-label="Ce que tu perds">
+                  {target.tradeoffs.losses.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
           <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
             {STATUSES.map((s) => (
               <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>

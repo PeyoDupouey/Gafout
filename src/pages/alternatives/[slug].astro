@@ -174,7 +174,7 @@ const faq = [
         <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
         <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {alts.length} alternatives →</p>
         <div class="alt-grid">
-          {alts.map((a) => <AlternativeCard alt={a} />)}
+          {alts.map((a) => <AlternativeCard alt={a} versus={service?.name} />)}
         </div>
       </section>
     )}

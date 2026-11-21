@@ -103,6 +103,16 @@ export const alternativeSchema = z.object({
    * nos critères. Chaque problème est expliqué et sourcé (sources indépendantes acceptées ici).
    */
   caveats: z.array(z.object({ text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(1).optional(),
+  /**
+   * « + / − » : ce qu'on gagne et ce qu'on perd par rapport au service GAFAM typique de l'usage,
+   * d'après le site officiel (couvert par `verifiedAt`). Points courts, 4 au plus de chaque côté.
+   */
+  tradeoffs: z
+    .object({
+      gains: z.array(z.string().min(5).max(110)).min(1).max(4),
+      losses: z.array(z.string().min(5).max(110)).max(4),
+    })
+    .optional(),
   /** Badge « Engagement écologique » : engagement concret et sourcé (voir src/lib/alternatives/ecology.ts). */
   ecology: z
     .object({ level: z.enum(['certified', 'declared']), text: z.string().min(20), sources: z.array(httpsUrl).min(1) })

@@ -194,3 +194,14 @@ test('les statuts ont chacun leur couleur : rouge, orange, vert', async ({ page 
   await group.getByRole('radio', { name: 'Migré' }).check();
   await expect.poll(() => colorOf('Migré')).toBe('rgb(30, 122, 79)');
 });
+
+test('bilan : choisir une alternative affiche ce qu’on gagne et ce qu’on perd', async ({ page }) => {
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  await page.getByLabel('Remplacer Gmail par').selectOption({ label: 'Proton Mail' });
+  const box = page.locator('.svc .tradeoffs');
+  await expect(box.locator('.tradeoffs__title')).toHaveText('Proton Mail par rapport à Gmail');
+  await expect(box.getByRole('list', { name: 'Ce que tu gagnes' }).locator('li').first()).toBeVisible();
+});

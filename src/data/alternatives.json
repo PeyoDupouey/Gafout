@@ -25,7 +25,18 @@
           "https://www.digitalmusicnews.com/2023/10/05/bandcamp-union-songtradr-acquisition/"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "L’artiste touche la majeure partie de ce que tu paies",
+        "Tu possèdes la musique achetée, téléchargeable sans DRM",
+        "Aucune publicité"
+      ],
+      "losses": [
+        "Pas d’abonnement illimité : tu achètes album par album",
+        "Catalogue surtout indépendant, peu de grandes maisons de disques"
+      ]
+    }
   },
   {
     "id": "bitwarden",
@@ -50,7 +61,18 @@
       "https://bitwarden.com/about/",
       "https://bitwarden.com/help/choose-my-server/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Code ouvert et audité",
+        "Gratuit sans limite de mots de passe ni d’appareils",
+        "Fonctionne sur tous les navigateurs et systèmes"
+      ],
+      "losses": [
+        "Une appli et une extension à installer en plus de ton navigateur",
+        "Certaines options (2FA intégrée, rapports) sont payantes"
+      ]
+    }
   },
   {
     "id": "bluesky",
@@ -69,7 +91,17 @@
       "https://bsky.social/about/faq",
       "https://bsky.social/about/blog/7-05-2023-business-plan"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Fil chronologique, sans algorithme imposé",
+        "Tu peux changer d’hébergeur sans perdre tes abonnés"
+      ],
+      "losses": [
+        "Beaucoup moins de monde que sur les grands réseaux",
+        "Une seule entreprise héberge encore la grande majorité des comptes"
+      ]
+    }
   },
   {
     "id": "brave",
@@ -89,7 +121,17 @@
       "https://brave.com/download/",
       "https://brave.com/about/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Bloque publicités et pisteurs sans extension",
+        "Même moteur que Chrome : sites et extensions compatibles"
+      ],
+      "losses": [
+        "Moteur Chromium, développé par Google",
+        "Publicités et cryptomonnaie « Brave Rewards » proposées (désactivables)"
+      ]
+    }
   },
   {
     "id": "brave-search",
@@ -109,7 +151,17 @@
       "https://search.brave.com/help/privacy-policy",
       "https://brave.com/search/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Son propre index, indépendant de Google et Bing",
+        "Ne construit pas de profil sur toi"
+      ],
+      "losses": [
+        "Résultats parfois moins pertinents en français",
+        "Moins de services intégrés (cartes, achats…)"
+      ]
+    }
   },
   {
     "id": "cartes-app",
@@ -129,7 +181,17 @@
       "https://cartes.app/a-propos",
       "https://cartes.app/verso"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Itinéraires vélo et transports en commun",
+        "Aucun pistage, code libre"
+      ],
+      "losses": [
+        "Couvre la France seulement",
+        "Encore jeune : moins de lieux et d’avis"
+      ]
+    }
   },
   {
     "id": "comaps",
@@ -149,7 +211,17 @@
       "https://www.comaps.app/about-us/",
       "https://www.comaps.app/news/2025-05-12/3/"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Cartes hors ligne, sans compte ni pistage",
+        "Basé sur OpenStreetMap, mis à jour par la communauté"
+      ],
+      "losses": [
+        "Pas de trafic en temps réel",
+        "Moins d’avis et de photos sur les lieux"
+      ]
+    }
   },
   {
     "id": "cryptpad",
@@ -169,7 +241,17 @@
       "https://cryptpad.org",
       "https://cryptpad.org/about/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Documents chiffrés de bout en bout, même l’hébergeur ne peut pas les lire",
+        "Collaboration en direct sans compte Google"
+      ],
+      "losses": [
+        "Moins fluide que Google Docs sur les gros documents",
+        "Espace gratuit limité sur l’instance officielle"
+      ]
+    }
   },
   {
     "id": "duck-ai",
@@ -190,7 +272,16 @@
       "https://duckduckgo.com/duckduckgo-help-pages/duckai",
       "https://duckduckgo.com/duckduckgo-help-pages/company/contact-us"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sans compte, adresse IP retirée",
+        "Tes conversations ne servent pas à entraîner les modèles"
+      ],
+      "losses": [
+        "Modèles avancés réservés à l’abonnement"
+      ]
+    }
   },
   {
     "id": "duckduckgo",
@@ -212,7 +303,17 @@
       "https://duckduckgo.com/duckduckgo-help-pages/company/contact-us",
       "https://duckduckgo.com/duckduckgo-help-pages/open-source/opensource-overview"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Ne garde pas l’historique de tes recherches",
+        "Publicités liées à ta recherche, pas à ton profil"
+      ],
+      "losses": [
+        "Résultats en partie issus de Bing (Microsoft)",
+        "Moins de résultats locaux que Google"
+      ]
+    }
   },
   {
     "id": "e-os",
@@ -232,7 +333,17 @@
       "https://e.foundation/get-e-os/",
       "https://e.foundation/legal-notice-privacy/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Android sans services Google, avec des applis préinstallées respectueuses",
+        "Mises à jour suivies par une association française"
+      ],
+      "losses": [
+        "Installation technique, ou téléphone Murena à acheter",
+        "Quelques applis bancaires ou de paiement peuvent mal fonctionner"
+      ]
+    }
   },
   {
     "id": "ecosia",
@@ -270,6 +381,16 @@
         "https://www.bcorporation.net/en-us/find-a-b-corp/company/ecosia-gmbh/",
         "https://support.ecosia.org/article/33-how-does-ecosia-make-money"
       ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Bénéfices reversés à des projets pour le climat",
+        "Certifiée B Corp"
+      ],
+      "losses": [
+        "Résultats et publicités venus de Bing (ou de Google)",
+        "Publicités dans les résultats"
+      ]
     }
   },
   {
@@ -290,7 +411,18 @@
       "https://element.io/en/open-source",
       "https://element.io/en/about"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Chiffrement de bout en bout par défaut",
+        "Compte sans numéro de téléphone",
+        "Décentralisé : tu peux choisir ton serveur"
+      ],
+      "losses": [
+        "Interface plus technique que WhatsApp",
+        "Peu de tes contacts y sont déjà"
+      ]
+    }
   },
   {
     "id": "ente",
@@ -317,7 +449,18 @@
       "https://ente.com/blog/open-sourcing-our-server/",
       "https://ente.com/privacy/"
     ],
-    "verifiedAt": "2026-11-21"
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Photos chiffrées de bout en bout",
+        "Code ouvert, données en Europe",
+        "10 Go gratuits"
+      ],
+      "losses": [
+        "Moins d’espace gratuit que Google Photos (15 Go partagés)",
+        "Recherche et retouches moins poussées"
+      ]
+    }
   },
   {
     "id": "f-droid",
@@ -336,7 +479,17 @@
       "https://f-droid.org/fr/about/",
       "https://f-droid.org/donate/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Applis libres, sans pistage caché signalé",
+        "Pas besoin de compte Google"
+      ],
+      "losses": [
+        "Beaucoup moins d’applis que le Play Store",
+        "Applis bancaires et grands services rarement présents"
+      ]
+    }
   },
   {
     "id": "fedora",
@@ -355,7 +508,17 @@
       "https://fedoraproject.org/",
       "https://fedoraproject.org/workstation/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans publicité ni télémétrie imposée",
+        "Logiciels récents et bonne sécurité"
+      ],
+      "losses": [
+        "Changement d’habitudes par rapport à Windows",
+        "Certains logiciels (Office, jeux) indisponibles ou à remplacer"
+      ]
+    }
   },
   {
     "id": "firefox",
@@ -375,7 +538,18 @@
       "https://www.mozilla.org/en-US/about/legal/terms/firefox/",
       "https://www.mozilla.org/en-US/privacy/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Moteur indépendant de Google",
+        "Blocage des pisteurs intégré",
+        "Extensions riches, y compris sur Android"
+      ],
+      "losses": [
+        "Quelques sites optimisés pour Chrome",
+        "Synchronisation via un compte Mozilla"
+      ]
+    }
   },
   {
     "id": "freetube",
@@ -395,7 +569,17 @@
       "https://docs.freetubeapp.io/about/freetube",
       "https://docs.freetubeapp.io/community/rules/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "YouTube sans publicité ni compte",
+        "Abonnements gardés sur ton ordinateur"
+      ],
+      "losses": [
+        "Ordinateur seulement",
+        "Pas de commentaires ni de recommandations personnalisées"
+      ]
+    }
   },
   {
     "id": "grapheneos",
@@ -416,7 +600,17 @@
       "https://grapheneos.org/",
       "https://grapheneos.org/source"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sécurité renforcée, sans services Google par défaut",
+        "Applis Google possibles dans un bac à sable si besoin"
+      ],
+      "losses": [
+        "Uniquement sur téléphones Google Pixel",
+        "Installation à faire toi-même"
+      ]
+    }
   },
   {
     "id": "home-assistant",
@@ -436,7 +630,17 @@
       "https://www.home-assistant.io/blog/2026/10/02/big-tech-ruined-the-cloud-so-were-renaming-ours/"
     ],
     "verifiedAt": "2026-11-16",
-    "priceNote": "Logiciel libre utilisable sans abonnement ; abonnement Home Assistant Link en option."
+    "priceNote": "Logiciel libre utilisable sans abonnement ; abonnement Home Assistant Link en option.",
+    "tradeoffs": {
+      "gains": [
+        "Tout reste chez toi, même sans Internet",
+        "Compatible avec des milliers d’appareils"
+      ],
+      "losses": [
+        "Demande un petit serveur (Raspberry Pi…)",
+        "Plus technique à configurer qu’une enceinte toute prête"
+      ]
+    }
   },
   {
     "id": "immich",
@@ -456,7 +660,17 @@
       "https://docs.immich.app/overview/quick-start/",
       "https://immich.app/blog/immich-joins-futo"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Tes photos restent sur ton serveur",
+        "Reconnaissance des visages et recherche, comme Google Photos"
+      ],
+      "losses": [
+        "Demande un serveur et un peu de technique",
+        "Sauvegarde hors de chez toi à prévoir"
+      ]
+    }
   },
   {
     "id": "jitsi-meet",
@@ -477,7 +691,17 @@
       "https://jitsi.org/",
       "https://jitsi.org/about/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sans compte, il suffit d’un lien",
+        "Code ouvert, installable chez toi"
+      ],
+      "losses": [
+        "Réunions limitées à 95 minutes sur meet.jit.si",
+        "Qualité variable avec beaucoup de participants"
+      ]
+    }
   },
   {
     "id": "kdrive",
@@ -507,6 +731,16 @@
         "https://www.infomaniak.com/en/ecology",
         "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
       ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Données en Suisse, sans publicité",
+        "Gratuit pour commencer, suite Infomaniak autour"
+      ],
+      "losses": [
+        "Moins d’intégrations avec d’autres applis",
+        "Gestion des photos moins poussée que Google Photos"
+      ]
     }
   },
   {
@@ -527,7 +761,17 @@
       "https://keepassxc.org/docs/",
       "https://keepassxc.org/team/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Tes mots de passe dans un fichier chiffré, chez toi",
+        "Aucun compte ni serveur"
+      ],
+      "losses": [
+        "Synchronisation entre appareils à organiser toi-même",
+        "Interface plus austère"
+      ]
+    }
   },
   {
     "id": "le-chat",
@@ -556,7 +800,17 @@
           "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Entreprise française (Mistral AI)",
+        "Gratuit pour l’essentiel"
+      ],
+      "losses": [
+        "Tes conversations entraînent les modèles par défaut (désactivable)",
+        "Moins d’intégrations que les grands assistants"
+      ]
+    }
   },
   {
     "id": "leslibraires",
@@ -583,7 +837,17 @@
           "https://www.leslibraires.fr/qui-sommes-nous/"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tu fais vivre une librairie indépendante",
+        "Même prix qu’ailleurs grâce au prix unique du livre"
+      ],
+      "losses": [
+        "Livres uniquement",
+        "Livraison parfois plus lente qu’Amazon"
+      ]
+    }
   },
   {
     "id": "libreoffice",
@@ -603,7 +867,17 @@
       "https://www.libreoffice.org/about-us/who-are-we/",
       "https://www.libreoffice.org/discover/libreoffice-vs-openoffice/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans compte, hors ligne",
+        "Ouvre et enregistre les fichiers Word, Excel et PowerPoint"
+      ],
+      "losses": [
+        "Pas d’édition à plusieurs en direct",
+        "Mise en page parfois différente sur les fichiers complexes"
+      ]
+    }
   },
   {
     "id": "librewolf",
@@ -624,7 +898,17 @@
       "https://librewolf.net/license-disclaimers/",
       "https://librewolf.net/docs/faq/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Firefox sans télémétrie, réglé pour la vie privée",
+        "Bloqueur de publicités inclus"
+      ],
+      "losses": [
+        "Mises à jour un peu après Firefox",
+        "Certains sites cassent à cause des protections"
+      ]
+    }
   },
   {
     "id": "lineageos",
@@ -644,7 +928,17 @@
       "https://wiki.lineageos.org/devices/",
       "https://wiki.lineageos.org/faq"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Android sans les surcouches des fabricants",
+        "Prolonge la vie des vieux téléphones"
+      ],
+      "losses": [
+        "Installation technique",
+        "Applis Google absentes : à remplacer ou ajouter toi-même"
+      ]
+    }
   },
   {
     "id": "linux-mint",
@@ -664,7 +958,17 @@
       "https://linuxmint.com/about.php",
       "https://linuxmint.com/getinvolved.php"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, pensé pour ceux qui viennent de Windows",
+        "Fonctionne bien sur les vieux ordinateurs"
+      ],
+      "losses": [
+        "Certains logiciels (Office, jeux) à remplacer",
+        "Un temps d’adaptation"
+      ]
+    }
   },
   {
     "id": "lumo",
@@ -685,7 +989,17 @@
       "https://proton.me/lumo",
       "https://proton.me/blog/lumo-ai"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Ne conserve pas tes conversations",
+        "Ne s’en sert pas pour entraîner ses modèles"
+      ],
+      "losses": [
+        "Fonctions avancées payantes",
+        "Moins de fonctions que les grands assistants"
+      ]
+    }
   },
   {
     "id": "mailbox-org",
@@ -707,7 +1021,17 @@
       "https://mailbox.org/en/about-us/",
       "https://mailbox.org/en/news/spin-out-mailboxorg-separate-limited-liability-company-gmbh/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sans publicité, serveurs en Allemagne",
+        "Mail, agenda, contacts et stockage inclus"
+      ],
+      "losses": [
+        "Payant dès le départ (à partir de 1 € par mois)",
+        "Interface moins moderne que Gmail"
+      ]
+    }
   },
   {
     "id": "mailo",
@@ -735,7 +1059,17 @@
           "https://www.mailo.com/en/"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Entreprise et serveurs en France",
+        "Ne lit pas tes messages"
+      ],
+      "losses": [
+        "Publicités sur l’offre gratuite",
+        "1 Go gratuit seulement"
+      ]
+    }
   },
   {
     "id": "mastodon",
@@ -756,7 +1090,17 @@
       "https://docs.joinmastodon.org/"
     ],
     "verifiedAt": "2026-11-16",
-    "priceNote": "La plupart des serveurs sont gratuits ; certains proposent des comptes payants."
+    "priceNote": "La plupart des serveurs sont gratuits ; certains proposent des comptes payants.",
+    "tradeoffs": {
+      "gains": [
+        "Pas d’algorithme ni de publicité",
+        "Décentralisé : aucune entreprise ne le possède"
+      ],
+      "losses": [
+        "Choisir un serveur peut dérouter au début",
+        "Moins de monde que sur les grands réseaux"
+      ]
+    }
   },
   {
     "id": "mullvad-browser",
@@ -776,7 +1120,17 @@
       "https://mullvad.net/en/browser/mullvad-browser",
       "https://mullvad.net/en/about"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Protection avancée contre l’empreinte numérique",
+        "Aucune collecte de données"
+      ],
+      "losses": [
+        "Pas d’historique ni de session gardés par défaut",
+        "Ordinateur seulement"
+      ]
+    }
   },
   {
     "id": "navidrome",
@@ -795,7 +1149,17 @@
       "https://www.navidrome.org/about/",
       "https://www.navidrome.org/docs/overview/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Ta propre collection, partout, sans abonnement",
+        "Aucune publicité ni pistage"
+      ],
+      "losses": [
+        "Demande un serveur et tes propres fichiers musicaux",
+        "Pas de découverte de nouveaux titres"
+      ]
+    }
   },
   {
     "id": "newpipe",
@@ -814,7 +1178,17 @@
       "https://newpipe.net",
       "https://newpipe.net/press/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "YouTube sans publicité ni compte",
+        "Lecture en arrière-plan et téléchargement"
+      ],
+      "losses": [
+        "Android seulement, hors Play Store",
+        "Peut cesser de marcher quand YouTube change"
+      ]
+    }
   },
   {
     "id": "nextcloud",
@@ -833,7 +1207,17 @@
       "https://nextcloud.com/files/",
       "https://nextcloud.com/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Tes fichiers chez toi ou chez l’hébergeur de ton choix",
+        "Agenda, contacts et édition en ligne possibles"
+      ],
+      "losses": [
+        "Demande un serveur ou un hébergeur",
+        "Plus technique à mettre en place"
+      ]
+    }
   },
   {
     "id": "olvid",
@@ -856,7 +1240,17 @@
       "https://olvid.io/privacy/en/",
       "https://olvid.io/faq/for-administrators/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sans numéro de téléphone ni carnet d’adresses",
+        "Protocoles validés par l’ANSSI"
+      ],
+      "losses": [
+        "Peu de tes contacts l’utilisent",
+        "Certaines options payantes"
+      ]
+    }
   },
   {
     "id": "organic-maps",
@@ -875,7 +1269,17 @@
       "https://organicmaps.app",
       "https://organicmaps.app/donate/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Cartes hors ligne, sans publicité ni pistage",
+        "Sentiers et pistes cyclables bien détaillés"
+      ],
+      "losses": [
+        "Pas de trafic en temps réel",
+        "Moins d’avis et d’horaires sur les lieux"
+      ]
+    }
   },
   {
     "id": "osmand",
@@ -896,7 +1300,17 @@
       "https://osmand.net/docs/legal/license/",
       "https://osmand.net/docs/legal/privacy-policy/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Cartes très détaillées entièrement hors ligne",
+        "Idéal en randonnée et à vélo"
+      ],
+      "losses": [
+        "Interface chargée au début",
+        "Téléchargements illimités payants"
+      ]
+    }
   },
   {
     "id": "pcloud",
@@ -925,7 +1339,17 @@
           "https://www.pcloud.com/encrypted-cloud-storage"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Jusqu’à 10 Go gratuits",
+        "Option de paiement unique « à vie »"
+      ],
+      "losses": [
+        "Chiffrement de bout en bout payant en option",
+        "Moins intégré aux applis du quotidien"
+      ]
+    }
   },
   {
     "id": "peertube",
@@ -944,7 +1368,17 @@
       "https://joinpeertube.org/fr",
       "https://joinpeertube.org/fr_FR/faq"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Sans publicité ni algorithme",
+        "Décentralisé et libre"
+      ],
+      "losses": [
+        "Beaucoup moins de vidéos que YouTube",
+        "Les créateurs y sont encore rares"
+      ]
+    }
   },
   {
     "id": "pixelfed",
@@ -964,7 +1398,17 @@
       "https://docs.pixelfed.org/project/introduction.html",
       "https://pixelfed.org/support-our-project"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Fil chronologique, sans publicité",
+        "Compatible avec Mastodon"
+      ],
+      "losses": [
+        "Peu de monde par rapport à Instagram",
+        "Moins de filtres et d’outils créatifs"
+      ]
+    }
   },
   {
     "id": "proton-calendar",
@@ -990,7 +1434,17 @@
       "https://proton.me/legal/privacy",
       "https://proton.me/mail/privacy-policy"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Agenda chiffré de bout en bout",
+        "Inclus dans l’offre Proton gratuite"
+      ],
+      "losses": [
+        "Partage avec un agenda Google moins fluide",
+        "Moins d’intégrations avec d’autres applis"
+      ]
+    }
   },
   {
     "id": "proton-drive",
@@ -1019,7 +1473,17 @@
       "https://proton.me/drive/photo-storage",
       "https://proton.me/support/enable-photo-backup"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Fichiers et photos chiffrés de bout en bout",
+        "Éditeur suisse"
+      ],
+      "losses": [
+        "Moins d’espace gratuit que Google Drive",
+        "Édition de documents en ligne plus limitée"
+      ]
+    }
   },
   {
     "id": "proton-mail",
@@ -1045,7 +1509,17 @@
       "https://proton.me/legal/privacy",
       "https://proton.me/mail/privacy-policy"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Mails chiffrés, aucune publicité",
+        "Éditeur suisse, sans analyse de tes messages"
+      ],
+      "losses": [
+        "1 Go gratuit au lieu de 15 Go",
+        "Recherche dans les mails plus limitée"
+      ]
+    }
   },
   {
     "id": "proton-meet",
@@ -1068,7 +1542,17 @@
       "https://proton.me/meet/security",
       "https://proton.me/blog/meet-security-model"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Visio chiffrée de bout en bout, même en gratuit",
+        "Éditeur suisse"
+      ],
+      "losses": [
+        "Appels gratuits limités à une heure",
+        "Moins de fonctions qu’un outil de réunion complet"
+      ]
+    }
   },
   {
     "id": "proton-pass",
@@ -1094,7 +1578,17 @@
       "https://proton.me/legal/privacy",
       "https://proton.me/mail/privacy-policy"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit sans limite de mots de passe ni d’appareils",
+        "Alias d’adresse mail pour masquer la tienne"
+      ],
+      "losses": [
+        "Certaines options réservées à Pass Plus",
+        "Plus récent que les gestionnaires installés"
+      ]
+    }
   },
   {
     "id": "qobuz",
@@ -1124,7 +1618,17 @@
           "https://reports.exodus-privacy.eu.org/en/reports/191785"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Son haute qualité (Hi-Res)",
+        "Achat de musique en téléchargement aussi possible"
+      ],
+      "losses": [
+        "Pas d’offre gratuite",
+        "Moins de podcasts et de playlists personnalisées"
+      ]
+    }
   },
   {
     "id": "qwant",
@@ -1153,7 +1657,17 @@
           "https://about.qwant.com/fr/legal/cgu/qwant-search"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Entreprise française, ne garde pas ton historique",
+        "Pas de profil publicitaire"
+      ],
+      "losses": [
+        "Une partie des résultats vient de Microsoft",
+        "Pistage relevé dans ses publicités"
+      ]
+    }
   },
   {
     "id": "roole-map",
@@ -1181,7 +1695,17 @@
           "https://community.e.foundation/t/ou-est-roole-map/80946"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Appli GPS française, gratuite et sans publicité",
+        "Ne revend pas tes données"
+      ],
+      "losses": [
+        "Pensée pour la voiture, en France",
+        "Communauté plus petite que Waze"
+      ]
+    }
   },
   {
     "id": "signal",
@@ -1201,7 +1725,17 @@
       "https://signal.org/blog/signal-foundation/",
       "https://signal.org/legal/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Chiffrement de bout en bout de tout, par défaut",
+        "Fondation sans but lucratif, sans publicité"
+      ],
+      "losses": [
+        "Numéro de téléphone nécessaire pour s’inscrire",
+        "Il faut convaincre tes contacts de le rejoindre"
+      ]
+    }
   },
   {
     "id": "threema",
@@ -1222,7 +1756,17 @@
       "https://threema.ch/en/support",
       "https://threema.ch/en/security"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Aucun numéro ni adresse mail nécessaire",
+        "Éditeur suisse"
+      ],
+      "losses": [
+        "Payant (achat unique)",
+        "Peu de tes contacts y sont"
+      ]
+    }
   },
   {
     "id": "thunderbird",
@@ -1243,7 +1787,17 @@
       "https://www.thunderbird.net/en-US/desktop/",
       "https://www.thunderbird.net/en-US/donate/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Toutes tes adresses mail dans un seul logiciel",
+        "Gratuit, financé par les dons"
+      ],
+      "losses": [
+        "Ce n’est qu’un logiciel : il te faut un fournisseur de mail",
+        "Interface plus classique que Gmail"
+      ]
+    }
   },
   {
     "id": "tor-browser",
@@ -1262,7 +1816,17 @@
       "https://www.torproject.org/",
       "https://www.torproject.org/download/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Anonymat fort grâce au réseau Tor",
+        "Cookies effacés à chaque fermeture"
+      ],
+      "losses": [
+        "Navigation plus lente",
+        "Certains sites bloquent Tor ou demandent des captchas"
+      ]
+    }
   },
   {
     "id": "tuta",
@@ -1289,6 +1853,16 @@
       "sources": [
         "https://tuta.com/sustainability"
       ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Mails, objet compris, et agenda chiffrés",
+        "Serveurs alimentés en énergie renouvelable"
+      ],
+      "losses": [
+        "Pas d’IMAP : impossible d’utiliser un autre logiciel de mail",
+        "Espace gratuit limité"
+      ]
     }
   },
   {
@@ -1310,7 +1884,17 @@
       "https://blog.cozy.io/fr/grande-nouvelle/",
       "https://blog.cozy.io/fr/a-partir-du-7-juillet-votre-cozy-cloud-entame-sa-transformation-en-twake-workplace/"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Cloud français et libre",
+        "Fichiers, mots de passe et notes au même endroit"
+      ],
+      "losses": [
+        "5 Go gratuits seulement",
+        "Moins d’applis connectées que Google Drive"
+      ]
+    }
   },
   {
     "id": "ubuntu",
@@ -1330,7 +1914,17 @@
       "https://ubuntu.com/community/docs/ethos/mission",
       "https://ubuntu.com/community/docs/governance/canonical"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit et très répandu : beaucoup d’aide en ligne",
+        "Mises à jour de sécurité suivies"
+      ],
+      "losses": [
+        "Certains logiciels Windows indisponibles",
+        "Un temps d’adaptation"
+      ]
+    }
   },
   {
     "id": "vivaldi",
@@ -1352,7 +1946,17 @@
       "https://vivaldi.com/privacy/browser/",
       "https://help.vivaldi.com/desktop/privacy/is-vivaldi-open-source/"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Très personnalisable (onglets, mails, notes intégrés)",
+        "Ne collecte pas tes données de navigation"
+      ],
+      "losses": [
+        "Moteur Chromium, développé par Google",
+        "Interface en partie fermée"
+      ]
+    }
   },
   {
     "id": "zorin-os",
@@ -1373,7 +1977,17 @@
       "https://zorin.com/os/download/",
       "https://zorin.com/about/"
     ],
-    "verifiedAt": "2026-11-16"
+    "verifiedAt": "2026-11-16",
+    "tradeoffs": {
+      "gains": [
+        "Ressemble à Windows ou macOS au choix",
+        "Essayable depuis une clé USB"
+      ],
+      "losses": [
+        "Édition Pro payante",
+        "Certains logiciels Windows à remplacer"
+      ]
+    }
   },
   {
     "id": "infomaniak-mail",
@@ -1410,6 +2024,16 @@
       "sources": [
         "https://www.infomaniak.com/en/ecology",
         "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
+      ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Adresse gratuite à vie avec 20 Go",
+        "Données en Suisse, sans publicité"
+      ],
+      "losses": [
+        "Numéro de téléphone demandé pour l’offre gratuite",
+        "Pas de chiffrement de bout en bout par défaut"
       ]
     }
   },
@@ -1448,6 +2072,16 @@
         "https://www.infomaniak.com/en/ecology",
         "https://news.infomaniak.com/en/infomaniak-inaugurates-a-revolutionary-data-center-that-recovers-100-of-its-energy-for-building-heating/"
       ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, illimité, sans compte",
+        "Serveurs en Suisse"
+      ],
+      "losses": [
+        "Enregistrement réservé aux offres payantes",
+        "Chiffrement de bout en bout absent sur mobile"
+      ]
     }
   },
   {
@@ -1469,7 +2103,17 @@
       "https://blog.mailfence.com/best-free-email-providers/",
       "https://kb.mailfence.com/kb/is-mailfence-open-source/"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Chiffrement OpenPGP intégré",
+        "Éditeur belge indépendant"
+      ],
+      "losses": [
+        "Offre gratuite très limitée",
+        "Interface moins moderne que Gmail"
+      ]
+    }
   },
   {
     "id": "posteo",
@@ -1497,6 +2141,16 @@
       "text": "Serveurs et bureaux alimentés à 100 % par l’électricité verte de Green Planet Energy (barrages et éoliennes en Allemagne et en Autriche).",
       "sources": [
         "https://posteo.de/en/site/sustainability"
+      ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Sans publicité, inscription sans données personnelles",
+        "Électricité verte"
+      ],
+      "losses": [
+        "Payant (1 € par mois)",
+        "Pas d’offre gratuite ni d’appli dédiée"
       ]
     }
   },
@@ -1528,7 +2182,17 @@
           "https://wiki.zaclys.com/index.php/Cloud"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Petit hébergeur français de services libres",
+        "Mail et cloud pour environ 1 € par mois"
+      ],
+      "losses": [
+        "Structure modeste",
+        "Moins de fonctions qu’un grand fournisseur"
+      ]
+    }
   },
   {
     "id": "searxng",
@@ -1556,7 +2220,17 @@
           "https://searx.space/"
         ]
       }
-    ]
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Interroge d’autres moteurs sans te pister",
+        "Libre, installable chez toi"
+      ],
+      "losses": [
+        "Dépend des résultats de Google et Bing",
+        "Qualité variable selon l’instance choisie"
+      ]
+    }
   },
   {
     "id": "leviia",
@@ -1577,7 +2251,17 @@
       "https://www.leviia.com/en/why-leviia/",
       "https://www.leviia.com/en/leviia-next/"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Données stockées en France",
+        "Collaboration basée sur Nextcloud"
+      ],
+      "losses": [
+        "Pas d’offre gratuite",
+        "Moins connu, moins d’applis tierces"
+      ]
+    }
   },
   {
     "id": "onlyoffice",
@@ -1598,7 +2282,17 @@
       "https://www.onlyoffice.com/about",
       "https://www.onlyoffice.com/blog/2026/05/onlyoffice-license-and-trademark-policy"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Très compatible avec Word, Excel et PowerPoint",
+        "Gratuit et libre sur ordinateur"
+      ],
+      "losses": [
+        "Édition à plusieurs réservée aux versions serveur",
+        "Moins d’options avancées que Microsoft Office"
+      ]
+    }
   },
   {
     "id": "debian",
@@ -1618,7 +2312,17 @@
       "https://www.debian.org/intro/about",
       "https://www.debian.org/social_contract.fr.html"
     ],
-    "verifiedAt": "2026-11-17"
+    "verifiedAt": "2026-11-17",
+    "tradeoffs": {
+      "gains": [
+        "Très stable et entièrement libre",
+        "Porté par une communauté de bénévoles"
+      ],
+      "losses": [
+        "Logiciels moins récents par défaut",
+        "Installation un peu plus technique"
+      ]
+    }
   },
   {
     "id": "ecosia-browser",
@@ -1654,6 +2358,16 @@
         "https://www.bcorporation.net/en-us/find-a-b-corp/company/ecosia-gmbh/",
         "https://support.ecosia.org/article/33-how-does-ecosia-make-money"
       ]
+    },
+    "tradeoffs": {
+      "gains": [
+        "Recherche Ecosia et blocage des pisteurs intégrés",
+        "Bénéfices reversés au climat"
+      ],
+      "losses": [
+        "Résultats de recherche venus de Bing",
+        "Basé sur des navigateurs existants (Chromium, Firefox)"
+      ]
     }
   },
   {
@@ -1679,7 +2393,16 @@
       "https://ente.com/help/auth/",
       "https://ente.com/help/auth/migration/export"
     ],
-    "verifiedAt": "2026-11-21"
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Codes sauvegardés et synchronisés, chiffrés de bout en bout",
+        "Fonctionne sur téléphone et ordinateur"
+      ],
+      "losses": [
+        "Compte Ente nécessaire pour la synchronisation"
+      ]
+    }
   },
   {
     "id": "aegis",
@@ -1698,7 +2421,17 @@
       "https://getaegis.app/",
       "https://getaegis.app/aegis/privacy.html"
     ],
-    "verifiedAt": "2026-11-21"
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Coffre chiffré, aucune donnée collectée",
+        "Import depuis Google Authenticator"
+      ],
+      "losses": [
+        "Android seulement",
+        "Pas de synchronisation : sauvegardes à faire toi-même"
+      ]
+    }
   },
   {
     "id": "2fas",
@@ -1718,6 +2451,16 @@
       "https://2fas.com/about-us/",
       "https://2fas.com/privacy-policy/"
     ],
-    "verifiedAt": "2026-11-21"
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit et libre, sans compte",
+        "Extension de navigateur pour remplir les codes"
+      ],
+      "losses": [
+        "Éditeur américain",
+        "Synchronisation via iCloud ou Google Drive"
+      ]
+    }
   }
 ]

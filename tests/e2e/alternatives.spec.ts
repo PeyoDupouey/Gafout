@@ -131,3 +131,12 @@ test('badge « Engagement écologique » : visible, sourcé, expliqué sur /nos-
   await expect(page).toHaveURL(/\/nos-criteres#ecologie$/);
   await expect(page.locator('#ecologie')).toBeVisible();
 });
+
+test('« + / − » : ce qu’on gagne et ce qu’on perd, sur la fiche et dans le bilan', async ({ page }) => {
+  await page.goto('/alternatives/gmail');
+  const proton = page.locator('.alt-card', { has: page.getByRole('heading', { name: 'Proton Mail', exact: true }) });
+  await proton.locator('details.alt-card__more > summary').click();
+  await expect(proton.locator('.tradeoffs__title')).toHaveText('Par rapport à Gmail');
+  await expect(proton.getByRole('list', { name: 'Ce que tu gagnes' }).locator('li').first()).toBeVisible();
+  await expect(proton.getByRole('list', { name: 'Ce que tu perds' }).locator('li').first()).toBeVisible();
+});

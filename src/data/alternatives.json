@@ -2462,5 +2462,517 @@
         "Synchronisation via iCloud ou Google Drive"
       ]
     }
+  },
+  {
+    "id": "simplex-chat",
+    "name": "SimpleX Chat",
+    "url": "https://simplex.chat/",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": "simplex-chat",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "GB",
+    "hostingCountry": "choice",
+    "summary": "Messagerie qui n’attribue aucun identifiant à ses utilisateurs : ni numéro, ni nom d’utilisateur, ni même un numéro aléatoire. Applis libres (AGPLv3) sur téléphone et ordinateur.",
+    "sources": [
+      "https://simplex.chat/",
+      "https://simplex.chat/privacy/",
+      "https://simplex.chat/downloads/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Aucun numéro ni identifiant, même aléatoire",
+        "Chiffrement de bout en bout, code libre"
+      ],
+      "losses": [
+        "Ajouter un contact passe par un lien ou un QR code",
+        "Très peu de tes contacts l’utilisent"
+      ]
+    }
+  },
+  {
+    "id": "delta-chat",
+    "name": "Delta Chat",
+    "url": "https://delta.chat/",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": "delta-chat",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "choice",
+    "summary": "Messagerie libre et décentralisée qui fonctionne sur le réseau des e-mails, chiffrée de bout en bout par défaut. Applis Android, iPhone et ordinateur.",
+    "sources": [
+      "https://delta.chat/en/",
+      "https://delta.chat/en/help",
+      "https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Sans numéro de téléphone, décentralisée",
+        "Chiffrée de bout en bout par défaut"
+      ],
+      "losses": [
+        "Notifications instantanées via les services d’Apple ou de Google",
+        "Peu de tes contacts l’utilisent"
+      ]
+    }
+  },
+  {
+    "id": "jami",
+    "name": "Jami",
+    "url": "https://jami.net/",
+    "categories": [
+      "visio",
+      "messageries-instantanees"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "CA",
+    "hostingCountry": "device",
+    "summary": "Appels vidéo, messages et partage d’écran de pair à pair, sans serveur central ni données personnelles pour créer un compte. Logiciel GNU, sur ordinateur et téléphone.",
+    "sources": [
+      "https://jami.net/",
+      "https://docs.jami.net/en_US/user/introduction.html",
+      "https://jami.net/donate/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Appels directs entre appareils, sans serveur",
+        "Compte sans adresse mail ni numéro"
+      ],
+      "losses": [
+        "Les deux appareils doivent être en ligne en même temps",
+        "Moins fluide que les grandes applis de visio"
+      ]
+    }
+  },
+  {
+    "id": "zen-browser",
+    "name": "Zen Browser",
+    "url": "https://zen-browser.app/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "zen-browser",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Navigateur libre basé sur Firefox, avec onglets verticaux et espaces de travail. Il dit ne collecter aucune télémétrie ni rapport de plantage.",
+    "sources": [
+      "https://zen-browser.app/",
+      "https://zen-browser.app/privacy-policy/",
+      "https://docs.zen-browser.app/faq"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Basé sur Firefox, sans télémétrie",
+        "Onglets verticaux et espaces de travail"
+      ],
+      "losses": [
+        "Ne lit pas les vidéos protégées (Netflix…)",
+        "Ordinateur seulement"
+      ]
+    }
+  },
+  {
+    "id": "mojeek",
+    "name": "Mojeek",
+    "url": "https://www.mojeek.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "mojeek",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "GB",
+    "hostingCountry": "GB",
+    "summary": "Moteur de recherche britannique avec son propre robot et son propre index, qui ne garde ni adresse IP ni historique de recherche.",
+    "sources": [
+      "https://www.mojeek.com/about/why-mojeek",
+      "https://www.mojeek.com/about/press/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Son propre index, indépendant de Google et Bing",
+        "Ne garde ni ton adresse IP ni ton historique"
+      ],
+      "losses": [
+        "Index plus petit : résultats parfois moins complets",
+        "Peu de résultats locaux en français"
+      ]
+    }
+  },
+  {
+    "id": "filen",
+    "name": "Filen",
+    "url": "https://filen.io/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "filen",
+    "pricing": "freemium",
+    "priceNote": "10 Go gratuits à l’inscription, offres payantes pour plus d’espace.",
+    "openSource": "partial",
+    "jurisdiction": "DE",
+    "hostingCountry": "DE",
+    "summary": "Stockage en ligne chiffré de bout en bout sur ton appareil avant l’envoi, avec des serveurs en Allemagne. Les applications sont open source.",
+    "sources": [
+      "https://filen.io/faq",
+      "https://filen.io/encryption",
+      "https://filen.io/hub/free-10-gb-at-signup-eligibility-check-before-creating-an-account/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Fichiers chiffrés de bout en bout",
+        "Serveurs en Allemagne, 10 Go gratuits"
+      ],
+      "losses": [
+        "Pas d’édition de documents en ligne",
+        "Moins d’applis connectées que Google Drive"
+      ]
+    }
+  },
+  {
+    "id": "keepassdx",
+    "name": "KeePassDX",
+    "url": "https://www.keepassdx.com/",
+    "categories": [
+      "mots-de-passe"
+    ],
+    "logo": null,
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Gestionnaire de mots de passe Android libre (GPLv3), compatible avec les fichiers KeePass, sans connexion Internet, sans publicité ni pistage.",
+    "sources": [
+      "https://www.keepassdx.com/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Fonctionne sans Internet, sans compte",
+        "Même fichier que KeePassXC sur ordinateur"
+      ],
+      "losses": [
+        "Android seulement",
+        "Synchronisation à organiser toi-même"
+      ]
+    }
+  },
+  {
+    "id": "cryptomator",
+    "name": "Cryptomator",
+    "url": "https://cryptomator.org/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "cryptomator",
+    "pricing": "freemium",
+    "priceNote": "Gratuit sur ordinateur ; applis mobiles en achat unique pour pouvoir modifier.",
+    "openSource": true,
+    "jurisdiction": "DE",
+    "hostingCountry": "choice",
+    "summary": "Chiffre tes fichiers avant qu’ils partent dans le cloud de ton choix (y compris Google Drive ou OneDrive), avec un code libre et audité.",
+    "sources": [
+      "https://cryptomator.org/",
+      "https://cryptomator.org/downloads/",
+      "https://cryptomator.org/for-individuals/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Chiffre tes fichiers même sur Google Drive ou OneDrive",
+        "Libre et audité"
+      ],
+      "losses": [
+        "Ce n’est pas un stockage : il faut un cloud à côté",
+        "Applis mobiles payantes pour modifier"
+      ]
+    }
+  },
+  {
+    "id": "syncthing",
+    "name": "Syncthing",
+    "url": "https://syncthing.net/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "syncthing",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Synchronise tes fichiers directement entre tes appareils, sans passer par un cloud : les données ne restent jamais sur un serveur tiers.",
+    "sources": [
+      "https://syncthing.net/",
+      "https://docs.syncthing.net/users/faq.html"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Aucun cloud : tes fichiers restent sur tes appareils",
+        "Libre, sans compte"
+      ],
+      "losses": [
+        "Les appareils doivent être allumés en même temps",
+        "Pas d’appli officielle sur iPhone"
+      ]
+    }
+  },
+  {
+    "id": "antennapod",
+    "name": "AntennaPod",
+    "url": "https://antennapod.org/",
+    "categories": [
+      "musique"
+    ],
+    "logo": "antennapod",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli de podcasts libre pour Android, sans publicité ni pistage, à la place des podcasts de Google, Apple ou Spotify.",
+    "sources": [
+      "https://antennapod.org/",
+      "https://antennapod.org/privacy/",
+      "https://antennapod.org/about/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Podcasts sans publicité ni pistage",
+        "Abonnements gardés sur ton téléphone"
+      ],
+      "losses": [
+        "Android seulement",
+        "Podcasts exclusifs à Spotify indisponibles"
+      ]
+    }
+  },
+  {
+    "id": "iodeos",
+    "name": "iodéOS",
+    "url": "https://iode.tech/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": null,
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Android dégooglisé et open source, pensé pour la vie privée, disponible sur plus de 60 téléphones (Fairphone, Pixel, OnePlus…), y compris des modèles plus mis à jour par leur fabricant.",
+    "sources": [
+      "https://iode.tech/iodeos-official-supported-devices/",
+      "https://blog.iode.tech/ai-mobile-os-integrations-are-planned-obsolescence/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Android sans Google, sur plus de 60 téléphones",
+        "Prolonge la vie des téléphones abandonnés"
+      ],
+      "losses": [
+        "Installation technique, ou téléphone à acheter",
+        "Certaines applis bancaires peuvent mal fonctionner"
+      ]
+    }
+  },
+  {
+    "id": "jan",
+    "name": "Jan",
+    "url": "https://www.jan.ai/",
+    "categories": [
+      "ia"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Application libre (Apache 2.0) pour faire tourner des modèles d’IA directement sur ton ordinateur, hors ligne, sans compte.",
+    "sources": [
+      "https://www.jan.ai/",
+      "https://www.jan.ai/post/run-ai-models-locally"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Tout reste sur ton ordinateur, même hors ligne",
+        "Libre et sans compte"
+      ],
+      "losses": [
+        "Demande un ordinateur récent (16 Go de mémoire conseillés)",
+        "Modèles moins puissants que les grands assistants en ligne"
+      ]
+    }
+  },
+  {
+    "id": "ironfox",
+    "name": "IronFox",
+    "url": "https://ironfoxoss.org/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Navigateur Android basé sur Firefox, débarrassé de ses outils de télémétrie et de pistage, avec uBlock Origin inclus.",
+    "sources": [
+      "https://ironfoxoss.org/",
+      "https://ironfoxoss.org/docs/faq/",
+      "https://ironfoxoss.org/patches/privacy/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Firefox sans télémétrie, uBlock Origin inclus",
+        "Réglages renforcés contre le pistage"
+      ],
+      "losses": [
+        "Android seulement, à télécharger hors Play Store",
+        "Moins sûr qu’un navigateur Chromium selon ses auteurs"
+      ]
+    }
+  },
+  {
+    "id": "stratum",
+    "name": "Stratum",
+    "url": "https://stratumauth.com/",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Application Android libre (GPL 3.0) de double authentification, avec sauvegardes chiffrées, sans connexion Internet ni lien avec une entreprise.",
+    "sources": [
+      "https://stratumauth.com/",
+      "https://stratumauth.com/wiki/faq",
+      "https://stratumauth.com/wiki/import-from-google-authenticator"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Fonctionne sans Internet",
+        "Import depuis Google Authenticator"
+      ],
+      "losses": [
+        "Android seulement, hors Play Store"
+      ]
+    }
+  },
+  {
+    "id": "fossify-calendar",
+    "name": "Fossify Calendar",
+    "url": "https://www.fossify.org/",
+    "categories": [
+      "agenda"
+    ],
+    "logo": null,
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Agenda Android libre, sans publicité ni pistage, qui ne demande même pas l’accès à Internet. Suite des anciennes Simple Mobile Tools.",
+    "sources": [
+      "https://www.fossify.org/",
+      "https://www.fossify.org/policy/calendar.html",
+      "https://www.fossify.org/about/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Aucune publicité, aucun accès à Internet",
+        "Agenda sur ton téléphone, sans compte"
+      ],
+      "losses": [
+        "Android seulement",
+        "Partage d’agenda à organiser avec un autre outil"
+      ]
+    }
+  },
+  {
+    "id": "session",
+    "name": "Session",
+    "url": "https://getsession.org/",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": "session",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": "worldwide",
+    "summary": "Messagerie libre sans numéro de téléphone ni adresse mail : ton compte est une clé créée sur ton appareil. Portée par une fondation suisse, auditée par Quarkslab.",
+    "sources": [
+      "https://getsession.org/faq",
+      "https://getsession.org/blog/introducing-the-session-technology-foundation",
+      "https://getsession.org/privacy-policy"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "Ni numéro ni adresse mail",
+        "Réseau décentralisé, code audité"
+      ],
+      "losses": [
+        "Moins fluide que WhatsApp pour les appels",
+        "Peu de tes contacts l’utilisent"
+      ]
+    },
+    "caveats": [
+      {
+        "text": "La fondation qui porte Session a dû mettre son développement en pause faute d’argent, avant de le relancer grâce aux dons : son avenir dépend de ses financements.",
+        "sources": [
+          "https://getsession.org/blog/introducing-the-session-technology-foundation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "libretube",
+    "name": "LibreTube",
+    "url": "https://libretube.dev/",
+    "categories": [
+      "video"
+    ],
+    "logo": "libretube",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Client YouTube libre (GPL-3.0) pour Android, qui contourne au maximum la collecte de données de Google.",
+    "sources": [
+      "https://libretube.dev/"
+    ],
+    "verifiedAt": "2026-11-21",
+    "tradeoffs": {
+      "gains": [
+        "YouTube sans publicité ni compte Google",
+        "Abonnements gardés sans compte"
+      ],
+      "losses": [
+        "Android seulement, hors Play Store",
+        "Peut cesser de marcher quand YouTube change"
+      ]
+    }
   }
 ]

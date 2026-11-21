@@ -116,3 +116,13 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | ente-auth | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | aegis | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | 2fas | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| simplex-chat | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| delta-chat | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| zen-browser | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| mojeek | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| filen | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| cryptomator | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| syncthing | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| antennapod | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| session | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| libretube | Simple Icons | CC0 1.0 | https://simpleicons.org/ |

@@ -137,5 +137,15 @@
   "microsoft": "selfhst:microsoft",
   "ente-auth": "selfhst:ente-auth",
   "aegis": "simpleicons:aegisauthenticator",
-  "2fas": "simpleicons:2fas"
+  "2fas": "simpleicons:2fas",
+  "simplex-chat": "selfhst:simplex-chat",
+  "delta-chat": "selfhst:delta-chat",
+  "zen-browser": "simpleicons:zenbrowser",
+  "mojeek": "simpleicons:mojeek",
+  "filen": "simpleicons:filen",
+  "cryptomator": "simpleicons:cryptomator",
+  "syncthing": "simpleicons:syncthing",
+  "antennapod": "simpleicons:antennapod",
+  "session": "simpleicons:session",
+  "libretube": "simpleicons:libretube"
 }

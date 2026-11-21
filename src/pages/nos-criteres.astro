@@ -101,6 +101,20 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
     ))}
   </ul>
 
+  <h2 id="banques">Banques : ce qu’on compare</h2>
+  <p>
+    La rubrique <a class="link" href="/banques">Choisir sa banque</a> ne compte pas dans ton score. Pour chaque banque, on cite
+    sa politique officielle ou un rapport indépendant, et rien d’autre :
+  </p>
+  <ul>
+    <li><strong>Énergies fossiles</strong> : « exclut » (politique publiée par la banque), « sortie annoncée » (engagement daté)
+      ou « finance encore » (d’après Reclaim Finance ou le rapport Banking on Climate Chaos).</li>
+    <li><strong>Pisteurs</strong> : nombre détecté par Exodus Privacy dans l’appli Android, avec la version analysée.</li>
+    <li><strong>Paiement</strong> : compatibilité Wero, Apple Pay et Google Pay, d’après la banque ou EPI (l’éditeur de Wero).</li>
+    <li><strong>Prix</strong> : d’après la grille tarifaire officielle.</li>
+  </ul>
+  <p>Aucune banque ne paie Gafout, l’ordre est alphabétique, et ce n’est pas un conseil financier.</p>
+
   <h2>Les alternatives avec réserves</h2>
   <ul class="reserved">
     {reserved.map((a) => (

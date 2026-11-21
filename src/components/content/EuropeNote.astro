@@ -8,7 +8,8 @@ import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
 import { countryLabel } from '../../lib/alternatives/format';
 
 interface Props {
-  alt: Alternative;
+  /** Seul le pays de l'éditeur compte (alternative ou banque). */
+  alt: Pick<Alternative, 'jurisdiction'>;
 }
 const { alt } = Astro.props;
 const status = europeStatus(alt.jurisdiction);

@@ -346,6 +346,21 @@
   color: var(--success);
 }
 
+.badge--fossil-excludes {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.badge--fossil-exiting {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.badge--fossil-finances {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
 .badge--eu {
   color: #1d3a8a;
   background: #e5ebff;
@@ -531,7 +546,33 @@
 /* Mobile : le tableau comparatif répète les fiches (prix, code, pays) ; on le masque.
    Il reste dans la page pour les ordinateurs, Google et les moteurs IA. */
 @media (max-width: 720px) {
-  .content-page > .compare-section {
+  .content-page .compare-section {
     display: none;
   }
+}
+
+/* Fiches dans une page de texte (/banques) : les badges gardent leur mise en ligne. */
+.prose .alt-card .badges {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+}
+
+/* Couleurs des badges : déclarées après .badge pour ne pas être écrasées par son fond neutre. */
+.badges .badge--eu {
+  color: #1d3a8a;
+  background: #e5ebff;
+}
+.badges .badge--eco,
+.badges .badge--fossil-excludes {
+  color: var(--success);
+  background: var(--success-bg);
+}
+.badges .badge--fossil-exiting {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+.badges .badge--fossil-finances {
+  color: var(--danger);
+  background: var(--danger-bg);
 }

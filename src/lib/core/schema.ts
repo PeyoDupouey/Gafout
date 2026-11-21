@@ -50,6 +50,37 @@ export const gdprContactSchema = z
   })
   .refine((c) => c.channel !== 'email' || !!c.email, { message: 'canal « email » sans adresse' });
 
+/** Une affirmation sourcée (prix, politique, compatibilité…). */
+const sourcedText = z.object({ text: z.string().min(10), sources: z.array(httpsUrl).min(1) });
+const ecologySchema = z.object({ level: z.enum(['certified', 'declared']), text: z.string().min(20), sources: z.array(httpsUrl).min(1) });
+
+/** Rubrique Banques (hors score du bilan) : chaque information est sourcée, `null` = « Non vérifié ». */
+export const bankSchema = z.object({
+  id: slug,
+  name: z.string().min(1),
+  url: httpsUrl,
+  kind: z.enum(['cooperative', 'neobank', 'payment', 'traditional']),
+  logo: logoSlug,
+  /** Pays de l'agrément (code ISO) ; null = non vérifié. */
+  jurisdiction: z.string().regex(/^[A-Z]{2}$/).nullable(),
+  summary: z.string().min(20),
+  pricing: sourcedText.nullable(),
+  fossil: sourcedText.extend({ level: z.enum(['excludes', 'exiting', 'finances']) }).nullable(),
+  /** Pisteurs détectés par Exodus Privacy dans l'appli Android (version analysée). */
+  trackers: z.object({ count: z.number().int().min(0), version: z.string().min(1), report: httpsUrl }).nullable(),
+  /** Paiement : true / false / null (non vérifié), avec leurs sources. */
+  payments: z.object({
+    wero: z.boolean().nullable(),
+    applePay: z.boolean().nullable(),
+    googlePay: z.boolean().nullable(),
+    sources: z.array(httpsUrl),
+  }),
+  ecology: ecologySchema.optional(),
+  caveats: z.array(z.object({ text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(1).optional(),
+  sources: z.array(httpsUrl).min(1),
+  verifiedAt: isoDate,
+});
+
 export const companySchema = z.object({
   id: slug,
   label: z.string().min(1),
@@ -165,3 +196,4 @@ export type Company = z.infer<typeof companySchema>;
 export type GdprContact = z.infer<typeof gdprContactSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 export type Alternative = z.infer<typeof alternativeSchema>;
+export type Bank = z.infer<typeof bankSchema>;

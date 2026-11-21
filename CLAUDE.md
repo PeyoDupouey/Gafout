@@ -74,6 +74,10 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos.
+- /banques (« Choisir sa banque », hors score) : src/data/banks.json (schéma `bankSchema`), fiches BankCard + tableau,
+  critères sur /nos-criteres#banques : énergies fossiles (politique de la banque ou Reclaim Finance / Banking on Climate
+  Chaos), pisteurs Exodus Privacy, Wero / Apple Pay / Google Pay, prix. Sources : site officiel de la banque ou liste
+  blanche src/lib/banks/sources.ts. Aucune commission, ordre alphabétique, pas un conseil financier.
 - Score : poids 1 à 3 par usage ; un usage est « dépendant » tant qu'un service GAFAM y est coché et pas migré.
 
 ## 5. SEO & GEO

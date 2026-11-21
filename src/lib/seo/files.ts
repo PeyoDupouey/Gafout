@@ -37,6 +37,7 @@ export function llmsTxt(site: string, { usages, guides }: LlmsInput): string {
     link('Toutes les alternatives', '/alternatives'),
     link('Nos critères de sélection', '/nos-criteres', 'les 4 critères et les services écartés'),
     link('Guides de migration', '/guides'),
+    link('Choisir sa banque', '/banques', 'banques comparées : énergies fossiles, pisteurs, Wero, prix'),
     link('Demande de suppression RGPD', '/suppression-compte-rgpd', 'lettre article 17 prête à copier'),
     link('Comment on calcule ton score', '/comment-on-calcule-ton-score'),
     '',

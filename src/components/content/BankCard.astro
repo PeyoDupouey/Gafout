@@ -1,0 +1,118 @@
+---
+/**
+ * Fiche d'une banque (rubrique /banques), sur le modèle d'AlternativeCard : badges toujours visibles,
+ * détail sourcé dans « En savoir plus ». `null` = « Non vérifié ».
+ */
+import BrandLogo from '../visual/BrandLogo.astro';
+import EuropeNote from './EuropeNote.astro';
+import type { Bank } from '../../lib/core/schema';
+import { getLogo, initials } from '../../lib/logos';
+import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
+import { countryLabel } from '../../lib/alternatives/format';
+import { ECOLOGY_LABEL } from '../../lib/alternatives/ecology';
+import { BANK_KIND_LABEL, FOSSIL_LABEL } from '../../lib/banks/sources';
+
+interface Props {
+  bank: Bank;
+}
+const { bank } = Astro.props;
+const host = new URL(bank.url).hostname.replace(/^www\./, '');
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const europe = europeStatus(bank.jurisdiction);
+const yesNo = (v: boolean | null) => (v === null ? 'Non vérifié' : v ? 'Oui' : 'Non');
+---
+<article class="alt-card bank-card card card--sm lift">
+  <div class="alt-card__head">
+    <span class="lift__icon"><BrandLogo logo={bank.logo ? getLogo(bank.logo) : null} initials={initials(bank.name)} size={48} /></span>
+    <div class="alt-card__id">
+      <h3>{bank.name}</h3>
+      <p class="alt-card__host">{host}</p>
+    </div>
+    {bank.caveats && <span class="pill pill--in-progress alt-card__flag">Avec réserves</span>}
+  </div>
+
+  <ul class="badges" aria-label={`En bref : ${bank.name}`}>
+    <li class="badge">{BANK_KIND_LABEL[bank.kind]}</li>
+    {bank.jurisdiction && (
+      <li class="badge"><span class="visually-hidden">Agréée en : </span>{flagEmoji(bank.jurisdiction)} {countryLabel(bank.jurisdiction)}</li>
+    )}
+    {europe === 'eu' && <li class="badge badge--eu">{flagEmoji('EU')} Européenne</li>}
+    {bank.fossil ? (
+      <li class={`badge badge--fossil-${bank.fossil.level}`}>{FOSSIL_LABEL[bank.fossil.level].label}</li>
+    ) : (
+      <li class="badge badge--na">Énergies fossiles : non vérifié</li>
+    )}
+    {bank.ecology && <li class="badge badge--eco"><span aria-hidden="true">🌱</span> Engagement écologique</li>}
+  </ul>
+
+  <p class="alt-card__summary">{bank.summary}</p>
+
+  <details class="alt-card__more">
+    <summary>{bank.caveats ? 'En savoir plus, et pourquoi « avec réserves »' : 'En savoir plus'}</summary>
+    <div class="alt-card__details">
+      <dl class="alt-card__facts">
+        <div>
+          <dt>Prix</dt>
+          <dd>{bank.pricing ? bank.pricing.text : 'Non vérifié'}</dd>
+        </div>
+        <div>
+          <dt>Fossiles</dt>
+          <dd>{bank.fossil ? bank.fossil.text : 'Non vérifié'}</dd>
+        </div>
+        <div>
+          <dt>Pisteurs</dt>
+          <dd>
+            {bank.trackers ? (
+              <>
+                {bank.trackers.count} pisteur{bank.trackers.count > 1 ? 's' : ''} dans l’appli Android (version {bank.trackers.version},{' '}
+                <a class="link" href={bank.trackers.report} {...ext}>rapport Exodus Privacy</a>)
+              </>
+            ) : (
+              'Non vérifié'
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Paiement</dt>
+          <dd>Wero : {yesNo(bank.payments.wero)} · Apple Pay : {yesNo(bank.payments.applePay)} · Google Pay : {yesNo(bank.payments.googlePay)}</dd>
+        </div>
+      </dl>
+      {bank.jurisdiction && <EuropeNote alt={{ jurisdiction: bank.jurisdiction }} />}
+      {bank.ecology && (
+        <div class="eco-note">
+          <p class="eco-note__title"><span aria-hidden="true">🌱</span> Engagement écologique ({ECOLOGY_LABEL[bank.ecology.level]})</p>
+          <p>{bank.ecology.text} <a class="link" href="/nos-criteres#ecologie">Notre critère</a></p>
+        </div>
+      )}
+      {bank.caveats && (
+        <div class="caveat">
+          <p class="caveat__title">Pourquoi ce n’est pas parfait</p>
+          <ul class="caveat__list">
+            {bank.caveats.map((c) => <li>{c.text}</li>)}
+          </ul>
+        </div>
+      )}
+      <p class="alt-card__sources">
+        Vérifié le {new Date(`${bank.verifiedAt}T00:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC' })} · Sources :{' '}
+        {[...new Set([
+          ...bank.sources,
+          ...(bank.pricing?.sources ?? []),
+          ...(bank.fossil?.sources ?? []),
+          ...bank.payments.sources,
+          ...(bank.ecology?.sources ?? []),
+          ...(bank.caveats?.flatMap((c) => c.sources) ?? []),
+        ])].map((src, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="link" href={src} {...ext}>{site(src)}<span class="visually-hidden"> ({bank.name}, source {i + 1})</span></a>
+          </>
+        ))}
+      </p>
+    </div>
+  </details>
+
+  <a class="btn btn--secondary btn--compact alt-card__cta" href={bank.url} {...ext}>
+    Aller sur le site de {bank.name}
+  </a>
+</article>

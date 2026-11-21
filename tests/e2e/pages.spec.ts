@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PROSE = ['/banques', '/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/pourquoi-quitter-les-gafam', '/a-propos', '/mentions-legales'];
+const PROSE = ['/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/pourquoi-quitter-les-gafam', '/a-propos', '/mentions-legales'];
 
 for (const path of PROSE) {
   test(`${path} : un H1, zéro JS, accessible, sans débordement`, async ({ page }) => {
@@ -49,7 +49,7 @@ test('« Offre-moi un café » est dans l’en-tête, en vert, et mène à la pa
 
 test('menu : liens sur ordinateur, burger sur mobile, rubrique en cours signalée', async ({ page, isMobile }) => {
   await page.goto('/alternatives/gmail');
-  const NAV = ['Alternatives', 'Guides', 'Pourquoi les quitter', 'Banques', 'Supprimer un compte'];
+  const NAV = ['Alternatives', 'Guides', 'Pourquoi les quitter', 'Supprimer un compte'];
   let nav;
   if (isMobile) {
     await expect(page.getByRole('navigation', { name: 'Navigation principale' })).toBeHidden();
@@ -72,7 +72,7 @@ test('menu : liens sur ordinateur, burger sur mobile, rubrique en cours signalé
 test('chaque entrée du menu a sa section sur l’accueil', async ({ page }) => {
   await page.goto('/');
   const main = page.locator('main');
-  for (const href of ['/bilan', '/alternatives', '/guides', '/pourquoi-quitter-les-gafam', '/banques', '/suppression-compte-rgpd']) {
+  for (const href of ['/bilan', '/alternatives', '/guides', '/pourquoi-quitter-les-gafam', '/suppression-compte-rgpd']) {
     expect(await main.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);
   }
 });

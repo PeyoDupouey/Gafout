@@ -126,3 +126,5 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | antennapod | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | session | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | libretube | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| lemmy | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| loops | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

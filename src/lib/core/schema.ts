@@ -65,6 +65,8 @@ export const serviceSchema = z.object({
   category: slug,
   logo: logoSlug,
   gdpr: gdprContactSchema.optional(),
+  /** Alternatives qui reprennent le même concept (ex. X → Bluesky), affichées en tête avec un badge. */
+  closest: z.array(z.object({ id: slug, reason: z.string().min(10).max(140) })).min(1).max(2).optional(),
 });
 
 /** Code pays ISO 3166-1 alpha-2, ex. `CH`. */

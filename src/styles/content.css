@@ -549,3 +549,22 @@
   color: var(--success);
   background: var(--success-bg);
 }
+
+/* « Le plus proche de X » : l'alternative qui reprend le concept du service (page d'un service). */
+.closest-badge {
+  justify-self: start;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  color: #fff;
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+.closest-note {
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+}

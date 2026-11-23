@@ -478,7 +478,13 @@
       "controller": "Meta Platforms Ireland Limited",
       "source": "https://www.facebook.com/privacy/policy/",
       "verifiedAt": "2026-11-17"
-    }
+    },
+    "closest": [
+      {
+        "id": "pixelfed",
+        "reason": "Partage de photos en fil, avec filtres, albums et abonnés, comme Instagram."
+      }
+    ]
   },
   {
     "id": "threads",
@@ -492,7 +498,17 @@
       "controller": "Meta Platforms Ireland Limited",
       "source": "https://www.facebook.com/privacy/policy/",
       "verifiedAt": "2026-11-17"
-    }
+    },
+    "closest": [
+      {
+        "id": "mastodon",
+        "reason": "Threads est relié au fédivers : Mastodon propose le même fil de messages courts."
+      },
+      {
+        "id": "bluesky",
+        "reason": "Fil de messages courts et abonnés, comme Threads."
+      }
+    ]
   },
   {
     "id": "linkedin",
@@ -513,7 +529,17 @@
       "controller": "X Internet Unlimited Company",
       "source": "https://x.com/en/privacy",
       "verifiedAt": "2026-11-17"
-    }
+    },
+    "closest": [
+      {
+        "id": "bluesky",
+        "reason": "Fil de messages courts, abonnés, réponses et republications : le même principe que Twitter."
+      },
+      {
+        "id": "mastodon",
+        "reason": "Messages courts publics et abonnements, sur un réseau décentralisé."
+      }
+    ]
   },
   {
     "id": "tiktok",
@@ -527,7 +553,13 @@
       "controller": "TikTok Technology Limited",
       "source": "https://www.tiktok.com/legal/page/eea/privacy-policy/en",
       "verifiedAt": "2026-11-17"
-    }
+    },
+    "closest": [
+      {
+        "id": "loops",
+        "reason": "Vidéos courtes verticales qui défilent, comme TikTok."
+      }
+    ]
   },
   {
     "id": "snapchat",
@@ -556,14 +588,30 @@
       "controller": "Pinterest Europe Ltd.",
       "source": "https://policy.pinterest.com/en/privacy-policy",
       "verifiedAt": "2026-11-17"
-    }
+    },
+    "closest": [
+      {
+        "id": "pinry",
+        "reason": "Mur d’images rangées en tableaux, le même principe que Pinterest."
+      },
+      {
+        "id": "are-na",
+        "reason": "Collections d’images et d’idées partagées, prêtes à l’emploi."
+      }
+    ]
   },
   {
     "id": "reddit",
     "name": "Reddit",
     "company": "reddit",
     "category": "reseaux-sociaux",
-    "logo": "reddit"
+    "logo": "reddit",
+    "closest": [
+      {
+        "id": "lemmy",
+        "reason": "Communautés thématiques, votes et commentaires, comme Reddit."
+      }
+    ]
   },
   {
     "id": "youtube",

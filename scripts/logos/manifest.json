@@ -147,5 +147,7 @@
   "syncthing": "simpleicons:syncthing",
   "antennapod": "simpleicons:antennapod",
   "session": "simpleicons:session",
-  "libretube": "simpleicons:libretube"
+  "libretube": "simpleicons:libretube",
+  "lemmy": "simpleicons:lemmy",
+  "loops": "selfhst:loops"
 }

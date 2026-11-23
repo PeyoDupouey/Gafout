@@ -2974,5 +2974,169 @@
         "Peut cesser de marcher quand YouTube change"
       ]
     }
+  },
+  {
+    "id": "pinry",
+    "name": "Pinry",
+    "url": "https://github.com/pinry/pinry",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "L’équivalent libre de Pinterest : un mur d’images en tuiles pour enregistrer, étiqueter et partager images, vidéos et pages web, avec des tableaux publics ou privés. À installer sur un serveur.",
+    "sources": [
+      "https://github.com/pinry/pinry",
+      "https://github.com/pinry/pinry/releases"
+    ],
+    "verifiedAt": "2026-11-23",
+    "tradeoffs": {
+      "gains": [
+        "Tes tableaux d’images, sans publicité ni pistage",
+        "Tableaux privés ou publics, extension de navigateur"
+      ],
+      "losses": [
+        "À installer sur ton propre serveur",
+        "Pas de découverte d’idées venues d’autres utilisateurs"
+      ]
+    }
+  },
+  {
+    "id": "pinnery",
+    "name": "Pinnery",
+    "url": "https://github.com/danjam/pinnery",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": null,
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Alternative libre (MIT) à Pinterest : enregistre des images dans des tableaux et partage-les en privé, depuis ton navigateur ou ton téléphone. À installer sur un serveur.",
+    "sources": [
+      "https://github.com/danjam/pinnery",
+      "https://github.com/danjam/pinnery/releases/tag/v0.4.0"
+    ],
+    "verifiedAt": "2026-11-23",
+    "caveats": [
+      {
+        "text": "Projet très jeune (version 0.4) et comptes sur invitation : pratique pour un petit groupe, pas encore pour remplacer Pinterest au quotidien.",
+        "sources": [
+          "https://github.com/danjam/pinnery/releases/tag/v0.4.0"
+        ]
+      }
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tableaux d’images privés, sans publicité",
+        "Extension Chrome et partage depuis le téléphone"
+      ],
+      "losses": [
+        "À installer sur ton propre serveur",
+        "Projet encore jeune"
+      ]
+    }
+  },
+  {
+    "id": "are-na",
+    "name": "Are.na",
+    "url": "https://www.are.na/",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": null,
+    "pricing": "freemium",
+    "priceNote": "Gratuit avec un nombre limité de blocs ; abonnement Premium pour un usage illimité.",
+    "openSource": false,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Plateforme pour rassembler images, liens et idées dans des « canaux », sans publicité ni algorithme : elle est financée par les abonnements de ses membres.",
+    "sources": [
+      "https://www.are.na/about",
+      "https://www.are.na/editorial/building-together"
+    ],
+    "verifiedAt": "2026-11-23",
+    "caveats": [
+      {
+        "text": "Son code n’est pas publié (seule son API est ouverte) : impossible de vérifier ses pratiques de l’extérieur.",
+        "sources": [
+          "https://www.are.na/about"
+        ]
+      }
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Sans publicité ni algorithme",
+        "Collections partagées, prêt à l’emploi sans serveur"
+      ],
+      "losses": [
+        "Code fermé",
+        "Nombre de blocs limité en gratuit"
+      ]
+    }
+  },
+  {
+    "id": "lemmy",
+    "name": "Lemmy",
+    "url": "https://join-lemmy.org/",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": "lemmy",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "choice",
+    "summary": "Forum de communautés et de liens comme Reddit, mais libre et décentralisé : des centaines de serveurs reliés entre eux, sans publicité ni capital-risque.",
+    "sources": [
+      "https://join-lemmy.org/",
+      "https://join-lemmy.org/docs/introduction.html",
+      "https://join-lemmy.org/instances"
+    ],
+    "verifiedAt": "2026-11-23",
+    "tradeoffs": {
+      "gains": [
+        "Communautés, votes et discussions comme sur Reddit",
+        "Sans publicité, décentralisé"
+      ],
+      "losses": [
+        "Beaucoup moins de monde que Reddit",
+        "Choisir un serveur peut dérouter au début"
+      ]
+    }
+  },
+  {
+    "id": "loops",
+    "name": "Loops",
+    "url": "https://joinloops.org/",
+    "categories": [
+      "reseaux-sociaux"
+    ],
+    "logo": "loops",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "choice",
+    "summary": "Vidéos courtes façon TikTok, libres et reliées au fédivers (Mastodon, Pixelfed). Créé par le fondateur de Pixelfed, financé par la communauté.",
+    "sources": [
+      "https://joinloops.org/",
+      "https://joinloops.org/our-mission",
+      "https://blog.joinloops.org/loops-joins-the-fediverse/"
+    ],
+    "verifiedAt": "2026-11-23",
+    "tradeoffs": {
+      "gains": [
+        "Vidéos courtes sans publicité",
+        "Relié à Mastodon et Pixelfed"
+      ],
+      "losses": [
+        "Peu de créateurs pour l’instant",
+        "Fonctions encore limitées (pas de direct)"
+      ]
+    }
   }
 ]

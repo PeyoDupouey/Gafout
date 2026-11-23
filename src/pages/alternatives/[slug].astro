@@ -38,9 +38,13 @@ interface Props {
   service: Service | null;
 }
 const { category, service } = Astro.props;
-const alts = alternatives
-  .filter((a) => a.categories.includes(category.id))
-  .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+// Ordre alphabétique ; sur la page d'un service, celles qui reprennent son concept passent en tête.
+const alts = orderForService(
+  alternatives.filter((a) => a.categories.includes(category.id)),
+  service?.closest,
+);
+const closestReason = (id: string) => service?.closest?.find((c) => c.id === id)?.reason;
+const closestNames = alts.filter((a) => closestReason(a.id)).map((a) => a.name);
 const replaced = services.filter((s) => s.category === category.id);
 const names = (list: { name: string }[]) =>
   list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} et ${list.at(-1)!.name}`;
@@ -65,7 +69,7 @@ const updated = alts.length ? latestDate(alts.map((a) => a.verifiedAt)) : null;
 
 const h1 = service ? `Alternative à ${service.name}` : `Alternatives pour ${category.possessive}`;
 const answer = alts.length
-  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} indépendante${alts.length > 1 ? 's' : ''} des GAFAM, présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.${reservedNote}`
+  ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} indépendante${alts.length > 1 ? 's' : ''} des GAFAM, ${closestNames.length ? `en commençant par ${closestNames.join(' et ')}, qui reprend${closestNames.length > 1 ? 'nent' : ''} le plus le concept de ${service!.name}, puis par ordre alphabétique. Compare et choisis selon tes besoins.` : `présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.`}${reservedNote}`
   : rejected.length
     ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
     : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
@@ -94,6 +98,7 @@ const faq = [
     answer: 'Gafout n’affiche une information que si le site officiel de l’alternative la confirme. Sinon, on préfère le dire plutôt que d’inventer.',
   },
 ];
+import { orderForService } from '../../lib/alternatives/closest';
 ---
 <BaseLayout title={title} description={description} noindex={alts.length === 0}>
   <style>
@@ -174,7 +179,7 @@ const faq = [
         <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
         <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {alts.length} alternatives →</p>
         <div class="alt-grid">
-          {alts.map((a) => <AlternativeCard alt={a} versus={service?.name} />)}
+          {alts.map((a) => <AlternativeCard alt={a} versus={service?.name} closestReason={closestReason(a.id)} />)}
         </div>
       </section>
     )}

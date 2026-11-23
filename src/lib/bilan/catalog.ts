@@ -15,6 +15,8 @@ export interface BilanItem {
   url?: string;
   /** Alternative « avec réserves » : imparfaite, problème expliqué sur sa fiche. */
   reserved?: boolean;
+  /** Services : alternatives qui reprennent le même concept, à mettre en tête (ex. X → Bluesky). */
+  closest?: string[];
   /** Ce qu'on gagne et ce qu'on perd par rapport au service GAFAM (alternatives uniquement). */
   tradeoffs?: { gains: string[]; losses: string[] };
 }
@@ -36,7 +38,7 @@ export interface BilanCategory {
 
 interface Input {
   categories: Category[];
-  services: Pick<Service, 'id' | 'name' | 'company' | 'category' | 'logo'>[];
+  services: Pick<Service, 'id' | 'name' | 'company' | 'category' | 'logo' | 'closest'>[];
   alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo' | 'caveats' | 'tradeoffs'>[];
 }
 
@@ -58,7 +60,9 @@ export function buildBilanCatalog({ categories, services, alternatives }: Input)
       alternativesUrl: `/alternatives/${c.id}`,
       primary: Boolean(c.primary),
       ...(c.note ? { note: c.note } : {}),
-      services: services.filter((s) => s.category === c.id).map(item),
+      services: services
+        .filter((s) => s.category === c.id)
+        .map((s) => ({ ...item(s), ...(s.closest ? { closest: s.closest.map((x) => x.id) } : {}) })),
       alternatives: alternatives
         .filter((a) => a.categories.includes(c.id))
         .sort((a, b) => a.name.localeCompare(b.name, 'fr'))

@@ -9,6 +9,7 @@ import { scoreModel, type BilanCategory, type BilanItem } from '../../lib/bilan/
 import { dependencyScore } from '../../lib/analysis/score';
 import { migrationBoard } from '../../lib/bilan/progress';
 import { nextStep } from '../../lib/bilan/next';
+import { orderForService } from '../../lib/alternatives/closest';
 import type { EntryStatus, Inventory } from '../../lib/core/types';
 import type { GuideIndex } from '../../lib/guides';
 import { LogoTile } from '../ui/Visual';
@@ -378,9 +379,10 @@ function ServiceCard({
                 onChange={(e) => onTarget(service.id, e.currentTarget.value || null)}
               >
                 <option value="">Pas encore choisi</option>
-                {category.alternatives.map((a) => (
+                {orderForService(category.alternatives, service.closest?.map((id) => ({ id, reason: '' }))).map((a) => (
                   <option key={a.id} value={a.id}>
-                    {a.reserved ? `${a.name} (avec réserves)` : a.name}
+                    {service.closest?.includes(a.id) ? `★ ${a.name} (le plus proche)` : a.name}
+                    {a.reserved ? ' (avec réserves)' : ''}
                   </option>
                 ))}
               </select>

@@ -15,8 +15,10 @@ interface Props {
   alt: Alternative;
   /** Service GAFAM de référence pour les « + / − » (page d'un service), sinon « les services des GAFAM ». */
   versus?: string;
+  /** Raison pour laquelle cette alternative reprend le concept du service (badge « Le plus proche »). */
+  closestReason?: string;
 }
-const { alt, versus } = Astro.props;
+const { alt, versus, closestReason } = Astro.props;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const ext = { target: '_blank', rel: 'noopener noreferrer external' };
@@ -41,6 +43,9 @@ const europe = europeStatus(alt.jurisdiction);
     {alt.caveats && <span class="pill pill--in-progress alt-card__flag">Avec réserves</span>}
   </div>
 
+  {closestReason && (
+    <p class="closest-badge"><span aria-hidden="true">★</span> Le plus proche de {versus}</p>
+  )}
   <ul class="badges" aria-label={`En bref : ${alt.name}`}>
     <li class:list={['badge', price === null && 'badge--na']}>{price ?? 'Prix non vérifié'}</li>
     <li class:list={['badge', code === null && 'badge--na', alt.openSource === true && 'badge--yes']}>{code ?? 'Code non vérifié'}</li>
@@ -74,6 +79,7 @@ const europe = europeStatus(alt.jurisdiction);
           </div>
         )}
       </dl>
+      {closestReason && <p class="closest-note"><strong>Pourquoi le plus proche :</strong> {closestReason}</p>}
       {alt.tradeoffs && (
         <div class="tradeoffs">
           <p class="tradeoffs__title">Par rapport à {versus ?? 'un service des GAFAM'}</p>

@@ -140,3 +140,21 @@ test('« + / − » : ce qu’on gagne et ce qu’on perd, sur la fiche et dans 
   await expect(proton.getByRole('list', { name: 'Ce que tu gagnes' }).locator('li').first()).toBeVisible();
   await expect(proton.getByRole('list', { name: 'Ce que tu perds' }).locator('li').first()).toBeVisible();
 });
+
+test('« Le plus proche » : sur /alternatives/x, Bluesky en tête avec son badge ; dans le bilan aussi', async ({ page }) => {
+  await page.goto('/alternatives/x');
+  const first = page.locator('.alt-card').first();
+  await expect(first.locator('h3')).toHaveText('Bluesky');
+  await expect(first.locator('.closest-badge')).toHaveText('★ Le plus proche de X (Twitter)');
+  await expect(page.locator('.direct-answer')).toContainText('en commençant par Bluesky et Mastodon');
+  // Sur une page d'usage, l'ordre reste alphabétique et sans badge.
+  await page.goto('/alternatives/reseaux-sociaux');
+  await expect(page.locator('.closest-badge')).toHaveCount(0);
+
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'X (Twitter)', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  const options = await page.getByLabel('Remplacer X (Twitter) par').locator('option').allTextContents();
+  expect(options[1]).toBe('★ Bluesky (le plus proche)');
+});

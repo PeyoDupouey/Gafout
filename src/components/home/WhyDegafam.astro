@@ -53,6 +53,12 @@ const reasons = [
     .why__actions .btn {
       width: 100%;
       justify-content: space-between;
+      /* Sur petit écran, le texte passe à la ligne au lieu de faire déborder la page. */
+      height: auto;
+      min-height: 48px;
+      padding-block: 12px;
+      white-space: normal;
+      text-align: left;
     }
   }
   .why {

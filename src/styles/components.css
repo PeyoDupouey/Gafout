@@ -562,3 +562,17 @@ textarea.field__input {
   color: var(--danger);
   background: var(--danger-bg);
 }
+
+/* Zones tactiles : un lien ou un bouton-lien seul sur sa ligne fait au moins 44 px de haut
+   (recommandation WCAG 2.5.5), sans toucher aux liens au milieu d'une phrase. */
+:is(p, li, dd, .cluster, .usage-links, .gdpr__where) > a.link:only-child,
+.usage-links > a.link,
+.cluster > a.link,
+.gdpr__where > a.link,
+.card > a.link,
+.compare__name > a.link,
+button.link--button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

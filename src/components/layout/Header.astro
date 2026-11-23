@@ -57,6 +57,7 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
   .brand {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: var(--s-1);
     text-decoration: none;
     border-radius: var(--r-control);
@@ -98,6 +99,10 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
   }
   /* Burger : caché sur ordinateur. */
   .burger {
+    display: none;
+  }
+  /* Fermé, le panneau ne doit occuper aucune place (il faisait déborder la page sur petit écran). */
+  .burger:not([open]) .burger__panel {
     display: none;
   }
   .site-header {

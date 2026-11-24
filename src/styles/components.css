@@ -460,6 +460,17 @@ textarea.field__input {
   z-index: 3;
 }
 
+/* Tout le carré blanc déclenche le survol. Quand il remonte de 4 px, une zone invisible prolonge son bas :
+   la souris posée près du bord inférieur ne le « perd » plus (sinon il redescend, remonte… et clignote). */
+.brand-logo--tip::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+}
+.brand-logo--tip:hover::before {
+  bottom: -6px;
+}
+
 .brand-logo--tip:hover::after {
   content: attr(data-name);
   position: absolute;

@@ -94,7 +94,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
     display: flex;
     border-radius: 12px;
   }
-  /* Au clavier aussi, le logo remonte et son nom s'affiche. */
+  /* Au clavier aussi, le logo remonte et son nom s'affiche. Le lien entier (carré blanc compris) reçoit la souris. */
+  .marquee__link:hover :global(.brand-logo--tip),
   .marquee__link:focus-visible :global(.brand-logo--tip) {
     transform: translateY(-4px);
   }
@@ -110,6 +111,17 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
     padding-top: 36px;
     margin-top: -28px;
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  /* Ordinateur : la marge haute d'une rangée recouvre le bas de la précédente. La rangée laisse donc passer
+     la souris et seuls les logos la captent (sinon le bas des carrés blancs ne réagissait pas au survol).
+     Pas sur mobile, où la rangée est une bande qu'on fait glisser du doigt. */
+  @media (min-width: 721px) {
+    .marquee__row {
+      pointer-events: none;
+    }
+    .marquee__link {
+      pointer-events: auto;
+    }
   }
   .marquee__track {
     animation: marquee-roll 70s linear infinite;

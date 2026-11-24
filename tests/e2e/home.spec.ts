@@ -115,6 +115,12 @@ test('survol d’un logo du bandeau : il remonte et affiche le nom du service', 
   await expect(page.getByRole('checkbox', { name: /Mettre en pause/ })).toHaveCount(1);
   await pause.check();
   await expect.poll(() => page.locator('.logo-wall-section .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+  // Tout le carré blanc réagit, jusqu'à son coin inférieur (il n'est plus recouvert par la rangée suivante).
+  await gmail.scrollIntoViewIfNeeded();
+  const box = (await gmail.boundingBox())!;
+  await page.mouse.move(box.x + box.width - 3, box.y + box.height - 3);
+  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
+  await page.mouse.move(0, 0);
   await gmail.hover();
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');

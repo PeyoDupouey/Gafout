@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 const site = process.env.PUBLIC_SITE_URL ?? 'https://gafout.com';
 
 // Pages internes ou en noindex, jamais listées dans le sitemap.
-const INTERNAL_PAGES = ['/mentions-legales'];
+const INTERNAL_PAGES = ['/mentions-legales', '/suggestion-envoyee'];
 
 export default defineConfig({
   site,

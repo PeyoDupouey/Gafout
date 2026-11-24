@@ -1,0 +1,117 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import { categories, services } from '../lib/core/catalog-data';
+
+const groups = categories
+  .map((c) => ({ label: c.label, items: services.filter((s) => s.category === c.id).sort((a, b) => a.name.localeCompare(b.name, 'fr')) }))
+  .filter((g) => g.items.length);
+---
+<ProsePage
+  title="Suggérer une alternative aux GAFAM | Gafout"
+  description="Propose une alternative aux GAFAM qui manque sur Gafout. Formulaire anonyme : ni nom, ni e-mail, ni adresse IP enregistrés. Chaque suggestion est lue par un humain."
+  h1="Suggérer une alternative"
+  answer="Il manque une alternative ? Propose-la ici, de façon anonyme : on n’enregistre que ce que tu écris et la date du jour. Chaque suggestion est lue et vérifiée par un humain, selon nos 4 critères, avant d’être ajoutée."
+  updated="2026-11-24"
+>
+  <div class="form-alert" id="erreur" role="alert">
+    <strong>Vérifie le formulaire :</strong> le nom est obligatoire (2 à 80 caractères), l’adresse du site doit commencer par
+    « https:// », et le message ne doit pas dépasser 1 000 caractères.
+  </div>
+  <div class="form-alert" id="trop" role="alert">
+    <strong>Beaucoup d’envois en peu de temps.</strong> Attends une minute, puis réessaie.
+  </div>
+  <div class="form-alert" id="indisponible" role="alert">
+    <strong>L’envoi est momentanément indisponible.</strong> Tu peux écrire à
+    <a class="link" href="mailto:gafout_contact@proton.me">gafout_contact@proton.me</a>.
+  </div>
+
+  <form class="suggest card" method="post" action="/api/suggestion">
+    <div class="field">
+      <label class="field__label" for="s-name">Nom de l’alternative (obligatoire)</label>
+      <input class="field__input" id="s-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-url">Son site officiel</label>
+      <input class="field__input" id="s-url" name="url" type="url" maxlength="200" pattern="https://.*" placeholder="https://" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-replaces">Elle remplace quel service ?</label>
+      <select class="field__input" id="s-replaces" name="replaces">
+        <option value="">Je ne sais pas, ou plusieurs</option>
+        {
+          groups.map((g) => (
+            <optgroup label={g.label}>
+              {g.items.map((s) => (
+                <option value={s.id}>{s.name}</option>
+              ))}
+            </optgroup>
+          ))
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-why">Pourquoi la proposes-tu ?</label>
+      <textarea class="field__input" id="s-why" name="why" maxlength="1000" rows="5"></textarea>
+    </div>
+    <!-- Champ piège : invisible pour les humains, rempli seulement par les robots de spam. -->
+    <div class="suggest__trap" aria-hidden="true">
+      <label for="s-site">Ne pas remplir</label>
+      <input id="s-site" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="suggest__privacy">
+      Aucune donnée personnelle demandée : ni nom, ni e-mail. On n’enregistre ni ton adresse IP, ni ton navigateur, ni
+      cookie. Les suggestions s’effacent d’elles-mêmes au bout d’un an. N’écris pas d’informations personnelles dans le message.
+    </p>
+    <button class="btn btn--primary" type="submit">Envoyer la suggestion</button>
+  </form>
+
+  <h2>Comment on traite les suggestions</h2>
+  <ul>
+    <li>Une fois par semaine, on lit toutes les suggestions reçues.</li>
+    <li>
+      Chaque alternative proposée est vérifiée sur son site officiel avec <a class="link" href="/nos-criteres">nos 4 critères</a>
+      (indépendance, données qui ne sont pas le produit, pas de pisteur publicitaire, pratiques vérifiables).
+    </li>
+    <li>Une alternative n’est ajoutée qu’après cette vérification, avec ses sources. Aucune suggestion n’est publiée telle quelle.</li>
+  </ul>
+</ProsePage>
+
+<style>
+  /* Liens dans une phrase : restent en ligne (exemptés de la taille de cible tactile). */
+  :global(.prose li > a.link) {
+    display: inline;
+    min-height: 0;
+  }
+  .suggest {
+    display: grid;
+    gap: var(--s-3);
+    margin-block: var(--s-3) var(--s-6);
+  }
+  .suggest .btn {
+    justify-self: start;
+  }
+  .suggest__privacy {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--fs-label);
+  }
+  .suggest__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* Messages d'erreur sans JavaScript : affichés quand l'adresse se termine par #erreur, #trop… */
+  .form-alert {
+    display: none;
+    margin-block: var(--s-2);
+    padding: var(--s-2);
+    border-radius: 16px;
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .form-alert:target {
+    display: block;
+  }
+</style>

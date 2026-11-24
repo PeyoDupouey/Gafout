@@ -568,3 +568,12 @@
   font-size: var(--fs-label);
   color: var(--ink-soft);
 }
+
+/* « Il manque une alternative ? » : lien vers le formulaire anonyme de suggestion. */
+.suggest-cta {
+  margin-block: var(--s-6) 0;
+  padding: var(--s-3);
+  border-radius: 20px;
+  background: var(--brand-soft);
+  text-align: center;
+}

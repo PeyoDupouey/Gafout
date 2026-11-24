@@ -13,6 +13,7 @@ const PAGES = [
   '/nos-criteres',
   '/comment-on-calcule-ton-score',
   '/a-propos',
+  '/suggerer-une-alternative',
 ];
 
 for (const width of [320, 768]) {

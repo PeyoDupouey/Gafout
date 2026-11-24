@@ -13,7 +13,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 ### Contraintes non négociables
 - Aucune donnée collectée. Le bilan vit dans le navigateur (localStorage, clé `gafout:v1` ; l'ancienne clé
   `declic:v1` est reprise puis supprimée ; les sauvegardes « declic » restent acceptées).
-- Site 100 % statique : aucune fonction serveur, aucun script tiers, aucun CDN tiers, polices auto-hébergées,
+- Site 100 % statique : aucune fonction serveur (SEULE exception, choix du porteur du 24/11 : le Worker `worker/index.ts`
+  qui reçoit le formulaire anonyme /suggerer-une-alternative → KV `SUGGESTIONS`, sans IP ni en-tête enregistrés,
+  logique dans src/lib/suggestions/handle.ts ; lecture : `npm run suggestions`), aucun script tiers, aucun CDN tiers, polices auto-hébergées,
   pas de mesure d'audience. CSP stricte (`script-src 'self'`, pas d'attribut style en ligne).
 - Pas de faux avis, faux témoignages, fausses notes ni chiffres inventés présentés comme réels
   (chiffres d'exemple toujours signalés comme tels).
@@ -31,7 +33,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - Hébergement : Cloudflare (Workers, assets statiques, `wrangler.jsonc`), domaine https://gafout.com.
   Dépôt : github.com/PeyoDupouey/Gafout ; pousser sur `phase-1-fondations` ET `main` (main = déployé).
 - Commandes : `npm run check`, `npm test` (Vitest), `npm run test:e2e` (Playwright desktop + mobile 390),
-  `npm run build`. Commande de mise à jour à donner au porteur, en une ligne :
+  `npm run build`, `npm run check:sources` (liens morts ; tâche mensuelle automatique le 1er du mois). Commande de mise à jour à donner au porteur, en une ligne :
   `git checkout -- package-lock.json && git pull && npm ci && npm run build && npm run preview`
 - Don : bouton « Offre-moi un café ☕ » (vert, en-tête) = simple lien vers https://liberapay.com/Peyo/donate
   (surchargeable par PUBLIC_DONATION_URL). Aucun widget ni image Liberapay.
@@ -79,7 +81,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   l'alternative qui reprend son concept passe en tête avec un badge (X → Bluesky…), le reste alphabétique ; idem dans le bilan.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
-  ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos.
+  ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,
+  /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee.
 - Score : poids 1 à 3 par usage ; un usage est « dépendant » tant qu'un service GAFAM y est coché et pas migré.
 
 ## 5. SEO & GEO
@@ -108,5 +111,4 @@ Aucun Review ni AggregateRating.
 
 ## Décisions en attente (côté porteur)
 - Hébergement européen plutôt que Cloudflare (US) ? Codeberg plutôt que GitHub (Microsoft) ?
-- Formulaire de propositions d'alternatives (Codeberg/GitHub + tri hebdomadaire par IA annoncé, validation humaine).
 - Logos manquants : Mailfence (Commons, `npm run logos -- mailfence`), Zaclys, Roole Map.

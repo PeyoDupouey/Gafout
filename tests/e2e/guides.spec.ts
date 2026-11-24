@@ -2,10 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('guides de migration', () => {
-  test('la liste montre les 8 guides, chacun mène à sa page', async ({ page }) => {
+  test('la liste montre les 12 guides, chacun mène à sa page', async ({ page }) => {
     await page.goto('/guides');
     await expect(page.locator('h1')).toHaveText('Guides de migration');
-    await expect(page.locator('.guide-tile')).toHaveCount(8);
+    await expect(page.locator('.guide-tile')).toHaveCount(12);
     await page.locator('.guide-tile', { hasText: 'Migrer de Gmail vers Proton Mail' }).click();
     await expect(page).toHaveURL(/\/guides\/gmail-vers-proton-mail$/);
   });

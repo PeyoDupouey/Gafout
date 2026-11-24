@@ -1,0 +1,34 @@
+---
+{
+  "title": "Migrer de Google Authenticator vers Aegis",
+  "description": "Transfère tes codes de double authentification de Google Authenticator vers Aegis, appli libre et chiffrée pour Android, sans les retaper.",
+  "from": "google-authenticator",
+  "to": "aegis",
+  "updated": "2026-11-24",
+  "before": [
+    "Aegis fonctionne sur Android. Sur iPhone, Ente Auth ou 2FAS proposent aussi l’import depuis Google Authenticator.",
+    "Garde Google Authenticator installé tant que tu n’as pas vérifié que chaque code fonctionne dans Aegis."
+  ],
+  "steps": [
+    {
+      "title": "Exporte tes comptes depuis Google Authenticator",
+      "text": "Dans Google Authenticator, ouvre le menu > Transférer les comptes > Exporter les comptes, puis sélectionne les comptes à déplacer. L’appli affiche un ou plusieurs QR codes. Un verrouillage d’écran est nécessaire.",
+      "sources": ["https://support.google.com/accounts/answer/1066447?hl=fr&co=GENIE.Platform%3DAndroid"]
+    },
+    {
+      "title": "Scanne les QR codes avec Aegis",
+      "text": "Dans Aegis, appuie sur + > Scanner un QR code, et scanne chaque QR code affiché par Google Authenticator (depuis un autre appareil, ou une capture d’écran avec « Scanner une image »).",
+      "sources": ["https://github.com/beemdevelopment/Aegis/issues/701", "https://github.com/beemdevelopment/Aegis/pull/406"]
+    },
+    {
+      "title": "Protège et sauvegarde ton coffre",
+      "text": "Choisis un mot de passe pour chiffrer le coffre d’Aegis, puis active les sauvegardes automatiques chiffrées dans les réglages : sans elles, perdre ton téléphone fait perdre tes codes.",
+      "sources": ["https://github.com/beemdevelopment/Aegis"]
+    }
+  ],
+  "after": [
+    "Teste un code de chaque compte (connexion à un site) avant de supprimer Google Authenticator.",
+    "Ne laisse pas traîner de captures d’écran des QR codes : elles donnent accès à tes comptes."
+  ]
+}
+---

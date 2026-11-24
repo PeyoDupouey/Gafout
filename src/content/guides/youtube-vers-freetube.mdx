@@ -1,0 +1,34 @@
+---
+{
+  "title": "Migrer de YouTube vers FreeTube",
+  "description": "Récupère tes abonnements YouTube et regarde tes chaînes sur ordinateur sans publicité ni pistage, avec l’appli libre FreeTube.",
+  "from": "youtube",
+  "to": "freetube",
+  "updated": "2026-11-24",
+  "before": [
+    "Installe FreeTube sur ton ordinateur depuis freetubeapp.io (Windows, Mac ou Linux). Aucun compte n’est nécessaire.",
+    "Tes abonnements sont gardés seulement sur ton ordinateur : pense à les sauvegarder si tu changes de machine."
+  ],
+  "steps": [
+    {
+      "title": "Exporte tes abonnements avec Google Takeout",
+      "text": "Sur takeout.google.com, désélectionne tout, coche seulement « YouTube et YouTube Music », puis lance l’export. Tu reçois un e-mail avec un fichier zip à télécharger.",
+      "sources": ["https://support.google.com/accounts/answer/3024190?hl=fr", "https://docs.freetubeapp.io/usage/importing-subscriptions/"]
+    },
+    {
+      "title": "Trouve le fichier des abonnements",
+      "text": "Dans le zip, ouvre le dossier YouTube et YouTube Music, puis « abonnements » (subscriptions) : le fichier subscriptions.csv contient la liste de tes chaînes.",
+      "sources": ["https://docs.freetubeapp.io/usage/importing-subscriptions/"]
+    },
+    {
+      "title": "Importe-les dans FreeTube",
+      "text": "Dans FreeTube, ouvre les Paramètres, section des données (Data Settings), choisis l’import des abonnements, puis le fichier subscriptions.csv.",
+      "sources": ["https://docs.freetubeapp.io/usage/importing-subscriptions/"]
+    }
+  ],
+  "after": [
+    "Un message peut dire que certaines chaînes n’ont pas été importées : ce sont souvent des doublons ou des chaînes supprimées, rien de grave.",
+    "Sur Android, NewPipe ou LibreTube font la même chose, et peuvent importer le même fichier."
+  ]
+}
+---

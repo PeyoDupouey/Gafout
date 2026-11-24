@@ -15,7 +15,7 @@ const frontmatter = (f: string) => {
 };
 
 describe('guides de migration', () => {
-  it('existent pour les 8 migrations prioritaires', () => {
+  it('existent pour les 12 migrations prioritaires', () => {
     expect(files.map((f) => f.replace('.mdx', '')).sort()).toEqual(
       [
         'chrome-vers-firefox',
@@ -26,6 +26,10 @@ describe('guides de migration', () => {
         'google-photos-vers-ente',
         'mots-de-passe-google-vers-bitwarden',
         'whatsapp-vers-signal',
+        'google-recherche-vers-duckduckgo',
+        'youtube-vers-freetube',
+        'google-authenticator-vers-aegis',
+        'outlook-vers-proton-mail',
       ].sort(),
     );
   });

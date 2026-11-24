@@ -51,13 +51,14 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
             </li>
           ))}
         </ul>
-        {/* Copie qui suit la première pour que la boucle soit continue : ignorée au clavier et par les lecteurs d'écran. */}
-        <ul class="marquee__track marquee__clone" aria-hidden="true" inert>
+        {/* Copie qui suit la première pour que la boucle soit continue : cliquable à la souris et au doigt,
+            mais ignorée au clavier (tabindex -1) et par les lecteurs d'écran (aria-hidden), pour ne pas tout répéter. */}
+        <ul class="marquee__track marquee__clone" aria-hidden="true">
           {row.map((it) => (
             <li>
-              <span class="marquee__link">
-                <BrandLogo logo={it.logo ? getLogo(it.logo) : null} initials={initials(it.name)} name={it.name} size={48} shape={shape} />
-              </span>
+              <a class="marquee__link" href={it.href} tabindex="-1" {...(it.external ? ext : {})}>
+                <BrandLogo logo={it.logo ? getLogo(it.logo) : null} initials={initials(it.name)} name={it.name} tooltip size={48} shape={shape} />
+              </a>
             </li>
           ))}
         </ul>

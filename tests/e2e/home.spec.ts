@@ -49,7 +49,12 @@ test.describe('accueil', () => {
   test('montre les logos des services et les paires avant → après', async ({ page }) => {
     await expect(page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo')).toHaveCount(74);
     // La copie qui rend la boucle continue est invisible au clavier et aux lecteurs d'écran.
-    await expect(page.locator('.logo-wall-section .marquee__clone').first()).toHaveAttribute('inert', '');
+    // La copie (boucle continue) est cliquable, mais cachée aux lecteurs d'écran et hors du parcours clavier.
+    await expect(page.locator('.logo-wall-section .marquee__clone').first()).toHaveAttribute('aria-hidden', 'true');
+    const cloneLinks = page.locator('.logo-wall-section .marquee__clone a');
+    await expect(cloneLinks).toHaveCount(74);
+    for (const tab of await cloneLinks.evaluateAll((as) => as.map((a) => a.getAttribute('tabindex')))) expect(tab).toBe('-1');
+    await expect(cloneLinks.first()).toHaveAttribute('href', /^\/alternatives\//);
     await expect(page.getByRole('link', { name: 'Alternatives à Siri' })).toHaveAttribute('href', '/alternatives/siri');
     await expect(page.locator('.logo-wall-section .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);

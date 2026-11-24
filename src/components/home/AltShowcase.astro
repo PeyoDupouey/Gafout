@@ -1,29 +1,51 @@
 ---
-/** Vitrine d'alternatives en tapis roulant : chaque logo mène au site officiel. Aucune n'est mise en avant. */
-import LogoMarquee from '../visual/LogoMarquee.astro';
-import { alternatives, categories } from '../../lib/core/catalog-data';
-import { interleave } from '../../lib/interleave';
+/**
+ * Paires « avant → après » : pour chaque réseau social, l'alternative qui reprend le plus son concept
+ * (champ `closest` du service). Ce n'est pas une recommandation : les autres alternatives restent
+ * présentées sans classement sur leurs pages.
+ */
+import BrandLogo from '../visual/BrandLogo.astro';
+import { alternatives, services } from '../../lib/core/catalog-data';
+import { getLogo, initials } from '../../lib/logos';
 
-// Mélangées par usage (un usage à tour de rôle, ordre alphabétique dans chaque usage) :
-// pas de classement, et le tapis alterne mail, navigateur, musique…
-const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'fr');
-const seen = new Set<string>();
-const shown = interleave(
-  categories.map((c) => alternatives.filter((a) => a.categories[0] === c.id).sort(byName)),
-).filter((a) => !seen.has(a.id) && seen.add(a.id));
-const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a.url, label: `${a.name} (site officiel)`, external: true }));
+const ORDER = ['x', 'instagram', 'tiktok', 'reddit', 'threads', 'pinterest'];
+const pairs = ORDER.flatMap((id) => {
+  const service = services.find((s) => s.id === id);
+  const first = service?.closest?.[0];
+  const alt = first && alternatives.find((a) => a.id === first.id);
+  return service && alt ? [{ service, alt, reason: first.reason }] : [];
+});
+const logoOf = (x: { name: string; logo?: string | null }) => (x.logo ? getLogo(x.logo) : null);
 ---
 <section class="showcase" aria-labelledby="showcase-titre">
   <div class="container showcase__inner">
     <div class="showcase__head">
-      <h2 id="showcase-titre">Des alternatives, pas une recommandation.</h2>
+      <h2 id="showcase-titre">Le même concept, <span class="serif">sans</span> les GAFAM.</h2>
       <p class="intro">
-        {alternatives.length} services indépendants des GAFAM, mélangés sans classement et passés au crible de{' '}
-        <a class="link" href="/nos-criteres">nos 4 critères de vie privée</a>. Quand l’un n’est pas parfait, on te dit pourquoi.
+        Pour chaque réseau social, l’alternative qui lui ressemble le plus. Les {alternatives.length} alternatives, elles, sont présentées
+        sans classement et passées au crible de <a class="link" href="/nos-criteres">nos 4 critères</a>.
       </p>
     </div>
-    <p class="label swipe-hint" aria-hidden="true">Fais glisser pour en voir plus →</p>
-    <LogoMarquee items={items} shape="round" pauseLabel="Mettre en pause le défilement des logos" pauseControl={false} />
+    <ul class="pairs rail" role="list">
+      {
+        pairs.map(({ service, alt, reason }) => (
+          <li>
+            <a class="pair" href={`/alternatives/${service.id}`}>
+              <span class="pair__logos">
+                <BrandLogo logo={logoOf(service)} initials={initials(service.name)} size={40} />
+                <span class="pair__arrow" aria-hidden="true">→</span>
+                <BrandLogo logo={logoOf(alt)} initials={initials(alt.name)} size={40} />
+              </span>
+              <span class="pair__title">
+                {service.name} <span aria-hidden="true">→</span>
+                <span class="visually-hidden">remplacé par</span> {alt.name}
+              </span>
+              <span class="pair__reason">{reason}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
     <p class="showcase__more-wrap">
       <a class="showcase__more" href="/alternatives">
         <span class="showcase__dots" aria-hidden="true">…</span>
@@ -35,13 +57,17 @@ const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a
 
 <style>
   .showcase {
-    background: var(--bg-soft);
-    border-block: 1px solid var(--line);
-    padding-block: var(--s-12);
+    padding-block: var(--s-4) var(--s-12);
+  }
+  /* Lien dans une phrase : reste en ligne (les liens dans du texte sont exemptés de la taille de cible). */
+  .showcase__head .link {
+    display: inline;
+    min-height: 0;
   }
   .showcase__inner {
     display: grid;
-    gap: var(--s-3);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
   }
   .showcase__head {
     display: grid;
@@ -50,6 +76,57 @@ const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a
     max-width: 40em;
     margin-inline: auto;
     text-align: center;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-3);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pairs > li {
+    display: flex;
+  }
+  .pair {
+    display: grid;
+    align-content: start;
+    gap: var(--s-1);
+    width: 100%;
+    padding: var(--s-3);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: var(--shadow-rest);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+  .pair:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  .pair__logos {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    margin-bottom: var(--s-1);
+  }
+  .pair__arrow {
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .pair__title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .pair__reason {
+    color: var(--ink-soft);
+    font-size: var(--fs-label);
   }
   .showcase__more-wrap {
     display: flex;
@@ -82,14 +159,15 @@ const items = shown.map((a) => ({ key: a.id, name: a.name, logo: a.logo, href: a
     font-size: var(--fs-intro);
     line-height: 1;
   }
-  .swipe-hint {
-    display: none;
-    color: var(--ink-muted);
-    text-align: center;
+  @media (max-width: 1023px) {
+    .pairs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
-  @media (max-width: 720px) {
-    .swipe-hint {
-      display: block;
+  @media (prefers-reduced-motion: reduce) {
+    .pair,
+    .showcase__more {
+      transition: none;
     }
   }
 </style>

@@ -15,7 +15,7 @@ test.describe('accueil', () => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
       'Google, Apple, Meta, Amazon, Microsoft et les autres : 74 services que tu peux remplacer.',
-      'Des alternatives, pas une recommandation.',
+      'Le même concept, sans les GAFAM.',
       'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
       'Prêt à reprendre la main ?',
@@ -46,7 +46,7 @@ test.describe('accueil', () => {
     await expect(first).toHaveAttribute('open', '');
   });
 
-  test('montre les logos des services et des alternatives, avec liens vers les sites officiels', async ({ page }) => {
+  test('montre les logos des services et les paires avant → après', async ({ page }) => {
     await expect(page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo')).toHaveCount(74);
     // La copie qui rend la boucle continue est invisible au clavier et aux lecteurs d'écran.
     await expect(page.locator('.logo-wall-section .marquee__clone').first()).toHaveAttribute('inert', '');
@@ -54,11 +54,14 @@ test.describe('accueil', () => {
     await expect(page.locator('.logo-wall-section .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
     await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
-    // Un aperçu des alternatives (sites officiels, nouvel onglet), puis « … Découvrir les N alternatives ».
-    const official = page.locator('.showcase .marquee__track:not(.marquee__clone) a[target="_blank"]');
-    await expect(official).toHaveCount(await page.locator('.showcase .marquee__track:not(.marquee__clone) a').count());
-    expect(await official.count()).toBeGreaterThan(50);
-    await expect(official.first()).toHaveAttribute('rel', /noopener noreferrer/);
+    // Paires « avant → après » : l'alternative la plus proche de chaque réseau social, lien interne (même onglet).
+    const pairs = page.locator('.showcase .pair');
+    await expect(pairs).toHaveCount(6);
+    await expect(pairs.first()).toContainText('X (Twitter)');
+    await expect(pairs.first()).toContainText('Bluesky');
+    await expect(pairs.first()).toHaveAttribute('href', '/alternatives/x');
+    await expect(pairs.first()).not.toHaveAttribute('target', /.*/);
+    await expect(page.locator('.showcase .marquee')).toHaveCount(0);
     const more = page.getByRole('link', { name: /^… Découvrir les \d+ alternatives$|^Découvrir les \d+ alternatives$/ });
     await expect(more).toHaveAttribute('href', '/alternatives');
     await expect(more).not.toHaveAttribute('target', /.*/);
@@ -107,8 +110,6 @@ test('survol d’un logo du bandeau : il remonte et affiche le nom du service', 
   await expect(page.getByRole('checkbox', { name: /Mettre en pause/ })).toHaveCount(1);
   await pause.check();
   await expect.poll(() => page.locator('.logo-wall-section .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
-  // La même case arrête aussi le tapis roulant des alternatives.
-  await expect.poll(() => page.locator('.showcase .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
   await gmail.hover();
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
   await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');

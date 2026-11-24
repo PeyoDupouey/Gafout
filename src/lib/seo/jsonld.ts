@@ -11,7 +11,7 @@ const abs = (path: string, site: string) => new URL(path, site).href;
 const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 
 export function website(site: string) {
-  return { '@context': CONTEXT, '@type': 'WebSite', '@id': abs('/#website', site), name: NAME, url: abs('/', site), inLanguage: 'fr-FR' };
+  return { '@context': CONTEXT, '@type': 'WebSite', '@id': abs('/#website', site), name: NAME, alternateName: 'gafout.com', url: abs('/', site), inLanguage: 'fr-FR' };
 }
 
 export function organization(site: string) {
@@ -21,7 +21,7 @@ export function organization(site: string) {
     '@id': abs('/#organisation', site),
     name: NAME,
     url: abs('/', site),
-    logo: abs('/favicon.svg', site),
+    logo: abs('/logo.png', site),
     description: 'Projet étudiant open source qui aide à quitter les GAFAM.',
     sameAs: [REPO],
   };

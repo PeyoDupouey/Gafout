@@ -2,7 +2,7 @@
  * Pictogramme « sortie de secours » (norme ISO 7010, symbole E002), domaine public :
  * https://commons.wikimedia.org/wiki/File:ISO_7010_E002.svg
  * Il remplace le « o » de « gafout » : on sort des GAFAM. Utilisé par le logo, l'icône d'onglet
- * (public/favicon.svg) et l'image de partage (public/og.png).
+ * (public/favicon.svg, favicon.ico, favicon-96.png, apple-touch-icon.png, logo.png) et l'image de partage (public/og.png).
  */
 export const EXIT_VIEWBOX = '65.6167 71.9667 105.8333 105.8333';
 // Couleur du panneau : le violet de la marque (--brand), plutôt que le vert normalisé, pour rester dans la DA.

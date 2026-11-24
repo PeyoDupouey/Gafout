@@ -114,7 +114,7 @@
   "grok": "selfhst:grok",
   "apple-photos": "drawn:apple-photos",
   "outlook-calendar": "drawn:outlook-calendar",
-  "roole-map": "commons:Roole Map logo.svg",
+  "roole-map": "commons:Logo Roole.svg",
   "qobuz": "commons:Qobuz qbz icon.svg",
   "ecosia": "commons:Logo Ecosia 2022.svg",
   "qwant": "simpleicons:qwant",
@@ -149,5 +149,13 @@
   "session": "simpleicons:session",
   "libretube": "simpleicons:libretube",
   "lemmy": "simpleicons:lemmy",
-  "loops": "selfhst:loops"
+  "loops": "selfhst:loops",
+  "jami": "png:https://f-droid.org/repo/cx.ring/en-US/icon_xFgaT3MKO0Xk_SsFT5dezfiNa_c5_DQFgPiYihj2hqM=.png",
+  "keepassdx": "png:https://f-droid.org/repo/com.kunzisoft.keepass.libre/en-US/icon_eLwXEQD9l2URrUS3t8esDXnsKGBaH02E-ddEYhV_i7Q=.png",
+  "fossify-calendar": "png:https://f-droid.org/repo/org.fossify.calendar/en-US/icon_BAhUc7CcTB0Q-Lko-Vlp3ywXIZoeMf7r2gkDB8fIyRM=.png",
+  "stratum": "url:https://raw.githubusercontent.com/stratumauth/app/HEAD/Stratum.Droid/Assets/logo.svg|viewBox=0 0 50 49.789",
+  "jan": "png:https://raw.githubusercontent.com/janhq/jan/HEAD/src-tauri/app-icon.png",
+  "pinnery": "url:https://raw.githubusercontent.com/danjam/pinnery/HEAD/src/public/icon.svg",
+  "pinry": "png:https://raw.githubusercontent.com/pinry/pinry/HEAD/pinry-spa/public/favicon.png",
+  "ironfox": "url:https://gitlab.com/ironfox-oss/IronFox/-/raw/dev/patches/gecko-overlay/ironfox/branding/ironfox/content/about-logo.svg"
 }

@@ -189,7 +189,12 @@ for (const [id, from] of Object.entries(manifest)) {
       credit = new URL(ref).host;
       page = ref;
     } else throw new Error(`source inconnue : ${from}`);
-    if (crop) svg = svg.replace(/viewBox="[^"]*"/, `viewBox="${crop}"`);
+    if (crop) {
+      // Recadrage : remplace le viewBox, ou l'ajoute (et retire largeur/hauteur fixes) s'il n'y en a pas.
+      svg = /viewBox="/.test(svg)
+        ? svg.replace(/viewBox="[^"]*"/, `viewBox="${crop}"`)
+        : String(svg).replace(/<svg\b([^>]*?)\s(?:width|height)="[^"]*"\s(?:width|height)="[^"]*"/, '<svg$1').replace(/<svg\b/, `<svg viewBox="${crop}"`);
+    }
     await writeFile(new URL(`${id}.svg`, OUT), clean(id, svg));
     credits.push(`| ${id} | ${credit} | ${license} | ${page} |`);
     console.log(`✓ ${id} | ${credit} | ${license} | ${page}`);

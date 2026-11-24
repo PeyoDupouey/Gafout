@@ -128,3 +128,11 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | libretube | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | lemmy | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | loops | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| jami | f-droid.org (icône de l’appli officielle) | icône officielle de l’application | https://f-droid.org/fr/packages/cx.ring/ |
+| keepassdx | f-droid.org (icône de l’appli officielle) | icône officielle de l’application | https://f-droid.org/fr/packages/com.kunzisoft.keepass.libre/ |
+| fossify-calendar | f-droid.org (icône de l’appli officielle) | icône officielle de l’application | https://f-droid.org/fr/packages/org.fossify.calendar/ |
+| stratum | dépôt officiel stratumauth/app | logo officiel publié par le projet | https://github.com/stratumauth/app |
+| jan | dépôt officiel janhq/jan (icône de l’appli) | icône officielle de l’application | https://github.com/janhq/jan |
+| pinnery | dépôt officiel danjam/pinnery | logo officiel publié par le projet | https://github.com/danjam/pinnery |
+| pinry | dépôt officiel pinry/pinry | icône officielle de l’application | https://github.com/pinry/pinry |
+| ironfox | dépôt officiel ironfox-oss/IronFox | logo officiel publié par le projet | https://gitlab.com/ironfox-oss/IronFox |

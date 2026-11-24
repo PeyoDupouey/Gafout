@@ -60,7 +60,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 
 ## 4. Pages (état actuel)
 - Accueil : hero avec le tableau de bord dans une fenêtre de navigateur + cartes flottantes ; tapis roulant des
-  74 services (→ /alternatives/[service]) ; paires « avant → après » (réseaux sociaux, alternative « le plus proche », → /alternatives/[service]) + « … Découvrir
+  74 services (→ /alternatives/[service]) ; cartes « avant → après » des services du quotidien (Gmail, Chrome, WhatsApp, Drive, Photos, Maps → 4 logos
+  d'alternatives par ordre alphabétique + « +N », sans mise en avant, → /alternatives/[service]) + « … Découvrir
   les N alternatives » ; « Pourquoi se dégafamiser ? » ; « Par où commencer ? » (usages) ; engagements ; CTA ; FAQ.
 - /bilan : inventaire par usage (grille d'icônes, 10 usages `primary` dépliés, autres sous « Autres usages »),
   puis tableau de bord : carte violette du score + prochaine étape à gauche, « Tes migrations » à droite

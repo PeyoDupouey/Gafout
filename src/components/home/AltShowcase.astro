@@ -1,44 +1,53 @@
 ---
 /**
- * Paires « avant → après » : pour chaque réseau social, l'alternative qui reprend le plus son concept
- * (champ `closest` du service). Ce n'est pas une recommandation : les autres alternatives restent
- * présentées sans classement sur leurs pages.
+ * Cartes « avant → après » des services du quotidien : le service, puis quelques logos de ses alternatives
+ * (ordre alphabétique, aucune mise en avant) et « +N ». Chaque carte mène à la page du service.
  */
 import BrandLogo from '../visual/BrandLogo.astro';
-import { alternatives, services } from '../../lib/core/catalog-data';
+import { alternatives, categories, services } from '../../lib/core/catalog-data';
 import { getLogo, initials } from '../../lib/logos';
 
-const ORDER = ['x', 'instagram', 'tiktok', 'reddit', 'threads', 'pinterest'];
-const pairs = ORDER.flatMap((id) => {
+const ORDER = ['gmail', 'chrome', 'whatsapp', 'google-drive', 'google-photos', 'google-maps'];
+const SHOWN = 4;
+const logoOf = (x: { logo?: string | null }) => (x.logo ? getLogo(x.logo) : null);
+const cards = ORDER.flatMap((id) => {
   const service = services.find((s) => s.id === id);
-  const first = service?.closest?.[0];
-  const alt = first && alternatives.find((a) => a.id === first.id);
-  return service && alt ? [{ service, alt, reason: first.reason }] : [];
+  if (!service) return [];
+  const alts = alternatives
+    .filter((a) => a.categories.includes(service.category))
+    .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  const withLogo = alts.filter((a) => logoOf(a)).slice(0, SHOWN);
+  const reason = categories.find((c) => c.id === service.category)?.weightReason ?? '';
+  return [{ service, total: alts.length, shown: withLogo, more: alts.length - withLogo.length, reason }];
 });
-const logoOf = (x: { name: string; logo?: string | null }) => (x.logo ? getLogo(x.logo) : null);
 ---
 <section class="showcase" aria-labelledby="showcase-titre">
   <div class="container showcase__inner">
     <div class="showcase__head">
-      <h2 id="showcase-titre">Le même concept, <span class="serif">sans</span> les GAFAM.</h2>
+      <h2 id="showcase-titre">Tes services du quotidien, <span class="serif">sans</span> les GAFAM.</h2>
       <p class="intro">
-        Pour chaque réseau social, l’alternative qui lui ressemble le plus. Les {alternatives.length} alternatives, elles, sont présentées
-        sans classement et passées au crible de <a class="link" href="/nos-criteres">nos 4 critères</a>.
+        Chaque service a des alternatives solides, présentées par ordre alphabétique, sans classement, et passées au crible de{' '}
+        <a class="link" href="/nos-criteres">nos 4 critères</a>.
       </p>
     </div>
     <ul class="pairs rail" role="list">
       {
-        pairs.map(({ service, alt, reason }) => (
+        cards.map(({ service, total, shown, more, reason }) => (
           <li>
             <a class="pair" href={`/alternatives/${service.id}`}>
               <span class="pair__logos">
                 <BrandLogo logo={logoOf(service)} initials={initials(service.name)} size={40} />
                 <span class="pair__arrow" aria-hidden="true">→</span>
-                <BrandLogo logo={logoOf(alt)} initials={initials(alt.name)} size={40} />
+                <span class="pair__stack">
+                  {shown.map((a) => (
+                    <BrandLogo logo={logoOf(a)} initials={initials(a.name)} size={32} shape="round" />
+                  ))}
+                  {more > 0 && <span class="pair__more" aria-hidden="true">+{more}</span>}
+                </span>
               </span>
               <span class="pair__title">
                 {service.name} <span aria-hidden="true">→</span>
-                <span class="visually-hidden">remplacé par</span> {alt.name}
+                <span class="visually-hidden">:</span> {total} alternatives
               </span>
               <span class="pair__reason">{reason}</span>
             </a>
@@ -113,6 +122,30 @@ const logoOf = (x: { name: string; logo?: string | null }) => (x.logo ? getLogo(
     align-items: center;
     gap: var(--s-1);
     margin-bottom: var(--s-1);
+  }
+  .pair__stack {
+    display: flex;
+    align-items: center;
+  }
+  /* Logos qui se chevauchent un peu, comme une pile. */
+  .pair__stack > :global(.brand-logo) {
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .pair__stack > :global(* + *) {
+    margin-left: -8px;
+  }
+  .pair__more {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding-inline: 6px;
+    border-radius: var(--r-pill);
+    background: var(--brand-soft);
+    box-shadow: 0 0 0 2px #fff;
+    color: var(--brand-strong);
+    font-size: var(--fs-label);
+    font-weight: 700;
   }
   .pair__arrow {
     color: var(--brand);

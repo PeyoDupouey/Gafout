@@ -15,7 +15,7 @@ test.describe('accueil', () => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
       'Google, Apple, Meta, Amazon, Microsoft et les autres : 74 services que tu peux remplacer.',
-      'Le même concept, sans les GAFAM.',
+      'Tes services du quotidien, sans les GAFAM.',
       'Pourquoi se dégafamiser ?',
       'Par où commencer ?',
       'Prêt à reprendre la main ?',
@@ -54,12 +54,12 @@ test.describe('accueil', () => {
     await expect(page.locator('.logo-wall-section .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
     await expect(page.locator('.usage-tiles a')).toHaveCount(8);
     await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
-    // Paires « avant → après » : l'alternative la plus proche de chaque réseau social, lien interne (même onglet).
+    // Cartes « avant → après » des services du quotidien : logos d'alternatives sans mise en avant, lien interne.
     const pairs = page.locator('.showcase .pair');
     await expect(pairs).toHaveCount(6);
-    await expect(pairs.first()).toContainText('X (Twitter)');
-    await expect(pairs.first()).toContainText('Bluesky');
-    await expect(pairs.first()).toHaveAttribute('href', '/alternatives/x');
+    await expect(pairs.first()).toContainText(/Gmail.*\d+ alternatives/);
+    await expect(pairs.first().locator('.pair__stack .brand-logo')).toHaveCount(4);
+    await expect(pairs.first()).toHaveAttribute('href', '/alternatives/gmail');
     await expect(pairs.first()).not.toHaveAttribute('target', /.*/);
     await expect(page.locator('.showcase .marquee')).toHaveCount(0);
     const more = page.getByRole('link', { name: /^… Découvrir les \d+ alternatives$|^Découvrir les \d+ alternatives$/ });

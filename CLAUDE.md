@@ -35,6 +35,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   `git checkout -- package-lock.json && git pull && npm ci && npm run build && npm run preview`
 - Don : bouton « Offre-moi un café ☕ » (vert, en-tête) = simple lien vers https://liberapay.com/Peyo/donate
   (surchargeable par PUBLIC_DONATION_URL). Aucun widget ni image Liberapay.
+- Contact : gafout_contact@proton.me (mentions légales + lien « Contact » du pied de page, en mailto).
 
 ## 3. Direction artistique « A0 violette »
 - Fond lavande #F4F3FA, cartes blanches sans bordure à ombre douce. Violet --brand #6A4CF5 (liens #4128C2,
@@ -107,5 +108,4 @@ Aucun Review ni AggregateRating.
 ## Décisions en attente (côté porteur)
 - Hébergement européen plutôt que Cloudflare (US) ? Codeberg plutôt que GitHub (Microsoft) ?
 - Formulaire de propositions d'alternatives (Codeberg/GitHub + tri hebdomadaire par IA annoncé, validation humaine).
-- Adresse e-mail de contact pour les mentions légales.
 - Logos manquants : Mailfence (Commons, `npm run logos -- mailfence`), Zaclys, Roole Map.

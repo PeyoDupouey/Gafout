@@ -109,7 +109,7 @@ test.describe('hero sur écran de portable', () => {
 test('survol d’un logo du bandeau : il remonte et affiche le nom du service', async ({ page, isMobile }) => {
   test.skip(isMobile, 'pas de survol sur mobile');
   await page.goto('/');
-  const gmail = page.locator('.logo-wall-section .brand-logo[data-name="Gmail"]');
+  const gmail = page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo[data-name="Gmail"]');
   // Le tapis roulant se met en pause avec la case prévue (sans JavaScript).
   const pause = page.getByRole('checkbox', { name: 'Mettre en pause le défilement des logos' });
   await expect(page.getByRole('checkbox', { name: /Mettre en pause/ })).toHaveCount(1);

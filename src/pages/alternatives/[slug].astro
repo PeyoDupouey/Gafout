@@ -177,7 +177,7 @@ import { orderForService } from '../../lib/alternatives/closest';
       <section aria-labelledby="choix">
         <h2 id="choix">Les alternatives</h2>
         <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
-        <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {alts.length} alternatives →</p>
+        {alts.length > 1 && <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {alts.length} alternatives →</p>}
         <div class="alt-grid">
           {alts.map((a) => <AlternativeCard alt={a} versus={service?.name} closestReason={closestReason(a.id)} />)}
         </div>

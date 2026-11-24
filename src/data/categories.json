@@ -136,7 +136,8 @@
     "possessive": "tes achats en ligne",
     "icon": "cart",
     "weight": 1,
-    "weightReason": "Il connaît tes achats."
+    "weightReason": "Il connaît tes achats.",
+    "note": "Les achats en ligne sont un cas un peu spécial : aucun site ne remplace vraiment Amazon en mieux. Cdiscount fonctionne de la même façon, mais collecte lui aussi beaucoup de données (12 pisteurs dans son application, détail plus bas). Le plus simple est souvent de passer par un site spécialisé dans le produit que tu cherches (librairie, matériel de sport, informatique…), ou d’acheter directement chez la marque."
   },
   {
     "id": "assistants-vocaux",

@@ -711,7 +711,7 @@
   {
     "id": "kdrive",
     "name": "kDrive (Infomaniak)",
-    "url": "https://www.infomaniak.com/fr/ktools/kdrive",
+    "url": "https://www.infomaniak.com/fr/ksuite/kdrive",
     "categories": [
       "stockage"
     ],
@@ -723,7 +723,7 @@
     "hostingCountry": "CH",
     "summary": "Stockage de fichiers d'Infomaniak, entreprise opérée depuis la Suisse.",
     "sources": [
-      "https://www.infomaniak.com/fr/ktools/kdrive",
+      "https://www.infomaniak.com/fr/ksuite/kdrive",
       "https://www.infomaniak.com/fr/a-propos",
       "https://www.infomaniak.com/en/ksuite/kdrive",
       "https://www.infomaniak.com/gtl/apps.kdrive?appredirect=true",
@@ -1933,10 +1933,10 @@
     "summary": "Système libre publié par l’entreprise Canonical, gratuit à télécharger, utiliser et partager.",
     "sources": [
       "https://ubuntu.com/download/desktop",
-      "https://ubuntu.com/community/docs/ethos/mission",
-      "https://ubuntu.com/community/docs/governance/canonical"
+      "https://ubuntu.com/about",
+      "https://documentation.ubuntu.com/project/community/governance/canonical/"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Gratuit et très répandu : beaucoup d’aide en ligne",

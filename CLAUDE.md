@@ -32,7 +32,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - Données : `src/data/` (categories, services, alternatives, excluded, records = faits sourcés, companies) ;
   guides en MDX dans `src/content/guides`. Logos : `scripts/logos/manifest.json` → `npm run logos`
   (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md`).
-- Hébergement : Cloudflare (Workers, assets statiques, `wrangler.jsonc`), domaine https://gafout.com.
+- Hébergement : Cloudflare (Workers, assets statiques, `wrangler.jsonc`), domaine https://gafout.com. Choix assumé du
+  porteur (24/11) : gratuit et seul service gratuit qui fait site + formulaire ; alternatives européennes étudiées
+  (Bunny.net ~1-2 $/mois, statichost.eu + Scaleway Functions, Codeberg Pages sans formulaire), expliqué sur /confidentialite.
   Dépôt : github.com/PeyoDupouey/Gafout ; pousser sur `phase-1-fondations` ET `main` (main = déployé).
 - Commandes : `npm run check`, `npm test` (Vitest), `npm run test:e2e` (Playwright desktop + mobile 390),
   `npm run build`, `npm run check:sources` (liens morts ; tâche mensuelle automatique le 1er du mois). Commande de mise à jour à donner au porteur, en une ligne :
@@ -112,5 +114,5 @@ Aucun Review ni AggregateRating.
 - Expliquer simplement les choix techniques importants.
 
 ## Décisions en attente (côté porteur)
-- Hébergement européen plutôt que Cloudflare (US) ? Codeberg plutôt que GitHub (Microsoft) ?
+- Codeberg plutôt que GitHub (Microsoft) ? (les tâches automatiques Claude ne marchent qu'avec GitHub : miroir Codeberg possible)
 - Logo manquant : Roole Map (Commons et roole.fr limitent le débit ; relancer `npm run logos -- roole-map`).

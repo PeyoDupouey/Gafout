@@ -8,14 +8,14 @@ const groups = categories
 ---
 <ProsePage
   title="Suggérer une alternative aux GAFAM | Gafout"
-  description="Propose une alternative aux GAFAM qui manque sur Gafout. Formulaire anonyme : ni nom, ni e-mail, ni adresse IP enregistrés. Chaque suggestion est lue par un humain."
+  description="Propose une alternative aux GAFAM qui manque sur Gafout. Formulaire anonyme : ni nom, ni e-mail, ni adresse IP enregistrés. Chaque suggestion est vérifiée puis validée par un humain."
   h1="Suggérer une alternative"
-  answer="Il manque une alternative ? Propose-la ici, de façon anonyme : on n’enregistre que ce que tu écris et la date du jour. Chaque suggestion est lue et vérifiée par un humain, selon nos 4 critères, avant d’être ajoutée."
+  answer="Il manque une alternative ? Propose-la ici, de façon anonyme : on n’enregistre que ce que tu écris et la date du jour. Chaque suggestion est vérifiée selon nos 4 critères, avec l’aide d’une IA, puis validée par un humain avant d’être ajoutée."
   updated="2026-11-24"
 >
   <div class="form-alert" id="erreur" role="alert">
     <strong>Vérifie le formulaire :</strong> le nom est obligatoire (2 à 80 caractères), l’adresse du site doit commencer par
-    « https:// », et le message ne doit pas dépasser 1 000 caractères.
+    « https:// », et le message ne doit pas dépasser 1 000 caractères ni contenir de lien (mets le site dans le champ prévu).
   </div>
   <div class="form-alert" id="trop" role="alert">
     <strong>Beaucoup d’envois en peu de temps.</strong> Attends une minute, puis réessaie.
@@ -50,7 +50,7 @@ const groups = categories
       </select>
     </div>
     <div class="field">
-      <label class="field__label" for="s-why">Pourquoi la proposes-tu ?</label>
+      <label class="field__label" for="s-why">Pourquoi la proposes-tu ? (sans lien)</label>
       <textarea class="field__input" id="s-why" name="why" maxlength="1000" rows="5"></textarea>
     </div>
     <!-- Champ piège : invisible pour les humains, rempli seulement par les robots de spam. -->
@@ -67,12 +67,12 @@ const groups = categories
 
   <h2>Comment on traite les suggestions</h2>
   <ul>
-    <li>Une fois par semaine, on lit toutes les suggestions reçues.</li>
+    <li>Une fois par semaine, les suggestions reçues sont triées avec l’aide d’une IA (Claude), qui ne fait que préparer le travail.</li>
     <li>
       Chaque alternative proposée est vérifiée sur son site officiel avec <a class="link" href="/nos-criteres">nos 4 critères</a>
       (indépendance, données qui ne sont pas le produit, pas de pisteur publicitaire, pratiques vérifiables).
     </li>
-    <li>Une alternative n’est ajoutée qu’après cette vérification, avec ses sources. Aucune suggestion n’est publiée telle quelle.</li>
+    <li>Une alternative n’est ajoutée qu’après cette vérification et une relecture humaine, avec ses sources. Aucune suggestion n’est publiée telle quelle.</li>
   </ul>
 </ProsePage>
 

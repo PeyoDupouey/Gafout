@@ -26,7 +26,9 @@ const REPO = 'https://github.com/PeyoDupouey/Gafout';
     ce que tu écris (nom de l’alternative, site, service remplacé, message) et la date du jour, dans un espace de stockage
     Cloudflare réservé à Gafout. Ni nom, ni e-mail, ni adresse IP, ni navigateur, ni heure précise, ni cookie. Ton adresse IP
     sert seulement, sur le moment, à limiter les envois répétés (anti-spam) ; elle n’est pas conservée. Les suggestions
-    s’effacent automatiquement au bout d’un an. C’est la seule partie du site qui passe par un petit programme côté
+    s’effacent automatiquement au bout d’un an. Le texte est nettoyé à l’arrivée (balises HTML et caractères invisibles
+    retirés, liens refusés dans le message). Chaque semaine, les suggestions sont triées avec l’aide d’une IA, qui vérifie
+    l’alternative sur son site officiel ; aucune n’est ajoutée sans relecture humaine. C’est la seule partie du site qui passe par un petit programme côté
     serveur (un « Worker » Cloudflare), dont le code est public.
   </p>
 

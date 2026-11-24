@@ -15,7 +15,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   `declic:v1` est reprise puis supprimée ; les sauvegardes « declic » restent acceptées).
 - Site 100 % statique : aucune fonction serveur (SEULE exception, choix du porteur du 24/11 : le Worker `worker/index.ts`
   qui reçoit le formulaire anonyme /suggerer-une-alternative → KV `SUGGESTIONS`, sans IP ni en-tête enregistrés,
-  logique dans src/lib/suggestions/handle.ts ; lecture : `npm run suggestions`), aucun script tiers, aucun CDN tiers, polices auto-hébergées,
+  logique dans src/lib/suggestions/handle.ts : texte nettoyé (NFKC, invisibles, HTML), liens refusés dans le message,
+  URL piégées et envois d'un autre site refusés ; lecture : `npm run suggestions [-- --api --json]` ; tri hebdomadaire
+  par une tâche Claude qui ouvre une pull request, JAMAIS de publication sans relecture humaine), aucun script tiers, aucun CDN tiers, polices auto-hébergées,
   pas de mesure d'audience. CSP stricte (`script-src 'self'`, pas d'attribut style en ligne).
 - Pas de faux avis, faux témoignages, fausses notes ni chiffres inventés présentés comme réels
   (chiffres d'exemple toujours signalés comme tels).

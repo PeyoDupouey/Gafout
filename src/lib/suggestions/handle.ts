@@ -20,22 +20,68 @@ export interface SuggestionEnv {
 }
 
 const redirect = (location: string) => new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store' } });
+const text = (body: string, status: number) =>
+  new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' } });
 
-function isHttpsUrl(value: string): boolean {
+/** Un lien dans un texte libre : refusé (spam, liens piégés). Le site se donne dans le champ prévu. */
+const LINK = /(https?:\/\/|www\.)/i;
+// Caractères invisibles ou trompeurs : contrôles, zéro-largeur, inversion du sens du texte, marque d'ordre.
+const INVISIBLE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
+
+/** Nettoie un champ : forme Unicode normale, sans caractère invisible ni balise HTML, espaces resserrés. */
+export function clean(value: string): string {
+  return value
+    .normalize('NFKC')
+    .replace(INVISIBLE, '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/ *\n */g, '\n')
+    .trim();
+}
+
+function isSafeHttpsUrl(value: string): boolean {
   if (value.length > 200) return false;
   try {
-    return new URL(value).protocol === 'https:';
+    const url = new URL(value);
+    const host = url.hostname;
+    return (
+      url.protocol === 'https:' &&
+      !url.username &&
+      !url.password &&
+      host.includes('.') &&
+      !host.startsWith('[') &&
+      !/^\d+(\.\d+){3}$/.test(host) &&
+      host !== 'localhost' &&
+      !host.endsWith('.localhost')
+    );
   } catch {
     return false;
   }
 }
 
+/** Refuse un envoi fait depuis un autre site (formulaire piégé ailleurs, robot). */
+function fromOtherSite(request: Request): boolean {
+  if (request.headers.get('sec-fetch-site') === 'cross-site') return true;
+  const origin = request.headers.get('origin');
+  if (!origin || origin === 'null') return false;
+  try {
+    return new URL(origin).host !== new URL(request.url).host;
+  } catch {
+    return true;
+  }
+}
+
 export async function handleSuggestion(request: Request, env: SuggestionEnv, now = new Date()): Promise<Response> {
-  if (request.method !== 'POST') return new Response('Méthode non autorisée', { status: 405, headers: { allow: 'POST' } });
-  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return new Response('Envoi trop volumineux', { status: 413 });
+  if (request.method !== 'POST') {
+    const res = text('Méthode non autorisée', 405);
+    res.headers.set('allow', 'POST');
+    return res;
+  }
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return text('Envoi trop volumineux', 413);
+  if (fromOtherSite(request)) return text('Envoi refusé : il doit venir du formulaire de Gafout.', 403);
 
   const form = await request.formData();
-  const field = (name: string) => String(form.get(name) ?? '').trim();
+  const field = (name: string) => clean(String(form.get(name) ?? ''));
   // Champ piège invisible : seuls les robots le remplissent. On fait comme si de rien n'était.
   if (field('site_web')) return redirect(SUCCESS_PATH);
 
@@ -43,7 +89,10 @@ export async function handleSuggestion(request: Request, env: SuggestionEnv, now
   const valid =
     suggestion.name.length >= 2 &&
     suggestion.name.length <= 80 &&
-    (suggestion.url === '' || isHttpsUrl(suggestion.url)) &&
+    !/[<>{}]/.test(suggestion.name) &&
+    !LINK.test(suggestion.name) &&
+    !LINK.test(suggestion.why) &&
+    (suggestion.url === '' || isSafeHttpsUrl(suggestion.url)) &&
     (suggestion.replaces === '' || SERVICE_IDS.has(suggestion.replaces)) &&
     suggestion.why.length <= 1000;
   if (!valid) return redirect(`${FORM_PATH}#erreur`);

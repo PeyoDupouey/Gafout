@@ -18,7 +18,7 @@
     "deploy": "astro build && wrangler deploy",
     "logos": "node scripts/logos/fetch-logos.mjs",
     "check:sources": "NODE_USE_ENV_PROXY=1 node scripts/check-sources.mjs",
-    "suggestions": "node scripts/suggestions.mjs"
+    "suggestions": "NODE_USE_ENV_PROXY=1 node scripts/suggestions.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.5",

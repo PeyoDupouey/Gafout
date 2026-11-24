@@ -5,11 +5,20 @@
  */
 import LogoMarquee from '../visual/LogoMarquee.astro';
 import { companies, services } from '../../lib/core/catalog-data';
-import { interleave } from '../../lib/interleave';
+import { interleave, spreadDuplicates } from '../../lib/interleave';
 
 const of = (group: string) => companies.filter((c) => c.group === group).map((c) => services.filter((s) => s.company === c.id));
 // Six files d'attente : les cinq GAFAM, puis toutes les autres entreprises (elles-mêmes mélangées).
-const mixed = interleave([...of('gafam'), interleave(of('autre'))]);
+// Puis les logos identiques ou de la même famille (Apple pour iOS, macOS et iWork ; YouTube et YouTube Music ;
+// Outlook et son agenda…) sont répartis sur toute la longueur du mur au lieu de se suivre.
+// « youtube-music » → « youtube », « outlook-calendar » → « outlook » ; mais « google-photos » reste à part
+// (les noms d'entreprise en préfixe désignent des logos bien différents).
+const BRANDS = new Set(['google', 'apple', 'microsoft', 'amazon', 'meta']);
+const family = (logo: string | null | undefined) => {
+  const first = logo?.split('-')[0];
+  return first && !BRANDS.has(first) ? first : logo;
+};
+const mixed = spreadDuplicates(interleave([...of('gafam'), interleave(of('autre'))]), (s) => family(s.logo));
 const items = mixed.map((s) => ({ key: s.id, name: s.name, logo: s.logo, href: `/alternatives/${s.id}`, label: `Alternatives à ${s.name}` }));
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">

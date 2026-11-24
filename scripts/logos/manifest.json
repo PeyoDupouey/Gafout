@@ -128,7 +128,7 @@
   "pcloud": "commonsimg:Pcloud-logo.svg",
   "infomaniak-mail": "selfhst:ksuite-mail",
   "kmeet": "selfhst:ksuite-kmeet",
-  "mailfence": "commonsimg:Mailfence logo.png",
+  "mailfence": "png:https://mailfence.com/c/mailfence/images/favicon/apple-touch-icon.png",
   "posteo": "commonsimg:Posteo.png",
   "searxng": "selfhst:searxng",
   "onlyoffice": "selfhst:onlyoffice",
@@ -157,5 +157,9 @@
   "jan": "png:https://raw.githubusercontent.com/janhq/jan/HEAD/src-tauri/app-icon.png",
   "pinnery": "url:https://raw.githubusercontent.com/danjam/pinnery/HEAD/src/public/icon.svg",
   "pinry": "png:https://raw.githubusercontent.com/pinry/pinry/HEAD/pinry-spa/public/favicon.png",
-  "ironfox": "url:https://gitlab.com/ironfox-oss/IronFox/-/raw/dev/patches/gecko-overlay/ironfox/branding/ironfox/content/about-logo.svg"
+  "ironfox": "url:https://gitlab.com/ironfox-oss/IronFox/-/raw/dev/patches/gecko-overlay/ironfox/branding/ironfox/content/about-logo.svg",
+  "zaclys": "png:https://www.zaclys.com/wp-content/uploads/2018/09/cropped-Logo-Zaclys-favicon-1-192x192.png",
+  "leviia": "url:https://www.leviia.com/wp-content/themes/leviia/assets/svg/favicon.svg",
+  "iodeos": "png:https://iode.tech/wp-content/uploads/2024/06/cropped-ic_big_io-192x192.png",
+  "are-na": "png:https://www.are.na/apple-touch-icon.png"
 }

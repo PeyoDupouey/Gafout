@@ -136,3 +136,8 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | pinnery | dépôt officiel danjam/pinnery | logo officiel publié par le projet | https://github.com/danjam/pinnery |
 | pinry | dépôt officiel pinry/pinry | icône officielle de l’application | https://github.com/pinry/pinry |
 | ironfox | dépôt officiel ironfox-oss/IronFox | logo officiel publié par le projet | https://gitlab.com/ironfox-oss/IronFox |
+| mailfence | mailfence.com (icône du site officiel) | icône officielle | https://mailfence.com/ |
+| zaclys | www.zaclys.com (icône du site officiel) | icône officielle | https://www.zaclys.com/ |
+| leviia | www.leviia.com (icône du site officiel) | logo officiel | https://www.leviia.com/ |
+| iodeos | iode.tech (icône du site officiel) | icône officielle | https://iode.tech/ |
+| are-na | www.are.na (icône du site officiel) | icône officielle | https://www.are.na/ |

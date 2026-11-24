@@ -113,5 +113,4 @@ Aucun Review ni AggregateRating.
 
 ## Décisions en attente (côté porteur)
 - Hébergement européen plutôt que Cloudflare (US) ? Codeberg plutôt que GitHub (Microsoft) ?
-- Logos manquants : Mailfence et Roole Map (Commons ; relancer `npm run logos -- mailfence roole-map`, limite de débit
-  Wikimedia), Zaclys, Leviia, iodéOS, Are.na (sites officiels injoignables depuis l'environnement cloud).
+- Logo manquant : Roole Map (Commons et roole.fr limitent le débit ; relancer `npm run logos -- roole-map`).

@@ -2113,7 +2113,7 @@
     "categories": [
       "messagerie"
     ],
-    "logo": null,
+    "logo": "mailfence",
     "pricing": "freemium",
     "priceNote": "Petite offre gratuite ; offres payantes à partir de 2,50 € par mois.",
     "openSource": false,
@@ -2186,7 +2186,7 @@
       "messagerie",
       "stockage"
     ],
-    "logo": null,
+    "logo": "zaclys",
     "pricing": "freemium",
     "priceNote": "Cloud gratuit de 2 Go ; mail et 10 Go de cloud pour environ 1 € par mois.",
     "openSource": true,
@@ -2263,7 +2263,7 @@
     "categories": [
       "stockage"
     ],
-    "logo": null,
+    "logo": "leviia",
     "pricing": "paid",
     "priceNote": "À partir de 2,40 € par mois, sans engagement.",
     "openSource": null,
@@ -2796,7 +2796,7 @@
     "categories": [
       "telephone"
     ],
-    "logo": null,
+    "logo": "iodeos",
     "pricing": null,
     "openSource": true,
     "jurisdiction": null,
@@ -3075,7 +3075,7 @@
     "categories": [
       "reseaux-sociaux"
     ],
-    "logo": null,
+    "logo": "are-na",
     "pricing": "freemium",
     "priceNote": "Gratuit avec un nombre limité de blocs ; Premium illimité à 7 $ par mois (70 $ par an).",
     "openSource": false,

@@ -7,9 +7,20 @@ type Options = { flags?: boolean };
 
 export const NOT_VERIFIED = 'Non vérifié';
 
-export function pricingLabel(pricing: Alternative['pricing']): string {
+/** `priceFrom` : prix de départ vérifié sur le site officiel (ex. « 1 €/mois »), affiché s'il est connu. */
+export function pricingLabel(pricing: Alternative['pricing'], priceFrom?: string): string {
   if (pricing === null) return NOT_VERIFIED;
+  if (priceFrom && pricing === 'freemium') return `Gratuit, options dès ${priceFrom}`;
+  if (priceFrom && pricing === 'paid') return `Payant, dès ${priceFrom}`;
   return { free: 'Gratuit', freemium: 'Gratuit, avec options payantes', paid: 'Payant' }[pricing];
+}
+
+/** Badge court des fiches ; `null` si le modèle de prix n'est pas vérifié. */
+export function priceBadge(pricing: Alternative['pricing'], priceFrom?: string): string | null {
+  if (pricing === null) return null;
+  if (priceFrom && pricing === 'freemium') return `Gratuit · options dès ${priceFrom}`;
+  if (priceFrom && pricing === 'paid') return `Payant · dès ${priceFrom}`;
+  return { free: 'Gratuit', freemium: 'Gratuit + options', paid: 'Payant' }[pricing];
 }
 
 export function openSourceLabel(openSource: Alternative['openSource']): string {

@@ -8,7 +8,7 @@ import EuropeNote from './EuropeNote.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
 import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
-import { hostingLabel, jurisdictionLabel } from '../../lib/alternatives/format';
+import { hostingLabel, jurisdictionLabel, priceBadge } from '../../lib/alternatives/format';
 import { ECOLOGY_LABEL } from '../../lib/alternatives/ecology';
 
 interface Props {
@@ -28,7 +28,7 @@ const sourceLabels = alt.sources.map((src, i) => {
   return same.length > 1 ? `${site(src)} ${same.indexOf(src) + 1}` : site(src);
 });
 
-const price = alt.pricing === null ? null : { free: 'Gratuit', freemium: 'Gratuit + options', paid: 'Payant' }[alt.pricing];
+const price = priceBadge(alt.pricing, alt.priceFrom);
 const code =
   alt.openSource === true ? 'Open source' : alt.openSource === 'partial' ? 'En partie open source' : alt.openSource === false ? 'Code fermé' : null;
 const europe = europeStatus(alt.jurisdiction);

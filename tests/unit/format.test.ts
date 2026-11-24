@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countryLabel, formatDateFr, hostingLabel, jurisdictionLabel, latestDate, openSourceLabel, pricingLabel } from '../../src/lib/alternatives/format';
+import { countryLabel, formatDateFr, hostingLabel, jurisdictionLabel, latestDate, openSourceLabel, priceBadge, pricingLabel } from '../../src/lib/alternatives/format';
 
 describe('libellés des alternatives', () => {
   it('traduit le modèle de prix, ou « Non vérifié »', () => {
@@ -7,6 +7,19 @@ describe('libellés des alternatives', () => {
     expect(pricingLabel('freemium')).toBe('Gratuit, avec options payantes');
     expect(pricingLabel('paid')).toBe('Payant');
     expect(pricingLabel(null)).toBe('Non vérifié');
+    // Avec un prix de départ vérifié, on l'affiche.
+    expect(pricingLabel('freemium', '4,99 $/mois')).toBe('Gratuit, options dès 4,99 $/mois');
+    expect(pricingLabel('paid', '1 €/mois')).toBe('Payant, dès 1 €/mois');
+    expect(pricingLabel('free', '1 €/mois')).toBe('Gratuit');
+  });
+
+  it('badge de prix court sur les fiches', () => {
+    expect(priceBadge('free')).toBe('Gratuit');
+    expect(priceBadge('freemium')).toBe('Gratuit + options');
+    expect(priceBadge('freemium', '4,99 $/mois')).toBe('Gratuit · options dès 4,99 $/mois');
+    expect(priceBadge('paid')).toBe('Payant');
+    expect(priceBadge('paid', '1 €/mois')).toBe('Payant · dès 1 €/mois');
+    expect(priceBadge(null)).toBeNull();
   });
 
   it('traduit l’ouverture du code', () => {

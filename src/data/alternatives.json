@@ -72,7 +72,8 @@
         "Une appli et une extension à installer en plus de ton navigateur",
         "Certaines options (2FA intégrée, rapports) sont payantes"
       ]
-    }
+    },
+    "priceFrom": "1,65 $/mois"
   },
   {
     "id": "bluesky",
@@ -232,16 +233,17 @@
     ],
     "logo": "cryptpad",
     "pricing": "freemium",
-    "priceNote": "Logiciel gratuit ; instances hébergées gratuites ou payantes, et auto-hébergement possible.",
+    "priceNote": "Logiciel gratuit ; offres hébergées de 5 à 100 € par mois, auto-hébergement possible.",
     "openSource": true,
     "jurisdiction": "FR",
     "hostingCountry": "choice",
     "summary": "Suite collaborative open source, utilisable sur une instance hébergée ou auto-hébergée.",
     "sources": [
       "https://cryptpad.org",
-      "https://cryptpad.org/about/"
+      "https://cryptpad.org/about/",
+      "https://cryptpad.org/pricing"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Documents chiffrés de bout en bout, même l’hébergeur ne peut pas les lire",
@@ -251,7 +253,8 @@
         "Moins fluide que Google Docs sur les gros documents",
         "Espace gratuit limité sur l’instance officielle"
       ]
-    }
+    },
+    "priceFrom": "5 €/mois"
   },
   {
     "id": "duck-ai",
@@ -433,7 +436,7 @@
     ],
     "logo": "ente",
     "pricing": "freemium",
-    "priceNote": "10 Go gratuits, sans limite de durée ; offres payantes à partir de 50 Go.",
+    "priceNote": "10 Go gratuits, sans limite de durée ; 50 Go pour 29,88 $ par an.",
     "openSource": true,
     "jurisdiction": "US",
     "hostingCountry": [
@@ -447,9 +450,10 @@
       "https://ente.com/help/photos/faq/storage-and-plans",
       "https://ente.com/help/photos/faq/security-and-privacy",
       "https://ente.com/blog/open-sourcing-our-server/",
-      "https://ente.com/privacy/"
+      "https://ente.com/privacy/",
+      "https://ente.com/families/"
     ],
-    "verifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Photos chiffrées de bout en bout",
@@ -460,7 +464,8 @@
         "Moins d’espace gratuit que Google Photos (15 Go partagés)",
         "Recherche et retouches moins poussées"
       ]
-    }
+    },
+    "priceFrom": "29,88 $/an"
   },
   {
     "id": "f-droid",
@@ -712,7 +717,7 @@
     ],
     "logo": "kdrive",
     "pricing": "freemium",
-    "priceNote": "Démarrage gratuit, offres payantes pour plus d'espace.",
+    "priceNote": "Démarrage gratuit ; kDrive Solo (3 To) à partir de 4,99 CHF par mois.",
     "openSource": true,
     "jurisdiction": "CH",
     "hostingCountry": "CH",
@@ -721,9 +726,10 @@
       "https://www.infomaniak.com/fr/ktools/kdrive",
       "https://www.infomaniak.com/fr/a-propos",
       "https://www.infomaniak.com/en/ksuite/kdrive",
-      "https://www.infomaniak.com/gtl/apps.kdrive?appredirect=true"
+      "https://www.infomaniak.com/gtl/apps.kdrive?appredirect=true",
+      "https://www.infomaniak.com/en/ksuite/kdrive/prices"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "ecology": {
       "level": "declared",
       "text": "Centres de données suisses alimentés en électricité renouvelable locale, refroidis à l’air extérieur ; le plus récent réinjecte sa chaleur dans le chauffage urbain de Genève. Serveurs gardés jusqu’à 15 ans.",
@@ -741,7 +747,8 @@
         "Moins d’intégrations avec d’autres applis",
         "Gestion des photos moins poussée que Google Photos"
       ]
-    }
+    },
+    "priceFrom": "4,99 CHF/mois"
   },
   {
     "id": "keepassxc",
@@ -790,9 +797,10 @@
       "https://mistral.ai/pricing/",
       "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
       "https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data",
-      "https://mistral.ai/legal/"
+      "https://mistral.ai/legal/",
+      "https://mistral.ai/en/products/le-chat"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "caveats": [
       {
         "text": "Sur l’offre gratuite, tes conversations servent par défaut à entraîner les modèles de Mistral. Tu peux le désactiver dans les réglages de ton compte.",
@@ -810,7 +818,9 @@
         "Tes conversations entraînent les modèles par défaut (désactivable)",
         "Moins d’intégrations que les grands assistants"
       ]
-    }
+    },
+    "priceFrom": "14,99 $/mois",
+    "priceNote": "Gratuit ; offre Pro à 14,99 $ par mois (hors taxes)."
   },
   {
     "id": "leslibraires",
@@ -979,7 +989,7 @@
     ],
     "logo": "lumo",
     "pricing": "freemium",
-    "priceNote": "Gratuit, avec une offre Lumo Plus payante.",
+    "priceNote": "Gratuit ; Lumo Plus à 12,99 $ par mois, ou 9,99 $ par mois en paiement annuel.",
     "openSource": true,
     "jurisdiction": "CH",
     "hostingCountry": "EU",
@@ -989,7 +999,7 @@
       "https://proton.me/lumo",
       "https://proton.me/blog/lumo-ai"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Ne conserve pas tes conversations",
@@ -999,7 +1009,8 @@
         "Fonctions avancées payantes",
         "Moins de fonctions que les grands assistants"
       ]
-    }
+    },
+    "priceFrom": "9,99 $/mois"
   },
   {
     "id": "mailbox-org",
@@ -1031,7 +1042,8 @@
         "Payant dès le départ (à partir de 1 € par mois)",
         "Interface moins moderne que Gmail"
       ]
-    }
+    },
+    "priceFrom": "1 €/mois"
   },
   {
     "id": "mailo",
@@ -1069,7 +1081,8 @@
         "Publicités sur l’offre gratuite",
         "1 Go gratuit seulement"
       ]
-    }
+    },
+    "priceFrom": "1,50 €/mois"
   },
   {
     "id": "mastodon",
@@ -1228,7 +1241,7 @@
     ],
     "logo": "olvid",
     "pricing": "freemium",
-    "priceNote": "Fondamentalement gratuite, avec des options payantes.",
+    "priceNote": "Gratuite pour écrire et recevoir des appels ; passer des appels demande un abonnement à 4,99 € par mois.",
     "openSource": true,
     "jurisdiction": "FR",
     "hostingCountry": "FR",
@@ -1238,9 +1251,10 @@
       "https://olvid.io/faq/is-olvid-open-source/",
       "https://olvid.io/technology/en/",
       "https://olvid.io/privacy/en/",
-      "https://olvid.io/faq/for-administrators/"
+      "https://olvid.io/faq/for-administrators/",
+      "https://olvid.io/pricing/en/"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Sans numéro de téléphone ni carnet d’adresses",
@@ -1250,7 +1264,8 @@
         "Peu de tes contacts l’utilisent",
         "Certaines options payantes"
       ]
-    }
+    },
+    "priceFrom": "4,99 €/mois"
   },
   {
     "id": "organic-maps",
@@ -1290,7 +1305,7 @@
     ],
     "logo": "osmand",
     "pricing": "freemium",
-    "priceNote": "Version gratuite sans publicité, options payantes.",
+    "priceNote": "Version gratuite sans publicité ; Maps+ à 14,99 € par an, ou 69,99 € en achat unique.",
     "openSource": true,
     "jurisdiction": "NL",
     "hostingCountry": "device",
@@ -1298,9 +1313,10 @@
     "sources": [
       "https://www.osmand.net/",
       "https://osmand.net/docs/legal/license/",
-      "https://osmand.net/docs/legal/privacy-policy/"
+      "https://osmand.net/docs/legal/privacy-policy/",
+      "https://osmand.net/docs/user/purchases/android/"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Cartes très détaillées entièrement hors ligne",
@@ -1310,7 +1326,8 @@
         "Interface chargée au début",
         "Téléchargements illimités payants"
       ]
-    }
+    },
+    "priceFrom": "14,99 €/an"
   },
   {
     "id": "pcloud",
@@ -1519,7 +1536,8 @@
         "1 Go gratuit au lieu de 15 Go",
         "Recherche dans les mails plus limitée"
       ]
-    }
+    },
+    "priceFrom": "4,99 $/mois"
   },
   {
     "id": "proton-meet",
@@ -1552,7 +1570,8 @@
         "Appels gratuits limités à une heure",
         "Moins de fonctions qu’un outil de réunion complet"
       ]
-    }
+    },
+    "priceFrom": "7,99 $/mois"
   },
   {
     "id": "proton-pass",
@@ -1628,7 +1647,8 @@
         "Pas d’offre gratuite",
         "Moins de podcasts et de playlists personnalisées"
       ]
-    }
+    },
+    "priceFrom": "12,49 €/mois"
   },
   {
     "id": "qwant",
@@ -1837,16 +1857,17 @@
     ],
     "logo": "tuta",
     "pricing": "freemium",
-    "priceNote": "Compte gratuit, et offres payantes avec plus d'options.",
+    "priceNote": "Compte gratuit avec 1 Go ; offre Revolutionary à 3,60 € par mois, ou 3 € par mois en paiement annuel.",
     "openSource": true,
     "jurisdiction": "DE",
     "hostingCountry": "DE",
     "summary": "Messagerie chiffrée dont les applications sont open source et les données stockées en Allemagne.",
     "sources": [
       "https://tuta.com/pricing",
-      "https://tuta.com/gift-cards-terms"
+      "https://tuta.com/gift-cards-terms",
+      "https://tuta.com/blog/tuta-vs-startmail"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-24",
     "ecology": {
       "level": "declared",
       "text": "Ses serveurs, hébergés en Allemagne, et ses bureaux fonctionnent à l’électricité 100 % renouvelable depuis 2019.",
@@ -1863,7 +1884,8 @@
         "Pas d’IMAP : impossible d’utiliser un autre logiciel de mail",
         "Espace gratuit limité"
       ]
-    }
+    },
+    "priceFrom": "3 €/mois"
   },
   {
     "id": "twake",
@@ -2113,7 +2135,8 @@
         "Offre gratuite très limitée",
         "Interface moins moderne que Gmail"
       ]
-    }
+    },
+    "priceFrom": "2,50 €/mois"
   },
   {
     "id": "posteo",
@@ -2152,7 +2175,8 @@
         "Payant (1 € par mois)",
         "Pas d’offre gratuite ni d’appli dédiée"
       ]
-    }
+    },
+    "priceFrom": "1 €/mois"
   },
   {
     "id": "zaclys",
@@ -2261,7 +2285,8 @@
         "Pas d’offre gratuite",
         "Moins connu, moins d’applis tierces"
       ]
-    }
+    },
+    "priceFrom": "2,40 €/mois"
   },
   {
     "id": "onlyoffice",
@@ -2622,7 +2647,7 @@
     ],
     "logo": "filen",
     "pricing": "freemium",
-    "priceNote": "10 Go gratuits à l’inscription, offres payantes pour plus d’espace.",
+    "priceNote": "10 Go gratuits à l’inscription ; Pro I (200 Go) à 1,99 € par mois.",
     "openSource": "partial",
     "jurisdiction": "DE",
     "hostingCountry": "DE",
@@ -2630,9 +2655,10 @@
     "sources": [
       "https://filen.io/faq",
       "https://filen.io/encryption",
-      "https://filen.io/hub/free-10-gb-at-signup-eligibility-check-before-creating-an-account/"
+      "https://filen.io/hub/free-10-gb-at-signup-eligibility-check-before-creating-an-account/",
+      "https://filen.io/pricing"
     ],
-    "verifiedAt": "2026-11-21",
+    "verifiedAt": "2026-11-24",
     "tradeoffs": {
       "gains": [
         "Fichiers chiffrés de bout en bout",
@@ -2642,7 +2668,8 @@
         "Pas d’édition de documents en ligne",
         "Moins d’applis connectées que Google Drive"
       ]
-    }
+    },
+    "priceFrom": "1,99 €/mois"
   },
   {
     "id": "keepassdx",
@@ -3050,7 +3077,7 @@
     ],
     "logo": null,
     "pricing": "freemium",
-    "priceNote": "Gratuit avec un nombre limité de blocs ; abonnement Premium pour un usage illimité.",
+    "priceNote": "Gratuit avec un nombre limité de blocs ; Premium illimité à 7 $ par mois (70 $ par an).",
     "openSource": false,
     "jurisdiction": null,
     "hostingCountry": null,
@@ -3059,7 +3086,7 @@
       "https://www.are.na/about",
       "https://www.are.na/editorial/building-together"
     ],
-    "verifiedAt": "2026-11-23",
+    "verifiedAt": "2026-11-24",
     "caveats": [
       {
         "text": "Son code n’est pas publié (seule son API est ouverte) : impossible de vérifier ses pratiques de l’extérieur.",
@@ -3077,7 +3104,8 @@
         "Code fermé",
         "Nombre de blocs limité en gratuit"
       ]
-    }
+    },
+    "priceFrom": "7 $/mois"
   },
   {
     "id": "lemmy",

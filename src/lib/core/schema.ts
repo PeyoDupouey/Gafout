@@ -87,6 +87,8 @@ export const alternativeSchema = z.object({
   /** Gratuit, gratuit avec options payantes, ou payant. */
   pricing: z.enum(['free', 'freemium', 'paid']).nullable(),
   priceNote: z.string().min(1).optional(),
+  /** Prix de départ des options ou de l'offre payante (ex. « 1 €/mois »), d'après le site officiel. */
+  priceFrom: z.string().min(3).max(24).optional(),
   /** true, false, ou `partial` quand seule une partie du code est publiée. */
   openSource: z.union([z.boolean(), z.literal('partial')]).nullable(),
   /** Pays de l'éditeur, ou `community` pour un projet communautaire sans entreprise. */

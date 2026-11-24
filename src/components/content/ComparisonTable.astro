@@ -35,7 +35,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
               {a.ecology && <span class="compare__eco"><span aria-hidden="true">🌱</span><span class="visually-hidden">(engagement écologique)</span></span>}
             </span>
           </th>
-          <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing)}</td>
+          <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing, a.priceFrom)}</td>
           <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
           <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction, { flags: true })}</td>
           <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry, { flags: true })}</td>

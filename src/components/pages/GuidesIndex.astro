@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import ProsePage from '../content/ProsePage.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import { getLogo, initials } from '../../lib/logos';
+import { EFFORT, EFFORT_EN, localizeGuide } from '../../lib/guides';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { alternatives, services } = localized(lang);
+const guides = (await getCollection('guides'))
+  .map((g) => ({ id: g.id, data: localizeGuide(g.id, g.data, lang) }))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, lang));
+const L = en
+  ? {
+      title: 'Step-by-step guides to leave Big Tech | Gafout',
+      description: 'Step-by-step guides to leave Gmail, Google Photos, Google Drive, Chrome, WhatsApp… Every step links to the services’ official help.',
+      h1: 'Switching guides',
+      answer: `${guides.length} step-by-step guides to move from a Big Tech service to an alternative without losing anything. Every step relies on the official help of the services involved.`,
+      quick: 'I have a few minutes', quickIntro: 'Quick changes, with little or nothing to transfer.',
+      long: 'I have more time', longIntro: 'Switches with data to transfer and people to tell: take your time.',
+      steps: 'steps',
+      noGuide: 'No guide for your service yet? The',
+      altPages: 'alternatives',
+      noGuideEnd: 'pages compare the options, and we add guides over time.',
+      around: 'Before and after switching',
+      links: [
+        ['/recuperer-ses-donnees', 'Download your data from Google, Apple, Meta, Microsoft and Amazon', ' (Google Takeout and equivalents)'],
+        ['/comptes-lies-google', 'Find the sites where you sign in with Google or Facebook', ''],
+        ['/se-degafamiser-gratuitement', 'Leave Big Tech for free: the free alternatives for each use', ''],
+        ['/suppression-compte-rgpd', 'Delete your account with a GDPR request', ''],
+      ],
+    }
+  : {
+      title: 'Guides de migration pas à pas pour quitter les GAFAM | Gafout',
+      description: 'Guides pas à pas pour quitter Gmail, Google Photos, Google Drive, Chrome, WhatsApp… Chaque étape renvoie à l’aide officielle des services.',
+      h1: 'Guides de migration',
+      answer: `${guides.length} guides pas à pas pour passer d’un service des GAFAM à une alternative, sans rien perdre. Chaque étape s’appuie sur l’aide officielle des services concernés.`,
+      quick: 'J’ai quelques minutes', quickIntro: 'Des changements rapides, sans rien à transférer ou presque.',
+      long: 'J’ai plus de temps', longIntro: 'Des migrations avec des données à transférer et des proches à prévenir : à faire tranquillement.',
+      steps: 'étapes',
+      noGuide: 'Ton service n’a pas encore de guide ? Les pages',
+      altPages: 'alternatives',
+      noGuideEnd: 'comparent les options, et on ajoute des guides au fur et à mesure.',
+      around: 'Avant et après la migration',
+      links: [
+        ['/recuperer-ses-donnees', 'Récupérer ses données Google, Apple, Meta, Microsoft et Amazon', ' (Google Takeout et équivalents)'],
+        ['/comptes-lies-google', 'Retrouver les sites où tu te connectes avec Google ou Facebook', ''],
+        ['/se-degafamiser-gratuitement', 'Se dégafamiser gratuitement : les alternatives gratuites par usage', ''],
+        ['/suppression-compte-rgpd', 'Supprimer son compte avec une demande RGPD', ''],
+      ],
+    };
+const groups = [
+  { id: 'quelques-minutes', title: L.quick, intro: L.quickIntro, items: guides.filter((g) => g.data.effort === 'quick') },
+  { id: 'plus-de-temps', title: L.long, intro: L.longIntro, items: guides.filter((g) => g.data.effort === 'long') },
+];
+const logo = (x: { name: string; logo: string | null }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
+---
+<ProsePage title={L.title} description={L.description} h1={L.h1} answer={L.answer} updated="2026-11-25" translated>
+  <p class="label guides-jump">
+    <a class="link" href="#quelques-minutes">{L.quick}</a> · <a class="link" href="#plus-de-temps">{L.long}</a>
+  </p>
+  {
+    groups.map(({ id, title, intro, items }) => (
+      <section aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <p>{intro}</p>
+  <ul class="guides-grid">
+    {items.map((g) => {
+      const from = services.find((s) => s.id === g.data.from)!;
+      const to = alternatives.find((a) => a.id === g.data.to)!;
+      return (
+        <li>
+          <a class="card card--sm lift guide-tile" href={href(`/guides/${g.id}`)}>
+            <span class="guide-tile__logos" aria-hidden="true">
+              <BrandLogo {...logo(from)} size={40} />
+              <span>→</span>
+              <BrandLogo {...logo(to)} size={40} shape="round" />
+            </span>
+            <span class="guide-tile__title">{g.data.title}</span>
+            <span class="label guide-tile__meta">{g.data.steps.length} {L.steps} · {(en ? EFFORT_EN : EFFORT)[g.data.effort]}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+      </section>
+    ))
+  }
+  <p>{L.noGuide} <a class="link" href={href('/alternatives')}>{L.altPages}</a> {L.noGuideEnd}</p>
+  <h2>{L.around}</h2>
+  <ul>
+    {L.links.map(([to, label, extra]) => <li><a class="link" href={href(to!)}>{label}</a>{extra}</li>)}
+  </ul>
+</ProsePage>
+
+<style>
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .guide-tile {
+    display: grid;
+    gap: var(--s-1);
+    height: 100%;
+    text-decoration: none;
+  }
+  .guide-tile__logos {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .guide-tile__title {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .guide-tile__meta {
+    color: var(--ink-soft);
+  }
+</style>

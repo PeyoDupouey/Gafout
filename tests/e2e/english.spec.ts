@@ -34,3 +34,15 @@ test('bilan en anglais : inventaire, tableau de bord, choix et parrainage tradui
   await expect(page.getByRole('link', { name: 'Open Proton Mail with the referral' })).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Status of Gmail' }).getByRole('radio', { name: 'In progress' })).toBeChecked();
 });
+
+test('guides en anglais : index, guide traduit, liens restés en anglais', async ({ page }) => {
+  await page.goto('/en/guides');
+  await expect(page.locator('h1')).toHaveText('Switching guides');
+  await expect(page.getByRole('heading', { name: 'I have a few minutes' })).toBeVisible();
+  await page.getByRole('link', { name: /Switch from Gmail to Proton Mail/ }).click();
+  await expect(page).toHaveURL(/\/en\/guides\/gmail-vers-proton-mail$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { name: 'Before you start' })).toBeVisible();
+  await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/guides/gmail-vers-proton-mail');
+  await expect(page.getByRole('link', { name: 'Open my check-up' })).toHaveAttribute('href', '/en/check-up');
+});

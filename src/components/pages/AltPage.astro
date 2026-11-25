@@ -15,6 +15,7 @@ import UsageIcon from '../visual/UsageIcon.astro';
 import { companies, localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
 import FactList from '../content/FactList.astro';
+import { localizeGuide } from '../../lib/guides';
 import { recordFor, splitRecord } from '../../lib/records';
 import { getCollection } from 'astro:content';
 import JsonLd from '../seo/JsonLd.astro';
@@ -65,7 +66,7 @@ const rejected = excluded.filter((e) => e.category === category.id);
 const allGuides = await getCollection('guides');
 const guides = allGuides
   .filter((g) => (service ? g.data.from === service.id : replaced.some((s) => s.id === g.data.from)))
-  .map((g) => ({ slug: g.id, title: en ? `${g.data.title} (en français)` : g.data.title }));
+  .map((g) => ({ slug: g.id, title: localizeGuide(g.id, g.data, lang).title }));
 const record = service ? recordFor(service.id, service.company, records) : null;
 const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
 const split = record ? splitRecord(record, companyLabel) : null;

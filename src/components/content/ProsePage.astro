@@ -3,6 +3,7 @@
 import BaseLayout from '../layout/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { formatDateFr } from '../../lib/alternatives/format';
+import { i18n } from '../../i18n/ui';
 import '../../styles/content.css';
 
 interface Props {
@@ -14,16 +15,19 @@ interface Props {
   noindex?: boolean;
   /** Pleine largeur (grilles de cartes) au lieu de la colonne de lecture. */
   wide?: boolean;
+  /** La page existe en français et en anglais (hreflang + sélecteur). */
+  translated?: boolean;
 }
-const { title, description, h1, answer, updated, noindex = false, wide = false } = Astro.props;
+const { title, description, h1, answer, updated, noindex = false, wide = false, translated = false } = Astro.props;
+const { lang, href } = i18n(Astro.url.pathname);
 ---
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout title={title} description={description} noindex={noindex} translated={translated}>
   <div class="container content-page">
-    <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: h1 }]} />
+    <Breadcrumbs items={[{ label: lang === 'en' ? 'Home' : 'Accueil', href: href('/') }, { label: h1 }]} />
     <header class="content-page__head">
       <h1>{h1}</h1>
       <p class="direct-answer">{answer}</p>
-      <p class="updated">Mis à jour le <time datetime={updated}>{formatDateFr(updated)}</time></p>
+      <p class="updated">{lang === 'en' ? 'Updated on' : 'Mis à jour le'} <time datetime={updated}>{formatDateFr(updated, lang)}</time></p>
     </header>
     <div class:list={['prose', wide && 'prose--wide']}>
       <slot />

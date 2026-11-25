@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import { formatDateFr } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
+import { EFFORT, EFFORT_EN, localizeGuide } from '../../lib/guides';
+import type { Guide } from '../../lib/core/schema';
+import JsonLd from '../seo/JsonLd.astro';
+import { article, howTo } from '../../lib/seo/jsonld';
+import '../../styles/content.css';
+
+interface Props {
+  slug: string;
+  guide: Guide;
+}
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { alternatives, services } = localized(lang);
+const guide = localizeGuide(Astro.props.slug, Astro.props.guide, lang);
+const L = en
+  ? { home: 'Home', step: 'step-by-step guide', steps: 'steps', updated: 'Updated on', official: 'each step links to the official help', before: 'Before you start', theSteps: 'The steps', after: 'After switching', next: 'What next?', close: 'Close your old account', closeText: (x: string) => `Once you have your data, request the deletion of your ${x} account.`, prepare: 'Prepare my GDPR request', why: (x: string) => `Why leave ${x}?`, whyText: 'The sourced facts, and the other alternatives to compare.', altTo: (x: string) => `Alternatives to ${x}`, progress: 'Track your progress', progressText: (a: string, b: string) => `Mark “${a} → ${b}” in your switch tracker.`, open: 'Open my check-up' }
+  : { home: 'Accueil', step: 'guide pas à pas', steps: 'étapes', updated: 'Mis à jour le', official: 'chaque étape renvoie à l’aide officielle', before: 'Avant de commencer', theSteps: 'Les étapes', after: 'Après la migration', next: 'Et ensuite ?', close: 'Ferme ton ancien compte', closeText: (x: string) => `Une fois tes données récupérées, demande l’effacement de ton compte ${x}.`, prepare: 'Préparer ma demande RGPD', why: (x: string) => `Pourquoi quitter ${x} ?`, whyText: 'Les faits sourcés, et les autres alternatives à comparer.', altTo: (x: string) => `Alternatives à ${x}`, progress: 'Note ta progression', progressText: (a: string, b: string) => `Indique « ${a} → ${b} » dans ton suivi de migration.`, open: 'Ouvrir mon bilan' };
+const from = services.find((s) => s.id === guide.from)!;
+const to = alternatives.find((a) => a.id === guide.to)!;
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+import { publicPath } from '../../lib/seo/path';
+---
+<BaseLayout title={`${guide.title}${en ? ':' : ' :'} ${L.step} | Gafout`} description={guide.description} ogType="article" translated>
+  <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: publicPath(Astro.url.pathname) }, Astro.site!.href)} />
+  <JsonLd data={howTo({ title: guide.title, description: guide.description, path: publicPath(Astro.url.pathname), steps: guide.steps }, Astro.site!.href)} />
+  <div class="container content-page guide">
+    <Breadcrumbs items={[{ label: L.home, href: href('/') }, { label: 'Guides', href: href('/guides') }, { label: guide.title }]} />
+    <header class="content-page__head">
+      <div class="guide__move" aria-hidden="true">
+        <BrandLogo logo={from.logo ? getLogo(from.logo) : null} initials={initials(from.name)} size={48} />
+        <span class="guide__arrow">→</span>
+        <BrandLogo logo={to.logo ? getLogo(to.logo) : null} initials={initials(to.name)} size={48} shape="round" />
+      </div>
+      <h1>{guide.title}</h1>
+      <p class="direct-answer">{guide.description}</p>
+      <p class="updated">
+        {guide.steps.length} {L.steps} · {(en ? EFFORT_EN : EFFORT)[guide.effort]} · {L.updated} <time datetime={guide.updated}>{formatDateFr(guide.updated, lang)}</time> · {L.official}
+      </p>
+    </header>
+
+    <section aria-labelledby="avant">
+      <h2 id="avant">{L.before}</h2>
+      <ul class="guide__list">{guide.before.map((b) => <li>{b}</li>)}</ul>
+    </section>
+
+    <section aria-labelledby="etapes">
+      <h2 id="etapes">{L.theSteps}</h2>
+      <ol class="guide__steps">
+        {guide.steps.map((s, i) => (
+          <li class="guide__step card card--sm" id={`etape-${i + 1}`}>
+            <span class="guide__num num" aria-hidden="true">{i + 1}</span>
+            <div class="guide__step-body">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="guide__sources">
+                Source{s.sources.length > 1 ? 's' : ''}{en ? ':' : ' :'}{' '}
+                {s.sources.map((src, n) => (
+                  <>
+                    {n > 0 && ' · '}
+                    <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+                  </>
+                ))}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="apres">
+      <h2 id="apres">{L.after}</h2>
+      <ul class="guide__list">{guide.after.map((a) => <li>{a}</li>)}</ul>
+    </section>
+
+    <section aria-labelledby="et-ensuite">
+      <h2 id="et-ensuite">{L.next}</h2>
+      <div class="next-steps">
+        <div class="card card--sm">
+          <p><strong>{L.close}</strong></p>
+          <p>{L.closeText(from.name)}</p>
+          <a class="link" href={`${href('/suppression-compte-rgpd')}?service=${from.id}`}>{L.prepare}</a>
+        </div>
+        <div class="card card--sm">
+          <p><strong>{L.why(from.name)}</strong></p>
+          <p>{L.whyText}</p>
+          <a class="link" href={href(`/alternatives/${from.id}`)}>{L.altTo(from.name)}</a>
+        </div>
+        <div class="card card--sm">
+          <p><strong>{L.progress}</strong></p>
+          <p>{L.progressText(from.name, to.name)}</p>
+          <a class="link" href={href('/bilan')}>{L.open}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .guide__move {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .guide__arrow {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+  .guide__list {
+    display: grid;
+    gap: var(--s-1);
+    padding-left: var(--s-3);
+  }
+  .guide__steps {
+    display: grid;
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+  .guide__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-2);
+    align-items: start;
+  }
+  .guide__num {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-weight: 800;
+  }
+  .guide__step-body {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .guide__step-body h3 {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .guide__sources {
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+  }
+</style>

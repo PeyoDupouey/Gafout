@@ -5,6 +5,7 @@
  * Rien n'est envoyé ni enregistré : la lettre est seulement générée pour être copiée.
  */
 import { formatDateFr } from '../alternatives/format';
+import type { Lang } from '../../i18n/routes';
 
 export interface ErasureRequestInput {
   serviceName: string;
@@ -22,7 +23,34 @@ export interface ErasureRequest {
 
 const orPlaceholder = (value: string, placeholder: string) => value.trim() || `[${placeholder}]`;
 
-export function buildErasureRequest({ serviceName, controller, fullName, accountEmail, date }: ErasureRequestInput): ErasureRequest {
+export function buildErasureRequest(input: ErasureRequestInput, lang: Lang = 'fr'): ErasureRequest {
+  return lang === 'en' ? buildEnglish(input) : buildFrench(input);
+}
+
+/**
+ * Version anglaise : délai d'un mois (art. 12(3) RGPD) et droit de plainte auprès d'une autorité de contrôle (art. 77).
+ * https://eur-lex.europa.eu/eli/reg/2016/679/oj
+ */
+function buildEnglish({ serviceName, controller, fullName, accountEmail, date }: ErasureRequestInput): ErasureRequest {
+  const email = orPlaceholder(accountEmail, 'your account email address');
+  const name = orPlaceholder(fullName, 'your full name');
+  const lines = [
+    ...(controller ? [`For the attention of ${controller}`, ''] : []),
+    'Dear Sir or Madam,',
+    '',
+    `Under Article 17 of the General Data Protection Regulation (GDPR), I request that you erase all personal data concerning me linked to the ${serviceName} account associated with the address ${email}, and then delete this account.`,
+    '',
+    'Please carry out this erasure without undue delay and in any event within one month of receiving this request, and confirm to me that it has been done. If you consider that you cannot act on this request, please tell me why. If I do not receive a satisfactory answer within this period, I reserve the right to lodge a complaint with a data protection supervisory authority.',
+    '',
+    'Yours faithfully,',
+    '',
+    name,
+    formatDateFr(date.toISOString().slice(0, 10), 'en'),
+  ];
+  return { subject: `Request for erasure of my personal data (Article 17 GDPR) – ${serviceName}`, body: lines.join('\n') };
+}
+
+function buildFrench({ serviceName, controller, fullName, accountEmail, date }: ErasureRequestInput): ErasureRequest {
   const email = orPlaceholder(accountEmail, 'adresse e-mail de ton compte');
   const name = orPlaceholder(fullName, 'ton nom et prénom');
   const lines = [

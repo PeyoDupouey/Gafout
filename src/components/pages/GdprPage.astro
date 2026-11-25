@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import Faq from '../home/Faq.astro';
+import GdprGenerator, { type GdprService } from '../../islands/gdpr/GdprGenerator';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import { formatDateFr } from '../../lib/alternatives/format';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { services } = localized(lang);
+import '../../styles/content.css';
+import '../../styles/gdpr.css';
+
+const gdprServices: GdprService[] = services.map((s) => ({
+  id: s.id,
+  name: s.name,
+  contact: s.gdpr ? { channel: s.gdpr.channel, email: s.gdpr.email ?? null, target: s.gdpr.target, controller: s.gdpr.controller, source: s.gdpr.source } : null,
+}));
+const CNIL = 'https://www.cnil.fr/fr/le-droit-leffacement-supprimer-vos-donnees-en-ligne';
+const GDPR = 'https://eur-lex.europa.eu/eli/reg/2016/679/oj';
+const faqFr = [
+  {
+    question: 'Dois-je d’abord récupérer mes données ?',
+    answer: `Oui. Une fois le compte supprimé, tes données ne sont plus récupérables. Exporte d’abord ce que tu veux garder (mails, photos, contacts) : <a href="${href('/recuperer-ses-donnees')}">voici comment, service par service</a>. Pense aussi à <a href="${href('/comptes-lies-google')}">changer tes connexions « avec Google » ou Facebook</a>. Puis envoie la demande.`,
+  },
+  {
+    question: 'Combien de temps l’entreprise a-t-elle pour répondre ?',
+    answer: `Selon la CNIL, l’effacement doit être fait « au plus tard dans un délai d’un mois », délai qui peut être porté à trois mois pour une demande complexe ; l’organisme doit alors t’en informer. <a href="${CNIL}">Lire la page de la CNIL</a>.`,
+  },
+  {
+    question: 'Et si on ne me répond pas ?',
+    answer: `En cas de réponse insatisfaisante ou d’absence de réponse sous un mois, tu peux saisir la CNIL, comme elle l’indique sur <a href="${CNIL}">sa page consacrée au droit à l’effacement</a>.`,
+  },
+];
+const faqEn = [
+  {
+    question: 'Should I download my data first?',
+    answer: `Yes. Once the account is deleted, your data cannot be recovered. First export what you want to keep (emails, photos, contacts): <a href="${href('/recuperer-ses-donnees')}">here is how, service by service</a>. Also remember to <a href="${href('/comptes-lies-google')}">change your “Sign in with Google” or Facebook logins</a>. Then send the request.`,
+  },
+  {
+    question: 'How long does the company have to answer?',
+    answer: `Under Article 12(3) of the GDPR, the company must act on your request without undue delay and in any event within one month. This can be extended by two further months for complex requests, in which case it must tell you within the first month. <a href="${GDPR}">Read the GDPR on EUR-Lex</a>.`,
+  },
+  {
+    question: 'What if I get no answer?',
+    answer: `Article 77 of the GDPR gives you the right to lodge a complaint with a data protection supervisory authority, in particular in the EU country where you live or work (in France, the CNIL). <a href="${GDPR}">Read the GDPR on EUR-Lex</a>.`,
+  },
+];
+const faq = en ? faqEn : faqFr;
+const L = en
+  ? {
+      title: 'Delete your Google, Apple, Meta, Amazon or Microsoft account: GDPR request | Gafout',
+      description: 'Generate your data erasure request (Article 17 GDPR) for Gmail, WhatsApp, Amazon and others in one click, with the official contact to send it to.',
+      home: 'Home', crumb: 'GDPR deletion request', h1: 'Account deletion request (GDPR)',
+      answer: 'Article 17 of the GDPR lets you ask for your personal data to be erased. Choose the service, enter your name and your account address: Gafout prepares the letter, you copy it and send it through the service’s official contact. Remember to download your data first.',
+      noscript: 'The generator needs JavaScript to write the letter in your browser.',
+      source: 'Source:', sourceLabel: 'GDPR (Regulation (EU) 2016/679) on EUR-Lex', sourceUrl: GDPR, checked: 'Contacts checked on',
+    }
+  : {
+      title: 'Supprimer son compte Google, Apple, Meta, Amazon ou Microsoft : demande RGPD | Gafout',
+      description: "Génère en un clic ta demande d'effacement de données (article 17 du RGPD) pour Gmail, WhatsApp, Amazon et les autres, avec le contact officiel où l'envoyer.",
+      home: 'Accueil', crumb: 'Demande de suppression RGPD', h1: 'Demande de suppression de compte (RGPD)',
+      answer: 'L’article 17 du RGPD te permet de demander l’effacement de tes données personnelles. Choisis le service, indique ton nom et l’adresse de ton compte : Gafout prépare la lettre, tu la copies et tu l’envoies via le contact officiel du service. Pense à récupérer tes données avant.',
+      noscript: 'Le générateur a besoin de JavaScript pour composer la lettre dans ton navigateur.',
+      source: 'Source :', sourceLabel: 'CNIL, le droit à l’effacement', sourceUrl: CNIL, checked: 'Contacts vérifiés le',
+    };
+---
+<BaseLayout title={L.title} description={L.description} translated>
+  <div class="container content-page">
+    <Breadcrumbs items={[{ label: L.home, href: href('/') }, { label: L.crumb }]} />
+    <header class="content-page__head">
+      <h1>{L.h1}</h1>
+      <p class="direct-answer">{L.answer}</p>
+    </header>
+    <noscript>
+      <p class="card">{L.noscript}</p>
+    </noscript>
+    <GdprGenerator client:load services={gdprServices} lang={lang} />
+    <p class="updated">{L.source} <a class="link" href={L.sourceUrl} target="_blank" rel="noopener noreferrer external">{L.sourceLabel}</a>. {L.checked} <time datetime="2026-11-16">{formatDateFr('2026-11-16', lang)}</time>.</p>
+  </div>
+  <Faq items={faq} />
+</BaseLayout>

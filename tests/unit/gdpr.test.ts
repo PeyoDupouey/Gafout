@@ -62,3 +62,25 @@ describe('lien mailto', () => {
     expect(link).toContain('body=Bonjour%20%26%20merci%0D%0ALigne%202');
   });
 });
+
+describe('buildErasureRequest en anglais', () => {
+  const input = { serviceName: 'Gmail', controller: 'Google Ireland Limited', fullName: 'Sam Lee', accountEmail: 'sam@example.org', date: new Date('2026-11-16T10:00:00Z') };
+  const letter = buildErasureRequest(input, 'en');
+
+  it('cite l’article 17 du GDPR, le délai d’un mois et l’autorité de contrôle', () => {
+    expect(letter.subject).toBe('Request for erasure of my personal data (Article 17 GDPR) – Gmail');
+    expect(letter.body).toMatch(/^For the attention of Google Ireland Limited/);
+    expect(letter.body).toContain('Article 17 of the General Data Protection Regulation (GDPR)');
+    expect(letter.body).toContain('the Gmail account associated with the address sam@example.org');
+    expect(letter.body).toContain('within one month');
+    expect(letter.body).toContain('supervisory authority');
+    expect(letter.body.trim().endsWith('Sam Lee\n16 November 2026')).toBe(true);
+  });
+
+  it('laisse des repères en anglais quand un champ est vide', () => {
+    const empty = buildErasureRequest({ ...input, controller: null, fullName: '', accountEmail: '' }, 'en');
+    expect(empty.body).toMatch(/^Dear Sir or Madam,/);
+    expect(empty.body).toContain('[your account email address]');
+    expect(empty.body).toContain('[your full name]');
+  });
+});

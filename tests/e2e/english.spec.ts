@@ -46,3 +46,14 @@ test('guides en anglais : index, guide traduit, liens restés en anglais', async
   await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/guides/gmail-vers-proton-mail');
   await expect(page.getByRole('link', { name: 'Open my check-up' })).toHaveAttribute('href', '/en/check-up');
 });
+
+test('demande RGPD en anglais : lettre en anglais, service présélectionné', async ({ page }) => {
+  await page.goto('/en/delete-account-gdpr?service=gmail');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toHaveText('Account deletion request (GDPR)');
+  await expect(page.getByLabel('Service to leave')).toHaveValue('gmail');
+  await page.getByLabel('Your full name').fill('Sam Lee');
+  await expect(page.locator('.letter__body')).toContainText('Under Article 17 of the General Data Protection Regulation (GDPR)');
+  await expect(page.locator('.letter__body')).toContainText('Sam Lee');
+  await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/suppression-compte-rgpd');
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alternatePath, langOf, localizedPath } from '../../src/i18n/routes';
+import { EN_READY, alternatePath, langOf, localizedPath } from '../../src/i18n/routes';
 import { englishRedirect } from '../../src/i18n/redirect';
 
 describe('routes FR ↔ EN', () => {
@@ -26,8 +26,10 @@ describe('routes FR ↔ EN', () => {
     expect(alternatePath('/en/our-criteria')).toBe('/nos-criteres');
     expect(alternatePath('/guides/gmail-vers-proton-mail')).toBe('/en/guides/gmail-vers-proton-mail');
   });
-  it('construit un lien interne dans une langue donnée', () => {
+  it('construit un lien interne dans une langue donnée (page pas encore traduite : version française)', () => {
+    EN_READY.push('/bilan');
     expect(localizedPath('/bilan', 'en')).toBe('/en/check-up');
+    expect(localizedPath('/page-non-traduite', 'en')).toBe('/page-non-traduite');
     expect(localizedPath('/bilan', 'fr')).toBe('/bilan');
     expect(localizedPath('/', 'en')).toBe('/en');
   });

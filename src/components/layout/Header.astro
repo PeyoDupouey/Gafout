@@ -35,8 +35,8 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
     </nav>
     <div class="site-header__actions">
       {alternate && (
-        <a class="lang-switch" href={alternate} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.switchLangLabel}>
-          {lang === 'fr' ? 'EN' : 'FR'}
+        <a class="lang-switch" href={alternate} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'}>
+          {lang === 'fr' ? 'EN' : 'FR'}<span class="visually-hidden"> – {t.nav.switchLang}</span>
         </a>
       )}
       <DonateButton variant="header" />

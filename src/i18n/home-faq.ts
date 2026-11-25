@@ -57,12 +57,12 @@ const en: FaqItem[] = [
   {
     question: 'How is my dependence score calculated?',
     answer:
-      'Each use (email, phone, browser…) has a weight from 1 to 3 depending on how much it matters in your digital life: your email counts more than your shopping, for example. The score is the share of this weight that still depends on Big Tech. The full scale is public on the page <a href="/en/how-your-score-works">How your score works</a>.',
+      'Each use (email, phone, browser…) has a weight from 1 to 3 depending on how much it matters in your digital life: your email counts more than your shopping, for example. The score is the share of this weight that still depends on Big Tech. The full scale is public on the page <a href="/comment-on-calcule-ton-score">How your score works</a> (in French for now).',
   },
   {
     question: 'How do you choose the alternatives?',
     answer:
-      'We check 4 criteria: independent of Big Tech, your data is not the product, no known advertising tracker, verifiable practices. An imperfect but much less intrusive alternative (Qobuz, Qwant, Le Chat…) is shown “With reservations”, with the problem explained. Everything is on the page <a href="/en/our-criteria">Our criteria</a>.',
+      'We check 4 criteria: independent of Big Tech, your data is not the product, no known advertising tracker, verifiable practices. An imperfect but much less intrusive alternative (Qobuz, Qwant, Le Chat…) is shown “With reservations”, with the problem explained. Everything is on the page <a href="/nos-criteres">Our criteria</a> (in French for now).',
   },
   {
     question: 'Is it free? Who is behind Gafout?',

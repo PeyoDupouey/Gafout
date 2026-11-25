@@ -1,0 +1,166 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import ExcludedList from '../../components/content/ExcludedList.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { EUROPE_SOURCES, europeStatus, flagEmoji } from '../../lib/alternatives/europe';
+
+const { alternatives, categories, excluded } = localized('en');
+const usageLabel = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+const byName = <T extends { name: string }>(a: T, b: T) => a.name.localeCompare(b.name, 'en');
+const reserved = alternatives.filter((a) => a.caveats).sort(byName);
+const eco = alternatives.filter((a) => a.ecology).sort(byName);
+const clean = alternatives.length - reserved.length;
+const inEU = alternatives.filter((a) => europeStatus(a.jurisdiction) === 'eu').length;
+const adequate = alternatives.filter((a) => europeStatus(a.jurisdiction) === 'adequate').length;
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+<ProsePage
+  title="Our criteria for choosing a Big Tech alternative | Gafout"
+  description="The 4 privacy criteria applied to Gafout’s alternatives, the alternatives “with reservations” and their issues, and the services ruled out, with their sources."
+  h1="Our selection criteria"
+  answer={`Every alternative is checked against 4 privacy criteria. ${clean} meet them all. ${reserved.length} remain far less intrusive than Big Tech without being perfect: we show them “With reservations”, explaining the issue. ${excluded.length} too close to Big Tech ${excluded.length > 1 ? 'are' : 'is'} ruled out.`}
+  updated="2026-11-25"
+  translated
+>
+  <h2>The 4 criteria</h2>
+  <ol>
+    <li><strong>Independent of Big Tech.</strong> It is not owned by Google, Apple, Meta, Amazon or Microsoft, and does not depend on them to work (for example to provide its search results).</li>
+    <li><strong>Your data is not the product.</strong> No targeted advertising, no data resale, no AI training on your content enabled by default.</li>
+    <li><strong>No known advertising tracker.</strong> We check the reports of <a class="link" href="https://reports.exodus-privacy.eu.org/en/" target="_blank" rel="noopener noreferrer external">Exodus Privacy</a>, which detect hidden trackers in Android apps.</li>
+    <li><strong>Verifiable.</strong> Its code is open, or an independent source (Exodus Privacy, F-Droid, <a class="link" href="https://www.privacyguides.org/en/" target="_blank" rel="noopener noreferrer external">Privacy Guides</a>, specialised press) has analysed its practices.</li>
+  </ol>
+
+  <h2>Three possible cases</h2>
+  <ul>
+    <li><span class="pill pill--migrated">Our 4 criteria</span>: it meets them all ({clean} alternatives).</li>
+    <li><span class="pill pill--in-progress">With reservations</span>: it misses one, but remains far less intrusive than the Big Tech service it replaces. We show it, and explain the issue so you can choose with full knowledge.</li>
+    <li><span class="pill pill--alert">Ruled out</span>: its practices are too close to Big Tech’s. We do not list it.</li>
+  </ul>
+  <p>In every case, no alternative is “recommended”: the choice is yours.</p>
+  <p id="le-plus-proche">
+    <strong>★ Closest</strong>: on the page of a social network (X, Instagram, TikTok…), the alternative with the same
+    concept comes first, with this badge (for example Bluesky for X, Lemmy for Reddit). It is not a ranking: it is the one
+    that will feel most familiar. The others stay in alphabetical order.
+  </p>
+
+  <h2 id="europe"><span aria-hidden="true">{flagEmoji('EU')}</span> European alternative: what it means</h2>
+  <p>
+    On each card, a note says whether the publisher is European. {inEU} alternatives are published in the European Union
+    (or in the European Economic Area: Norway, Iceland, Liechtenstein), and {adequate} in Switzerland or the United Kingdom.
+  </p>
+  <ul>
+    <li>
+      <strong>{flagEmoji('EU')} European alternative.</strong> The GDPR applies to the company for everything it does with your data,
+      wherever it is stored (<a class="link" href={EUROPE_SOURCES.gdprScope} {...ext}>GDPR, Article 3</a>). You can exercise
+      your rights (access, deletion…) and, if there is a problem, complain to a data protection authority (in France,
+      <a class="link" href="https://www.cnil.fr/fr/adresser-une-plainte" {...ext}>the CNIL</a>).
+    </li>
+    <li>
+      <strong>The CLOUD Act does not target it, in principle.</strong> This American law requires companies subject to US
+      jurisdiction to hand over the data they control, even when stored in Europe
+      (<a class="link" href={EUROPE_SOURCES.cloudAct} {...ext}>US Department of Justice</a>).
+      A European company with no parent company or activity in the United States is not subject to it. This is the main
+      difference with Gmail, Google Drive or OneDrive, even when their servers are in Europe.
+    </li>
+    <li>
+      <strong>{flagEmoji('CH')} {flagEmoji('GB')} European, outside the EU.</strong> Switzerland and the United Kingdom do not apply the GDPR, but the
+      European Commission recognises that their data protection is equivalent
+      (<a class="link" href={EUROPE_SOURCES.adequacy} {...ext}>adequacy decisions</a>).
+    </li>
+  </ul>
+  <p>
+    It is not a fifth criterion: European does not mean perfect (Le Chat, by Mistral AI, remains “with reservations”), and
+    a non-European alternative can protect your privacy very well, like Signal, published by an American foundation but
+    end-to-end encrypted. Also look at the “Data” line on each card: it says where your files are stored.
+  </p>
+
+  <h2 id="ecologie"><span aria-hidden="true">🌱</span> Environmental commitment: our criterion</h2>
+  <p>
+    This badge is independent of the 4 privacy criteria: an alternative can be “with reservations” on data and committed
+    to the environment (this is the case of Ecosia). We only give it for a concrete, verifiable commitment, never for a
+    slogan:
+  </p>
+  <ul>
+    <li>profits given to climate projects, with published accounts;</li>
+    <li>servers powered by 100% renewable electricity, or reuse of their heat;</li>
+    <li>a certification issued by an independent body (B Corp, for example).</li>
+  </ul>
+  <p>
+    Two levels are shown: <strong>certified</strong> when an independent body attests it, <strong>declared by the
+    company</strong> when the commitment comes from its own website. In that case, it is their word: we cite the source so
+    you can judge.
+  </p>
+  <ul class="reserved">
+    {eco.map((a) => (
+      <li>
+        <strong>{a.name}</strong> <span class="label">({a.ecology!.level === 'certified' ? 'certified' : 'declared by the company'})</span>: {a.ecology!.text}{' '}
+        <span class="label">
+          (source{a.ecology!.sources.length > 1 ? 's' : ''}:{' '}
+          {a.ecology!.sources.map((src, i) => (
+            <>
+              {i > 0 && ', '}
+              <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+            </>
+          ))}
+          )
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Alternatives with reservations</h2>
+  <ul class="reserved">
+    {reserved.map((a) => (
+      <li>
+        <strong>{a.name}</strong> <span class="label">({a.categories.map((c) => usageLabel[c]).join(', ')})</span>:{' '}
+        {a.caveats!.map((c) => (
+          <>
+            {c.text}{' '}
+            <span class="label">
+              (source{c.sources.length > 1 ? 's' : ''}:{' '}
+              {c.sources.map((src, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
+                </>
+              ))}
+              )
+            </span>
+          </>
+        ))}
+      </li>
+    ))}
+  </ul>
+
+  <h2>Studied, then ruled out</h2>
+  <ExcludedList items={[...excluded].sort(byName)} showUsage={usageLabel} />
+
+  <h2 id="parrainage">Referral links: our rule</h2>
+  <p>
+    Gafout earns no commission and ranks no alternative. One single, disclosed exception: the project’s creator uses Proton
+    and has a referral link. If you take a paid Proton plan with this link, you get $20 of Proton credit, and so does the
+    creator (Proton credit, not money; terms on
+    <a class="link" href="https://proton.me/support/referral-program" target="_blank" rel="noopener noreferrer external">Proton’s official page</a>).
+  </p>
+  <ul>
+    <li>This link <strong>never</strong> appears on the cards or in the comparisons: only in your check-up, <strong>after</strong> you have chosen Proton yourself.</li>
+    <li>It influences neither the order (always alphabetical) nor whether an alternative is listed.</li>
+    <li>The normal official link is always available: you never have to use the referral.</li>
+  </ul>
+
+  <h2>Spotted a mistake?</h2>
+  <p>
+    A service has changed its practices, or a source is outdated? Report it on
+    <a class="link" href="https://github.com/PeyoDupouey/Gafout/issues" target="_blank" rel="noopener noreferrer external">GitHub</a>:
+    we check again and correct it, either way.
+  </p>
+  <p><a class="link" href="/en/alternatives">See all the alternatives</a></p>
+</ProsePage>
+
+<style>
+  .reserved {
+    display: grid;
+    gap: var(--s-2);
+  }
+</style>

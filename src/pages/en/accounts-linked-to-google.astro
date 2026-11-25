@@ -1,0 +1,64 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import Faq from '../../components/home/Faq.astro';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const SRC = {
+  googleLinks: 'https://support.google.com/accounts/answer/13533235?hl=en',
+  googleThird: 'https://support.google.com/accounts/answer/3466521?hl=en',
+  facebookApps: 'https://www.facebook.com/help/170585223002660',
+  facebookOff: 'https://www.facebook.com/help/211829542181913',
+  facebookDelete: 'https://www.facebook.com/help/154908788002686',
+};
+const faq = [
+  {
+    question: 'What happens if I delete my Google account without changing these logins?',
+    answer: 'You may no longer be able to sign in to the sites where you used “Sign in with Google”. Before leaving, create a password (or a login with your new address) on each of these sites.',
+  },
+  {
+    question: 'Does removing access erase my data on the site concerned?',
+    answer: `No. Google explains that an app may keep the information already shared; you need to ask the site itself to delete it (<a href="${SRC.googleThird}">Google help</a>). Same at Facebook (<a href="${SRC.facebookApps}">Facebook help</a>).`,
+  },
+];
+---
+<ProsePage
+  title="Find the sites where you sign in with Google or Facebook | Gafout"
+  description="Before leaving Google or Facebook, list the sites and apps where you use “Sign in with Google” or Facebook, change how you sign in, then remove their access. Steps and official sources."
+  h1="Find the accounts linked to Google or Facebook"
+  answer="Your Google Account lists the apps and sites where you use “Sign in with Google” (the connections page of your account). Before leaving Google, add another way to sign in on each of them, then remove the access. Same idea at Facebook, in “Apps and websites”."
+  updated="2026-11-25"
+  translated
+>
+  <h2 id="google">Google: “Sign in with Google”</h2>
+  <ol>
+    <li>Open your Google Account (<strong>myaccount.google.com</strong>), then the page listing the apps and services connected to your account (Security section).</li>
+    <li>Note each site listed under “Sign in with Google”: this is where your Google Account is your key.</li>
+    <li>On each of these sites, add a password or change the sign-in email to your new address.</li>
+    <li>Only then, go back to Google’s page: choose the site, “See details”, then stop using Sign in with Google.</li>
+    <li>In the access to your Google Account, also remove the apps that read your data (calendar, Drive, contacts…) and that you no longer need.</li>
+  </ol>
+  <p class="label">
+    Sources: <a class="link" href={SRC.googleLinks} {...ext}>Google help, manage connections with other apps</a>,
+    <a class="link" href={SRC.googleThird} {...ext}>Google help, third-party apps with access to your account</a>.
+  </p>
+
+  <h2 id="facebook">Facebook: apps and websites</h2>
+  <ol>
+    <li>Go to Settings &amp; privacy, then Settings, then “Apps and websites”.</li>
+    <li>Note the sites where you sign in with Facebook and add another way to sign in there.</li>
+    <li>Then remove each app (“Remove”), or turn off the integration completely in “Preferences”.</li>
+  </ol>
+  <p class="label">
+    Sources: <a class="link" href={SRC.facebookApps} {...ext}>Facebook help, remove an app</a>,
+    <a class="link" href={SRC.facebookOff} {...ext}>Facebook help, turn off the integration</a>. Facebook also reminds you that once
+    your profile is deleted, you can no longer use Facebook Login on these sites
+    (<a class="link" href={SRC.facebookDelete} {...ext}>Facebook help</a>).
+  </p>
+
+  <h2>What next?</h2>
+  <ul>
+    <li><a class="link" href="/en/download-your-data">Download a copy of your data</a> before deleting the account.</li>
+    <li><a class="link" href="/en/delete-account-gdpr">Request the deletion of your account</a> with a GDPR letter ready to send.</li>
+  </ul>
+  <Faq items={faq} />
+</ProsePage>

@@ -75,3 +75,17 @@ test('pages de texte en anglais : score, confidentialité, à propos, suggestion
   await page.goto('/confidentialite');
   await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/en/privacy');
 });
+
+test('critères, données, comptes liés et version gratuite en anglais', async ({ page }) => {
+  for (const [path, h1, fr] of [
+    ['/en/our-criteria', 'Our selection criteria', '/nos-criteres'],
+    ['/en/download-your-data', 'Download your data before you leave', '/recuperer-ses-donnees'],
+    ['/en/accounts-linked-to-google', 'Find the accounts linked to Google or Facebook', '/comptes-lies-google'],
+    ['/en/leave-big-tech-for-free', 'Leave Big Tech for free', '/se-degafamiser-gratuitement'],
+  ]) {
+    await page.goto(path!);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('h1')).toHaveText(h1!);
+    await expect(page.locator('.lang-switch')).toHaveAttribute('href', fr!);
+  }
+});

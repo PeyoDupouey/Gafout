@@ -1,0 +1,59 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import UsageIcon from '../../components/visual/UsageIcon.astro';
+import { localized } from '../../lib/core/catalog-data';
+
+const { alternatives, categories } = localized('en');
+// Computed from the cards: an alternative only appears if its price is verified (free, or free with options).
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'en');
+const rows = categories
+  .map((c) => {
+    const alts = alternatives.filter((a) => a.categories.includes(c.id));
+    return { c, free: alts.filter((a) => a.pricing === 'free').sort(byName), freemium: alts.filter((a) => a.pricing === 'freemium').sort(byName) };
+  })
+  .filter((r) => r.free.length || r.freemium.length);
+const covered = rows.filter((r) => r.free.length).length;
+const updated = alternatives.map((a) => a.verifiedAt).sort().at(-1)!;
+---
+<ProsePage
+  title="Leave Big Tech for free: the free alternatives for each use | Gafout"
+  description="Email, browser, storage, photos, messaging… For each use, the Big Tech alternatives that are entirely free or free with options, according to their official websites."
+  h1="Leave Big Tech for free"
+  answer={`Yes, you can leave Big Tech without paying: for ${covered} uses out of ${categories.length}, at least one verified alternative is entirely free, and many others have a free plan with paid options. The table below lists them by use, in alphabetical order, according to their official websites.`}
+  updated={updated}
+  wide
+  translated
+>
+  <p>
+    Free does not mean no strings attached: always check how the service is funded (donations, paid plans, non-profit…).
+    The alternatives listed here all pass <a class="link" href="/en/our-criteria">our criteria</a>: your data is not the
+    product. None is “recommended”: click a use to compare.
+  </p>
+  <div class="table-wrap" role="region" aria-labelledby="kit-titre" tabindex="0">
+    <table class="compare">
+      <caption id="kit-titre" class="visually-hidden">Free alternatives by use</caption>
+      <thead>
+        <tr><th scope="col">Use</th><th scope="col">Entirely free</th><th scope="col">Free with paid options</th></tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(({ c, free, freemium }) => (
+            <tr>
+              <th scope="row">
+                <a class="compare__name link" href={`/en/alternatives/${c.id}`}><UsageIcon name={c.icon} size={32} />{c.label}</a>
+              </th>
+              <td class:list={[!free.length && 'na']}>{free.length ? free.map((a) => a.name).join(', ') : '—'}</td>
+              <td class:list={[!freemium.length && 'na']}>{freemium.length ? freemium.map((a) => a.name).join(', ') : '—'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <h2>Where to start?</h2>
+  <ul>
+    <li><a class="link" href="/en/check-up">Take your check-up</a> to see which use weighs the most in your dependence.</li>
+    <li><a class="link" href="/en/download-your-data">Download your data</a> before switching service.</li>
+    <li><a class="link" href="/en/guides">Follow a switching guide</a> step by step.</li>
+  </ul>
+</ProsePage>

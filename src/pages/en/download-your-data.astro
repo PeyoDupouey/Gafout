@@ -1,0 +1,86 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import Faq from '../../components/home/Faq.astro';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const SRC = {
+  google: 'https://support.google.com/accounts/answer/3024190?hl=en',
+  apple: 'https://support.apple.com/en-us/102283',
+  facebook: 'https://www.facebook.com/help/212802592074644',
+  instagram: 'https://help.instagram.com/181231772500920',
+  microsoft: 'https://support.microsoft.com/en-gb/accounts-billing/manage/open-your-activity-history-archive',
+  amazon: 'https://www.amazon.fr/gp/help/customer/display.html?nodeId=GXPU3YPMBZQRWZK2',
+};
+const faq = [
+  {
+    question: 'Should I download my data before deleting an account?',
+    answer: 'Yes. Once the account is deleted, your data cannot be recovered. First export what you want to keep (emails, photos, contacts), and only then request the deletion.',
+  },
+  {
+    question: 'Does the export delete my data at Google, Apple or Meta?',
+    answer: 'No. The export creates a copy: your account and your data stay in place until you request their deletion.',
+  },
+  {
+    question: 'How long does it take to receive the export?',
+    answer: `It depends on the service and the amount of data. Instagram, for example, says it can take up to 30 days to receive the link (<a href="${SRC.instagram}">Instagram help</a>); Meta then gives you 4 days to download it (<a href="${SRC.facebook}">Facebook help</a>).`,
+  },
+];
+---
+<ProsePage
+  title="Download your Google, Apple, Meta, Microsoft and Amazon data before you leave | Gafout"
+  description="Google Takeout, privacy.apple.com, Facebook and Instagram export, Microsoft and Amazon: how to download a copy of your data before leaving a service, step by step with official sources."
+  h1="Download your data before you leave"
+  answer="Before leaving a service, download a copy of your data: Google Takeout for Google, privacy.apple.com for Apple, “Export your information” at Meta, the privacy dashboard at Microsoft and “Request your data” at Amazon. The export deletes nothing: you decide afterwards."
+  updated="2026-11-25"
+  translated
+>
+  <h2 id="google">Google: Google Takeout</h2>
+  <ol>
+    <li>Go to <strong>takeout.google.com</strong> while signed in to your account.</li>
+    <li>Tick the products to export (Gmail, Drive, Photos, Calendar, Contacts, YouTube…), or deselect all and pick only what you need.</li>
+    <li>Choose the file format and start the export: you get an email with a link to the folder when it is ready.</li>
+  </ol>
+  <p class="label">Source: <a class="link" href={SRC.google} {...ext}>Google help, “Download your data”</a>.</p>
+
+  <h2 id="apple">Apple: privacy.apple.com</h2>
+  <ol>
+    <li>Go to <strong>privacy.apple.com</strong> and sign in with your Apple Account.</li>
+    <li>Choose to request a copy of your data, select the categories, then confirm.</li>
+    <li>If iCloud Advanced Data Protection is turned on, Apple says you need to turn it off to export your iCloud photos and videos.</li>
+  </ol>
+  <p class="label">Source: <a class="link" href={SRC.apple} {...ext}>Apple Support, “Understand and control your personal data”</a>.</p>
+
+  <h2 id="meta">Meta: Facebook and Instagram</h2>
+  <ol>
+    <li>Open the settings, then Accounts Center and “Your information and permissions”.</li>
+    <li>Choose “Export your information”, the profile, the date range and the format: HTML to read in a browser, JSON to import elsewhere.</li>
+    <li>When the export is ready, you have 4 days to download it.</li>
+  </ol>
+  <p class="label">
+    Sources: <a class="link" href={SRC.facebook} {...ext}>Facebook help</a>, <a class="link" href={SRC.instagram} {...ext}>Instagram help</a>.
+  </p>
+
+  <h2 id="microsoft">Microsoft: privacy dashboard</h2>
+  <ol>
+    <li>Sign in to your Microsoft account and open the Privacy page.</li>
+    <li>In the “Download your data” tab, create a new archive.</li>
+    <li>Once ready, download it (.zip file, content in JSON format). For your Outlook emails, contacts and calendar, also use Outlook’s export.</li>
+  </ol>
+  <p class="label">Source: <a class="link" href={SRC.microsoft} {...ext}>Microsoft Support, activity history archive</a>.</p>
+
+  <h2 id="amazon">Amazon: “Request your data”</h2>
+  <ol>
+    <li>Start with “Your Account”: order history, addresses and payment methods are already visible there.</li>
+    <li>For the rest (search history…), open the “Request your data” page, choose the categories and send the request.</li>
+    <li>Confirm with the link received by email: the download link then arrives at your account’s address.</li>
+  </ol>
+  <p class="label">Source: <a class="link" href={SRC.amazon} {...ext}>Amazon customer service (amazon.fr, in French), “Request your personal information”</a>.</p>
+
+  <h2>What next?</h2>
+  <ul>
+    <li><a class="link" href="/en/accounts-linked-to-google">Find the sites where you sign in with Google or Facebook</a> before deleting the account.</li>
+    <li><a class="link" href="/en/guides">Follow a switching guide</a> to import your data into an alternative.</li>
+    <li><a class="link" href="/en/delete-account-gdpr">Request the deletion of your account</a> with a GDPR letter ready to send.</li>
+  </ul>
+  <Faq items={faq} />
+</ProsePage>

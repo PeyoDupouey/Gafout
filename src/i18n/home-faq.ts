@@ -62,7 +62,7 @@ const en: FaqItem[] = [
   {
     question: 'How do you choose the alternatives?',
     answer:
-      'We check 4 criteria: independent of Big Tech, your data is not the product, no known advertising tracker, verifiable practices. An imperfect but much less intrusive alternative (Qobuz, Qwant, Le Chat…) is shown “With reservations”, with the problem explained. Everything is on the page <a href="/nos-criteres">Our criteria</a> (in French for now).',
+      'We check 4 criteria: independent of Big Tech, your data is not the product, no known advertising tracker, verifiable practices. An imperfect but much less intrusive alternative (Qobuz, Qwant, Le Chat…) is shown “With reservations”, with the problem explained. Everything is on the page <a href="/en/our-criteria">Our criteria</a>.',
   },
   {
     question: 'Is it free? Who is behind Gafout?',

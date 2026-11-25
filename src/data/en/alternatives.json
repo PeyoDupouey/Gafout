@@ -1886,5 +1886,86 @@
     "Android only"
    ]
   }
+ },
+ "fossify-messages": {
+  "summary": "Free software SMS and MMS app for Android, ad-free, instead of Google Messages.",
+  "tradeoffs": {
+   "gains": [
+    "Free software and ad-free",
+    "Your texts stay on your phone"
+   ],
+   "losses": [
+    "Regular SMS: no end-to-end encryption",
+    "Android only"
+   ]
+  }
+ },
+ "yubico-authenticator": {
+  "summary": "Free app that reads your two-factor codes stored in a YubiKey security key, on computer and phone.",
+  "tradeoffs": {
+   "gains": [
+    "Codes kept in the key, not on your phone",
+    "Free on Windows, Mac, Linux, Android and iPhone"
+   ],
+   "losses": [
+    "You need to buy a YubiKey 5",
+    "Codes cannot be exported: plan a backup key"
+   ]
+  }
+ },
+ "aurora-store": {
+  "summary": "Free software Google Play client: install Play Store apps without a Google account on your phone.",
+  "tradeoffs": {
+   "gains": [
+    "Play Store apps without a Google account",
+    "Free software, ad-free"
+   ],
+   "losses": [
+    "Apps still come from Google’s servers"
+   ]
+  },
+  "caveats": [
+   "Aurora Store is an unofficial Google Play client: apps are downloaded from Google’s servers. It avoids the Google account, but does not make you independent from Google."
+  ]
+ },
+ "obtainium": {
+  "summary": "Free software app that installs and updates your Android apps straight from their creators’ website or repository, without a store.",
+  "tradeoffs": {
+   "gains": [
+    "Updates straight from the creators",
+    "Free software, no account"
+   ],
+   "losses": [
+    "You add each app by hand",
+    "Android only"
+   ]
+  }
+ },
+ "euria": {
+  "summary": "Infomaniak’s free AI assistant, usable without an account, running in Switzerland and not training its models on your conversations.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no account, ephemeral mode with no history",
+    "Processed in Switzerland, no training on your data"
+   ],
+   "losses": [
+    "Less powerful than the biggest American models"
+   ]
+  },
+  "priceNote": "Free; extra benefits with kSuite+ (from CHF/€20 a year)."
+ },
+ "grayjay": {
+  "summary": "FUTO’s video app that gathers YouTube, PeerTube, Odysee and more in one feed, no account. Public code, “source-available” licence.",
+  "tradeoffs": {
+   "gains": [
+    "All your channels in one place, no account",
+    "Works the same without paying"
+   ],
+   "losses": [
+    "Non-free licence (non-commercial use)",
+    "YouTube content still served by YouTube"
+   ]
+  },
+  "priceNote": "Free; optional one-time payment to support the project."
  }
 }

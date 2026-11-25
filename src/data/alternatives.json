@@ -1877,7 +1877,8 @@
     "name": "Tuta",
     "url": "https://tuta.com",
     "categories": [
-      "messagerie"
+      "messagerie",
+      "agenda"
     ],
     "logo": "tuta",
     "pricing": "freemium",
@@ -1889,9 +1890,10 @@
     "sources": [
       "https://tuta.com/pricing",
       "https://tuta.com/gift-cards-terms",
-      "https://tuta.com/blog/tuta-vs-startmail"
+      "https://tuta.com/blog/tuta-vs-startmail",
+      "https://tuta.com/calendar"
     ],
-    "verifiedAt": "2026-11-24",
+    "verifiedAt": "2026-11-25",
     "ecology": {
       "level": "declared",
       "text": "Ses serveurs, hébergés en Allemagne, et ses bureaux fonctionnent à l’électricité 100 % renouvelable depuis 2019.",
@@ -4355,6 +4357,187 @@
       "losses": [
         "Licence non libre : modification réservée à l’usage non commercial",
         "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "fossify-messages",
+    "name": "Fossify Messages",
+    "url": "https://f-droid.org/en/packages/org.fossify.messages/",
+    "categories": [
+      "messageries-instantanees"
+    ],
+    "logo": "fossify-messages",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli de SMS et MMS libre et sans publicité pour Android, à la place de Google Messages.",
+    "sources": [
+      "https://f-droid.org/en/packages/org.fossify.messages/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre et sans publicité",
+        "Tes SMS restent sur ton téléphone"
+      ],
+      "losses": [
+        "SMS classiques : pas de chiffrement de bout en bout",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "yubico-authenticator",
+    "name": "Yubico Authenticator",
+    "url": "https://www.yubico.com/products/yubico-authenticator/",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": "yubico-authenticator",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli gratuite qui lit tes codes de double authentification enregistrés dans une clé de sécurité YubiKey, sur ordinateur et téléphone.",
+    "sources": [
+      "https://www.yubico.com/products/yubico-authenticator/",
+      "https://support.yubico.com/s/article/FAQ",
+      "https://developers.yubico.com/yubioath-flutter/index.html"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Codes gardés dans la clé, pas sur ton téléphone",
+        "Gratuite sur Windows, Mac, Linux, Android et iPhone"
+      ],
+      "losses": [
+        "Il faut acheter une clé YubiKey 5",
+        "Codes non exportables : prévois une clé de secours"
+      ]
+    }
+  },
+  {
+    "id": "aurora-store",
+    "name": "Aurora Store",
+    "url": "https://f-droid.org/en/packages/com.aurora.store/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "aurora-store",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Client libre de Google Play : installe les applis du Play Store sans compte Google sur ton téléphone.",
+    "caveats": [
+      {
+        "text": "Aurora Store est un client non officiel de Google Play : les applis sont téléchargées depuis les serveurs de Google. Il évite le compte Google, mais ne rend pas indépendant de Google.",
+        "sources": [
+          "https://f-droid.org/en/packages/com.aurora.store/"
+        ]
+      }
+    ],
+    "sources": [
+      "https://f-droid.org/en/packages/com.aurora.store/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Applis du Play Store sans compte Google",
+        "Libre, sans publicité"
+      ],
+      "losses": [
+        "Les applis viennent toujours des serveurs de Google"
+      ]
+    }
+  },
+  {
+    "id": "obtainium",
+    "name": "Obtainium",
+    "url": "https://f-droid.org/en/packages/dev.imranr.obtainium.fdroid/",
+    "categories": [
+      "telephone"
+    ],
+    "logo": "obtainium",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli libre qui installe et met à jour tes applis Android directement depuis le site ou le dépôt de leurs créateurs, sans magasin.",
+    "sources": [
+      "https://f-droid.org/en/packages/dev.imranr.obtainium.fdroid/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Mises à jour directement depuis les créateurs",
+        "Libre, sans compte"
+      ],
+      "losses": [
+        "Il faut ajouter chaque appli à la main",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "euria",
+    "name": "Euria (Infomaniak)",
+    "url": "https://www.infomaniak.com/en/euria",
+    "categories": [
+      "ia"
+    ],
+    "logo": "euria",
+    "pricing": "freemium",
+    "openSource": null,
+    "jurisdiction": "CH",
+    "hostingCountry": "CH",
+    "summary": "Assistant IA gratuit d’Infomaniak, utilisable sans compte, qui fonctionne en Suisse et n’entraîne pas ses modèles sur tes conversations.",
+    "priceNote": "Gratuit ; avantages en plus avec kSuite+ (à partir de 20 CHF/€ par an).",
+    "sources": [
+      "https://www.infomaniak.com/en/euria",
+      "https://news.infomaniak.com/en/euria-sovereign-ai-assistant/",
+      "https://www.infomaniak.com/en/support/faq/1369/getting-started-guide-euria-the-sovereign-and-free-ai-assistant"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans compte, mode éphémère sans historique",
+        "Traitement en Suisse, pas d’entraînement sur tes données"
+      ],
+      "losses": [
+        "Moins puissant que les plus gros modèles américains"
+      ]
+    }
+  },
+  {
+    "id": "grayjay",
+    "name": "Grayjay",
+    "url": "https://grayjay.app/",
+    "categories": [
+      "video"
+    ],
+    "logo": "grayjay",
+    "pricing": "free",
+    "openSource": "partial",
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli vidéo de FUTO qui rassemble YouTube, PeerTube, Odysee et d’autres dans un seul fil, sans compte. Code public, licence « source disponible ».",
+    "priceNote": "Gratuite ; paiement unique facultatif pour soutenir le projet.",
+    "sources": [
+      "https://grayjay.app/",
+      "https://grayjay.app/faq"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Toutes tes chaînes au même endroit, sans compte",
+        "Fonctionne pareil sans payer"
+      ],
+      "losses": [
+        "Licence non libre (usage non commercial)",
+        "Contenus YouTube toujours servis par YouTube"
       ]
     }
   }

@@ -204,5 +204,11 @@
   "translatelocally": "url:https://raw.githubusercontent.com/XapaJIaMnu/translateLocally/master/logo/translateLocally_logo.svg",
   "rtranslator": "png:https://raw.githubusercontent.com/niedev/RTranslator/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
   "podverse": "png:https://raw.githubusercontent.com/podverse/podverse-rn/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-  "futo-keyboard": "png:https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/res/mipmap-xxxhdpi/ic_launcher.png"
+  "futo-keyboard": "png:https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/res/mipmap-xxxhdpi/ic_launcher.png",
+  "fossify-messages": "png:https://f-droid.org/repo/org.fossify.messages/en-US/icon_ITOiksSmkUfPw2V32yR_choHftbgUEYU3zjyfcHx6hM=.png",
+  "aurora-store": "png:https://f-droid.org/repo/com.aurora.store/en-US/icon_tbAhwq51NNd0liZcTg0cQNNvazxrWlj7bPCe_1TkCV8=.png",
+  "obtainium": "selfhst:obtainium",
+  "yubico-authenticator": "simpleicons:yubico",
+  "euria": "simpleicons:infomaniak",
+  "grayjay": "selfhst:grayjay"
 }

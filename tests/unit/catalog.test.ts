@@ -9,6 +9,8 @@ import { excludedSchema } from '../../src/lib/core/schema';
 import { getLogo } from '../../src/lib/logos';
 
 const catIds = new Set(categories.map((c) => c.id));
+const FRAMASOFT = ['framapad.org', 'framacalc.org', 'framagenda.org', 'framatalk.org', 'framaforms.org', 'framadate.org'];
+const SAME_PUBLISHER: Record<string, string> = Object.fromEntries(FRAMASOFT.map((d) => [d, 'framasoft.org']));
 const LOGOS_EN_ATTENTE = ['roole-map'];
 
 describe('usages', () => {
@@ -79,7 +81,9 @@ describe('alternatives', () => {
       expect(a.verifiedAt <= today, a.id).toBe(true);
       // Même domaine officiel, sous-domaines compris (about.qwant.com pour qwant.com).
       const domain = (u: string) => new URL(u).hostname.split('.').slice(-2).join('.');
-      for (const src of a.sources) expect(domain(src), `${a.id} : ${src}`).toBe(domain(a.url));
+      // Services d'un même éditeur : ses mentions légales officielles comptent aussi (ex. Framasoft pour Framapad).
+      const publisher = SAME_PUBLISHER[domain(a.url)];
+      for (const src of a.sources) expect([domain(a.url), publisher], `${a.id} : ${src}`).toContain(domain(src));
     }
   });
 

@@ -3184,5 +3184,180 @@
         "Fonctions encore limitées (pas de direct)"
       ]
     }
+  },
+  {
+    "id": "framapad",
+    "name": "Framapad",
+    "url": "https://framapad.org/abc/",
+    "categories": [
+      "documents"
+    ],
+    "logo": "framapad",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Éditeur de texte collaboratif en ligne de l’association Framasoft : on écrit à plusieurs en temps réel, avec historique et tchat.",
+    "sources": [
+      "https://framapad.org/abc/",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans pub ni pistage, logiciel libre",
+        "Écrire à plusieurs sans créer de compte"
+      ],
+      "losses": [
+        "Les pads publics ont une durée de vie limitée : pense à les exporter",
+        "Mise en forme simple, loin d’un vrai traitement de texte"
+      ]
+    }
+  },
+  {
+    "id": "framacalc",
+    "name": "Framacalc",
+    "url": "https://framacalc.org/abc/",
+    "categories": [
+      "documents"
+    ],
+    "logo": "framacalc",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Tableur collaboratif en ligne de l’association Framasoft, pour remplir un tableau à plusieurs en temps réel.",
+    "sources": [
+      "https://framacalc.org/abc/",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans pub ni pistage, logiciel libre",
+        "Partage par simple lien, sans compte"
+      ],
+      "losses": [
+        "Fonctions plus limitées que Google Sheets ou Excel"
+      ]
+    }
+  },
+  {
+    "id": "framagenda",
+    "name": "Framagenda",
+    "url": "https://framagenda.org/login",
+    "categories": [
+      "agenda"
+    ],
+    "logo": "framagenda",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Agendas personnels ou partagés de l’association Framasoft, basés sur le logiciel libre Nextcloud, synchronisables sur tes appareils.",
+    "sources": [
+      "https://framagenda.org/login",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans pub, logiciel libre (Nextcloud)",
+        "Synchronisation avec ton téléphone et ton ordinateur"
+      ],
+      "losses": [
+        "Un compte à créer et un peu de configuration pour la synchronisation"
+      ]
+    }
+  },
+  {
+    "id": "framatalk",
+    "name": "Framatalk",
+    "url": "https://framatalk.org/abc/",
+    "categories": [
+      "visio"
+    ],
+    "logo": "framatalk",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Visioconférence de l’association Framasoft : un salon en trois clics depuis le navigateur, sans compte, avec tchat et partage d’écran.",
+    "sources": [
+      "https://framatalk.org/abc/",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans compte ni installation",
+        "Aucune analyse des conversations, salon protégeable par mot de passe"
+      ],
+      "losses": [
+        "Moins adapté aux très grandes réunions que Zoom ou Teams"
+      ]
+    }
+  },
+  {
+    "id": "framaforms",
+    "name": "Framaforms",
+    "url": "https://framaforms.org/abc/",
+    "categories": [
+      "formulaires"
+    ],
+    "logo": "framaforms",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Créateur de formulaires et questionnaires en ligne de l’association Framasoft, respectueux des données des répondants.",
+    "sources": [
+      "https://framaforms.org/abc/",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans pub ni pistage, logiciel libre",
+        "Les réponses ne servent pas à te profiler, ni toi ni tes répondants"
+      ],
+      "losses": [
+        "Moins de modèles et d’intégrations que Google Forms"
+      ]
+    }
+  },
+  {
+    "id": "framadate",
+    "name": "Framadate",
+    "url": "https://framadate.org/abc/",
+    "categories": [
+      "formulaires"
+    ],
+    "logo": "framadate",
+    "pricing": "free",
+    "priceNote": "Gratuit, sans publicité, financé par les dons à l’association Framasoft.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Sondages de dates et mini-sondages de l’association Framasoft, pour trouver ensemble la meilleure date d’une réunion.",
+    "sources": [
+      "https://framadate.org/abc/",
+      "https://framasoft.org/fr/legals"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans compte, logiciel libre",
+        "Simple à partager par un lien"
+      ],
+      "losses": [
+        "Fait seulement des sondages simples (pas de questionnaire complet)"
+      ]
+    }
   }
 ]

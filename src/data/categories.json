@@ -170,5 +170,13 @@
     "icon": "laptop",
     "weight": 3,
     "weightReason": "Tout ce que tu fais sur ton ordinateur passe par lui."
+  },
+  {
+    "id": "formulaires",
+    "label": "Formulaires et sondages",
+    "possessive": "tes formulaires et sondages",
+    "icon": "form",
+    "weight": 1,
+    "weightReason": "Ils collectent les réponses de tes proches, de ton association ou de tes clients."
   }
 ]

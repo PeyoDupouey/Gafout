@@ -161,5 +161,13 @@
   "zaclys": "png:https://www.zaclys.com/wp-content/uploads/2018/09/cropped-Logo-Zaclys-favicon-1-192x192.png",
   "leviia": "url:https://www.leviia.com/wp-content/themes/leviia/assets/svg/favicon.svg",
   "iodeos": "png:https://iode.tech/wp-content/uploads/2024/06/cropped-ic_big_io-192x192.png",
-  "are-na": "png:https://www.are.na/apple-touch-icon.png"
+  "are-na": "png:https://www.are.na/apple-touch-icon.png",
+  "framapad": "png:https://framapad.org/abc/img/icons/apple-touch-icon.png",
+  "framacalc": "png:https://framacalc.org/abc/img/icons/apple-touch-icon.png",
+  "framatalk": "png:https://framatalk.org/abc/img/icons/apple-touch-icon.png",
+  "framaforms": "png:https://framaforms.org/abc/img/icons/apple-touch-icon.png",
+  "framadate": "png:https://framadate.org/abc/img/icons/apple-touch-icon.png",
+  "google-forms": "simpleicons:googleforms",
+  "microsoft-forms": "selfhst:microsoft-forms",
+  "framagenda": "png:https://framagenda.org/apps/theming/icon?v=132ac3a5"
 }

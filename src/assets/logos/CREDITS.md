@@ -141,3 +141,11 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | leviia | www.leviia.com (icône du site officiel) | logo officiel | https://www.leviia.com/ |
 | iodeos | iode.tech (icône du site officiel) | icône officielle | https://iode.tech/ |
 | are-na | www.are.na (icône du site officiel) | icône officielle | https://www.are.na/ |
+| framapad | framapad.org (icône officielle, Framasoft) | icône officielle | https://framapad.org/ |
+| framacalc | framacalc.org (icône officielle, Framasoft) | icône officielle | https://framacalc.org/ |
+| framatalk | framatalk.org (icône officielle, Framasoft) | icône officielle | https://framatalk.org/ |
+| framaforms | framaforms.org (icône officielle, Framasoft) | icône officielle | https://framaforms.org/ |
+| framadate | framadate.org (icône officielle, Framasoft) | icône officielle | https://framadate.org/ |
+| framagenda | framagenda.org (icône officielle, Framasoft) | icône officielle | https://framagenda.org/ |
+| google-forms | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| microsoft-forms | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

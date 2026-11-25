@@ -1083,5 +1083,33 @@
       "source": "https://www.apple.com/legal/privacy/en-ww/",
       "verifiedAt": "2026-11-17"
     }
+  },
+  {
+    "id": "google-forms",
+    "name": "Google Forms",
+    "company": "google",
+    "category": "formulaires",
+    "logo": "google-forms",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "microsoft-forms",
+    "name": "Microsoft Forms",
+    "company": "microsoft",
+    "category": "formulaires",
+    "logo": "microsoft-forms",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
   }
 ]

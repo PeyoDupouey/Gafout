@@ -1,15 +1,15 @@
 ---
 import Button from '../ui/Button.astro';
 import CtaLockKey from '../illustrations/CtaLockKey.astro';
+import { i18n } from '../../i18n/ui';
+const { t, href, lang } = i18n(Astro.url.pathname);
 ---
 <section class="container" aria-labelledby="cta-titre">
   <div class="cta">
     <div class="cta__text">
-      <h2 id="cta-titre">Prêt à reprendre la main ?</h2>
-      <p class="intro">
-        Commence par ton bilan. Tu verras d'un coup d'œil ce qui dépend des GAFAM et par où commencer.
-      </p>
-      <Button href="/bilan" variant="ink">Commencer mon bilan</Button>
+      <h2 id="cta-titre">{t.home.ctaTitle}</h2>
+      <p class="intro">{t.home.ctaText}</p>
+      <Button href={href('/bilan')} variant="ink">{t.home.start}</Button>
     </div>
     <div class="cta__art"><CtaLockKey /></div>
   </div>

@@ -4,38 +4,41 @@
  * un site, pas une appli), avec deux cartes flottantes. Chiffres signalés comme exemple.
  */
 import { getLogo } from '../../lib/logos';
+import { i18n } from '../../i18n/ui';
+const { t } = i18n(Astro.url.pathname);
+const x = t.home.example;
 
 const logo = (id: string) => getLogo(id)?.src ?? '';
 const rows = [
-  { from: 'gmail', to: 'proton-mail', name: 'Proton Mail', status: 'Migré', tone: 'migrated' },
-  { from: 'whatsapp', to: 'signal', name: 'Signal', status: 'En cours', tone: 'in-progress' },
-  { from: 'chrome', to: null, name: 'Chrome', status: 'À faire', tone: 'todo' },
-  { from: 'google-photos', to: 'ente', name: 'Ente', status: 'En cours', tone: 'in-progress' },
+  { from: 'gmail', to: 'proton-mail', name: 'Proton Mail', status: x.migrated, tone: 'migrated' },
+  { from: 'whatsapp', to: 'signal', name: 'Signal', status: x.inProgress, tone: 'in-progress' },
+  { from: 'chrome', to: null, name: 'Chrome', status: x.todo, tone: 'todo' },
+  { from: 'google-photos', to: 'ente', name: 'Ente', status: x.inProgress, tone: 'in-progress' },
 ] as const;
 ---
 <div
   class="browser-scene"
   role="img"
-  aria-label="Exemple de tableau de bord Gafout : 62 % de dépendance aux GAFAM, Gmail migré vers Proton Mail, WhatsApp en cours vers Signal, Chrome à faire."
+  aria-label={x.label}
 >
   <div class="browser" aria-hidden="true">
     <div class="browser__bar">
       <span class="browser__dots"><i></i><i></i><i></i></span>
-      <span class="browser__url">Ton bilan · Gafout</span>
+      <span class="browser__url">{x.url}</span>
     </div>
     <div class="browser__body">
       <div class="score">
-        <p class="score__label">Ta dépendance aux GAFAM</p>
-        <p class="score__value num">62 %</p>
-        <p class="score__note">Exemple de bilan</p>
+        <p class="score__label">{x.score}</p>
+        <p class="score__value num">{x.scoreValue}</p>
+        <p class="score__note">{x.sample}</p>
         <div class="score__stats">
-          <div><b class="num">14</b><span>services</span></div>
-          <div><b class="num">9</b><span>à remplacer</span></div>
-          <div><b class="num">5</b><span>libérés</span></div>
+          <div><b class="num">14</b><span>{x.services}</span></div>
+          <div><b class="num">9</b><span>{x.toReplace}</span></div>
+          <div><b class="num">5</b><span>{x.freed}</span></div>
         </div>
       </div>
       <div class="moves">
-        <p class="moves__title">Tes migrations</p>
+        <p class="moves__title">{x.moves}</p>
         {rows.map((r) => (
           <div class="moves__row">
             <img src={logo(r.from)} alt="" width="22" height="22" />
@@ -45,15 +48,15 @@ const rows = [
             <span class={`pill pill--${r.tone}`}>{r.status}</span>
           </div>
         ))}
-        <span class="moves__cta">Voir les alternatives</span>
+        <span class="moves__cta">{x.seeAlternatives}</span>
       </div>
     </div>
   </div>
 
   <div class="float float--fact" aria-hidden="true">
-    <p class="float__kicker">Pourquoi quitter Gmail ?</p>
-    <p class="float__big num">325 M€</p>
-    <p class="float__text">d’amende CNIL pour des pubs entre tes mails, sans ton accord.</p>
+    <p class="float__kicker">{x.factKicker}</p>
+    <p class="float__big num">{x.factBig}</p>
+    <p class="float__text">{x.factText}</p>
   </div>
 
   <div class="float float--done" aria-hidden="true">

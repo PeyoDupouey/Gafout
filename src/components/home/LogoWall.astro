@@ -4,7 +4,10 @@
  * (une à tour de rôle) : aucune ne forme un bloc, le mur reste équilibré.
  */
 import LogoMarquee from '../visual/LogoMarquee.astro';
-import { companies, services } from '../../lib/core/catalog-data';
+import { companies, localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+const { t, href, lang } = i18n(Astro.url.pathname);
+const { services } = localized(lang);
 import { interleave, spreadDuplicates } from '../../lib/interleave';
 
 const of = (group: string) => companies.filter((c) => c.group === group).map((c) => services.filter((s) => s.company === c.id));
@@ -19,12 +22,12 @@ const family = (logo: string | null | undefined) => {
   return first && !BRANDS.has(first) ? first : logo;
 };
 const mixed = spreadDuplicates(interleave([...of('gafam'), interleave(of('autre'))]), (s) => family(s.logo));
-const items = mixed.map((s) => ({ key: s.id, name: s.name, logo: s.logo, href: `/alternatives/${s.id}`, label: `Alternatives à ${s.name}` }));
+const items = mixed.map((s) => ({ key: s.id, name: s.name, logo: s.logo, href: href(`/alternatives/${s.id}`), label: t.home.wallLabel(s.name) }));
 ---
 <section class="logo-wall-section container" aria-labelledby="logo-wall-titre">
-  <h2 id="logo-wall-titre" class="logo-wall-section__title">Google, Apple, Meta, Amazon, Microsoft et les autres : {services.length} services que tu peux remplacer.</h2>
-  <p class="label swipe-hint" aria-hidden="true">Fais glisser pour voir les {services.length} →</p>
-  <LogoMarquee items={items} pauseLabel="Mettre en pause le défilement des logos" />
+  <h2 id="logo-wall-titre" class="logo-wall-section__title">{t.home.wallTitle(services.length)}</h2>
+  <p class="label swipe-hint" aria-hidden="true">{t.home.wallSwipe(services.length)}</p>
+  <LogoMarquee items={items} pauseLabel={t.home.pause} />
 </section>
 
 <style>

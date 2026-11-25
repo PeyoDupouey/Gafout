@@ -9,6 +9,13 @@ describe('routes FR ↔ EN', () => {
     expect(langOf('/en')).toBe('en');
     expect(langOf('/en/alternatives/gmail')).toBe('en');
     expect(langOf('/english-tea')).toBe('fr');
+    // Adresses telles qu'Astro les voit au build (format « fichier ») ou avec barre finale.
+    expect(langOf('/en.html')).toBe('en');
+    expect(langOf('/en/about.html')).toBe('en');
+    expect(langOf('/en/')).toBe('en');
+    expect(alternatePath('/en.html')).toBe('/');
+    expect(alternatePath('/nos-criteres.html')).toBe('/en/our-criteria');
+    expect(alternatePath('/index.html')).toBe('/en');
   });
   it('traduit les chemins dans les deux sens, pages de texte comprises', () => {
     expect(alternatePath('/')).toBe('/en');

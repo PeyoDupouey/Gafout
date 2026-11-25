@@ -1,21 +1,20 @@
 ---
 import Button from '../ui/Button.astro';
 import BrowserIllustration from './BrowserIllustration.astro';
+import { i18n } from '../../i18n/ui';
+const { t, href, lang } = i18n(Astro.url.pathname);
 ---
 <section class="hero container" aria-labelledby="hero-titre">
   <div class="hero__text">
-    <h1 id="hero-titre">Coupe le cordon <span class="serif">avec les GAFAM.</span></h1>
-    <p class="intro">
-      Avec Gafout, fais le point sur ta dépendance à Google, Apple, Meta, Amazon et Microsoft, découvre des alternatives
-      vérifiées et migre à ton rythme.
-    </p>
+    <h1 id="hero-titre">{t.home.h1} <span class="serif">{t.home.h1Accent}</span></h1>
+    <p class="intro">{t.home.intro}</p>
     <div class="hero__actions">
-      <Button href="/bilan">Commencer mon bilan</Button>
-      <Button href="/alternatives" variant="secondary">Voir les alternatives</Button>
+      <Button href={href('/bilan')}>{t.home.start}</Button>
+      <Button href={href('/alternatives')} variant="secondary">{t.home.seeAlternatives}</Button>
     </div>
     <p class="label hero__note">
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="var(--brand)" stroke-width="2" /><path d="M8 10V8a4 4 0 0 1 8 0v2" fill="none" stroke="var(--brand)" stroke-width="2" /></svg>
-      Gratuit, sans compte, open source. Tout reste sur ton appareil.
+      {t.home.note}
     </p>
   </div>
   <BrowserIllustration />

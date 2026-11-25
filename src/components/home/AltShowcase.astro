@@ -4,7 +4,10 @@
  * (ordre alphabétique, aucune mise en avant) et « +N ». Chaque carte mène à la page du service.
  */
 import BrandLogo from '../visual/BrandLogo.astro';
-import { alternatives, categories, services } from '../../lib/core/catalog-data';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+const { t, href, lang } = i18n(Astro.url.pathname);
+const { alternatives, categories, services } = localized(lang);
 import { getLogo, initials } from '../../lib/logos';
 
 const ORDER = ['gmail', 'chrome', 'whatsapp', 'google-drive', 'google-photos', 'google-maps'];
@@ -15,7 +18,7 @@ const cards = ORDER.flatMap((id) => {
   if (!service) return [];
   const alts = alternatives
     .filter((a) => a.categories.includes(service.category))
-    .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
   const withLogo = alts.filter((a) => logoOf(a)).slice(0, SHOWN);
   const reason = categories.find((c) => c.id === service.category)?.weightReason ?? '';
   return [{ service, total: alts.length, shown: withLogo, more: alts.length - withLogo.length, reason }];
@@ -24,17 +27,17 @@ const cards = ORDER.flatMap((id) => {
 <section class="showcase" aria-labelledby="showcase-titre">
   <div class="container showcase__inner">
     <div class="showcase__head">
-      <h2 id="showcase-titre">Tes services du quotidien, <span class="serif">sans</span> les GAFAM.</h2>
+      <h2 id="showcase-titre">{t.home.showcaseTitle} <span class="serif">{t.home.showcaseAccent}</span> {t.home.showcaseTitleEnd}</h2>
       <p class="intro">
-        Chaque service a des alternatives solides, présentées par ordre alphabétique, sans classement, et passées au crible de{' '}
-        <a class="link" href="/nos-criteres">nos 4 critères</a>.
+        {t.home.showcaseIntro}{' '}
+        <a class="link" href={href('/nos-criteres')}>{t.home.showcaseCriteria}</a>.
       </p>
     </div>
     <ul class="pairs rail" role="list">
       {
         cards.map(({ service, total, shown, more, reason }) => (
           <li>
-            <a class="pair" href={`/alternatives/${service.id}`}>
+            <a class="pair" href={href(`/alternatives/${service.id}`)}>
               <span class="pair__logos">
                 <BrandLogo logo={logoOf(service)} initials={initials(service.name)} size={40} />
                 <span class="pair__arrow" aria-hidden="true">→</span>
@@ -47,7 +50,7 @@ const cards = ORDER.flatMap((id) => {
               </span>
               <span class="pair__title">
                 {service.name} <span aria-hidden="true">→</span>
-                <span class="visually-hidden">:</span> {total} alternatives
+                <span class="visually-hidden">:</span> {t.home.nAlternatives(total)}
               </span>
               <span class="pair__reason">{reason}</span>
             </a>
@@ -56,9 +59,9 @@ const cards = ORDER.flatMap((id) => {
       }
     </ul>
     <p class="showcase__more-wrap">
-      <a class="showcase__more" href="/alternatives">
+      <a class="showcase__more" href={href('/alternatives')}>
         <span class="showcase__dots" aria-hidden="true">…</span>
-        <span>Découvrir les {alternatives.length} alternatives</span>
+        <span>{t.home.discover(alternatives.length)}</span>
       </a>
     </p>
   </div>

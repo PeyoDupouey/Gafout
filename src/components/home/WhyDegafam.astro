@@ -1,37 +1,19 @@
 ---
 /** « Pourquoi se dégafamiser ? » : des raisons concrètes, sans chiffres inventés ni culpabilisation. */
 import IconDisc from '../illustrations/IconDisc.astro';
+import { i18n } from '../../i18n/ui';
 
-const reasons = [
-  {
-    icon: 'eye-off',
-    title: 'Tes données sont leur modèle économique',
-    text: 'Beaucoup de services gratuits se financent par la publicité ciblée : plus ils en savent sur toi, plus ton attention se vend cher.',
-  },
-  {
-    icon: 'lock',
-    title: 'Moins de dépendance, moins de risques',
-    text: 'Quand tout passe par un seul compte, une fuite de données, un piratage ou un compte bloqué peuvent toucher toute ta vie numérique d’un coup.',
-  },
-  {
-    icon: 'shield',
-    title: 'Des règles que tu connais',
-    text: 'En choisissant des éditeurs européens, tes données sont gérées sous le droit européen et le RGPD, qui te donne des droits concrets : accès, portabilité, effacement.',
-  },
-  {
-    icon: 'code',
-    title: 'Un choix qui compte',
-    text: 'Chaque service que tu remplaces fait vivre des projets indépendants, open source ou européens, et un web moins concentré.',
-  },
-] as const;
+const { t, href } = i18n(Astro.url.pathname);
+const ICONS = ['eye-off', 'lock', 'shield', 'code'] as const;
+const reasons = t.home.reasons.map((r, i) => ({ ...r, icon: ICONS[i]! }));
 ---
 <section class="why" aria-labelledby="why-titre">
   <div class="container why__inner">
     <div class="why__head">
-      <h2 id="why-titre">Pourquoi se dégafamiser ?</h2>
-      <p class="intro">Pas besoin de tout quitter d’un coup. Mais il y a de bonnes raisons de reprendre la main, un service après l’autre.</p>
+      <h2 id="why-titre">{t.home.whyTitle}</h2>
+      <p class="intro">{t.home.whyIntro}</p>
     </div>
-    <ul class="why__grid rail" tabindex="0" aria-label="Raisons de se dégafamiser (fais glisser pour voir la suite)">
+    <ul class="why__grid rail" tabindex="0" aria-label={t.home.whyRail}>
       {reasons.map((r) => (
         <li class="card lift why__card">
           <IconDisc name={r.icon} />
@@ -41,8 +23,8 @@ const reasons = [
       ))}
     </ul>
     <p class="cluster why__actions">
-      <a class="btn btn--secondary" href="/pourquoi-quitter-les-gafam">Voir les faits, service par service <span aria-hidden="true">→</span></a>
-      <a class="btn btn--secondary" href="/suppression-compte-rgpd">Demander la suppression d’un compte <span aria-hidden="true">→</span></a>
+      <a class="btn btn--secondary" href={href('/pourquoi-quitter-les-gafam')}>{t.home.whyFacts} <span aria-hidden="true">→</span></a>
+      <a class="btn btn--secondary" href={href('/suppression-compte-rgpd')}>{t.home.whyDelete} <span aria-hidden="true">→</span></a>
     </p>
   </div>
 </section>

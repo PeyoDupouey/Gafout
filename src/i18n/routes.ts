@@ -23,7 +23,13 @@ const PAGES: Record<string, string> = {
 };
 const EN_TO_FR = Object.fromEntries(Object.entries(PAGES).map(([fr, en]) => [en, fr]));
 
-export const langOf = (path: string): Lang => (path === '/en' || path.startsWith('/en/') ? 'en' : 'fr');
+/** Adresse « publique » : sans .html, sans index, sans barre finale (comme au build en format fichier). */
+const clean = (path: string) => path.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+
+export const langOf = (raw: string): Lang => {
+  const path = clean(raw);
+  return path === '/en' || path.startsWith('/en/') ? 'en' : 'fr';
+};
 
 /** Chemin FR (sans ancre) → équivalent EN. Les rubriques à identifiants (/alternatives, /guides) gardent leurs ids. */
 function frToEn(path: string): string {
@@ -38,7 +44,10 @@ function enToFr(path: string): string {
 }
 
 /** Même page dans l'autre langue. */
-export const alternatePath = (path: string): string => (langOf(path) === 'en' ? enToFr(path) : frToEn(path));
+export const alternatePath = (raw: string): string => {
+  const path = clean(raw);
+  return langOf(path) === 'en' ? enToFr(path) : frToEn(path);
+};
 
 /** Lien interne écrit en français dans le code (« /bilan#x »), adapté à la langue de la page. */
 export function localizedPath(frPath: string, lang: Lang): string {

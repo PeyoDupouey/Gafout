@@ -70,7 +70,52 @@ export function llmsTxt(site: string, { usages, guides, services = [] }: LlmsInp
     '## Optional',
     link('Confidentialité', '/confidentialite'),
     link('À propos', '/a-propos'),
+    link('English version', '/en/llms.txt'),
     link('Code source', 'https://github.com/PeyoDupouey/Gafout'),
+    '',
+  ].join('\n');
+}
+
+/** /en/llms.txt : mêmes rubriques, pages anglaises. */
+export function llmsTxtEn(site: string, { usages, guides, services = [] }: LlmsInput): string {
+  const abs = (p: string) => new URL(p, site).href;
+  const link = (label: string, path: string, note?: string) => `- [${label}](${abs(path)})${note ? `: ${note}` : ''}`;
+  return [
+    '# Gafout',
+    '',
+    '> Free, open-source website that helps people leave Big Tech (Google, Apple, Meta, Amazon, Microsoft): a dependence check-up calculated in the browser (no data collected), privacy-friendly alternatives checked against public criteria with sources, step-by-step switching guides, sourced facts about each service and GDPR deletion requests ready to send. The site is French; this English version translates the same content.',
+    '',
+    'All information about the alternatives (price, open source, country) links to official sources with a verification date. No alternative is “recommended”: neutral presentation, in alphabetical order.',
+    '',
+    '## Key pages',
+    link('Take my check-up', '/en/check-up', 'inventory of the services you use and dependence score, no account'),
+    link('Why leave Big Tech: the facts', '/en/why-leave-big-tech', 'fines, breaches, tracking, with their sources'),
+    link('All the alternatives', '/en/alternatives'),
+    link('Our selection criteria', '/en/our-criteria', 'the 4 criteria and the services ruled out'),
+    link('Switching guides', '/en/guides'),
+    link('GDPR deletion request', '/en/delete-account-gdpr', 'Article 17 letter ready to copy'),
+    link('How your score works', '/en/how-your-score-works'),
+    link('Download your data before you leave', '/en/download-your-data', 'Google Takeout, Apple, Meta, Microsoft, Amazon'),
+    link('Find the accounts linked to Google or Facebook', '/en/accounts-linked-to-google'),
+    link('Leave Big Tech for free', '/en/leave-big-tech-for-free', 'free alternatives by use, in a table'),
+    '',
+    '## Alternatives by use',
+    ...usages.map((u) => link(`Alternatives for ${u.label}`, `/en/alternatives/${u.id}`)),
+    '',
+    ...(services.length
+      ? ['## Alternatives by service', ...services.map((x) => link(`Alternative to ${x.name}`, `/en/alternatives/${x.id}`, `${x.count} alternative${x.count > 1 ? 's' : ''} compared`)), '']
+      : []),
+    '## Switching guides',
+    ...guides.map((g) => link(g.title, `/en/guides/${g.slug}`)),
+    '',
+    '## How to cite Gafout',
+    CITATION_EN,
+    '',
+    '## Optional',
+    link('Privacy', '/en/privacy'),
+    link('About', '/en/about'),
+    link('French version', '/llms.txt'),
+    link('Source code', 'https://github.com/PeyoDupouey/Gafout'),
     '',
   ].join('\n');
 }

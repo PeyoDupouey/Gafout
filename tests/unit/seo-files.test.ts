@@ -51,3 +51,17 @@ describe('llms-full.txt', () => {
     expect(txt).toContain('https://gafout.example/alternatives/messagerie');
   });
 });
+
+describe('llms.txt anglais', () => {
+  it('pointe vers les pages anglaises et cite Gafout en anglais', async () => {
+    const { llmsTxtEn, CITATION_EN } = await import('../../src/lib/seo/files');
+    const txt = llmsTxtEn('https://gafout.com/', { usages: [{ id: 'messagerie', label: 'Email' }], guides: [{ slug: 'gmail-vers-proton-mail', title: 'Switch from Gmail to Proton Mail' }], services: [{ id: 'gmail', name: 'Gmail', count: 3 }] });
+    expect(txt).toMatch(/^# Gafout\n/);
+    expect(txt).toContain('[Take my check-up](https://gafout.com/en/check-up)');
+    expect(txt).toContain('[Alternatives for Email](https://gafout.com/en/alternatives/messagerie)');
+    expect(txt).toContain('[Alternative to Gmail](https://gafout.com/en/alternatives/gmail): 3 alternatives compared');
+    expect(txt).toContain('(https://gafout.com/en/guides/gmail-vers-proton-mail)');
+    expect(txt).toContain(CITATION_EN);
+    expect(txt).not.toMatch(/\]\(https:\/\/gafout\.com\/(bilan|nos-criteres)\)/);
+  });
+});

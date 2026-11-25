@@ -59,3 +59,22 @@ describe('redirection automatique vers l’anglais', () => {
     expect(await englishRedirect(req('/', { 'accept-language': 'de-DE' }), ready)).toBeNull();
   });
 });
+
+describe('chaque page française a sa version anglaise', () => {
+  it('toute page de src/pages (hors /en, API, 404) a un fichier anglais et figure dans EN_READY', async () => {
+    const { readdirSync, existsSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const { alternatePath, EN_READY } = await import('../../src/i18n/routes');
+    const root = join(process.cwd(), 'src/pages');
+    const pages = readdirSync(root).filter((f) => f.endsWith('.astro') && f !== '404.astro' && f !== 'index.astro');
+    for (const f of pages) {
+      const fr = `/${f.replace(/\.astro$/, '')}`;
+      const en = alternatePath(fr);
+      expect(existsSync(join(root, `${en}.astro`)), `${fr} → ${en}`).toBe(true);
+      expect(EN_READY.some((r) => fr === r || fr.startsWith(`${r}/`)), `${fr} dans EN_READY`).toBe(true);
+    }
+    for (const dir of ['alternatives', 'guides']) {
+      for (const f of readdirSync(join(root, dir))) expect(existsSync(join(root, 'en', dir, f)), `${dir}/${f}`).toBe(true);
+    }
+  });
+});

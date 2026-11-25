@@ -1,6 +1,6 @@
 # Projet Gafout (anciennement « Déclic »)
 
-Ce fichier décrit le site TEL QU'IL EST (mis à jour le 17/11/2026). Les documents de conception
+Ce fichier décrit le site TEL QU'IL EST (mis à jour le 25/11/2026). Les documents de conception
 `docs/superpowers/…-declic-*.md` sont historiques : en cas d'écart, ce fichier fait foi.
 
 ## 1. Produit
@@ -99,6 +99,19 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee, /recuperer-ses-donnees (Takeout & co),
   /comptes-lies-google (« Se connecter avec Google/Facebook »), /se-degafamiser-gratuitement (tableau calculé depuis les fiches).
 - Score : poids 1 à 3 par usage ; un usage est « dépendant » tant qu'un service GAFAM y est coché et pas migré.
+
+## 4 bis. Version anglaise (25/11, choix du porteur)
+- Français à la racine, anglais sous /en (pages de texte aux noms anglais : /en/check-up, /en/our-criteria,
+  /en/why-leave-big-tech, /en/delete-account-gdpr… ; mêmes ids pour /en/alternatives/[x] et /en/guides/[slug]).
+  Table unique `src/i18n/routes.ts` (PAGES, EN_READY, localizedPath) ; textes d'interface `src/i18n/ui.ts` ;
+  données traduites dans `src/data/en/` (categories, services, alternatives, records, guides.json) via `localized(lang)`.
+- Pages à logique partagée : `src/components/pages/` (AltPage, AltIndex, BilanPage, GuidePage, GuidesIndex, GdprPage,
+  WhyPage) ; pages de pure prose : un fichier FR + un fichier `src/pages/en/…` avec `translated`.
+- Redirection automatique (Worker, `src/i18n/redirect.ts`) : 302 vers /en seulement pour une arrivée externe dont
+  Accept-Language préfère l'anglais, si la page EN existe ; aucun cookie ; expliqué sur /confidentialite.
+- RÈGLE : toute nouvelle page, fiche ou guide doit avoir sa version anglaise (testé dans tests/unit/i18n.test.ts et
+  i18n-data.test.ts). Lettre RGPD anglaise : art. 17, délai art. 12(3), plainte art. 77 (source EUR-Lex).
+- /en/llms.txt (llmsTxtEn) ; formulaire de suggestion anglais : champ caché lang=en → /en/suggestion-sent.
 
 ## 5. SEO & GEO
 HTML statique, Lighthouse ≥ 95 partout (accessibilité 100), un seul H1, title/description uniques, canonical

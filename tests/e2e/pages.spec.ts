@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PROSE = ['/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/pourquoi-quitter-les-gafam', '/a-propos', '/mentions-legales'];
+const PROSE = ['/confidentialite', '/comment-on-calcule-ton-score', '/nos-criteres', '/pourquoi-quitter-les-gafam', '/a-propos', '/mentions-legales', '/recuperer-ses-donnees', '/comptes-lies-google', '/se-degafamiser-gratuitement'];
 
 for (const path of PROSE) {
   test(`${path} : un H1, zéro JS, accessible, sans débordement`, async ({ page }) => {
@@ -75,4 +75,19 @@ test('chaque entrée du menu a sa section sur l’accueil', async ({ page }) => 
   for (const href of ['/bilan', '/alternatives', '/guides', '/pourquoi-quitter-les-gafam', '/suppression-compte-rgpd']) {
     expect(await main.locator(`a[href="${href}"]`).count(), href).toBeGreaterThan(0);
   }
+});
+
+test('guides : balisage HowTo avec les étapes, ancres d’étapes présentes', async ({ page }) => {
+  await page.goto('/guides/chrome-vers-firefox');
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const howto = blocks.map((b) => JSON.parse(b)).flat().find((d) => d['@type'] === 'HowTo');
+  expect(howto.step.length).toBeGreaterThan(1);
+  await expect(page.locator('#etape-1')).toHaveCount(1);
+});
+
+test('kit gratuit : tableau calculé depuis les fiches, lien vers chaque usage', async ({ page }) => {
+  await page.goto('/se-degafamiser-gratuitement');
+  const mail = page.getByRole('row').filter({ has: page.getByRole('link', { name: 'Mail' }) });
+  await expect(mail).toContainText('Thunderbird');
+  await expect(mail.getByRole('link', { name: 'Mail' })).toHaveAttribute('href', '/alternatives/messagerie');
 });

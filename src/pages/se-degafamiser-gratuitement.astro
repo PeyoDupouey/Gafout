@@ -1,0 +1,57 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import UsageIcon from '../components/visual/UsageIcon.astro';
+import { alternatives, categories } from '../lib/core/catalog-data';
+
+// Calculé depuis les fiches : une alternative n'apparaît que si son prix est vérifié (gratuite, ou gratuite avec options).
+const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'fr');
+const rows = categories
+  .map((c) => {
+    const alts = alternatives.filter((a) => a.categories.includes(c.id));
+    return { c, free: alts.filter((a) => a.pricing === 'free').sort(byName), freemium: alts.filter((a) => a.pricing === 'freemium').sort(byName) };
+  })
+  .filter((r) => r.free.length || r.freemium.length);
+const covered = rows.filter((r) => r.free.length).length;
+const updated = alternatives.map((a) => a.verifiedAt).sort().at(-1)!;
+---
+<ProsePage
+  title="Se dégafamiser gratuitement : les alternatives gratuites par usage | Gafout"
+  description="Mail, navigateur, stockage, photos, messagerie… Pour chaque usage, les alternatives aux GAFAM entièrement gratuites ou gratuites avec options, d’après leurs sites officiels."
+  h1="Se dégafamiser gratuitement"
+  answer={`Oui, on peut quitter les GAFAM sans payer : pour ${covered} usages sur ${categories.length}, au moins une alternative vérifiée est entièrement gratuite, et beaucoup d’autres ont une offre gratuite avec des options payantes. Le tableau ci-dessous les liste par usage, par ordre alphabétique, d’après leurs sites officiels.`}
+  updated={updated}
+  wide
+>
+  <p>
+    Gratuit ne veut pas dire sans contrepartie : vérifie toujours comment le service est financé (dons, offres payantes,
+    association…). Les alternatives listées ici passent toutes <a class="link" href="/nos-criteres">nos critères</a> : tes données
+    ne sont pas le produit. Aucune n’est « recommandée » : clique sur un usage pour comparer.
+  </p>
+  <div class="table-wrap" role="region" aria-labelledby="kit-titre" tabindex="0">
+    <table class="compare">
+      <caption id="kit-titre" class="visually-hidden">Alternatives gratuites par usage</caption>
+      <thead>
+        <tr><th scope="col">Usage</th><th scope="col">Entièrement gratuites</th><th scope="col">Gratuites avec options payantes</th></tr>
+      </thead>
+      <tbody>
+        {
+          rows.map(({ c, free, freemium }) => (
+            <tr>
+              <th scope="row">
+                <a class="compare__name link" href={`/alternatives/${c.id}`}><UsageIcon name={c.icon} size={32} />{c.label}</a>
+              </th>
+              <td class:list={[!free.length && 'na']}>{free.length ? free.map((a) => a.name).join(', ') : '—'}</td>
+              <td class:list={[!freemium.length && 'na']}>{freemium.length ? freemium.map((a) => a.name).join(', ') : '—'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <h2>Par où commencer ?</h2>
+  <ul>
+    <li><a class="link" href="/bilan">Fais ton bilan</a> pour savoir quel usage pèse le plus dans ta dépendance.</li>
+    <li><a class="link" href="/recuperer-ses-donnees">Récupère tes données</a> avant de changer de service.</li>
+    <li><a class="link" href="/guides">Suis un guide de migration</a> pas à pas.</li>
+  </ul>
+</ProsePage>

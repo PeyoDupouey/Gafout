@@ -14,6 +14,9 @@ const PAGES = [
   '/comment-on-calcule-ton-score',
   '/a-propos',
   '/suggerer-une-alternative',
+  '/recuperer-ses-donnees',
+  '/comptes-lies-google',
+  '/se-degafamiser-gratuitement',
 ];
 
 for (const width of [320, 768]) {

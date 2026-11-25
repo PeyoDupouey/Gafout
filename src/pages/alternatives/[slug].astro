@@ -23,6 +23,7 @@ import ExcludedList from '../../components/content/ExcludedList.astro';
 import type { Category, Service } from '../../lib/core/schema';
 import { NOT_VERIFIED, formatDateFr, latestDate } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
+import { dataFaq } from '../../lib/alternatives/faq';
 import '../../styles/content.css';
 
 export const getStaticPaths = (() => [
@@ -81,6 +82,8 @@ const description = alts.length
   : `Alternatives à ${target} en cours de vérification sur Gafout. Fais ton bilan GAFAM en attendant.`;
 
 const faq = [
+  // Questions calculées depuis les fiches (gratuite ? européenne ?) : seulement s'il y a des alternatives.
+  ...(alts.length ? dataFaq(target, alts) : []),
   {
     question: `Puis-je garder mes données en quittant ${target} ?`,
     answer: 'Oui : le RGPD te donne un droit à la portabilité. Exporte tes données avant de supprimer ton compte, puis importe-les dans l’alternative quand c’est possible.',

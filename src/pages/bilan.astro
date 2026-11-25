@@ -5,6 +5,8 @@ import { buildBilanCatalog } from '../lib/bilan/catalog';
 import { alternatives, categories, services } from '../lib/core/catalog-data';
 import { getCollection } from 'astro:content';
 import { guideIndex } from '../lib/guides';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { softwareApplication } from '../lib/seo/jsonld';
 import '../styles/bilan.css';
 
 const catalog = buildBilanCatalog({ categories, services, alternatives });
@@ -14,6 +16,7 @@ const guides = guideIndex((await getCollection('guides')).map((g) => g.data));
   title="Ton bilan GAFAM, Gafout"
   description="Coche les services Google, Apple, Meta, Amazon et Microsoft que tu utilises et obtiens ton score de dépendance, tes alternatives et tes prochaines étapes. Tout reste sur ton appareil."
 >
+  <JsonLd data={softwareApplication(Astro.site!.href)} />
   <div class="container bilan-page">
     <noscript>
       <div class="card">

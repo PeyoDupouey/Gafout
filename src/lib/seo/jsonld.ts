@@ -89,6 +89,19 @@ export function article(g: { title: string; description: string; updated: string
   };
 }
 
+/** Étapes d'un guide de migration (HowTo) : chaque étape pointe vers son ancre #etape-N sur la page. */
+export function howTo(g: { title: string; description: string; path: string; steps: { title: string; text: string }[] }, site: string) {
+  return {
+    '@context': CONTEXT,
+    '@type': 'HowTo',
+    name: g.title,
+    description: g.description,
+    inLanguage: 'fr-FR',
+    url: abs(g.path, site),
+    step: g.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text, url: abs(`${g.path}#etape-${i + 1}`, site) })),
+  };
+}
+
 /** JSON sûr à insérer dans une balise <script> : « < » est échappé, rien ne peut fermer la balise. */
 export function serialize(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');

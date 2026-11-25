@@ -51,3 +51,15 @@ describe('JSON-LD', () => {
     expect(serialize({ a: '</script><script>alert(1)</script>' })).not.toContain('</script>');
   });
 });
+
+describe('howTo', () => {
+  it('décrit les étapes d’un guide, dans l’ordre, avec leur page', async () => {
+    const { howTo } = await import('../../src/lib/seo/jsonld');
+    const h = howTo({ title: 'Migrer de A vers B', description: 'd', path: '/guides/a-vers-b', steps: [{ title: 'Un', text: 'Premier' }, { title: 'Deux', text: 'Second' }] }, 'https://gafout.example/');
+    expect(h['@type']).toBe('HowTo');
+    expect(h.step).toEqual([
+      { '@type': 'HowToStep', position: 1, name: 'Un', text: 'Premier', url: 'https://gafout.example/guides/a-vers-b#etape-1' },
+      { '@type': 'HowToStep', position: 2, name: 'Deux', text: 'Second', url: 'https://gafout.example/guides/a-vers-b#etape-2' },
+    ]);
+  });
+});

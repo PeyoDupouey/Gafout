@@ -1,0 +1,85 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import Faq from '../components/home/Faq.astro';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const SRC = {
+  google: 'https://support.google.com/accounts/answer/3024190?hl=fr',
+  apple: 'https://support.apple.com/fr-fr/102283',
+  facebook: 'https://www.facebook.com/help/212802592074644',
+  instagram: 'https://help.instagram.com/181231772500920',
+  microsoft: 'https://support.microsoft.com/en-gb/accounts-billing/manage/open-your-activity-history-archive',
+  amazon: 'https://www.amazon.fr/gp/help/customer/display.html?nodeId=GXPU3YPMBZQRWZK2',
+};
+const faq = [
+  {
+    question: 'Faut-il récupérer ses données avant de supprimer un compte ?',
+    answer: 'Oui. Une fois le compte supprimé, tes données ne sont plus récupérables. Exporte d’abord ce que tu veux garder (mails, photos, contacts), puis seulement ensuite demande la suppression.',
+  },
+  {
+    question: 'L’export supprime-t-il mes données chez Google, Apple ou Meta ?',
+    answer: 'Non. L’export crée une copie : ton compte et tes données restent en place tant que tu ne demandes pas leur suppression.',
+  },
+  {
+    question: 'Combien de temps faut-il pour recevoir l’export ?',
+    answer: `Ça dépend du service et de la quantité de données. Instagram indique par exemple qu’il peut falloir jusqu’à 30 jours pour recevoir le lien (<a href="${SRC.instagram}">aide Instagram</a>) ; Meta laisse ensuite 4 jours pour le télécharger (<a href="${SRC.facebook}">aide Facebook</a>).`,
+  },
+];
+---
+<ProsePage
+  title="Récupérer ses données Google, Apple, Meta, Microsoft et Amazon avant de partir | Gafout"
+  description="Google Takeout, privacy.apple.com, export Facebook et Instagram, Microsoft et Amazon : comment télécharger une copie de tes données avant de quitter un service, étape par étape et sources officielles."
+  h1="Récupérer ses données avant de partir"
+  answer="Avant de quitter un service, télécharge une copie de tes données : Google Takeout pour Google, privacy.apple.com pour Apple, « Exporter tes informations » chez Meta, le tableau de bord de confidentialité chez Microsoft et « Demander vos données » chez Amazon. L’export ne supprime rien : tu décides ensuite."
+  updated="2026-11-25"
+>
+  <h2 id="google">Google : Google Takeout</h2>
+  <ol>
+    <li>Va sur <strong>takeout.google.com</strong> en étant connecté à ton compte.</li>
+    <li>Coche les produits à exporter (Gmail, Drive, Photos, Agenda, Contacts, YouTube…), ou décoche tout puis choisis seulement ce qui t’intéresse.</li>
+    <li>Choisis le format du fichier et lance l’export : tu reçois un e-mail avec un lien vers le dossier quand il est prêt.</li>
+  </ol>
+  <p class="label">Source : <a class="link" href={SRC.google} {...ext}>aide Google, « Télécharger vos données »</a>.</p>
+
+  <h2 id="apple">Apple : privacy.apple.com</h2>
+  <ol>
+    <li>Va sur <strong>privacy.apple.com</strong> et connecte-toi avec ton compte Apple.</li>
+    <li>Choisis « Demander une copie de vos données », sélectionne les catégories, puis valide.</li>
+    <li>Si la protection avancée des données iCloud est activée, Apple indique qu’il faut la désactiver pour exporter tes photos et vidéos iCloud.</li>
+  </ol>
+  <p class="label">Source : <a class="link" href={SRC.apple} {...ext}>assistance Apple, « Comprendre et contrôler vos données personnelles »</a>.</p>
+
+  <h2 id="meta">Meta : Facebook et Instagram</h2>
+  <ol>
+    <li>Ouvre les paramètres, puis l’Espace Comptes (ou « Paramètres du compte Meta ») et « Tes informations et autorisations ».</li>
+    <li>Choisis « Exporter tes informations », le profil, la période et le format : HTML pour lire dans un navigateur, JSON pour réimporter ailleurs.</li>
+    <li>Quand l’export est prêt, tu as 4 jours pour le télécharger.</li>
+  </ol>
+  <p class="label">
+    Sources : <a class="link" href={SRC.facebook} {...ext}>aide Facebook</a>, <a class="link" href={SRC.instagram} {...ext}>aide Instagram</a>.
+  </p>
+
+  <h2 id="microsoft">Microsoft : tableau de bord de confidentialité</h2>
+  <ol>
+    <li>Connecte-toi à ton compte Microsoft et ouvre la page Confidentialité.</li>
+    <li>Dans l’onglet « Télécharger vos données », crée une nouvelle archive.</li>
+    <li>Une fois prête, télécharge-la (fichier .zip, contenu au format JSON). Pour tes mails, contacts et agenda Outlook, utilise aussi l’export d’Outlook.</li>
+  </ol>
+  <p class="label">Source : <a class="link" href={SRC.microsoft} {...ext}>assistance Microsoft, archive d’historique d’activité</a>.</p>
+
+  <h2 id="amazon">Amazon : « Demander vos données »</h2>
+  <ol>
+    <li>Commence par « Votre compte » : historique de commandes, adresses et moyens de paiement y sont déjà visibles.</li>
+    <li>Pour le reste (historique de recherche…), ouvre la page « Demander vos données », choisis les catégories et envoie la demande.</li>
+    <li>Confirme avec le lien reçu par e-mail : le lien de téléchargement arrive ensuite à l’adresse de ton compte.</li>
+  </ol>
+  <p class="label">Source : <a class="link" href={SRC.amazon} {...ext}>service client Amazon, « Demander vos informations personnelles »</a>.</p>
+
+  <h2>Et après ?</h2>
+  <ul>
+    <li><a class="link" href="/comptes-lies-google">Retrouve les sites où tu te connectes avec Google ou Facebook</a> avant de supprimer le compte.</li>
+    <li><a class="link" href="/guides">Suis un guide de migration</a> pour importer tes données dans une alternative.</li>
+    <li><a class="link" href="/suppression-compte-rgpd">Demande la suppression de ton compte</a> avec une lettre RGPD prête à envoyer.</li>
+  </ul>
+  <Faq items={faq} />
+</ProsePage>

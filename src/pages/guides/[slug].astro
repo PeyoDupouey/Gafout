@@ -8,7 +8,7 @@ import { alternatives, services } from '../../lib/core/catalog-data';
 import { formatDateFr } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
 import JsonLd from '../../components/seo/JsonLd.astro';
-import { article } from '../../lib/seo/jsonld';
+import { article, howTo } from '../../lib/seo/jsonld';
 import '../../styles/content.css';
 
 export const getStaticPaths = (async () =>
@@ -22,6 +22,7 @@ import { publicPath } from '../../lib/seo/path';
 ---
 <BaseLayout title={`${guide.title} : guide pas à pas | Gafout`} description={guide.description} ogType="article">
   <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: publicPath(Astro.url.pathname) }, Astro.site!.href)} />
+  <JsonLd data={howTo({ title: guide.title, description: guide.description, path: publicPath(Astro.url.pathname), steps: guide.steps }, Astro.site!.href)} />
   <div class="container content-page guide">
     <Breadcrumbs items={[{ label: 'Accueil', href: '/' }, { label: 'Guides', href: '/guides' }, { label: guide.title }]} />
     <header class="content-page__head">
@@ -46,7 +47,7 @@ import { publicPath } from '../../lib/seo/path';
       <h2 id="etapes">Les étapes</h2>
       <ol class="guide__steps">
         {guide.steps.map((s, i) => (
-          <li class="guide__step card card--sm">
+          <li class="guide__step card card--sm" id={`etape-${i + 1}`}>
             <span class="guide__num num" aria-hidden="true">{i + 1}</span>
             <div class="guide__step-body">
               <h3>{s.title}</h3>

@@ -1,0 +1,63 @@
+---
+import ProsePage from '../components/content/ProsePage.astro';
+import Faq from '../components/home/Faq.astro';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+const SRC = {
+  googleLinks: 'https://support.google.com/accounts/answer/13533235?hl=fr',
+  googleThird: 'https://support.google.com/accounts/answer/3466521?hl=fr',
+  facebookApps: 'https://www.facebook.com/help/170585223002660',
+  facebookOff: 'https://www.facebook.com/help/211829542181913',
+  facebookDelete: 'https://www.facebook.com/help/154908788002686',
+};
+const faq = [
+  {
+    question: 'Que se passe-t-il si je supprime mon compte Google sans changer ces connexions ?',
+    answer: 'Tu risques de ne plus pouvoir te connecter aux sites où tu utilisais « Se connecter avec Google ». Avant de partir, crée un mot de passe (ou une connexion avec ta nouvelle adresse) sur chacun de ces sites.',
+  },
+  {
+    question: 'Retirer l’accès efface-t-il mes données chez le site concerné ?',
+    answer: `Non. Google précise qu’une application peut garder les informations déjà partagées ; il faut demander leur suppression au site lui-même (<a href="${SRC.googleThird}">aide Google</a>). Même chose chez Facebook (<a href="${SRC.facebookApps}">aide Facebook</a>).`,
+  },
+];
+---
+<ProsePage
+  title="Retrouver les sites où tu te connectes avec Google ou Facebook | Gafout"
+  description="Avant de quitter Google ou Facebook, liste les sites et applis où tu utilises « Se connecter avec Google » ou Facebook, change ta façon de t’y connecter, puis retire leur accès. Étapes et sources officielles."
+  h1="Retrouver les comptes liés à Google ou Facebook"
+  answer="Ton compte Google liste les applis et sites où tu utilises « Se connecter avec Google » (page « Applications associées » de ton compte). Avant de quitter Google, ajoute une autre façon de te connecter sur chacun d’eux, puis retire l’accès. Même principe chez Facebook, dans « Applis et sites web »."
+  updated="2026-11-25"
+>
+  <h2 id="google">Google : « Se connecter avec Google »</h2>
+  <ol>
+    <li>Ouvre ton compte Google (<strong>myaccount.google.com</strong>), puis la page qui liste les applis et services associés à ton compte (rubrique Sécurité).</li>
+    <li>Note chaque site listé sous « Se connecter avec Google » : c’est là que ton compte Google te sert de clé.</li>
+    <li>Sur chacun de ces sites, ajoute un mot de passe ou change l’adresse e-mail de connexion pour ta nouvelle adresse.</li>
+    <li>Ensuite seulement, reviens sur la page de Google : choisis le site, « Voir les détails », puis « Ne plus utiliser Se connecter avec Google ».</li>
+    <li>Dans « Accès à ton compte Google », retire aussi les applis qui lisent tes données (agenda, Drive, contacts…) et dont tu n’as plus besoin.</li>
+  </ol>
+  <p class="label">
+    Sources : <a class="link" href={SRC.googleLinks} {...ext}>aide Google, gérer les associations avec d’autres applis</a>,
+    <a class="link" href={SRC.googleThird} {...ext}>aide Google, applis tierces ayant accès à ton compte</a>.
+  </p>
+
+  <h2 id="facebook">Facebook : applis et sites web</h2>
+  <ol>
+    <li>Va dans Paramètres et confidentialité, puis Paramètres, puis « Applis et sites web ».</li>
+    <li>Note les sites où tu te connectes avec Facebook et ajoute-y une autre façon de te connecter.</li>
+    <li>Retire ensuite chaque appli (« Supprimer »), ou coupe complètement l’intégration dans « Préférences ».</li>
+  </ol>
+  <p class="label">
+    Sources : <a class="link" href={SRC.facebookApps} {...ext}>aide Facebook, supprimer une appli</a>,
+    <a class="link" href={SRC.facebookOff} {...ext}>aide Facebook, désactiver l’intégration</a>. Facebook rappelle aussi qu’une fois
+    ton profil supprimé, tu ne pourras plus utiliser la connexion Facebook sur ces sites
+    (<a class="link" href={SRC.facebookDelete} {...ext}>aide Facebook</a>).
+  </p>
+
+  <h2>Et après ?</h2>
+  <ul>
+    <li><a class="link" href="/recuperer-ses-donnees">Récupère une copie de tes données</a> avant de supprimer le compte.</li>
+    <li><a class="link" href="/suppression-compte-rgpd">Demande la suppression de ton compte</a> avec une lettre RGPD prête à envoyer.</li>
+  </ul>
+  <Faq items={faq} />
+</ProsePage>

@@ -57,7 +57,7 @@ const en: FaqItem[] = [
   {
     question: 'How is my dependence score calculated?',
     answer:
-      'Each use (email, phone, browser…) has a weight from 1 to 3 depending on how much it matters in your digital life: your email counts more than your shopping, for example. The score is the share of this weight that still depends on Big Tech. The full scale is public on the page <a href="/comment-on-calcule-ton-score">How your score works</a> (in French for now).',
+      'Each use (email, phone, browser…) has a weight from 1 to 3 depending on how much it matters in your digital life: your email counts more than your shopping, for example. The score is the share of this weight that still depends on Big Tech. The full scale is public on the page <a href="/en/how-your-score-works">How your score works</a>.',
   },
   {
     question: 'How do you choose the alternatives?',

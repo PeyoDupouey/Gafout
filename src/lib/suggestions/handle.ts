@@ -9,6 +9,8 @@ import services from '../../data/services.json';
 
 export const FORM_PATH = '/suggerer-une-alternative';
 export const SUCCESS_PATH = '/suggestion-envoyee';
+/** Pages du formulaire anglais (champ caché lang=en ; toute autre valeur = français). */
+const PATHS = { fr: { form: FORM_PATH, success: SUCCESS_PATH }, en: { form: '/en/suggest-an-alternative', success: '/en/suggestion-sent' } };
 /** Les suggestions sont lues puis triées ; elles s'effacent d'elles-mêmes au bout d'un an. */
 const ONE_YEAR = 365 * 24 * 3600;
 const MAX_BODY = 8000;
@@ -82,8 +84,9 @@ export async function handleSuggestion(request: Request, env: SuggestionEnv, now
 
   const form = await request.formData();
   const field = (name: string) => clean(String(form.get(name) ?? ''));
+  const { form: FORM, success: SUCCESS } = PATHS[field('lang') === 'en' ? 'en' : 'fr'];
   // Champ piège invisible : seuls les robots le remplissent. On fait comme si de rien n'était.
-  if (field('site_web')) return redirect(SUCCESS_PATH);
+  if (field('site_web')) return redirect(SUCCESS);
 
   const suggestion = { name: field('name'), url: field('url'), replaces: field('replaces'), why: field('why') };
   const valid =
@@ -95,15 +98,15 @@ export async function handleSuggestion(request: Request, env: SuggestionEnv, now
     (suggestion.url === '' || isSafeHttpsUrl(suggestion.url)) &&
     (suggestion.replaces === '' || SERVICE_IDS.has(suggestion.replaces)) &&
     suggestion.why.length <= 1000;
-  if (!valid) return redirect(`${FORM_PATH}#erreur`);
+  if (!valid) return redirect(`${FORM}#erreur`);
 
-  if (!env.SUGGESTIONS) return redirect(`${FORM_PATH}#indisponible`);
+  if (!env.SUGGESTIONS) return redirect(`${FORM}#indisponible`);
   if (env.LIMITER) {
     const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'inconnu' });
-    if (!success) return redirect(`${FORM_PATH}#trop`);
+    if (!success) return redirect(`${FORM}#trop`);
   }
 
   const date = now.toISOString().slice(0, 10);
   await env.SUGGESTIONS.put(`${date}-${crypto.randomUUID()}`, JSON.stringify({ ...suggestion, date }), { expirationTtl: ONE_YEAR });
-  return redirect(SUCCESS_PATH);
+  return redirect(SUCCESS);
 }

@@ -14,10 +14,17 @@ import Button from '../components/ui/Button.astro';
       <Button href="/">Revenir à l’accueil</Button>
       <Button href="/alternatives" variant="secondary">Voir les alternatives</Button>
     </div>
+    <div lang="en" class="notfound__en">
+      <h2>This page does not exist (anymore).</h2>
+      <p>The link may be old, or contain a typo. <a class="link" href="/en">Go to the English home page</a> or <a class="link" href="/en/alternatives">see the alternatives</a>.</p>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
+  .notfound__en {
+    margin-top: var(--s-4);
+  }
   .notfound {
     display: grid;
     justify-items: start;

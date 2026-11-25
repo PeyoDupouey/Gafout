@@ -57,3 +57,21 @@ test('demande RGPD en anglais : lettre en anglais, service présélectionné', a
   await expect(page.locator('.letter__body')).toContainText('Sam Lee');
   await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/suppression-compte-rgpd');
 });
+
+test('pages de texte en anglais : score, confidentialité, à propos, suggestion (formulaire en anglais)', async ({ page }) => {
+  for (const [path, h1, fr] of [
+    ['/en/how-your-score-works', 'How your score works', '/comment-on-calcule-ton-score'],
+    ['/en/privacy', 'Privacy policy', '/confidentialite'],
+    ['/en/about', 'About Gafout', '/a-propos'],
+    ['/en/legal-notice', 'Legal notice', '/mentions-legales'],
+  ]) {
+    await page.goto(path!);
+    await expect(page.locator('h1')).toHaveText(h1!);
+    await expect(page.locator('.lang-switch')).toHaveAttribute('href', fr!);
+  }
+  await page.goto('/en/suggest-an-alternative');
+  await expect(page.locator('input[name="lang"]')).toHaveValue('en');
+  await expect(page.getByLabel('Name of the alternative (required)')).toBeVisible();
+  await page.goto('/confidentialite');
+  await expect(page.locator('.lang-switch')).toHaveAttribute('href', '/en/privacy');
+});

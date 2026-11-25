@@ -1,0 +1,121 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import { localized } from '../../lib/core/catalog-data';
+
+const { categories, services } = localized('en');
+
+const groups = categories
+  .map((c) => ({ label: c.label, items: services.filter((s) => s.category === c.id).sort((a, b) => a.name.localeCompare(b.name, 'en')) }))
+  .filter((g) => g.items.length);
+---
+<ProsePage
+  title="Suggest an alternative to Big Tech | Gafout"
+  description="Suggest a Big Tech alternative missing from Gafout. Anonymous form: no name, email or IP address stored. Every suggestion is checked, then approved by a human."
+  h1="Suggest an alternative"
+  answer="Is an alternative missing? Suggest it here, anonymously: we only store what you write and the day’s date. Every suggestion is checked against our 4 criteria, with the help of an AI, then approved by a human before being added."
+  updated="2026-11-25"
+  translated
+>
+  <div class="form-alert" id="erreur" role="alert">
+    <strong>Check the form:</strong> the name is required (2 to 80 characters), the website address must start with
+    “https://”, and the message must not exceed 1,000 characters or contain a link (put the website in its own field).
+  </div>
+  <div class="form-alert" id="trop" role="alert">
+    <strong>Many submissions in a short time.</strong> Wait a minute, then try again.
+  </div>
+  <div class="form-alert" id="indisponible" role="alert">
+    <strong>Sending is temporarily unavailable.</strong> You can write to
+    <a class="link" href="mailto:gafout_contact@proton.me">gafout_contact@proton.me</a>.
+  </div>
+
+  <form class="suggest card" method="post" action="/api/suggestion">
+    <input type="hidden" name="lang" value="en" />
+    <div class="field">
+      <label class="field__label" for="s-name">Name of the alternative (required)</label>
+      <input class="field__input" id="s-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-url">Its official website</label>
+      <input class="field__input" id="s-url" name="url" type="url" maxlength="200" pattern="https://.*" placeholder="https://" autocomplete="off" />
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-replaces">Which service does it replace?</label>
+      <select class="field__input" id="s-replaces" name="replaces">
+        <option value="">I don’t know, or several</option>
+        {
+          groups.map((g) => (
+            <optgroup label={g.label}>
+              {g.items.map((s) => (
+                <option value={s.id}>{s.name}</option>
+              ))}
+            </optgroup>
+          ))
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label class="field__label" for="s-why">Why do you suggest it? (no links)</label>
+      <textarea class="field__input" id="s-why" name="why" maxlength="1000" rows="5"></textarea>
+    </div>
+    <!-- Honeypot: invisible to humans, only filled by spam bots. -->
+    <div class="suggest__trap" aria-hidden="true">
+      <label for="s-site">Do not fill in</label>
+      <input id="s-site" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <p class="suggest__privacy">
+      No personal data asked: no name, no email. We store neither your IP address, nor your browser, nor any
+      cookie. Suggestions delete themselves after one year. Do not write personal information in the message.
+    </p>
+    <button class="btn btn--primary" type="submit">Send the suggestion</button>
+  </form>
+
+  <h2>How we handle suggestions</h2>
+  <ul>
+    <li>Once a week, the suggestions received are sorted with the help of an AI (Claude), which only prepares the work.</li>
+    <li>
+      Each suggested alternative is checked on its official website against <a class="link" href="/nos-criteres">our 4 criteria</a>
+      (independence, your data is not the product, no advertising tracker, verifiable practices).
+    </li>
+    <li>An alternative is only added after this check and a human review, with its sources. No suggestion is published as is.</li>
+  </ul>
+</ProsePage>
+
+<style>
+  /* Liens dans une phrase : restent en ligne (exemptés de la taille de cible tactile). */
+  :global(.prose li > a.link) {
+    display: inline;
+    min-height: 0;
+  }
+  .suggest {
+    display: grid;
+    gap: var(--s-3);
+    margin-block: var(--s-3) var(--s-6);
+  }
+  .suggest .btn {
+    justify-self: start;
+  }
+  .suggest__privacy {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--fs-label);
+  }
+  .suggest__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  /* Messages d'erreur sans JavaScript : affichés quand l'adresse se termine par #erreur, #trop… */
+  .form-alert {
+    display: none;
+    margin-block: var(--s-2);
+    padding: var(--s-2);
+    border-radius: 16px;
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .form-alert:target {
+    display: block;
+  }
+</style>

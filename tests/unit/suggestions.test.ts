@@ -115,4 +115,15 @@ describe('suggestions anonymes', () => {
     const res = await handleSuggestion(post({ name: 'Appli' }), {}, NOW);
     expect(res.headers.get('location')).toBe(`${FORM_PATH}#indisponible`);
   });
+
+  it('formulaire anglais : renvoie vers les pages anglaises, sans enregistrer la langue', async () => {
+    const { env: e, stored } = env();
+    const ok = await handleSuggestion(post({ name: 'My app', lang: 'en' }), e, NOW);
+    expect(ok.headers.get('location')).toBe('/en/suggestion-sent');
+    expect(JSON.parse(stored[0]!.value)).not.toHaveProperty('lang');
+    const bad = await handleSuggestion(post({ name: 'x', lang: 'en' }), e, NOW);
+    expect(bad.headers.get('location')).toBe('/en/suggest-an-alternative#erreur');
+    const odd = await handleSuggestion(post({ name: 'x', lang: 'https://evil.example' }), e, NOW);
+    expect(odd.headers.get('location')).toBe(`${FORM_PATH}#erreur`);
+  });
 });

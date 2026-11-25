@@ -1,0 +1,51 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import UsageIcon from '../../components/visual/UsageIcon.astro';
+import { localized } from '../../lib/core/catalog-data';
+
+const { categories, services } = localized('en');
+const sorted = [...categories].sort((a, b) => b.weight - a.weight || a.label.localeCompare(b.label, 'en'));
+const examples = (id: string) => services.filter((s) => s.category === id).map((s) => s.name).join(', ');
+---
+<ProsePage
+  title="How we calculate your Big Tech dependence score | Gafout"
+  description="The full Gafout scoring scale: each use (email, phone, browser…) has a weight from 1 to 3, published with its reason."
+  h1="How your score works"
+  answer="Each use in your digital life (email, calendar, phone…) has a weight from 1 to 3. Your score is the share of this weight that still depends on Big Tech, among the uses you filled in your inventory."
+  updated="2026-11-25"
+  translated
+>
+  <h2>The formula</h2>
+  <p><strong>Score = weight of the uses that depend on Big Tech ÷ weight of all the uses you filled in.</strong></p>
+  <ul>
+    <li>A use <strong>depends on Big Tech</strong> as long as at least one of its services (Gmail, Outlook…) is ticked and not yet switched. A service “in progress” still counts.</li>
+    <li>A use is <strong>freed</strong> when all its Big Tech services are switched, or when you only use an alternative for it.</li>
+    <li>A use where you ticked nothing is left out of the calculation.</li>
+  </ul>
+  <p>
+    Example: you use Gmail (email, weight 3) and you already browse with Firefox (browser, weight 2). Your score is
+    3 ÷ (3 + 2) = 60%. When you leave Gmail, it drops to 0%.
+  </p>
+
+  <h2>The scale</h2>
+  <div class="table-wrap" role="region" aria-labelledby="bareme" tabindex="0">
+    <table class="compare compare--narrow">
+      <caption id="bareme" class="visually-hidden">Weight of each use in the score</caption>
+      <thead>
+        <tr><th scope="col">Use</th><th scope="col">Weight</th><th scope="col">Why</th><th scope="col">Services involved</th></tr>
+      </thead>
+      <tbody>
+        {sorted.map((c) => (
+          <tr>
+            <th scope="row"><span class="compare__name"><UsageIcon name={c.icon} size={32} />{c.label}</span></th>
+            <td class="num">{c.weight}</td>
+            <td>{c.weightReason}</td>
+            <td>{examples(c.id)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>This scale is an editorial choice by Gafout. Disagree? Suggest a change on GitHub: it is public for that reason.</p>
+  <p><a class="link" href="/en/check-up">Take my check-up</a></p>
+</ProsePage>

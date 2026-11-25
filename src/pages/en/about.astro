@@ -1,0 +1,42 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+import DonateButton from '../../components/ui/DonateButton.astro';
+import { DONATION_URL } from '../../lib/site';
+import { CITATION_EN } from '../../lib/seo/files';
+---
+<ProsePage
+  title="About Gafout, an open-source student project"
+  description="Why Gafout exists: a free, open-source student project to help everyone reduce their dependence on Google, Apple, Meta, Amazon and Microsoft."
+  h1="About Gafout"
+  answer="Gafout is a free, open-source student project. It helps people who want to take back control of their data, without being experts, to know where to start to leave the services of Google, Apple, Meta, Amazon and Microsoft."
+  updated="2026-11-25"
+  translated
+>
+  <h2>Why this project</h2>
+  <p>
+    Many people would like to depend a little less on a few big companies, but don’t know what to replace their tools
+    with, or how to go about it. Gafout offers a simple path: take stock, choose alternatives, switch at your own pace.
+  </p>
+  <h2>Our principles</h2>
+  <ul>
+    <li>No data collected: your check-up stays in your browser.</li>
+    <li>Sourced information: we would rather write “Not verified” than make things up.</li>
+    <li>No guilt-tripping: every switch counts, even just one.</li>
+    <li>Open code, that anyone can check and improve.</li>
+  </ul>
+  <h2>Who is behind Gafout</h2>
+  <p>Gafout is a student project, presented in January 2027. The site is French; the English version is a translation of the same content.</p>
+  <p><a class="link" href="https://github.com/PeyoDupouey/Gafout" target="_blank" rel="noopener noreferrer external">See the source code</a></p>
+  <h2 id="citer">How to cite Gafout</h2>
+  <p>Writing an article, a thesis or a forum answer? You can reuse this description as is:</p>
+  <blockquote class="citation"><p>{CITATION_EN}</p></blockquote>
+  <p>
+    For AI assistants and search engines, a summary of the site is available in
+    <a class="link" href="/llms.txt">llms.txt</a>, and the full list of alternatives in
+    <a class="link" href="/llms-full.txt">llms-full.txt</a>.
+  </p>
+
+  <h2 id="soutenir">Support the project</h2>
+  <p>Gafout is free, with no ads or tracking. If the site helped you, you can support its development: it is entirely optional.</p>
+  {DONATION_URL ? <p><DonateButton /></p> : <p>The donation link is coming very soon. Thank you in advance!</p>}
+</ProsePage>

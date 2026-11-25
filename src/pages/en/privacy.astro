@@ -1,0 +1,70 @@
+---
+import ProsePage from '../../components/content/ProsePage.astro';
+const REPO = 'https://github.com/PeyoDupouey/Gafout';
+---
+<ProsePage
+  title="Privacy policy | Gafout"
+  description="Gafout collects no personal data: no account, no cookie, no analytics. Your check-up stays in your browser."
+  h1="Privacy policy"
+  answer="Gafout collects no personal data. Your check-up is stored only in your browser. There is no account, no cookie, no analytics, no advertising, and the site loads nothing from Google, Apple, Meta, Amazon or Microsoft."
+  updated="2026-11-25"
+  translated
+>
+  <h2>What is stored, and where</h2>
+  <p>
+    When you take your check-up, the list of services you ticked, their status (to do, in progress, switched) and the
+    date of each change are stored in your browser’s local storage (<code>localStorage</code>, under the key
+    <code>gafout:v1</code>). This information never leaves your device: Gafout has no server that receives it.
+  </p>
+  <p>To erase it, use the “Erase everything” button in your check-up, or delete the site’s data in your browser settings.</p>
+
+  <h2>The GDPR request generator</h2>
+  <p>The name and address you type are only used to write the letter in your page. They are neither stored nor sent.</p>
+
+  <h2>The alternative suggestion form</h2>
+  <p>
+    The <a class="link" href="/en/suggest-an-alternative">suggestion form</a> is anonymous. We only store what you write
+    (name of the alternative, website, service replaced, message) and the day’s date, in a Cloudflare storage space reserved
+    for Gafout. No name, no email, no IP address, no browser, no exact time, no cookie. Your IP address is only used, at
+    that moment, to limit repeated submissions (anti-spam); it is not kept. Suggestions are deleted automatically after
+    one year. The text is cleaned on arrival (HTML tags and invisible characters removed, links refused in the message).
+    Every week, suggestions are sorted with the help of an AI, which checks the alternative on its official website; none is
+    added without a human review. This is the only part of the site that runs a small server-side program (a Cloudflare
+    “Worker”), whose code is public.
+  </p>
+
+  <h2>Your browser’s language</h2>
+  <p>
+    If your browser asks for pages in English and you arrive on Gafout from another site, you are sent to the English
+    version. To do so, the site reads the language your browser states on each visit (the <code>Accept-Language</code>
+    header); nothing is stored, and the “FR / EN” link at the top of the page takes you wherever you want.
+  </p>
+
+  <h2>What Gafout does not use</h2>
+  <ul>
+    <li>no cookie;</li>
+    <li>no analytics or advertising tool;</li>
+    <li>no font, script or image loaded from another site: everything is served by Gafout itself.</li>
+  </ul>
+
+  <h2>Hosting</h2>
+  <p>
+    Gafout is hosted by <strong>Cloudflare, Inc.</strong> (United States), which only sends you the site’s pages.
+    Like any host, Cloudflare technically receives your IP address and the pages requested, and may keep technical logs
+    for the security of its network (see its
+    <a class="link" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer external">privacy policy</a>).
+  </p>
+  <p>
+    On Gafout’s side, no tracking option is enabled at Cloudflare: no visit statistics (Web Analytics), no scripts added to
+    pages, no cookie. And because Cloudflare is an American company, subject to American law, Gafout entrusts it with
+    nothing but these pages: your check-up never leaves your browser.
+  </p>
+  <p>
+    Why not a European host? We compared several options (Bunny.net in Slovenia, statichost.eu in Sweden, Codeberg Pages
+    in Germany). None lets us host both the site and the anonymous suggestion form for free, in a single service. For a
+    student project with no budget, we kept Cloudflare, entrusting it with as little as possible. We may change later.
+  </p>
+
+  <h2>A question?</h2>
+  <p>Gafout’s code is public: you can check everything above and ask your questions on <a class="link" href={`${REPO}/issues`} target="_blank" rel="noopener noreferrer external">GitHub</a>.</p>
+</ProsePage>

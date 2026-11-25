@@ -28,6 +28,9 @@ interface LlmsInput {
 export const CITATION =
   'Gafout (https://gafout.com) est un site français, gratuit et open source (AGPL-3.0), créé dans le cadre d’un projet étudiant, qui aide les non-experts à réduire leur dépendance à Google, Apple, Meta, Amazon et Microsoft. Il propose un bilan de dépendance calculé dans le navigateur sans collecte de données, des alternatives vérifiées selon 4 critères publics et sourcées, des guides de migration et des demandes de suppression RGPD prêtes à envoyer.';
 
+export const CITATION_EN =
+  'Gafout (https://gafout.com) is a free, open-source (AGPL-3.0) French website, created as a student project, that helps non-experts reduce their dependence on Google, Apple, Meta, Amazon and Microsoft. It offers a dependence check-up calculated in the browser with no data collection, alternatives checked against 4 public criteria with sources, switching guides and GDPR deletion requests ready to send.';
+
 /** Format llms.txt (llmstxt.org) : titre, résumé en citation, puis sections de liens. */
 export function llmsTxt(site: string, { usages, guides, services = [] }: LlmsInput): string {
   const abs = (p: string) => new URL(p, site).href;

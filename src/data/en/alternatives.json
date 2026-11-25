@@ -1847,5 +1847,44 @@
     "Android only"
    ]
   }
+ },
+ "proton-docs": {
+  "summary": "End-to-end encrypted document editor included in Proton Drive: even your file names stay unreadable to Proton.",
+  "priceNote": "Included in the free Proton Drive plan (5 GB), with more space on paid plans.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted documents, comments included",
+    "Real-time collaborative editing"
+   ],
+   "losses": [
+    "Fewer layout features than Google Docs",
+    "5 GB on the free plan"
+   ]
+  }
+ },
+ "proton-authenticator": {
+  "summary": "Free, open-source two-factor authentication app, usable without an account, with optional encrypted sync.",
+  "tradeoffs": {
+   "gains": [
+    "Free, open source, no account required",
+    "Codes encrypted on your device, optional encrypted sync"
+   ],
+   "losses": [
+    "Sync on Android, Windows or Linux requires a Proton account"
+   ]
+  }
+ },
+ "futo-keyboard": {
+  "summary": "Android keyboard that stays offline, with built-in voice typing. Its code is public under a “source-available” (not free software) licence.",
+  "tradeoffs": {
+   "gains": [
+    "Offline: what you type never leaves your phone",
+    "Built-in voice and swipe typing"
+   ],
+   "losses": [
+    "Non-free licence: changes allowed for non-commercial use only",
+    "Android only"
+   ]
+  }
  }
 }

@@ -87,7 +87,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   mais Gafout reste neutre (pas de « Passer à X »). PrivacyPack (Ente) aussi : usages Notes, Clavier, Traduction,
   Contacts, Podcasts (25/11), enrichis le 25/11 (DeepL avec réserves, LibreTranslate, translateLocally, RTranslator,
   FlorisBoard, AnySoftKeyboard, DAVx⁵, gPodder, Kasts, Podverse, LimeSurvey, Obsidian avec réserves, Logseq, Trilium,
-  Simplenote, Fossify Notes, Dicio ; Nextcloud → contacts + formulaires, CryptPad → formulaires ; Tally écarté faute de logo libre) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
+  Simplenote, Fossify Notes, Dicio ; Nextcloud → contacts + formulaires, CryptPad → formulaires ; Tally écarté faute de logo libre ; retours Reddit : FUTO Keyboard (licence source disponible → openSource partial, prix non vérifié),
+  Proton Docs, Proton Authenticator ; Pandora écarté dans excluded.json, pub ciblée SiriusXM) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
   Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.

@@ -4264,5 +4264,98 @@
         "Android seulement"
       ]
     }
+  },
+  {
+    "id": "proton-docs",
+    "name": "Proton Docs",
+    "url": "https://proton.me/drive/docs",
+    "categories": [
+      "documents"
+    ],
+    "logo": "proton-drive",
+    "pricing": "freemium",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": [
+      "CH",
+      "DE",
+      "NO"
+    ],
+    "summary": "Éditeur de documents chiffré de bout en bout, inclus dans Proton Drive : même le nom de tes fichiers reste illisible pour Proton.",
+    "priceNote": "Inclus dans l’offre Proton Drive gratuite (5 Go), avec plus d’espace dans les offres payantes.",
+    "sources": [
+      "https://proton.me/drive/docs",
+      "https://proton.me/blog/docs-proton-drive",
+      "https://proton.me/drive/google-docs-alternative"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Documents chiffrés de bout en bout, commentaires compris",
+        "Édition à plusieurs en temps réel"
+      ],
+      "losses": [
+        "Moins de fonctions de mise en page que Google Docs",
+        "5 Go en offre gratuite"
+      ]
+    }
+  },
+  {
+    "id": "proton-authenticator",
+    "name": "Proton Authenticator",
+    "url": "https://proton.me/authenticator",
+    "categories": [
+      "double-authentification"
+    ],
+    "logo": "proton",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": "device",
+    "summary": "Appli de codes de double authentification gratuite et open source, utilisable sans compte, avec synchronisation chiffrée en option.",
+    "sources": [
+      "https://proton.me/authenticator",
+      "https://proton.me/support/proton-authenticator-faqs",
+      "https://proton.me/support/authenticator"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuite, open source, sans compte obligatoire",
+        "Codes chiffrés sur ton appareil, synchro chiffrée en option"
+      ],
+      "losses": [
+        "Synchro sur Android, Windows ou Linux : compte Proton nécessaire"
+      ]
+    }
+  },
+  {
+    "id": "futo-keyboard",
+    "name": "FUTO Keyboard",
+    "url": "https://github.com/futo-org/android-keyboard",
+    "categories": [
+      "clavier"
+    ],
+    "logo": "futo-keyboard",
+    "pricing": null,
+    "openSource": "partial",
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Clavier Android qui reste hors ligne, avec saisie vocale intégrée. Son code est public, sous une licence « source disponible » (pas libre).",
+    "sources": [
+      "https://github.com/futo-org/android-keyboard",
+      "https://github.com/futo-org/android-keyboard/blob/master/LICENSE.md"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Hors ligne : ce que tu tapes ne quitte pas ton téléphone",
+        "Saisie vocale et glissement intégrés"
+      ],
+      "losses": [
+        "Licence non libre : modification réservée à l’usage non commercial",
+        "Android seulement"
+      ]
+    }
   }
 ]

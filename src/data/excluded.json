@@ -9,5 +9,17 @@
       "https://reports.exodus-privacy.eu.org/en/reports/532"
     ],
     "verifiedAt": "2026-11-16"
+  },
+  {
+    "id": "pandora",
+    "name": "Pandora",
+    "category": "musique",
+    "verdict": "rejected",
+    "reason": "Financé par la publicité : SiriusXM (États-Unis) partage des données d’écoute et de profil avec des annonceurs pour te cibler, ce que sa politique qualifie elle-même de possible « vente » de données.",
+    "sources": [
+      "https://www.pandora.com/privacy",
+      "https://www.siriusxm.com/privacy-policy"
+    ],
+    "verifiedAt": "2026-11-25"
   }
 ]

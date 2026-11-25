@@ -203,5 +203,6 @@
   "kasts": "url:https://raw.githubusercontent.com/KDE/kasts/master/kasts.svg",
   "translatelocally": "url:https://raw.githubusercontent.com/XapaJIaMnu/translateLocally/master/logo/translateLocally_logo.svg",
   "rtranslator": "png:https://raw.githubusercontent.com/niedev/RTranslator/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
-  "podverse": "png:https://raw.githubusercontent.com/podverse/podverse-rn/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+  "podverse": "png:https://raw.githubusercontent.com/podverse/podverse-rn/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "futo-keyboard": "png:https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/res/mipmap-xxxhdpi/ic_launcher.png"
 }

@@ -69,5 +69,6 @@
 "services/windows/0": "The Dutch authority ruled that Windows 10 telemetry broke the law: full collection on by default, without clear information or real consent.",
 "services/windows/1": "Windows 11's Recall feature captures your screen every few seconds. Researchers showed that the first version stored everything in plain text, readable by a simple program: Microsoft had to postpone its launch.",
 "services/microsoft-365/0": "The European Data Protection Supervisor (EDPS) ruled that the European Commission's use of Microsoft 365 violated data protection rules (transfers outside Europe, vague purposes).",
-"excluded/cdiscount": "12 trackers found in its Android app by Exodus Privacy."
+"excluded/cdiscount": "12 trackers found in its Android app by Exodus Privacy.",
+"excluded/pandora": "Funded by advertising: SiriusXM (United States) shares listening and profile data with advertisers to target you, which its own policy says may count as a “sale” of data."
 }

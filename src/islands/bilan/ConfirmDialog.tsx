@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'preact/hooks';
+import { useStrings } from './strings';
 
 interface Props {
   open: boolean;
@@ -15,6 +16,7 @@ interface Props {
  */
 export function ConfirmDialog({ open, title, text, confirmLabel, onCancel, onConfirm }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { s: strings } = useStrings();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -35,7 +37,7 @@ export function ConfirmDialog({ open, title, text, confirmLabel, onCancel, onCon
       <p>{text}</p>
       <div class="cluster dialog__actions">
         <button type="button" class="btn btn--secondary btn--compact" onClick={() => close(onCancel)} autofocus>
-          Annuler
+          {strings.cancel}
         </button>
         <button type="button" class="btn btn--danger btn--compact" onClick={() => close(onConfirm)}>
           {confirmLabel}

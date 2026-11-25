@@ -3,6 +3,7 @@ import type { BilanCategory, BilanItem } from '../../lib/bilan/catalog';
 import type { Inventory } from '../../lib/core/types';
 import { LogoTile, UsageIcon } from '../ui/Visual';
 import { ToastRegion, type Toast } from './Toast';
+import { useStrings } from './strings';
 
 interface Props {
   catalog: BilanCategory[];
@@ -34,15 +35,17 @@ function UsageCard({ category, inventory, onService, onAlternative }: { category
   const checkedServices = category.services.filter((s) => inventory.entries[s.id]).length;
   const usedAlternatives = category.alternatives.filter((a) => inventory.alternatives[a.id]).length;
   const count = checkedServices + usedAlternatives;
+  const { s } = useStrings();
+  const v = s.inventory;
   return (
     <section class="usage-card" aria-labelledby={`usage-${category.id}`}>
       <div class="usage-card__head">
         <UsageIcon name={category.icon} size={32} />
         <h2 id={`usage-${category.id}`}>{category.label}</h2>
-        {count > 0 && <span class="usage-card__count">{count} coché{count > 1 ? 's' : ''}</span>}
+        {count > 0 && <span class="usage-card__count">{v.checked(count)}</span>}
       </div>
       <fieldset class="usage-card__group">
-        <legend class="visually-hidden">Ce que tu utilises pour {category.possessive}</legend>
+        <legend class="visually-hidden">{v.youUse(category.possessive)}</legend>
         <div class="tiles">
           {category.services.map((s) => (
             <Tile key={s.id} item={s} checked={Boolean(inventory.entries[s.id])} onChange={(on) => onService(s.id, on)} />
@@ -52,10 +55,10 @@ function UsageCard({ category, inventory, onService, onAlternative }: { category
       {category.alternatives.length > 0 && (
         <details class="usage-card__alts" open={usedAlternatives > 0}>
           <summary class="label">
-            J’utilise déjà une alternative{usedAlternatives > 0 ? ` (${usedAlternatives})` : ''}
+            {v.already}{usedAlternatives > 0 ? ` (${usedAlternatives})` : ''}
           </summary>
           <fieldset class="usage-card__group">
-            <legend class="visually-hidden">Alternatives déjà utilisées pour {category.possessive}</legend>
+            <legend class="visually-hidden">{v.alreadyFor(category.possessive)}</legend>
             <div class="tiles">
               {category.alternatives.map((a) => (
                 <Tile key={a.id} item={a} checked={Boolean(inventory.alternatives[a.id])} onChange={(on) => onAlternative(a.id, on)} />
@@ -70,6 +73,8 @@ function UsageCard({ category, inventory, onService, onAlternative }: { category
 
 export function InventoryStep({ catalog, inventory, onService, onAlternative, onDone, onRestore, message }: Props) {
   const file = useRef<HTMLInputElement>(null);
+  const { s } = useStrings();
+  const v = s.inventory;
   const services = Object.keys(inventory.entries).length;
   const alternatives = Object.keys(inventory.alternatives).length;
   const primary = catalog.filter((c) => c.primary);
@@ -83,13 +88,13 @@ export function InventoryStep({ catalog, inventory, onService, onAlternative, on
     <div class="inventory">
       <header class="inventory__intro">
         <h1 tabIndex={-1}>
-          Fais ton <span class="serif">inventaire</span>
+          {v.h1} <span class="serif">{v.h1Accent}</span>
         </h1>
-        <p class="intro">Coche les applis et services que tu utilises au quotidien. Rien n’est envoyé : ta liste reste sur ton appareil.</p>
+        <p class="intro">{v.intro}</p>
         <p class="label inventory__restore">
-          Tu as déjà une sauvegarde ?{' '}
+          {v.backupQ}{' '}
           <button type="button" class="link link--button" onClick={() => file.current?.click()}>
-            Reprendre mon bilan depuis un fichier
+            {v.restore}
           </button>
           <input
             ref={file}
@@ -117,7 +122,7 @@ export function InventoryStep({ catalog, inventory, onService, onAlternative, on
       {others.length > 0 && (
         <details class="inventory__more" open={othersUsed}>
           <summary>
-            <span class="inventory__more-title">Autres usages ({others.length})</span>
+            <span class="inventory__more-title">{v.others(others.length)}</span>
             <span class="inventory__more-list">{others.map((c) => c.label).join(', ')}</span>
           </summary>
           <div class="inventory__grid">
@@ -130,12 +135,10 @@ export function InventoryStep({ catalog, inventory, onService, onAlternative, on
 
       <div class="inventory__footer">
         <p class="label" aria-live="polite">
-          {services + alternatives === 0
-            ? 'Rien de coché pour l’instant.'
-            : `${services + alternatives} coché${services + alternatives > 1 ? 's' : ''}`}
+          {services + alternatives === 0 ? v.nothing : v.checked(services + alternatives)}
         </p>
         <button type="button" class="btn btn--primary" onClick={onDone}>
-          Voir mon bilan
+          {v.see}
         </button>
       </div>
     </div>

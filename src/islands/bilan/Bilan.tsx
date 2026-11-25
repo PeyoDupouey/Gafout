@@ -12,15 +12,27 @@ import type { Toast } from './Toast';
 import { Dashboard } from './Dashboard';
 import { InventoryStep } from './InventoryStep';
 import { useInventory } from './useInventory';
+import { LangContext, useStrings } from './strings';
+import type { Lang } from '../../i18n/routes';
 
 interface Props {
   catalog: BilanCategory[];
   guides: GuideIndex;
+  lang?: Lang;
 }
 
 type View = 'inventory' | 'dashboard';
 
-export default function Bilan({ catalog, guides }: Props) {
+export default function Bilan({ catalog, guides, lang = 'fr' }: Props) {
+  return (
+    <LangContext.Provider value={lang}>
+      <BilanApp catalog={catalog} guides={guides} />
+    </LangContext.Provider>
+  );
+}
+
+function BilanApp({ catalog, guides }: Props) {
+  const { s } = useStrings();
   const { inventory, loaded, toggleService, toggleAlternative, changeStatus, chooseTarget, replace, clear } = useInventory();
   const [pending, setPending] = useState<Inventory | null>(null);
   const [view, setView] = useState<View>('inventory');
@@ -60,14 +72,14 @@ export default function Bilan({ catalog, guides }: Props) {
 
   function backup() {
     download(toBackup(inventory, new Date()), 'application/json', 'gafout-sauvegarde.json');
-    notify('Sauvegarde téléchargée');
+    notify(s.toast.saved);
   }
 
   /** Le fichier est lu dans le navigateur : il n'est envoyé nulle part. */
   async function restore(file: File) {
     const next = file.size < 1_000_000 ? fromBackup(await file.text()) : null;
     if (!next) {
-      notify('Ce fichier n’est pas une sauvegarde Gafout', true);
+      notify(s.toast.badFile, true);
       return;
     }
     const current = Object.keys(inventory.entries).length + Object.keys(inventory.alternatives).length;
@@ -79,7 +91,7 @@ export default function Bilan({ catalog, guides }: Props) {
     replace(next);
     setPending(null);
     setView('dashboard');
-    notify('Bilan repris depuis ta sauvegarde');
+    notify(s.toast.restored);
   }
 
   return (
@@ -102,11 +114,11 @@ export default function Bilan({ catalog, guides }: Props) {
           message={message}
           onStatus={(id, status) => {
             changeStatus(id, status);
-            notify('Statut mis à jour');
+            notify(s.toast.status);
           }}
           onTarget={(id, target) => {
             chooseTarget(id, target);
-            notify(target ? 'Alternative choisie' : 'Choix retiré');
+            notify(target ? s.toast.chosen : s.toast.removed);
           }}
           onEdit={() => {
             setMessage(null);
@@ -123,9 +135,9 @@ export default function Bilan({ catalog, guides }: Props) {
       )}
       <ConfirmDialog
         open={pending !== null}
-        title="Remplacer ton bilan actuel ?"
-        text="Ton bilan actuel sera remplacé par celui de ta sauvegarde."
-        confirmLabel="Oui, remplacer"
+        title={s.replaceTitle}
+        text={s.replaceText}
+        confirmLabel={s.replaceYes}
         onCancel={() => setPending(null)}
         onConfirm={() => pending && apply(pending)}
       />

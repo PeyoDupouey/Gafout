@@ -5,6 +5,7 @@
  * Liens internes dans la même page ; seuls les sites officiels s'ouvrent dans un nouvel onglet.
  */
 import { useRef, useState } from 'preact/hooks';
+import { useStrings } from './strings';
 import { scoreModel, type BilanCategory, type BilanItem } from '../../lib/bilan/catalog';
 import { dependencyScore } from '../../lib/analysis/score';
 import { migrationBoard } from '../../lib/bilan/progress';
@@ -31,11 +32,7 @@ interface Props {
 
 type Filter = 'all' | EntryStatus;
 
-const STATUSES: { id: EntryStatus; label: string }[] = [
-  { id: 'todo', label: 'À faire' },
-  { id: 'in_progress', label: 'En cours' },
-  { id: 'migrated', label: 'Migré' },
-];
+const STATUS_IDS: EntryStatus[] = ['todo', 'in_progress', 'migrated'];
 const ORDER: Record<EntryStatus, number> = {
   in_progress: 0,
   todo: 1,
@@ -55,6 +52,8 @@ interface Row {
 }
 
 export function Dashboard({ catalog, guides, inventory, message, onStatus, onTarget, onEdit, onBackup, onRestore, onClear }: Props) {
+  const { s, href } = useStrings();
+  const d = s.dash;
   const [filter, setFilter] = useState<Filter>('all');
   const [confirming, setConfirming] = useState(false);
   const restoreInput = useRef<HTMLInputElement>(null);
@@ -106,24 +105,19 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
   const empty = rows.length === 0 && usedAlternatives.length === 0;
   const nextGuide = next ? guideFor(next.service.id, next.target?.id) : null;
 
-  const FILTERS: { id: Filter; label: string }[] = [
-    { id: 'all', label: 'Tous' },
-    { id: 'todo', label: 'À faire' },
-    { id: 'in_progress', label: 'En cours' },
-    { id: 'migrated', label: 'Migrés' },
-  ];
+  const FILTERS: { id: Filter; label: string }[] = (['all', 'todo', 'in_progress', 'migrated'] as const).map((id) => ({ id, label: s.filters[id] }));
 
   return (
     <div class="dashboard">
       <header class="dash-head">
         <div class="dash-head__title">
           <h1 tabIndex={-1}>
-            Ton <span class="serif">bilan</span>
+            {d.h1} <span class="serif">{d.h1Accent}</span>
           </h1>
-          <p class="eyebrow">Tes données restent sur ton appareil</p>
+          <p class="eyebrow">{d.eyebrow}</p>
         </div>
         <button type="button" class="btn btn--secondary btn--compact" onClick={onEdit}>
-          Modifier mon inventaire
+          {d.edit}
         </button>
       </header>
 
@@ -131,9 +125,9 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
 
       {empty ? (
         <div class="card dash-empty">
-          <p>Ton inventaire est vide pour le moment. Coche les services que tu utilises pour obtenir ton bilan.</p>
+          <p>{d.empty}</p>
           <button type="button" class="btn btn--primary" onClick={onEdit}>
-            Faire mon inventaire
+            {d.doInventory}
           </button>
         </div>
       ) : (
@@ -142,12 +136,12 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
             <aside class="dash-side">
               <section class="overview" aria-labelledby="coup-doeil">
                 <h2 id="coup-doeil" class="visually-hidden">
-                  Ton bilan en un coup d’œil
+                  {d.glance}
                 </h2>
                 <div class="overview__score">
-                  <p class="overview__label">Ta dépendance aux GAFAM</p>
-                  <p class="overview__value num">{score === null ? '–' : `${score} %`}</p>
-                  <div class="progress" role="progressbar" aria-label="Dépendance aux GAFAM" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score ?? 0}>
+                  <p class="overview__label">{d.dependence}</p>
+                  <p class="overview__value num">{score === null ? '–' : d.percent(score)}</p>
+                  <div class="progress" role="progressbar" aria-label={d.dependence} aria-valuemin={0} aria-valuemax={100} aria-valuenow={score ?? 0}>
                     <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
                       <rect class="progress__track" width="100" height="8" rx="4" />
                       <rect class="progress__bar" width={score ?? 0} height="8" rx="4" />
@@ -156,25 +150,25 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                   <ul class="overview__stats">
                     <li class="stat stat--todo">
                       <span class="stat__value num">{counts.todo}</span>
-                      <span class="stat__label">à faire</span>
+                      <span class="stat__label">{d.todo}</span>
                     </li>
                     <li class="stat stat--in-progress">
                       <span class="stat__value num">{counts.in_progress}</span>
-                      <span class="stat__label">en cours</span>
+                      <span class="stat__label">{d.inProgress}</span>
                     </li>
                     <li class="stat stat--migrated">
                       <span class="stat__value num">{counts.migrated}</span>
-                      <span class="stat__label">migré{counts.migrated > 1 ? 's' : ''}</span>
+                      <span class="stat__label">{d.migrated(counts.migrated)}</span>
                     </li>
                     <li class="stat">
                       <span class="stat__value num">
                         {board.freed}/{board.total}
                       </span>
-                      <span class="stat__label">usages libérés</span>
+                      <span class="stat__label">{d.freed}</span>
                     </li>
                   </ul>
-                  <a class="link overview__how" href="/comment-on-calcule-ton-score">
-                    Comment c’est calculé ?
+                  <a class="link overview__how" href={href('/comment-on-calcule-ton-score')}>
+                    {d.how}
                   </a>
                 </div>
               </section>
@@ -191,28 +185,28 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                   </div>
                   <div class="next__text">
                     <h2 id="prochaine-etape" class="next__kicker">
-                      Ta prochaine étape
+                      {d.nextKicker}
                     </h2>
                     <p class="next__title">
-                      {next.started && next.target ? `Termine : ${next.service.name} → ${next.target.name}` : `Remplacer ${next.service.name}`}
+                      {next.started && next.target ? d.finish(next.service.name, next.target.name) : d.replace(next.service.name)}
                     </p>
                     <p class="next__why">
                       {next.started
-                        ? 'Tu l’as commencée : c’est le moment de la finir.'
+                        ? d.started
                         : next.weight >= 3
-                          ? `${next.category.label} pèse lourd dans ton score : c’est par là que tu gagnes le plus.`
-                          : `C’est l’usage qui pèse le plus dans ton score parmi ceux qui restent.`}
+                          ? d.heavy(next.category.label)
+                          : d.heaviest}
                     </p>
                   </div>
                   <div class="next__actions">
                     {nextGuide ? (
-                      <a class="btn btn--primary" href={`/guides/${nextGuide}`}>
-                        Suivre le guide
+                      <a class="btn btn--primary" href={href(`/guides/${nextGuide}`)}>
+                        {d.followGuide}
                       </a>
                     ) : (
-                      <a class="btn btn--primary" href={`/alternatives/${next.service.id}`}>
-                        Voir les alternatives
-                        <span class="visually-hidden"> à {next.service.name}</span>
+                      <a class="btn btn--primary" href={href(`/alternatives/${next.service.id}`)}>
+                        {d.seeAlternatives}
+                        <span class="visually-hidden">{d.to(next.service.name)}</span>
                       </a>
                     )}
                   </div>
@@ -222,10 +216,10 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                   <section class="next next--done" aria-labelledby="prochaine-etape">
                     <div class="next__text">
                       <h2 id="prochaine-etape" class="next__kicker">
-                        Bravo !
+                        {d.bravo}
                       </h2>
-                      <p class="next__title">Tous tes services cochés sont migrés.</p>
-                      <p class="next__why">Pense à demander la suppression de tes anciens comptes (bouton sur chaque carte).</p>
+                      <p class="next__title">{d.allDone}</p>
+                      <p class="next__why">{d.deleteHint}</p>
                     </div>
                   </section>
                 )
@@ -235,8 +229,8 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
               {rows.length > 0 && (
                 <section class="services" aria-labelledby="tes-services">
                   <div class="services__head">
-                    <h2 id="tes-services">Tes migrations</h2>
-                    <div class="filters" role="group" aria-label="Filtrer les services">
+                    <h2 id="tes-services">{d.moves}</h2>
+                    <div class="filters" role="group" aria-label={d.filterLabel}>
                       {FILTERS.map((f) => (
                         <button key={f.id} type="button" class="filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                           {f.label} <span class="num">{counts[f.id]}</span>
@@ -245,7 +239,7 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
                     </div>
                   </div>
                   {visible.length === 0 ? (
-                    <p class="services__empty">Aucun service dans cette catégorie.</p>
+                    <p class="services__empty">{d.noneHere}</p>
                   ) : (
                     <ul class="svc-list">
                       {visible.map((r) => (
@@ -265,15 +259,15 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
 
               {usedAlternatives.length > 0 && (
                 <section class="already" aria-labelledby="deja">
-                  <h2 id="deja">Tu utilises déjà</h2>
-                  <p class="label already__note">Bien joué : ces alternatives comptent dans ton score.</p>
+                  <h2 id="deja">{d.alreadyTitle}</h2>
+                  <p class="label already__note">{d.alreadyNote}</p>
                   <ul class="chips">
                     {usedAlternatives.map((a) => (
                       <li key={a.id}>
                         <a class="chip" href={a.url} {...EXTERNAL}>
                           <LogoTile logo={a.logo} initials={a.initials} size={28} shape="round" />
                           <span>{a.name}</span>
-                          <span class="visually-hidden"> (site officiel)</span>
+                          <span class="visually-hidden">{d.officialSite}</span>
                         </a>
                       </li>
                     ))}
@@ -286,16 +280,16 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
       )}
 
       <section class="tools" aria-labelledby="outils">
-        <h2 id="outils">Tes outils</h2>
+        <h2 id="outils">{d.tools}</h2>
         <div class="cluster">
           <button type="button" class="btn btn--secondary btn--compact" onClick={onBackup} disabled={empty}>
-            Sauvegarder dans un fichier
+            {d.backup}
           </button>
           <button type="button" class="btn btn--secondary btn--compact" onClick={() => restoreInput.current?.click()}>
-            Reprendre une sauvegarde
+            {d.restore}
           </button>
           <button type="button" class="btn btn--secondary btn--compact btn--danger-text" onClick={() => setConfirming(true)}>
-            Tout effacer
+            {d.clear}
           </button>
           <input
             ref={restoreInput}
@@ -315,9 +309,9 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
 
       <ConfirmDialog
         open={confirming}
-        title="Effacer ton bilan ?"
-        text="Ton inventaire et tes statuts seront supprimés de ce navigateur. Cette action est définitive."
-        confirmLabel="Oui, tout effacer"
+        title={d.clearTitle}
+        text={d.clearText}
+        confirmLabel={d.clearYes}
         onCancel={() => setConfirming(false)}
         onConfirm={() => {
           setConfirming(false);
@@ -333,11 +327,6 @@ const TONE: Record<EntryStatus, string> = {
   in_progress: 'in-progress',
   migrated: 'migrated',
 };
-const STATUS_LABEL: Record<EntryStatus, string> = {
-  todo: 'À faire',
-  in_progress: 'En cours',
-  migrated: 'Migré',
-};
 
 /** Une carte par service : tout ce qu'il faut pour le remplacer, au même endroit. */
 function ServiceCard({
@@ -347,6 +336,8 @@ function ServiceCard({
   open,
   onToggle,
 }: { row: Row; open: boolean; onToggle: (open: boolean) => void } & Pick<Props, 'onStatus' | 'onTarget'>) {
+  const { s, href } = useStrings();
+  const c = s.card;
   return (
     <li class={`svc svc--${TONE[status]}`}>
       <details class="svc__details" open={open} onToggle={(e) => onToggle(e.currentTarget.open)}>
@@ -363,14 +354,14 @@ function ServiceCard({
             </h3>
             <span class="svc__cat">{category.label}</span>
           </span>
-          <span class={`pill pill--${TONE[status]}`}>{STATUS_LABEL[status]}</span>
+          <span class={`pill pill--${TONE[status]}`}>{s.status[status]}</span>
           <span class="svc__chevron" aria-hidden="true" />
         </summary>
         <div class="svc__body">
           {category.alternatives.length > 0 ? (
             <div class="field svc__field">
-              <label class="field__label" for={`cible-${service.id}`} title={`Remplacer ${service.name} par`}>
-                Remplacer {service.name} par
+              <label class="field__label" for={`cible-${service.id}`} title={c.replaceBy(service.name)}>
+                {c.replaceBy(service.name)}
               </label>
               <select
                 id={`cible-${service.id}`}
@@ -378,31 +369,31 @@ function ServiceCard({
                 value={target?.id ?? ''}
                 onChange={(e) => onTarget(service.id, e.currentTarget.value || null)}
               >
-                <option value="">Pas encore choisi</option>
+                <option value="">{c.notChosen}</option>
                 {orderForService(category.alternatives, service.closest?.map((id) => ({ id, reason: '' }))).map((a) => (
                   <option key={a.id} value={a.id}>
-                    {service.closest?.includes(a.id) ? `★ ${a.name} (le plus proche)` : a.name}
-                    {a.reserved ? ' (avec réserves)' : ''}
+                    {service.closest?.includes(a.id) ? c.closest(a.name) : a.name}
+                    {a.reserved ? c.reserved : ''}
                   </option>
                 ))}
               </select>
             </div>
           ) : (
-            <p class="label svc__none">Pas encore d’alternative vérifiée pour cet usage.</p>
+            <p class="label svc__none">{c.noAlt}</p>
           )}
 
           {target?.tradeoffs && (
             <div class="tradeoffs">
               <p class="tradeoffs__title">
-                {target.name} par rapport à {service.name}
+                {c.versus(target.name, service.name)}
               </p>
-              <ul class="tradeoffs__list tradeoffs__list--gains" aria-label="Ce que tu gagnes">
+              <ul class="tradeoffs__list tradeoffs__list--gains" aria-label={c.gains}>
                 {target.tradeoffs.gains.map((g) => (
                   <li key={g}>{g}</li>
                 ))}
               </ul>
               {target.tradeoffs.losses.length > 0 && (
-                <ul class="tradeoffs__list tradeoffs__list--losses" aria-label="Ce que tu perds">
+                <ul class="tradeoffs__list tradeoffs__list--losses" aria-label={c.losses}>
                   {target.tradeoffs.losses.map((l) => (
                     <li key={l}>{l}</li>
                   ))}
@@ -415,48 +406,47 @@ function ServiceCard({
           {target?.referral && (
             <div class="referral">
               <p>
-                <strong>Tu as choisi {target.name}.</strong> Si tu prends une offre payante, le lien de parrainage du
-                porteur de Gafout te donne 20 $ de crédit Proton (et lui en donne autant). Ça ne change rien à nos fiches.{' '}
-                <a class="link" href="/nos-criteres#parrainage">
-                  Pourquoi ?
+                <strong>{c.chose(target.name)}</strong> {c.referral}{' '}
+                <a class="link" href={href('/nos-criteres#parrainage')}>
+                  {c.why}
                 </a>
               </p>
               <a class="btn btn--secondary btn--compact" href={target.referral} target="_blank" rel="noopener noreferrer external sponsored">
-                Ouvrir {target.name} avec le parrainage
+                {c.openReferral(target.name)}
               </a>
             </div>
           )}
 
-          <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
-            {STATUSES.map((s) => (
-              <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>
-                <input type="radio" name={`statut-${service.id}`} checked={status === s.id} onChange={() => onStatus(service.id, s.id)} />
-                <span>{s.label}</span>
+          <div class="segmented" role="radiogroup" aria-label={c.statusOf(service.name)}>
+            {STATUS_IDS.map((id) => (
+              <label key={id} class={`segmented__option segmented__option--${id}`}>
+                <input type="radio" name={`statut-${service.id}`} checked={status === id} onChange={() => onStatus(service.id, id)} />
+                <span>{s.status[id]}</span>
               </label>
             ))}
           </div>
 
           <div class="svc__links">
             {status === 'migrated' ? (
-              <a class="btn btn--soft" href={`/suppression-compte-rgpd?service=${service.id}`}>
-                Supprimer mon compte {service.name}
+              <a class="btn btn--soft" href={`${href('/suppression-compte-rgpd')}?service=${service.id}`}>
+                {c.deleteAccount(service.name)}
               </a>
             ) : guide ? (
-              <a class="btn btn--soft" href={`/guides/${guide}`}>
-                Suivre le guide
+              <a class="btn btn--soft" href={href(`/guides/${guide}`)}>
+                {s.dash.followGuide}
                 <span class="visually-hidden">
                   {' '}
-                  {service.name} vers {target!.name}
+                  {c.guideSr(service.name, target!.name)}
                 </span>
               </a>
             ) : (
-              <a class="btn btn--soft" href={`/alternatives/${service.id}`}>
-                Voir les alternatives
-                <span class="visually-hidden"> à {service.name}</span>
+              <a class="btn btn--soft" href={href(`/alternatives/${service.id}`)}>
+                {s.dash.seeAlternatives}
+                <span class="visually-hidden">{s.dash.to(service.name)}</span>
               </a>
             )}
-            <a class="link svc__why" href={`/alternatives/${service.id}#pourquoi`}>
-              Pourquoi le quitter ?<span class="visually-hidden"> ({service.name})</span>
+            <a class="link svc__why" href={href(`/alternatives/${service.id}#pourquoi`)}>
+              {c.whyLeave}<span class="visually-hidden"> ({service.name})</span>
             </a>
           </div>
         </div>

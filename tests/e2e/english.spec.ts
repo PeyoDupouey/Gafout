@@ -21,3 +21,16 @@ test('pages d’alternatives en anglais : fiche, comparatif, liens restés en an
   await page.goto('/en/alternatives');
   await expect(page.locator('h1')).toHaveText('Alternatives to Big Tech');
 });
+
+test('bilan en anglais : inventaire, tableau de bord, choix et parrainage traduits', async ({ page }) => {
+  await page.goto('/en/check-up');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Take your inventory');
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'See my check-up' }).click();
+  await expect(page.getByRole('heading', { name: 'Your switches' })).toBeVisible();
+  await page.getByLabel('Replace Gmail with').selectOption({ label: 'Proton Mail' });
+  await expect(page.getByRole('status')).toHaveText('Alternative chosen');
+  await expect(page.getByRole('link', { name: 'Open Proton Mail with the referral' })).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Status of Gmail' }).getByRole('radio', { name: 'In progress' })).toBeChecked();
+});

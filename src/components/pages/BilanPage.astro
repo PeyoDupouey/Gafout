@@ -1,0 +1,42 @@
+---
+/** Page du bilan, partagée par /bilan (français) et /en/check-up (anglais). */
+import BaseLayout from '../layout/BaseLayout.astro';
+import Bilan from '../../islands/bilan/Bilan';
+import { buildBilanCatalog } from '../../lib/bilan/catalog';
+import { localized } from '../../lib/core/catalog-data';
+import { getCollection } from 'astro:content';
+import { guideIndex } from '../../lib/guides';
+import JsonLd from '../seo/JsonLd.astro';
+import { softwareApplication } from '../../lib/seo/jsonld';
+import { i18n } from '../../i18n/ui';
+import '../../styles/bilan.css';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { categories, services, alternatives } = localized(lang);
+const catalog = buildBilanCatalog({ categories, services, alternatives });
+const guides = guideIndex((await getCollection('guides')).map((g) => g.data));
+---
+<BaseLayout
+  title={en ? 'Your Big Tech check-up, Gafout' : 'Ton bilan GAFAM, Gafout'}
+  description={en
+    ? 'Tick the Google, Apple, Meta, Amazon and Microsoft services you use and get your dependence score, your alternatives and your next steps. Everything stays on your device.'
+    : 'Coche les services Google, Apple, Meta, Amazon et Microsoft que tu utilises et obtiens ton score de dépendance, tes alternatives et tes prochaines étapes. Tout reste sur ton appareil.'}
+  translated
+>
+  <JsonLd data={softwareApplication(Astro.site!.href)} />
+  <div class="container bilan-page">
+    <noscript>
+      <div class="card">
+        <h1>{en ? 'Your check-up needs JavaScript' : 'Ton bilan a besoin de JavaScript'}</h1>
+        <p>
+          {en
+            ? 'The check-up runs entirely in your browser, without sending anything: so it needs JavaScript. You can also browse '
+            : 'Le bilan fonctionne entièrement dans ton navigateur, sans rien envoyer : il a donc besoin de JavaScript. Tu peux aussi parcourir '}
+          <a class="link" href={href('/alternatives')}>{en ? 'the alternatives to Big Tech' : 'les alternatives aux GAFAM'}</a>.
+        </p>
+      </div>
+    </noscript>
+    <Bilan client:load catalog={catalog} guides={guides} lang={lang} />
+  </div>
+</BaseLayout>

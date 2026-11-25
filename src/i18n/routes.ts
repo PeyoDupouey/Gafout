@@ -53,7 +53,7 @@ export const alternatePath = (raw: string): string => {
  * Pages déjà traduites (chemins FR ; une rubrique couvre ses sous-pages). Tant qu'une page n'est pas dans
  * cette liste, les liens des pages anglaises mènent à sa version française : rien n'est jamais cassé.
  */
-export const EN_READY: string[] = ['/', '/alternatives'];
+export const EN_READY: string[] = ['/', '/alternatives', '/bilan'];
 const isReady = (frPath: string) => EN_READY.some((r) => (r === '/' ? frPath === '/' : frPath === r || frPath.startsWith(`${r}/`)));
 
 /** Lien interne écrit en français dans le code (« /bilan#x »), adapté à la langue de la page. */

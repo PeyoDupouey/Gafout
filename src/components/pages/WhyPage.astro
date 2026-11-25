@@ -4,7 +4,7 @@ import FactList from '../content/FactList.astro';
 import BrandLogo from '../visual/BrandLogo.astro';
 import { companies, localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
-import { recordFor } from '../../lib/records';
+import { factStats, recordFor } from '../../lib/records';
 import { getLogo, initials } from '../../lib/logos';
 import type { Fact } from '../../lib/core/schema';
 
@@ -12,7 +12,12 @@ const { lang, href } = i18n(Astro.url.pathname);
 const en = lang === 'en';
 const { records, services } = localized(lang);
 const allFacts: Fact[] = [...Object.values(records.companies).flat(), ...Object.values(records.services).flat()];
-const total = allFacts.length;
+const facts = factStats(allFacts);
+const total = facts.total;
+// « Plus de X milliards » : arrondi vers le bas à une décimale, pour ne jamais gonfler un chiffre.
+const billions = (v: number) =>
+  new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 1 }).format(Math.floor(v / 1e8) / 10);
+const period = en ? `from ${facts.from} to ${facts.to}` : `de ${facts.from} à ${facts.to}`;
 
 // Chiffres clés : comptés dans les données, rien d'inventé.
 const KINDS: Fact['kind'][] = ['sanction', 'accord', 'fuite', 'pratique', 'collecte', 'enquete'];
@@ -33,15 +38,19 @@ const PLURAL_FR: Record<Fact['kind'], [string, string]> = {
   enquete: ['enquête en cours', 'enquêtes en cours'],
 };
 const count = (facts: Fact[], kind: Fact['kind']) => facts.filter((f) => f.kind === kind).length;
-const stats = KINDS.map((k) => ({ kind: k, n: count(allFacts, k) })).filter((x) => x.n > 0);
+const stats = KINDS.map((k) => ({ kind: k, n: count(facts.unique, k) })).filter((x) => x.n > 0);
 const PLURAL = en ? PLURAL_EN : PLURAL_FR;
 const plural = (k: Fact['kind'], n: number) => PLURAL[k][n > 1 ? 1 : 0];
 const L = en
   ? {
       title: 'Why leave Google, Meta, Amazon, Apple and Microsoft: the sourced facts | Gafout',
-      description: `${total} proven, sourced facts about the services of Big Tech and other tech giants: fines, data breaches, tracking, use of your data for AI.`,
+      description: `${total} proven, sourced facts (${facts.from}–${facts.to}) about Big Tech and other tech giants: over ${billions(facts.finesEur)} billion euros in fines, data breaches, tracking, use of your data for AI.`,
       h1: 'Why leave them: the facts',
-      answer: `Record fines, data breaches, tracking even when you refuse it, conversations listened to: here are ${total} documented facts about the services Gafout helps you replace. Each one links to its source, most often a data protection authority or a court.`,
+      answer: `Over ${billions(facts.finesEur)} billion euros in fines in Europe, data breaches, tracking even when you refuse it, conversations listened to: here are ${total} documented facts, ${period}, about the services Gafout helps you replace. Each one links to its source, most often a data protection authority or a court.`,
+      fines: (x: string) => `Over ${x} billion euros`,
+      finesLabel: 'in fines imposed by European authorities',
+      usd: (a: string, b: string) => `And over ${a} billion dollars in US fines, over ${b} billion dollars paid in settlements.`,
+      scope: `${period} · a selection of verified facts, not a complete list: the real totals are higher.`,
       figures: 'In figures',
       legend: 'A “penalty” is a decision by an authority; a “financial settlement” is a sum paid to end legal proceedings, without necessarily admitting fault; an “ongoing investigation” has not been decided yet. We say so every time.',
       jump: 'Go to a company',
@@ -55,9 +64,13 @@ const L = en
     }
   : {
       title: 'Pourquoi quitter Google, Meta, Amazon, Apple et Microsoft : les faits sourcés | Gafout',
-      description: `${total} faits prouvés et sourcés sur les services des GAFAM et d’autres géants : amendes, fuites de données, pistage, usage de tes données pour l’IA.`,
+      description: `${total} faits prouvés et sourcés (${facts.from}-${facts.to}) sur les GAFAM et d’autres géants : plus de ${billions(facts.finesEur)} milliards d’euros d’amendes, fuites de données, pistage, usage de tes données pour l’IA.`,
       h1: 'Pourquoi les quitter : les faits',
-      answer: `Amendes record, fuites de données, pistage même quand tu le refuses, conversations écoutées : voici ${total} faits documentés sur les services que Gafout t’aide à remplacer. Chacun renvoie à sa source, le plus souvent une autorité de protection des données ou un tribunal.`,
+      answer: `Plus de ${billions(facts.finesEur)} milliards d’euros d’amendes en Europe, des fuites de données, du pistage même quand tu le refuses, des conversations écoutées : voici ${total} faits documentés, ${period}, sur les services que Gafout t’aide à remplacer. Chacun renvoie à sa source, le plus souvent une autorité de protection des données ou un tribunal.`,
+      fines: (x: string) => `Plus de ${x} milliards d’euros`,
+      finesLabel: 'd’amendes infligées par des autorités européennes',
+      usd: (a: string, b: string) => `Et plus de ${a} milliards de dollars d’amendes aux États-Unis, plus de ${b} milliards de dollars versés dans des accords.`,
+      scope: `${period[0]!.toUpperCase()}${period.slice(1)} · une sélection de faits vérifiés, pas un inventaire complet : les totaux réels sont plus élevés.`,
       figures: 'En chiffres',
       legend: 'Une « sanction » est une décision d’une autorité ; un « accord financier » est une somme versée pour clore des poursuites, sans forcément reconnaître de faute ; une « enquête en cours » n’est pas encore jugée. On l’indique à chaque fois.',
       jump: 'Aller à une entreprise',
@@ -83,13 +96,19 @@ const dossier = (c: (typeof companies)[number]) => {
     .filter((s) => s.company === c.id)
     .map((s) => ({ s, facts: recordFor(s.id, '', records).service }))
     .filter((x) => x.facts.length > 0);
-  return { company: c, facts: own, services: svc, n: own.length + svc.reduce((a, x) => a + x.facts.length, 0) };
+  return { company: c, facts: own, services: svc, n: factStats([...own, ...svc.flatMap((x) => x.facts)]).total };
 };
 const gafam = companies.filter((c) => c.group === 'gafam').map(dossier).filter((d) => d.n > 0);
 const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter((d) => d.n > 0);
 ---
 <ProsePage title={L.title} description={L.description} h1={L.h1} answer={L.answer} updated="2026-11-17" wide translated>
   <section class="why-intro" aria-label={L.figures}>
+    <div class="why-total">
+      <p class="why-total__n num">{L.fines(billions(facts.finesEur))}</p>
+      <p class="why-total__label">{L.finesLabel}</p>
+      <p class="why-total__more">{L.usd(billions(facts.finesUsd), billions(facts.settlementsUsd))}</p>
+    </div>
+    <p class="why-scope">{L.scope}</p>
     <ul class="why-stats">
       {stats.map((x) => (
         <li class={`why-stat why-stat--${x.kind}`}>
@@ -203,6 +222,38 @@ const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter(
   .why-intro > *,
   .why-company > * {
     min-width: 0;
+  }
+  /* Chiffre vedette : le total des amendes, calculé depuis les faits sourcés. */
+  .why-total {
+    display: grid;
+    gap: 4px;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-panel, 24px);
+    background: var(--surface);
+    box-shadow: var(--shadow-rest);
+  }
+  .why-total p {
+    margin: 0;
+  }
+  .why-total__n {
+    color: var(--danger);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .why-total__label {
+    font-size: var(--fs-intro);
+    font-weight: 600;
+  }
+  .why-total__more {
+    color: var(--ink-soft);
+  }
+  .why-scope {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--fs-label);
+    font-weight: 600;
   }
   .why-stats {
     display: grid;

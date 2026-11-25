@@ -15,7 +15,11 @@
         "text": "La CNIL a infligé 50 millions d’euros d’amende à Google pour manque de transparence et absence de consentement valable à la publicité personnalisée, lors de la création du compte Google exigé par Android. Le Conseil d’État a confirmé l’amende en 2020.",
         "sources": [
           "https://www.cnil.fr/sites/cnil/files/atoms/files/council-of-state-decision-google-2020-06-19_en_0.pdf"
-        ]
+        ],
+        "amount": {
+          "value": 50000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "accord",
@@ -23,7 +27,11 @@
         "text": "Google a accepté de payer 1,375 milliard de dollars au Texas pour clore des poursuites sur le suivi de ta position, la navigation privée et la collecte de données biométriques (empreintes vocales, géométrie du visage), sans reconnaître de faute.",
         "sources": [
           "https://www.hunton.com/privacy-and-cybersecurity-law-blog/texas-ag-announces-1-375-billion-settlement-with-google-for-privacy-violations"
-        ]
+        ],
+        "amount": {
+          "value": 1375000000,
+          "currency": "USD"
+        }
       },
       {
         "kind": "sanction",
@@ -31,7 +39,11 @@
         "text": "La CNIL a sanctionné Google de 325 millions d’euros : jusqu’en 2023, refuser les cookies publicitaires à la création d’un compte Google était plus difficile que les accepter (plus de 74 millions de comptes concernés en France).",
         "sources": [
           "https://www.cnil.fr/fr/publicites-inserees-entre-les-courriels-et-cookies-la-cnil-sanctionne-google-dune-amende-de-325"
-        ]
+        ],
+        "amount": {
+          "value": 325000000,
+          "currency": "EUR"
+        }
       }
     ],
     "apple": [
@@ -49,7 +61,11 @@
         "text": "L’Autorité de la concurrence a infligé 150 millions d’euros d’amende à Apple : son dispositif de consentement au pistage (ATT) imposait aux autres applications des règles plus strictes que celles qu’Apple s’appliquait pour sa propre publicité.",
         "sources": [
           "https://www.autoritedelaconcurrence.fr/en/print/pdf/node/11086"
-        ]
+        ],
+        "amount": {
+          "value": 150000000,
+          "currency": "EUR"
+        }
       }
     ],
     "meta": [
@@ -67,7 +83,11 @@
         "text": "La FTC américaine a infligé 5 milliards de dollars d’amende à Facebook pour avoir trompé ses utilisateurs sur le contrôle de leurs données, après l’affaire Cambridge Analytica (données de millions de comptes aspirées pour du ciblage électoral).",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook"
-        ]
+        ],
+        "amount": {
+          "value": 5000000000,
+          "currency": "USD"
+        }
       },
       {
         "kind": "sanction",
@@ -75,7 +95,11 @@
         "text": "Le régulateur irlandais (DPC) a infligé 390 millions d’euros à Meta : Facebook et Instagram ne pouvaient pas imposer la publicité ciblée comme une condition du contrat.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland"
-        ]
+        ],
+        "amount": {
+          "value": 390000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "sanction",
@@ -83,7 +107,11 @@
         "text": "Le DPC a infligé 91 millions d’euros à Meta pour avoir stocké des mots de passe d’utilisateurs en clair, sans chiffrement, sur ses systèmes internes.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/DPC-announces-91-million-fine-of-Meta"
-        ]
+        ],
+        "amount": {
+          "value": 91000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "pratique",
@@ -110,7 +138,11 @@
         "text": "Le régulateur luxembourgeois (CNPD) a infligé 746 millions d’euros à Amazon pour publicité ciblée sans base légale valable. En mars 2026, la justice a annulé l’amende pour un vice de procédure et renvoyé le dossier au régulateur, tout en confirmant largement ses constats sur le fond.",
         "sources": [
           "https://en.paperjam.lu/article/eu746m-fine-cnpd-decision-against-amazon-overturned"
-        ]
+        ],
+        "amount": {
+          "value": 746000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "accord",
@@ -118,7 +150,11 @@
         "text": "Ring, la filiale de caméras de surveillance d’Amazon, a payé 5,8 millions de dollars : selon la FTC, des employés et sous-traitants pouvaient regarder les vidéos privées des clients, et des pirates ont pris le contrôle de caméras.",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users"
-        ]
+        ],
+        "amount": {
+          "value": 5800000,
+          "currency": "USD"
+        }
       }
     ],
     "microsoft": [
@@ -137,7 +173,11 @@
         "text": "Microsoft a payé 20 millions de dollars à la FTC pour avoir collecté et conservé les données d’enfants inscrits sur Xbox sans l’accord de leurs parents.",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2023/06/ftc-will-require-microsoft-pay-20-million-over-charges-it-illegally-collected-personal-information"
-        ]
+        ],
+        "amount": {
+          "value": 20000000,
+          "currency": "USD"
+        }
       },
       {
         "kind": "sanction",
@@ -163,7 +203,11 @@
         "text": "L’autorité suédoise (IMY) a infligé 58 millions de couronnes (environ 5 millions d’euros) à Spotify : quand tu demandes tes données, l’entreprise n’expliquait pas clairement ce qu’elle en fait.",
         "sources": [
           "https://www.edpb.europa.eu/news/national-news/2023/imy-issues-administrative-fine-against-spotify-shortcomings-regarding_en"
-        ]
+        ],
+        "amount": {
+          "value": 5000000,
+          "currency": "EUR"
+        }
       }
     ],
     "x": [
@@ -182,7 +226,11 @@
         "text": "Le DPC a infligé 450 000 euros à Twitter (devenu X) pour avoir signalé en retard une faille qui exposait des messages privés de près de 89 000 utilisateurs européens.",
         "sources": [
           "https://www.dataprotection.ie/en/dpc-guidance/law/decisions/twitter-december-2020"
-        ]
+        ],
+        "amount": {
+          "value": 450000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "enquete",
@@ -208,7 +256,11 @@
         "text": "Le DPC a infligé 345 millions d’euros à TikTok pour sa gestion des données des enfants (comptes publics par défaut, notamment).",
         "sources": [
           "https://www.dataprotection.ie/en/dpc-guidance/decisions/fines"
-        ]
+        ],
+        "amount": {
+          "value": 345000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "sanction",
@@ -216,7 +268,11 @@
         "text": "Le DPC a infligé 530 millions d’euros à TikTok pour avoir rendu les données des Européens accessibles depuis la Chine sans garanties suffisantes. TikTok a ensuite reconnu que certaines données avaient bien été stockées en Chine.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following"
-        ]
+        ],
+        "amount": {
+          "value": 530000000,
+          "currency": "EUR"
+        }
       }
     ],
     "snap": [
@@ -226,7 +282,11 @@
         "text": "Snap a payé 35 millions de dollars dans l’Illinois : ses filtres (« lenses ») auraient analysé la géométrie du visage sans consentement. Snap conteste toute faute.",
         "sources": [
           "https://petapixel.com/2022/08/24/snap-reaches-35m-settlement-in-privacy-lawsuit-over-lenses"
-        ]
+        ],
+        "amount": {
+          "value": 35000000,
+          "currency": "USD"
+        }
       }
     ],
     "pinterest": [
@@ -274,7 +334,11 @@
         "text": "La CNIL a infligé 800 000 euros à Discord : durées de conservation non définies, sécurité des données insuffisante et manque d’information.",
         "sources": [
           "https://www.cnil.fr/fr/sanction-de-800-000-euros-lencontre-de-la-societe-discord-inc"
-        ]
+        ],
+        "amount": {
+          "value": 800000,
+          "currency": "EUR"
+        }
       }
     ],
     "zoom": [
@@ -292,7 +356,11 @@
         "text": "Zoom a payé 85 millions de dollars pour clore une action collective : son appli iOS envoyait notamment des données à Facebook.",
         "sources": [
           "https://www.itpro.com/software/video-conferencing/360443/zoom-settles-85-million-lawsuit-over-zoombombing"
-        ]
+        ],
+        "amount": {
+          "value": 85000000,
+          "currency": "USD"
+        }
       }
     ],
     "openai": [
@@ -302,7 +370,11 @@
         "text": "L’autorité italienne (Garante) a infligé 15 millions d’euros à OpenAI pour avoir entraîné ChatGPT avec des données personnelles sans base légale adéquate, et sans vérification de l’âge.",
         "sources": [
           "https://abcnews.go.com/Business/wireStory/italys-privacy-watchdog-fines-openai-chatgpts-violations-collecting-116987605"
-        ]
+        ],
+        "amount": {
+          "value": 15000000,
+          "currency": "EUR"
+        }
       }
     ],
     "anthropic": [
@@ -405,7 +477,11 @@
         "text": "La CNIL a sanctionné Google (325 millions d’euros au total) notamment pour avoir affiché des publicités entre les mails de Gmail sans ton consentement : 53 millions de personnes concernées en France.",
         "sources": [
           "https://www.cnil.fr/fr/publicites-inserees-entre-les-courriels-et-cookies-la-cnil-sanctionne-google-dune-amende-de-325"
-        ]
+        ],
+        "amount": {
+          "value": 325000000,
+          "currency": "EUR"
+        }
       }
     ],
     "chrome": [
@@ -425,7 +501,11 @@
         "text": "Google a payé 391,5 millions de dollars à 40 États américains : il continuait à suivre la position des utilisateurs même après qu’ils avaient désactivé l’historique des positions.",
         "sources": [
           "https://www.cnbc.com/2022/11/14/google-settles-with-40-states-over-location-tracking-practices.html"
-        ]
+        ],
+        "amount": {
+          "value": 391500000,
+          "currency": "USD"
+        }
       }
     ],
     "waze": [
@@ -435,7 +515,11 @@
         "text": "Waze appartient à Google, qui a payé 391,5 millions de dollars à 40 États américains pour avoir suivi la position d’utilisateurs qui l’avaient désactivée.",
         "sources": [
           "https://www.cnbc.com/2022/11/14/google-settles-with-40-states-over-location-tracking-practices.html"
-        ]
+        ],
+        "amount": {
+          "value": 391500000,
+          "currency": "USD"
+        }
       }
     ],
     "youtube": [
@@ -445,7 +529,11 @@
         "text": "Google et YouTube ont payé 170 millions de dollars (record à l’époque) pour avoir pisté des enfants devant des chaînes pour enfants afin de leur montrer des publicités ciblées, sans l’accord des parents.",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law"
-        ]
+        ],
+        "amount": {
+          "value": 170000000,
+          "currency": "USD"
+        }
       }
     ],
     "youtube-music": [
@@ -455,7 +543,11 @@
         "text": "YouTube a payé 170 millions de dollars pour avoir pisté des enfants à des fins publicitaires sans l’accord des parents.",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2019/09/google-youtube-will-pay-record-170-million-alleged-violations-childrens-privacy-law"
-        ]
+        ],
+        "amount": {
+          "value": 170000000,
+          "currency": "USD"
+        }
       }
     ],
     "google-photos": [
@@ -465,7 +557,11 @@
         "text": "Google a payé 100 millions de dollars dans l’Illinois : Google Photos reconnaissait et regroupait les visages sans le consentement écrit exigé par la loi.",
         "sources": [
           "https://www.mlex.com/mlex/articles/2066484"
-        ]
+        ],
+        "amount": {
+          "value": 100000000,
+          "currency": "USD"
+        }
       }
     ],
     "assistant-google": [
@@ -523,7 +619,11 @@
         "text": "Apple a payé 95 millions de dollars pour clore l’action collective sur les enregistrements de Siri déclenchés sans le vouloir. Apple nie toute faute.",
         "sources": [
           "https://lowey.com/news/the-courts-granted-final-approval-for-apple-siri-litigation-for-95-million/"
-        ]
+        ],
+        "amount": {
+          "value": 95000000,
+          "currency": "USD"
+        }
       }
     ],
     "facebook": [
@@ -533,7 +633,11 @@
         "text": "Le DPC a infligé 265 millions d’euros à Meta : les outils de recherche et d’import de contacts de Facebook ont permis d’aspirer des données d’utilisateurs, publiées ensuite en ligne.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-in-facebook-data-scraping-inquiry"
-        ]
+        ],
+        "amount": {
+          "value": 265000000,
+          "currency": "EUR"
+        }
       },
       {
         "kind": "sanction",
@@ -541,7 +645,11 @@
         "text": "Amende record de 1,2 milliard d’euros : Meta a continué d’envoyer les données des Européens de Facebook aux États-Unis sans protection suffisante.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland"
-        ]
+        ],
+        "amount": {
+          "value": 1200000000,
+          "currency": "EUR"
+        }
       }
     ],
     "instagram": [
@@ -551,7 +659,11 @@
         "text": "Le DPC a infligé 405 millions d’euros à Meta pour Instagram : les comptes professionnels d’adolescents affichaient publiquement leur adresse mail ou leur numéro de téléphone.",
         "sources": [
           "https://www.dataprotection.ie/sites/default/files/uploads/2023-03/DPC%20AR%20English_web.pdf"
-        ]
+        ],
+        "amount": {
+          "value": 405000000,
+          "currency": "EUR"
+        }
       }
     ],
     "whatsapp": [
@@ -569,7 +681,11 @@
         "text": "Le DPC a infligé 225 millions d’euros à WhatsApp pour manque de transparence, notamment sur le partage de données avec les autres entreprises de Meta.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/data-protection-commission-announces-decision-whatsapp-inquiry"
-        ]
+        ],
+        "amount": {
+          "value": 225000000,
+          "currency": "EUR"
+        }
       }
     ],
     "meta-ai": [
@@ -597,7 +713,11 @@
         "text": "Amazon a payé 25 millions de dollars à la FTC : Alexa conservait indéfiniment les enregistrements vocaux d’enfants, même quand les parents demandaient leur suppression, et s’en servait pour entraîner ses algorithmes.",
         "sources": [
           "https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-doj-charge-amazon-violating-childrens-privacy-law-keeping-kids-alexa-voice-recordings-forever"
-        ]
+        ],
+        "amount": {
+          "value": 25000000,
+          "currency": "USD"
+        }
       }
     ],
     "twitch": [
@@ -617,7 +737,11 @@
         "text": "Le DPC a infligé 310 millions d’euros à LinkedIn pour avoir analysé le comportement de ses membres à des fins de publicité ciblée sans base légale valable.",
         "sources": [
           "https://www.dataprotection.ie/en/news-media/press-releases/irish-data-protection-commission-fines-linkedin-ireland-eu310-million"
-        ]
+        ],
+        "amount": {
+          "value": 310000000,
+          "currency": "EUR"
+        }
       }
     ],
     "outlook": [

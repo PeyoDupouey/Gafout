@@ -40,3 +40,31 @@ export function splitRecord(r: ReturnType<typeof recordFor>, companyLabel: strin
   const all: TaggedFact[] = [...r.service.map((f) => ({ ...f, scope: null })), ...r.company.map((f) => ({ ...f, scope: companyLabel }))];
   return { uses: all.filter((f) => USES.includes(f.kind)), cases: all.filter((f) => !USES.includes(f.kind)) };
 }
+
+/**
+ * Chiffres clés de la page « Pourquoi les quitter » : un même fait peut figurer chez l'entreprise ET chez le service
+ * (même date, même source) — il n'est compté qu'une fois. Montants additionnés par devise, jamais convertis.
+ */
+export function factStats(facts: Fact[]) {
+  const seen = new Map<string, Fact>();
+  for (const f of facts) {
+    const key = `${f.date}|${f.sources[0]}`;
+    if (!seen.has(key)) seen.set(key, f);
+  }
+  const unique = [...seen.values()];
+  const sum = (kind: Fact['kind'], currency: 'EUR' | 'USD') =>
+    unique.filter((f) => f.kind === kind && f.amount?.currency === currency).reduce((a, f) => a + f.amount!.value, 0);
+  const years = unique.map((f) => f.date.slice(0, 4)).sort();
+  const byKind = {} as Record<Fact['kind'], number>;
+  for (const f of unique) byKind[f.kind] = (byKind[f.kind] ?? 0) + 1;
+  return {
+    unique,
+    total: unique.length,
+    from: years[0] ?? '',
+    to: years.at(-1) ?? '',
+    byKind,
+    finesEur: sum('sanction', 'EUR'),
+    finesUsd: sum('sanction', 'USD'),
+    settlementsUsd: sum('accord', 'USD'),
+  };
+}

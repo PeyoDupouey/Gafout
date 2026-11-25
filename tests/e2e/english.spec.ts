@@ -89,3 +89,12 @@ test('critères, données, comptes liés et version gratuite en anglais', async 
     await expect(page.locator('.lang-switch')).toHaveAttribute('href', fr!);
   }
 });
+
+test('pourquoi quitter : total des amendes et période affichés (FR et EN)', async ({ page }) => {
+  await page.goto('/pourquoi-quitter-les-gafam');
+  await expect(page.locator('.why-total__n')).toHaveText(/^Plus de \d+(,\d)? milliards d’euros$/);
+  await expect(page.locator('.why-scope')).toContainText('pas un inventaire complet');
+  await page.goto('/en/why-leave-big-tech');
+  await expect(page.locator('.why-total__n')).toHaveText(/^Over \d+(\.\d)? billion euros$/);
+  await expect(page.locator('.why-scope')).toContainText('not a complete list');
+});

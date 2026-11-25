@@ -160,6 +160,8 @@ export const factSchema = z.object({
   date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
   text: z.string().min(40),
   sources: z.array(httpsUrl).min(1),
+  /** Montant cité dans le texte (sanction ou accord), dans la devise de la source : jamais converti. */
+  amount: z.object({ value: z.number().positive(), currency: z.enum(['EUR', 'USD']) }).optional(),
 });
 export const recordsSchema = z.object({
   companies: z.record(slug, z.array(factSchema).min(1)),

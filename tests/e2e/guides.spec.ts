@@ -35,3 +35,14 @@ test.describe('guides de migration', () => {
     }
   });
 });
+
+test('guides classés selon le temps disponible, indiqué sans durée inventée', async ({ page }) => {
+  await page.goto('/guides');
+  await expect(page.getByRole('heading', { name: 'J’ai quelques minutes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'J’ai plus de temps' })).toBeVisible();
+  const quick = page.locator('section', { has: page.locator('#quelques-minutes') });
+  await expect(quick.getByRole('link', { name: /Chrome vers Firefox/ })).toBeVisible();
+  await expect(quick.getByRole('link', { name: /Chrome vers Firefox/ })).toContainText('Quelques minutes');
+  const long = page.locator('section', { has: page.locator('#plus-de-temps') });
+  await expect(long.getByRole('link', { name: /Gmail vers Proton Mail/ })).toBeVisible();
+});

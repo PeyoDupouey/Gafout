@@ -7,6 +7,7 @@ import BrandLogo from '../../components/visual/BrandLogo.astro';
 import { alternatives, services } from '../../lib/core/catalog-data';
 import { formatDateFr } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
+import { EFFORT } from '../../lib/guides';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import { article, howTo } from '../../lib/seo/jsonld';
 import '../../styles/content.css';
@@ -34,7 +35,7 @@ import { publicPath } from '../../lib/seo/path';
       <h1>{guide.title}</h1>
       <p class="direct-answer">{guide.description}</p>
       <p class="updated">
-        {guide.steps.length} étapes · Mis à jour le <time datetime={guide.updated}>{formatDateFr(guide.updated)}</time> · chaque étape renvoie à l’aide officielle
+        {guide.steps.length} étapes · {EFFORT[guide.effort]} · Mis à jour le <time datetime={guide.updated}>{formatDateFr(guide.updated)}</time> · chaque étape renvoie à l’aide officielle
       </p>
     </header>
 

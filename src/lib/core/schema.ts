@@ -174,6 +174,8 @@ export const guideSchema = z.object({
   from: slug,
   to: slug,
   updated: isoDate,
+  /** Temps demandé, sans chiffre inventé : « quick » = quelques minutes ; « long » = à prévoir sur une soirée ou plus. */
+  effort: z.enum(['quick', 'long']),
   before: z.array(z.string().min(10)).min(1),
   steps: z.array(z.object({ title: z.string().min(5), text: z.string().min(20), sources: z.array(httpsUrl).min(1) })).min(2),
   after: z.array(z.string().min(10)).min(1),

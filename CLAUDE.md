@@ -89,6 +89,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   au service GAFAM, d'après le site officiel (sans lien par point, choix du porteur) ; affiché sur la fiche et dans le bilan.
   « ★ Le plus proche » (champ `closest` du service, src/lib/alternatives/closest.ts) : sur la page d'un réseau social,
   l'alternative qui reprend son concept passe en tête avec un badge (X → Bluesky…), le reste alphabétique ; idem dans le bilan.
+- /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
+  src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,

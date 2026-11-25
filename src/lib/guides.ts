@@ -10,3 +10,6 @@ export function guideIndex(guides: Pick<Guide, 'from' | 'to'>[]): GuideIndex {
   for (const g of guides) (index[g.from] ??= []).push({ to: g.to, slug: guideSlug(g) });
   return index;
 }
+
+/** Temps demandé par un guide, en mots (pas de durée chiffrée inventée). */
+export const EFFORT = { quick: 'Quelques minutes', long: 'À prévoir sur une soirée ou plus' } as const;

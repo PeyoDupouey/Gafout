@@ -2782,7 +2782,7 @@
     "name": "AntennaPod",
     "url": "https://antennapod.org/",
     "categories": [
-      "musique"
+      "podcasts"
     ],
     "logo": "antennapod",
     "pricing": "free",
@@ -3357,6 +3357,392 @@
       ],
       "losses": [
         "Fait seulement des sondages simples (pas de questionnaire complet)"
+      ]
+    }
+  },
+  {
+    "id": "joplin",
+    "name": "Joplin",
+    "url": "https://joplinapp.org/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "joplin",
+    "pricing": "freemium",
+    "priceFrom": "2,99 €/mois",
+    "priceNote": "Application gratuite ; synchronisation Joplin Cloud payante à partir de 2,99 € par mois (Basic), ou avec ton propre service.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "choice",
+    "summary": "Application de notes open source, sur ordinateur et téléphone, avec synchronisation chiffrée de bout en bout.",
+    "sources": [
+      "https://joplinapp.org/",
+      "https://joplinapp.org/plans/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Code ouvert, notes en Markdown faciles à exporter",
+        "Synchronisation chiffrée de bout en bout"
+      ],
+      "losses": [
+        "Interface moins jolie que Google Keep",
+        "La synchronisation officielle (Joplin Cloud) est payante"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "memos",
+    "name": "Memos",
+    "url": "https://usememos.com/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "memos",
+    "pricing": "free",
+    "priceNote": "Logiciel gratuit (licence MIT) ; l’hébergement de ton serveur peut coûter quelque chose.",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Prise de notes rapide en fil chronologique, open source, à installer sur ton propre serveur, sans télémétrie.",
+    "sources": [
+      "https://usememos.com/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tes notes restent chez toi, aucune télémétrie",
+        "Notes privées par défaut"
+      ],
+      "losses": [
+        "À installer et maintenir soi-même sur un serveur"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "notesnook",
+    "name": "Notesnook",
+    "url": "https://notesnook.com/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "notesnook",
+    "pricing": "freemium",
+    "priceNote": "Notes illimitées gratuites ; offres payantes pour plus de stockage et de fonctions.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Application de notes chiffrées de bout en bout, open source, sur ordinateur, téléphone et web.",
+    "sources": [
+      "https://notesnook.com/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Notes chiffrées : même l’éditeur ne peut pas les lire",
+        "Notes illimitées gratuitement, sur tous tes appareils"
+      ],
+      "losses": [
+        "Certaines fonctions et l’espace en plus sont payants"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "standard-notes",
+    "name": "Standard Notes",
+    "url": "https://standardnotes.com/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "standard-notes",
+    "pricing": "freemium",
+    "priceNote": "Gratuit, avec des offres payantes pour plus de fonctions.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Application de notes chiffrées de bout en bout, au code ouvert et audité, synchronisée sur tous tes appareils.",
+    "sources": [
+      "https://standardnotes.com/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Chiffrement de bout en bout, code ouvert et audité",
+        "Synchronisation sur un nombre illimité d’appareils"
+      ],
+      "losses": [
+        "Les éditeurs avancés (tableaux, Markdown…) sont dans l’offre payante"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "heliboard",
+    "name": "HeliBoard",
+    "url": "https://f-droid.org/fr/packages/helium314.keyboard/",
+    "categories": [
+      "clavier"
+    ],
+    "logo": "heliboard",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Clavier Android open source qui n’utilise pas Internet : ce que tu tapes reste sur ton téléphone.",
+    "sources": [
+      "https://f-droid.org/fr/packages/helium314.keyboard/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "100 % hors ligne : ce que tu tapes ne quitte pas ton téléphone",
+        "Personnalisable, dictionnaires ajoutables"
+      ],
+      "losses": [
+        "Pas de saisie vocale ni de recherche intégrée comme Gboard",
+        "Android uniquement"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "fossify-keyboard",
+    "name": "Fossify Keyboard",
+    "url": "https://www.fossify.org/apps/keyboard",
+    "categories": [
+      "clavier"
+    ],
+    "logo": "fossify-keyboard",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Clavier Android simple, open source et hors ligne, avec émojis, de la famille d’applis Fossify.",
+    "sources": [
+      "https://www.fossify.org/apps/keyboard",
+      "https://www.fossify.org/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Hors ligne et open source",
+        "Simple et léger"
+      ],
+      "losses": [
+        "Encore en version bêta",
+        "Moins de fonctions que Gboard (suggestions, saisie gestuelle)"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "firefox-translations",
+    "name": "Firefox Translations",
+    "url": "https://www.mozilla.org/fr/firefox/features/translate/",
+    "categories": [
+      "traduction"
+    ],
+    "logo": "firefox",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "US",
+    "hostingCountry": "device",
+    "summary": "Traduction de pages web intégrée à Firefox : les modèles sont téléchargés dans le navigateur et traduisent sur ton appareil.",
+    "sources": [
+      "https://www.mozilla.org/fr/firefox/features/translate/",
+      "https://www.mozilla.org/en-US/about/legal/terms/firefox/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Traduction sur ton appareil : Mozilla ne sait pas quelle page tu traduis",
+        "Intégrée à Firefox, rien à installer en plus"
+      ],
+      "losses": [
+        "Traduit des pages web, pas un texte collé ou un document",
+        "Moins de langues que Google Traduction"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "fossify-contacts",
+    "name": "Fossify Contacts",
+    "url": "https://www.fossify.org/apps/contacts",
+    "categories": [
+      "contacts"
+    ],
+    "logo": "fossify-contacts",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Application de contacts Android open source : contacts gardés sur le téléphone ou synchronisés par le moyen de ton choix.",
+    "sources": [
+      "https://www.fossify.org/apps/contacts",
+      "https://www.fossify.org/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Contacts sur ton téléphone, sans compte Google",
+        "Import et export en vCard"
+      ],
+      "losses": [
+        "Pour synchroniser, il faut un service à part (ex. Nextcloud, Radicale)",
+        "Android uniquement"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "url": "https://ollama.com/",
+    "categories": [
+      "ia"
+    ],
+    "logo": "ollama",
+    "pricing": "freemium",
+    "priceNote": "Gratuit pour faire tourner les modèles sur ton ordinateur ; offres payantes pour le cloud.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Outil pour faire tourner des modèles d’IA ouverts directement sur ton ordinateur (macOS, Windows, Linux).",
+    "sources": [
+      "https://ollama.com/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tes questions restent sur ton ordinateur",
+        "Des dizaines de modèles ouverts au choix"
+      ],
+      "losses": [
+        "Demande un ordinateur puissant",
+        "Plus technique à prendre en main que ChatGPT"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "nextcloud-talk",
+    "name": "Nextcloud Talk",
+    "url": "https://nextcloud.com/talk/",
+    "categories": [
+      "visio"
+    ],
+    "logo": "nextcloud-talk",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "DE",
+    "hostingCountry": "self-hosted",
+    "summary": "Visio et messagerie de Nextcloud, 100 % open source, sur ton serveur ou chez un hébergeur Nextcloud.",
+    "sources": [
+      "https://nextcloud.com/talk/",
+      "https://nextcloud.com/"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tes appels et messages restent sur ton serveur",
+        "Fait aussi le partage de fichiers avec Nextcloud"
+      ],
+      "losses": [
+        "À installer soi-même, ou passer par un hébergeur Nextcloud"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "vaultwarden",
+    "name": "Vaultwarden",
+    "url": "https://github.com/dani-garcia/vaultwarden",
+    "categories": [
+      "mots-de-passe"
+    ],
+    "logo": "vaultwarden",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Serveur de mots de passe compatible avec les applications Bitwarden, à héberger toi-même.",
+    "sources": [
+      "https://github.com/dani-garcia/vaultwarden"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Tes mots de passe restent sur ton serveur",
+        "Utilise les applis Bitwarden habituelles"
+      ],
+      "losses": [
+        "À installer, sauvegarder et sécuriser soi-même",
+        "Projet non officiel, indépendant de Bitwarden"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "radicale",
+    "name": "Radicale",
+    "url": "https://radicale.org/v3.html",
+    "categories": [
+      "agenda",
+      "contacts"
+    ],
+    "logo": "radicale",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Petit serveur d’agendas et de contacts (CalDAV et CardDAV), libre (GPLv3), à installer toi-même.",
+    "sources": [
+      "https://radicale.org/v3.html"
+    ],
+    "tradeoffs": {
+      "gains": [
+        "Agendas et contacts synchronisés sans Google ni Apple",
+        "Léger, données stockées en simples fichiers"
+      ],
+      "losses": [
+        "Serveur seulement : il faut une appli d’agenda à côté",
+        "À installer et maintenir soi-même"
+      ]
+    },
+    "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "pocket-casts",
+    "name": "Pocket Casts",
+    "url": "https://pocketcasts.com/",
+    "categories": [
+      "podcasts"
+    ],
+    "logo": "pocket-casts",
+    "pricing": "freemium",
+    "priceFrom": "3,99 $/mois",
+    "priceNote": "Application gratuite ; Pocket Casts Plus à 3,99 $ par mois (39,99 $ par an) pour les nouveaux abonnés.",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Application de podcasts pour Android, iPhone et le web, dont le code des applis mobiles est ouvert (licence MPL).",
+    "caveats": [
+      {
+        "text": "Des statistiques d’utilisation sont collectées par défaut ; tu peux les désactiver dans les réglages (Confidentialité). Pocket Casts dit ne pas vendre ni partager tes données.",
+        "sources": [
+          "https://support.pocketcasts.com/knowledge-base/privacy-policy/",
+          "https://support.pocketcasts.com/knowledge-base/your-advertising-choices/"
+        ]
+      }
+    ],
+    "sources": [
+      "https://pocketcasts.com/",
+      "https://support.pocketcasts.com/knowledge-base/pocket-casts-plus-pricing/",
+      "https://blog.pocketcasts.com/2022/10/19/pocket-casts-mobile-apps-are-now-open-source/",
+      "https://support.pocketcasts.com/knowledge-base/privacy-policy/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Sur Android, iPhone et ordinateur, avec synchronisation",
+        "Code des applis mobiles ouvert"
+      ],
+      "losses": [
+        "Statistiques activées par défaut (désactivables)",
+        "Podcasts exclusifs à Spotify indisponibles"
       ]
     }
   }

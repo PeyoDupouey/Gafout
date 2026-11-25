@@ -149,3 +149,20 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | framagenda | framagenda.org (icône officielle, Framasoft) | icône officielle | https://framagenda.org/ |
 | google-forms | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | microsoft-forms | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| joplin | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| notesnook | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| standard-notes | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ollama | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| nextcloud-talk | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| vaultwarden | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| radicale | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-keep | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| onenote | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-translate | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-contacts | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| heliboard | f-droid.org (icône de l’appli officielle) | icône officielle | https://f-droid.org/fr/packages/helium314.keyboard/ |
+| fossify-contacts | f-droid.org (icône de l’appli officielle) | icône officielle | https://f-droid.org/fr/packages/org.fossify.contacts/ |
+| fossify-keyboard | f-droid.org (icône de l’appli officielle) | icône officielle | https://f-droid.org/fr/packages/org.fossify.keyboard/ |
+| memos | usememos.com (logo officiel) | logo officiel | https://usememos.com/ |
+| apple-podcasts | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| pocket-casts | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |

@@ -178,5 +178,45 @@
     "icon": "form",
     "weight": 1,
     "weightReason": "Ils collectent les réponses de tes proches, de ton association ou de tes clients."
+  },
+  {
+    "id": "notes",
+    "label": "Notes",
+    "possessive": "tes notes",
+    "icon": "note",
+    "weight": 1,
+    "weightReason": "Tes notes gardent tes idées, tes listes et parfois des informations personnelles."
+  },
+  {
+    "id": "clavier",
+    "label": "Clavier du téléphone",
+    "possessive": "ton clavier",
+    "icon": "keyboard",
+    "weight": 2,
+    "weightReason": "Le clavier voit tout ce que tu tapes, mots de passe et messages compris."
+  },
+  {
+    "id": "traduction",
+    "label": "Traduction",
+    "possessive": "tes traductions",
+    "icon": "translate",
+    "weight": 1,
+    "weightReason": "Les textes que tu fais traduire peuvent être personnels ou professionnels."
+  },
+  {
+    "id": "contacts",
+    "label": "Contacts",
+    "possessive": "tes contacts",
+    "icon": "contact",
+    "weight": 2,
+    "weightReason": "Ton carnet d’adresses contient aussi les données de tes proches."
+  },
+  {
+    "id": "podcasts",
+    "label": "Podcasts",
+    "possessive": "tes podcasts",
+    "icon": "podcast",
+    "weight": 1,
+    "weightReason": "Ce que tu écoutes en dit long sur tes centres d’intérêt."
   }
 ]

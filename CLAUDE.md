@@ -69,7 +69,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 
 ## 4. Pages (état actuel)
 - Accueil : hero avec le tableau de bord dans une fenêtre de navigateur + cartes flottantes ; tapis roulant des
-  76 services (→ /alternatives/[service]) ; cartes « avant → après » des services du quotidien (Gmail, Chrome, WhatsApp, Drive, Photos, Maps → 4 logos
+  87 services (→ /alternatives/[service]) ; cartes « avant → après » des services du quotidien (Gmail, Chrome, WhatsApp, Drive, Photos, Maps → 4 logos
   d'alternatives par ordre alphabétique + « +N », sans mise en avant, → /alternatives/[service]) + « … Découvrir
   les N alternatives » ; « Pourquoi se dégafamiser ? » ; « Par où commencer ? » (usages) ; engagements ; CTA ; FAQ.
 - /bilan : inventaire par usage (grille d'icônes, 10 usages `primary` dépliés, autres sous « Autres usages »),
@@ -82,7 +82,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   services trop proches des GAFAM écartés dans `excluded.json`. Services Framasoft (Framapad, Framacalc, Framagenda,
   Framatalk, Framaforms, Framadate ; usage « formulaires ») : sources sur leur site + framasoft.org/fr/legals (exception
   « même éditeur » SAME_PUBLISHER dans tests/unit/catalog.test.ts). Inspiration : degooglisons-internet.org (Framasoft),
-  mais Gafout reste neutre (pas de « Passer à X »). Dossier « Pourquoi quitter X ? » (#pourquoi).
+  mais Gafout reste neutre (pas de « Passer à X »). PrivacyPack (Ente) aussi : usages Notes, Clavier, Traduction,
+  Contacts, Podcasts (25/11) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
+  Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.
   « + / − » (champ `tradeoffs` : gains / losses, 4 points max, ≤ 110 caractères) : ce qu'on gagne et perd par rapport

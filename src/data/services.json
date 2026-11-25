@@ -1111,5 +1111,160 @@
       "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
       "verifiedAt": "2026-11-17"
     }
+  },
+  {
+    "id": "google-keep",
+    "name": "Google Keep",
+    "company": "google",
+    "category": "notes",
+    "logo": "google-keep",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "apple-notes",
+    "name": "Notes (Apple)",
+    "company": "apple",
+    "category": "notes",
+    "logo": null,
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "onenote",
+    "name": "OneNote",
+    "company": "microsoft",
+    "category": "notes",
+    "logo": "onenote",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "gboard",
+    "name": "Gboard",
+    "company": "google",
+    "category": "clavier",
+    "logo": null,
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "swiftkey",
+    "name": "Microsoft SwiftKey",
+    "company": "microsoft",
+    "category": "clavier",
+    "logo": null,
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "google-traduction",
+    "name": "Google Traduction",
+    "company": "google",
+    "category": "traduction",
+    "logo": "google-translate",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "microsoft-translator",
+    "name": "Microsoft Translator",
+    "company": "microsoft",
+    "category": "traduction",
+    "logo": null,
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "google-contacts",
+    "name": "Google Contacts",
+    "company": "google",
+    "category": "contacts",
+    "logo": "google-contacts",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "icloud-contacts",
+    "name": "Contacts iCloud",
+    "company": "apple",
+    "category": "contacts",
+    "logo": "icloud",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "apple-podcasts",
+    "name": "Apple Podcasts",
+    "company": "apple",
+    "category": "podcasts",
+    "logo": "apple-podcasts",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "spotify-podcasts",
+    "name": "Spotify (podcasts)",
+    "company": "spotify",
+    "category": "podcasts",
+    "logo": "spotify",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@spotify.com",
+      "target": "https://www.spotify.com/is-en/legal/privacy-policy/",
+      "controller": "Spotify AB",
+      "source": "https://www.spotify.com/is-en/legal/privacy-policy/",
+      "verifiedAt": "2026-11-17"
+    }
   }
 ]

@@ -169,5 +169,22 @@
   "framadate": "png:https://framadate.org/abc/img/icons/apple-touch-icon.png",
   "google-forms": "simpleicons:googleforms",
   "microsoft-forms": "selfhst:microsoft-forms",
-  "framagenda": "png:https://framagenda.org/apps/theming/icon?v=132ac3a5"
+  "framagenda": "png:https://framagenda.org/apps/theming/icon?v=132ac3a5",
+  "joplin": "selfhst:joplin",
+  "notesnook": "selfhst:notesnook",
+  "standard-notes": "selfhst:standard-notes",
+  "ollama": "selfhst:ollama",
+  "nextcloud-talk": "selfhst:nextcloud-talk",
+  "vaultwarden": "selfhst:vaultwarden",
+  "radicale": "selfhst:radicale",
+  "google-keep": "logos:google-keep",
+  "onenote": "selfhst:microsoft-onenote",
+  "google-translate": "selfhst:google-translate",
+  "google-contacts": "selfhst:google-contacts",
+  "heliboard": "png:https://f-droid.org/repo/helium314.keyboard/en-US/icon_-nkf9NO4Zp7Y0YX1AOcQdZMf32R_bPt8AZC2Ycn2v1I=.png",
+  "fossify-contacts": "png:https://f-droid.org/repo/org.fossify.contacts/en-US/icon_KiGiEsSyQLlycwpDjVYUn0jCqGWzHURP4iJQwrFVLGM=.png",
+  "fossify-keyboard": "png:https://f-droid.org/repo/org.fossify.keyboard/en-US/icon_EYnKXe6s5OfzRTILk825qnn2Nwp1un3z35vBqAxmblY=.png",
+  "memos": "url:https://usememos.com/brand/favicon.svg",
+  "apple-podcasts": "selfhst:apple-podcasts",
+  "pocket-casts": "selfhst:pocket-casts"
 }

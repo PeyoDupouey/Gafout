@@ -1,6 +1,6 @@
 # Kit visibilité de Gafout
 
-À soumettre **toi-même** (un compte par site). Chiffres au 25/11/2026 : 74 services, 96 alternatives, 20 usages,
+À soumettre **toi-même** (un compte par site). Chiffres au 25/11/2026 : 87 services, 115 alternatives, 26 usages,
 12 guides. Mets-les à jour avant de copier.
 
 ## Textes prêts à coller
@@ -17,7 +17,7 @@
 **Description longue**
 > Gafout est un site français, gratuit et open source, qui aide les non-experts à réduire leur dépendance à Google,
 > Apple, Meta, Amazon et Microsoft. On coche les services qu'on utilise et on obtient un score de dépendance, calculé
-> dans le navigateur, sans compte ni collecte de données. Pour chacun des 74 services, Gafout compare des alternatives
+> dans le navigateur, sans compte ni collecte de données. Pour chacun des 87 services, Gafout compare des alternatives
 > (prix, pays, code ouvert, ce qu'on gagne et ce qu'on perd), vérifiées selon 4 critères publics et toutes sourcées
 > sur les sites officiels, sans en recommander aucune. Le site propose aussi des guides de migration pas à pas et des
 > lettres de suppression de compte RGPD prêtes à envoyer.

@@ -1,0 +1,17 @@
+---
+/** Page d'une alternative (usage ou service) : contenu partagé FR / EN dans components/pages/AltPage.astro. */
+import type { GetStaticPaths } from 'astro';
+import AltPage from '../../../components/pages/AltPage.astro';
+import { categories, services } from '../../../lib/core/catalog-data';
+
+export const getStaticPaths = (() => [
+  ...categories.map((category) => ({ params: { slug: category.id }, props: { category, service: null } })),
+  ...services.map((service) => ({
+    params: { slug: service.id },
+    props: { category: categories.find((c) => c.id === service.category)!, service },
+  })),
+]) satisfies GetStaticPaths;
+
+const { category, service } = Astro.props;
+---
+<AltPage category={category} service={service} />

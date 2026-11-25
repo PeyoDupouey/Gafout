@@ -3,6 +3,7 @@
 import type { Fact } from '../../lib/core/schema';
 import type { TaggedFact } from '../../lib/records';
 import { FACT_LABELS, monthYear } from '../../lib/records';
+import { i18n } from '../../i18n/ui';
 
 interface Props {
   facts: (Fact | TaggedFact)[];
@@ -10,6 +11,8 @@ interface Props {
   grid?: boolean;
 }
 const { facts, grid = false } = Astro.props;
+const { t, lang } = i18n(Astro.url.pathname);
+const monthYearL = (d: string) => { const [y, m] = d.split('-'); return `${t.alt.months[Number(m) - 1]} ${y}`; };
 const TONE: Record<Fact['kind'], string> = {
   collecte: 'pill--in-progress',
   sanction: 'pill--alert',
@@ -24,13 +27,13 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   {facts.map((f) => (
     <li class="fact">
       <p class="fact__meta">
-        <span class={`pill ${TONE[f.kind]}`}>{FACT_LABELS[f.kind]}</span>
-        {'scope' in f && f.scope && <span class="fact__scope">chez {f.scope}</span>}
-        <time datetime={f.date}>{monthYear(f.date)}</time>
+        <span class={`pill ${TONE[f.kind]}`}>{t.alt.factLabels[f.kind]}</span>
+        {'scope' in f && f.scope && <span class="fact__scope">{t.alt.at(f.scope)}</span>}
+        <time datetime={f.date}>{monthYearL(f.date)}</time>
       </p>
       <p>{f.text}</p>
       <p class="fact__sources">
-        Source{f.sources.length > 1 ? 's' : ''} :{' '}
+        {lang === 'fr' ? `Source${f.sources.length > 1 ? 's' : ''} :` : `Source${f.sources.length > 1 ? 's' : ''}:`}{' '}
         {f.sources.map((src, i) => (
           <>
             {i > 0 && ' · '}

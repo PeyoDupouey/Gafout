@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import UsageIcon from '../visual/UsageIcon.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { alternatives, categories, services } = localized(lang);
+import { formatDateFr, latestDate } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
+import '../../styles/content.css';
+
+const updated = latestDate(alternatives.map((a) => a.verifiedAt));
+const usages = categories.map((c) => ({
+  ...c,
+  gafam: services.filter((s) => s.category === c.id),
+  alts: alternatives.filter((a) => a.categories.includes(c.id)).sort((a, b) => a.name.localeCompare(b.name, 'fr')),
+}));
+const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name), name: x.name, tooltip: true });
+---
+<BaseLayout
+  title={en ? 'Alternatives to Big Tech: replace Google, Apple, Meta, Amazon and Microsoft | Gafout' : 'Alternatives aux GAFAM : remplacer Google, Apple, Meta, Amazon et Microsoft | Gafout'}
+  description={en ? `${alternatives.length} alternatives to Gmail, Outlook, iCloud, Chrome, Windows, WhatsApp and other Big Tech services, compared from their official websites.` : `${alternatives.length} alternatives à Gmail, Outlook, iCloud, Chrome, Windows, WhatsApp et aux autres services des GAFAM, comparées à partir de leurs sites officiels.`}
+  translated
+>
+  <div class="container content-page">
+    <Breadcrumbs items={[{ label: en ? 'Home' : 'Accueil', href: href('/') }, { label: 'Alternatives' }]} />
+    <header class="content-page__head">
+      <h1>{en ? 'Alternatives to Big Tech' : 'Alternatives aux GAFAM'}</h1>
+      <p class="direct-answer">
+        {en
+          ? `${alternatives.length} alternatives to Google, Apple, Meta, Amazon and Microsoft services, sorted by use. Each one is described from its official website: price, open source, publisher's and hosting country. None is promoted: it is up to you to choose.`
+          : `${alternatives.length} alternatives aux services de Google, Apple, Meta, Amazon et Microsoft, classées par usage. Chacune est décrite à partir de son site officiel : prix, code ouvert, pays de l'éditeur et d'hébergement. Aucune n'est mise en avant, c'est à toi de choisir.`}
+      </p>
+      <p class="updated">{en ? 'Updated on' : 'Mis à jour le'} <time datetime={updated}>{formatDateFr(updated, lang)}</time></p>
+    </header>
+
+    <ul class="usage-grid">
+      {usages.map((u) => (
+        <li>
+          <a class="card card--sm lift usage-link" href={href(`/alternatives/${u.id}`)}>
+            <span class="usage-link__head">
+              <span class="lift__icon"><UsageIcon name={u.icon} size={48} /></span>
+              <span class="usage-link__title">{u.label}</span>
+            </span>
+            <span class="usage-link__line">
+              <span class="label">{en ? 'To leave' : 'À quitter'}</span>
+              <span class="logo-stack">{u.gafam.slice(0, 6).map((s) => <BrandLogo {...logo(s)} size={28} />)}</span>
+            </span>
+            <span class="usage-link__line">
+              <span class="label">{u.alts.length ? `${u.alts.length} alternative${u.alts.length > 1 ? 's' : ''}` : en ? 'Being verified' : 'En cours de vérification'}</span>
+              <span class="logo-stack">{u.alts.slice(0, 5).map((a) => <BrandLogo {...logo(a)} size={28} />)}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="suggest-cta">
+      {en ? 'Missing an alternative?' : 'Il manque une alternative ?'} <a class="link" href={href('/suggerer-une-alternative')}>{en ? 'Suggest it, anonymously' : 'Suggère-la, de façon anonyme'}</a>.
+    </p>
+  </div>
+</BaseLayout>

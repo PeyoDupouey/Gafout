@@ -1,0 +1,333 @@
+---
+/**
+ * Deux types de pages, générées depuis les données :
+ *  - par usage : /alternatives/messagerie (« Alternatives pour tes mails ») ;
+ *  - par service, pour le référencement : /alternatives/gmail (« Alternative à Gmail »).
+ * Présentation neutre : ordre alphabétique, aucune alternative « recommandée ».
+ */
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import AlternativeCard from '../content/AlternativeCard.astro';
+import ComparisonTable from '../content/ComparisonTable.astro';
+import Faq from '../home/Faq.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import UsageIcon from '../visual/UsageIcon.astro';
+import { companies, localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import FactList from '../content/FactList.astro';
+import { recordFor, splitRecord } from '../../lib/records';
+import { getCollection } from 'astro:content';
+import JsonLd from '../seo/JsonLd.astro';
+import { itemList } from '../../lib/seo/jsonld';
+import ExcludedList from '../content/ExcludedList.astro';
+import type { Category, Service } from '../../lib/core/schema';
+import { formatDateFr, latestDate, notVerified } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
+import { dataFaq } from '../../lib/alternatives/faq';
+import '../../styles/content.css';
+
+interface Props {
+  category: Category;
+  service: Service | null;
+}
+const { lang, href } = i18n(Astro.url.pathname);
+const { alternatives, categories, excluded, records, services } = localized(lang);
+const en = lang === 'en';
+// Les props viennent des données françaises : on reprend les mêmes fiches dans la langue de la page.
+const category = categories.find((c) => c.id === Astro.props.category.id)!;
+const service = Astro.props.service ? services.find((s) => s.id === Astro.props.service!.id)! : null;
+const CLOSEST_EN: Record<string, string> = {
+  'instagram/pixelfed': 'Photo sharing in a feed, with filters, albums and followers, like Instagram.',
+  'threads/mastodon': 'Threads is connected to the fediverse: Mastodon offers the same feed of short posts.',
+  'threads/bluesky': 'Feed of short posts and followers, like Threads.',
+  'x/bluesky': 'Feed of short posts, followers, replies and reposts: the same idea as Twitter.',
+  'x/mastodon': 'Short public posts and follows, on a decentralised network.',
+  'tiktok/loops': 'Short vertical videos you scroll through, like TikTok.',
+  'pinterest/pinry': 'A wall of images sorted into boards, the same idea as Pinterest.',
+  'pinterest/are-na': 'Shared collections of images and ideas, ready to use.',
+  'reddit/lemmy': 'Topic communities, votes and comments, like Reddit.',
+};
+// Ordre alphabétique ; sur la page d'un service, celles qui reprennent son concept passent en tête.
+const alts = orderForService(
+  alternatives.filter((a) => a.categories.includes(category.id)),
+  service?.closest,
+);
+const closestReason = (id: string) => {
+  const reason = service?.closest?.find((c) => c.id === id)?.reason;
+  return reason && en ? (CLOSEST_EN[`${service!.id}/${id}`] ?? reason) : reason;
+};
+const closestNames = alts.filter((a) => closestReason(a.id)).map((a) => a.name);
+const replaced = services.filter((s) => s.category === category.id);
+const names = (list: { name: string }[]) =>
+  list.length <= 1 ? (list[0]?.name ?? '') : `${list.slice(0, -1).map((x) => x.name).join(', ')} ${en ? 'and' : 'et'} ${list.at(-1)!.name}`;
+const target = service ? service.name : names(replaced);
+const rejected = excluded.filter((e) => e.category === category.id);
+const allGuides = await getCollection('guides');
+const guides = allGuides
+  .filter((g) => (service ? g.data.from === service.id : replaced.some((s) => s.id === g.data.from)))
+  .map((g) => ({ slug: g.id, title: en ? `${g.data.title} (en français)` : g.data.title }));
+const record = service ? recordFor(service.id, service.company, records) : null;
+const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
+const split = record ? splitRecord(record, companyLabel) : null;
+const n = (k: number, one: string, many: string) => (k > 1 ? many : one);
+// Page d'usage : les services de cet usage qui ont un dossier, avec leur nombre de faits.
+const usageRecords = service
+  ? []
+  : replaced.map((s) => ({ s, n: recordFor(s.id, s.company, records).total })).filter((x) => x.n > 0);
+const reserved = alts.filter((a) => a.caveats).length;
+const reservedNote = !reserved
+  ? ''
+  : en
+    ? ` ${reserved === alts.length ? (reserved > 1 ? 'All have' : 'It has') : `${reserved} ${n(reserved, 'has', 'have')}`} reservations, explained on ${n(reserved, 'its', 'their')} card.`
+    : ` ${reserved === alts.length ? (reserved > 1 ? 'Toutes ont' : 'Elle a') : `${reserved} ${reserved > 1 ? 'ont' : 'a'}`} des réserves, expliquées sur ${reserved > 1 ? 'leur' : 'sa'} fiche.`;
+const updated = alts.length ? latestDate(alts.map((a) => a.verifiedAt)) : null;
+
+const h1 = service ? (en ? `Alternative to ${service.name}` : `Alternative à ${service.name}`) : en ? `Alternatives for ${category.possessive}` : `Alternatives pour ${category.possessive}`;
+const answer = en
+  ? alts.length
+    ? `To replace ${target}, here ${n(alts.length, 'is', 'are')} ${alts.length} ${n(alts.length, 'alternative', 'alternatives')} independent of Big Tech, ${closestNames.length ? `starting with ${closestNames.join(' and ')}, which ${n(closestNames.length, 'is', 'are')} closest to the idea of ${service!.name}, then in alphabetical order. Compare and choose what suits you.` : `listed in alphabetical order. None is promoted: compare and choose what suits you.`}${reservedNote}`
+    : rejected.length
+      ? `No alternative meets our privacy criteria for ${category.possessive}: we would rather tell you than suggest a service that tracks you. We looked at ${names(rejected)}: here is why we rejected them.`
+      : `We do not yet have an alternative verified from official sources for ${category.possessive}. This page will be completed.`
+  : alts.length
+    ? `Pour remplacer ${target}, voici ${alts.length} alternative${alts.length > 1 ? 's' : ''} indépendante${alts.length > 1 ? 's' : ''} des GAFAM, ${closestNames.length ? `en commençant par ${closestNames.join(' et ')}, qui reprend${closestNames.length > 1 ? 'nent' : ''} le plus le concept de ${service!.name}, puis par ordre alphabétique. Compare et choisis selon tes besoins.` : `présentée${alts.length > 1 ? 's' : ''} par ordre alphabétique. Aucune n’est mise en avant : compare et choisis selon tes besoins.`}${reservedNote}`
+    : rejected.length
+      ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
+      : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
+const title = en
+  ? service
+    ? `Alternative to ${service.name}: ${alts.length} options compared | Gafout`
+    : `Alternatives for ${category.possessive}: ${alts.length} options to Big Tech | Gafout`
+  : service
+    ? `Alternative à ${service.name} : ${alts.length} options comparées | Gafout`
+    : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Gafout`;
+const description = en
+  ? alts.length
+    ? `What can replace ${target}? ${names(alts.slice(0, 4))}${alts.length > 4 ? '…' : ''}: price, open source, country, with their official sources.`
+    : `Alternatives to ${target} being verified on Gafout. Do your Big Tech check-up in the meantime.`
+  : alts.length
+    ? `Par quoi remplacer ${target} ? ${names(alts.slice(0, 4))}${alts.length > 4 ? '…' : ''} : prix, code ouvert, pays, avec leurs sources officielles.`
+    : `Alternatives à ${target} en cours de vérification sur Gafout. Fais ton bilan GAFAM en attendant.`;
+
+const L = en
+  ? {
+      home: 'Home', alternatives: 'Alternatives', toKnow: 'Good to know:', replaces: 'Replaces:', whyLeave: ': why leave it?', updated: 'Updated on', criteriaLink: 'Our selection criteria',
+      theAlts: 'The alternatives', swipe: (k: number) => `Swipe to see all ${k} alternatives →`, comparison: 'Comparison',
+      caption: `Alternatives for ${category.possessive} compared from their official websites`, nvNote: 'the information is not confirmed by the official website on the date it was checked.',
+      whyTitle: (x: string) => `Why leave ${x}?`, noFacts: (x: string) => `We found no documented penalty or breach for ${x}. We list it because its code is closed: there is no way to check what it does with your data. If it suits you, it is not urgent.`,
+      lead: 'Facts, not opinions: each point links to its source (its own privacy policy, an authority, a court or a published investigation).', uses: 'What they do with your data', cases: 'Penalties, settlements and breaches', allFiles: 'All the files, service by service',
+      reproaches: 'What these services are criticised for', facts: (k: number) => `${k} sourced ${n(k, 'fact', 'facts')}`, missing: 'Missing an alternative?', suggest: 'Suggest it, anonymously',
+      rejectedTitle: 'Studied, then rejected', rejectedText: 'These services are often mentioned as alternatives, but they remain too close to Big Tech practices', ourCriteria: 'our criteria',
+      guides: (k: number) => `Step-by-step ${n(k, 'guide', 'guides')}`, next: 'What next?', checkup: 'Do your check-up', checkupText: 'See in 5 minutes what depends on Big Tech in your digital life.', start: 'Start my check-up',
+      quit: (x: string) => `Leave ${x} properly`, quitText: 'Once you have your data, request the deletion of your old account.', quitLink: (x: string) => `Request the deletion of your ${x} account`,
+      perService: 'One page per service', altTo: (x: string) => `Alternative to ${x}`,
+    }
+  : {
+      home: 'Accueil', alternatives: 'Alternatives', toKnow: 'À savoir :', replaces: 'Remplace :', whyLeave: ' : pourquoi le quitter ?', updated: 'Mis à jour le', criteriaLink: 'Nos critères de sélection',
+      theAlts: 'Les alternatives', swipe: (k: number) => `Fais glisser pour voir les ${k} alternatives →`, comparison: 'Comparatif',
+      caption: `Alternatives pour ${category.possessive} comparées à partir de leurs sites officiels`, nvNote: 'l’information n’est pas confirmée par le site officiel à la date de vérification.',
+      whyTitle: (x: string) => `Pourquoi quitter ${x} ?`, noFacts: (x: string) => `On n’a trouvé ni sanction ni fuite documentée pour ${x}. On le liste parce que son code est fermé : impossible de vérifier ce qu’il fait de tes données. S’il te convient, ce n’est pas une urgence.`,
+      lead: 'Des faits, pas des opinions : chaque point renvoie à sa source (sa propre politique de confidentialité, une autorité, un tribunal ou une enquête publiée).', uses: 'Ce qu’ils font de tes données', cases: 'Sanctions, accords et fuites', allFiles: 'Tous les dossiers, service par service',
+      reproaches: 'Ce qu’on reproche à ces services', facts: (k: number) => `${k} fait${k > 1 ? 's' : ''} sourcé${k > 1 ? 's' : ''}`, missing: 'Il manque une alternative ?', suggest: 'Suggère-la, de façon anonyme',
+      rejectedTitle: 'Étudiées, puis écartées', rejectedText: 'Ces services sont souvent cités comme alternatives, mais ils restent trop proches des pratiques des GAFAM', ourCriteria: 'nos critères',
+      guides: (k: number) => `Guide${k > 1 ? 's' : ''} pas à pas`, next: 'Et ensuite ?', checkup: 'Fais ton bilan', checkupText: 'Vois en 5 minutes ce qui dépend des GAFAM dans ta vie numérique.', start: 'Faire mon bilan',
+      quit: (x: string) => `Quitte ${x} proprement`, quitText: 'Une fois tes données récupérées, demande l’effacement de ton ancien compte.', quitLink: (x: string) => `Demander la suppression de ton compte ${x}`,
+      perService: 'Une page par service', altTo: (x: string) => `Alternative à ${x}`,
+    };
+
+const faq = [
+  // Questions calculées depuis les fiches (gratuite ? européenne ?) : seulement s'il y a des alternatives.
+  ...(alts.length ? dataFaq(target, alts, lang) : []),
+  ...(en
+    ? [
+        { question: `Can I keep my data when I leave ${target}?`, answer: 'Yes: the GDPR gives you a right to data portability. Export your data before deleting your account, then import it into the alternative when possible.' },
+        { question: 'Why is no alternative “recommended”?', answer: 'Because the right choice depends on you: your budget, your devices, the time you want to spend. Gafout presents verified information and lets you decide.' },
+        { question: 'How does Gafout choose the alternatives?', answer: `We check 4 criteria: independent of Big Tech, your data is not the product, no known advertising tracker, verifiable practices. An alternative that misses one but remains much less intrusive is shown “With reservations”, with the problem explained and sourced. Details are on the page <a href="${href('/nos-criteres')}">Our criteria</a>.` },
+        { question: 'Why do some cells say “Not verified”?', answer: 'Gafout only shows information if the alternative’s official website confirms it. Otherwise, we would rather say so than make it up.' },
+      ]
+    : [
+        { question: `Puis-je garder mes données en quittant ${target} ?`, answer: 'Oui : le RGPD te donne un droit à la portabilité. Exporte tes données avant de supprimer ton compte, puis importe-les dans l’alternative quand c’est possible.' },
+        { question: 'Pourquoi aucune alternative n’est « recommandée » ?', answer: 'Parce que le bon choix dépend de toi : ton budget, tes appareils, le temps que tu veux y consacrer. Gafout présente les informations vérifiées et te laisse décider.' },
+        { question: 'Comment Gafout choisit-il les alternatives ?', answer: 'On vérifie 4 critères : indépendante des GAFAM, tes données ne sont pas le produit, aucun pisteur publicitaire connu, pratiques vérifiables. Une alternative qui n’en remplit pas un mais reste bien moins intrusive est affichée « Avec réserves », avec le problème expliqué et sourcé. Le détail est sur la page <a href="/nos-criteres">Nos critères</a>.' },
+        { question: 'Pourquoi certaines cases indiquent « Non vérifié » ?', answer: 'Gafout n’affiche une information que si le site officiel de l’alternative la confirme. Sinon, on préfère le dire plutôt que d’inventer.' },
+      ]),
+];
+import { orderForService } from '../../lib/alternatives/closest';
+---
+<BaseLayout title={title} description={description} noindex={alts.length === 0} translated>
+  <style>
+    /* Encadré « Pourquoi quitter X ? » : bien visible, sans être alarmiste. */
+    .why-box {
+      display: grid;
+      gap: var(--s-2);
+      padding: var(--s-4);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-rest);
+      border-radius: var(--r-card);
+      background: linear-gradient(180deg, var(--danger-bg), #fff 160px);
+    }
+    .usage-note {
+      display: flex;
+      gap: var(--s-1);
+      max-width: 44em;
+      padding: var(--s-2);
+      border-radius: var(--r-card-sm);
+      background: var(--warning-bg);
+      color: var(--ink);
+    }
+    .usage-note svg {
+      flex: none;
+      margin-top: 3px;
+      color: var(--warning);
+    }
+    .why-box h3 {
+      margin-top: var(--s-1);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .why-box__lead {
+      color: var(--ink-soft);
+    }
+    @media (max-width: 600px) {
+      .why-box {
+        padding: var(--s-3) var(--s-2);
+      }
+    }
+  </style>
+  <div class="container content-page">
+    <Breadcrumbs
+      items={service
+        ? [{ label: L.home, href: href('/') }, { label: L.alternatives, href: href('/alternatives') }, { label: category.label, href: href(`/alternatives/${category.id}`) }, { label: service.name }]
+        : [{ label: L.home, href: href('/') }, { label: L.alternatives, href: href('/alternatives') }, { label: category.label }]}
+    />
+    <header class="content-page__head">
+      <div class="page-icon"><UsageIcon name={category.icon} size={64} /></div>
+      <h1>{service ? <>{en ? 'Alternative to' : 'Alternative à'} <span class="serif">{service.name}</span></> : <>{en ? 'Alternatives for' : 'Alternatives pour'} <span class="serif">{category.possessive}</span></>}</h1>
+      <p class="direct-answer">{answer}</p>
+      {category.note && (
+        <p class="usage-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+          <span><strong>{L.toKnow}</strong> {category.note}</span>
+        </p>
+      )}
+      <div class="replaced">
+        <span class="label">{L.replaces}</span>
+        <ul class="logo-row">
+          {(service ? [service] : replaced).map((s) => (
+            <li>
+              <a class="logo-row__link" href={service ? '#pourquoi' : href(`/alternatives/${s.id}#pourquoi`)}>
+                <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} />
+                <span>{s.name}<span class="visually-hidden">{L.whyLeave}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {updated && <p class="updated">{L.updated} <time datetime={updated}>{formatDateFr(updated, lang)}</time> · <a class="link" href={href('/nos-criteres')}>{L.criteriaLink}</a></p>}
+    </header>
+
+    {alts.length > 0 && (
+      <section aria-labelledby="choix">
+        <h2 id="choix">{L.theAlts}</h2>
+        <JsonLd data={itemList(h1, alts.map((a) => ({ name: a.name, url: a.url })))} />
+        {alts.length > 1 && <p class="label swipe-hint" aria-hidden="true">{L.swipe(alts.length)}</p>}
+        <div class="alt-grid">
+          {alts.map((a) => <AlternativeCard alt={a} versus={service?.name} closestReason={closestReason(a.id)} />)}
+        </div>
+      </section>
+    )}
+
+    {alts.length > 0 && (
+      <section aria-labelledby="comparatif" class="compare-section">
+        <h2 id="comparatif">{L.comparison}</h2>
+        <ComparisonTable alts={alts} caption={L.caption} />
+        <p class="updated">{en ? `“${notVerified(lang)}”:` : `« ${notVerified(lang)} » :`} {L.nvNote}</p>
+      </section>
+    )}
+
+    {record && split && (
+      <section aria-labelledby="pourquoi" class="why-box">
+        <h2 id="pourquoi">{L.whyTitle(service!.name)}</h2>
+        {record.total === 0 ? (
+          <p>{L.noFacts(service!.name)}</p>
+        ) : (
+          <>
+            <p class="why-box__lead">{L.lead}</p>
+            {split.uses.length > 0 && (
+              <>
+                <h3>{L.uses}</h3>
+                <FactList facts={split.uses} grid />
+              </>
+            )}
+            {split.cases.length > 0 && (
+              <>
+                <h3>{L.cases}</h3>
+                <FactList facts={split.cases} grid />
+              </>
+            )}
+          </>
+        )}
+        <p><a class="link" href={href('/pourquoi-quitter-les-gafam')}>{L.allFiles}</a></p>
+      </section>
+    )}
+
+    {usageRecords.length > 0 && (
+      <section aria-labelledby="reproches">
+        <h2 id="reproches">{L.reproaches}</h2>
+        <ul class="inline-links">
+          {usageRecords.map(({ s, n }) => (
+            <li><a class="link" href={href(`/alternatives/${s.id}#pourquoi`)}>{s.name}{en ? ':' : ' :'} {L.facts(n)}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="suggest-cta">
+      {L.missing} <a class="link" href={href('/suggerer-une-alternative')}>{L.suggest}</a>.
+    </p>
+
+    {rejected.length > 0 && (
+      <section aria-labelledby="ecartees">
+        <h2 id="ecartees">{L.rejectedTitle}</h2>
+        <p>{L.rejectedText} (<a class="link" href={href('/nos-criteres')}>{L.ourCriteria}</a>).</p>
+        <ExcludedList items={rejected} />
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section aria-labelledby="guides">
+        <h2 id="guides">{L.guides(guides.length)}</h2>
+        <ul class="inline-links">
+          {guides.map((g) => <li><a class="link" href={href(`/guides/${g.slug}`)}>{g.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section aria-labelledby="et-ensuite">
+      <h2 id="et-ensuite">{L.next}</h2>
+      <div class="next-steps">
+        <div class="card card--sm">
+          <p><strong>{L.checkup}</strong></p>
+          <p>{L.checkupText}</p>
+          <a class="link" href={href('/bilan')}>{L.start}</a>
+        </div>
+        {service ? (
+          <div class="card card--sm">
+            <p><strong>{L.quit(service.name)}</strong></p>
+            <p>{L.quitText}</p>
+            <a class="link" href={`${href('/suppression-compte-rgpd')}?service=${service.id}`}>{L.quitLink(service.name)}</a>
+          </div>
+        ) : (
+          <div class="card card--sm">
+            <p><strong>{L.perService}</strong></p>
+            <ul class="inline-links">
+              {replaced.map((s) => <li><a class="link" href={href(`/alternatives/${s.id}`)}>{L.altTo(s.name)}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+  <Faq items={faq} />
+</BaseLayout>

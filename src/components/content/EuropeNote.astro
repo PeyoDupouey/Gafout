@@ -6,12 +6,14 @@
 import type { Alternative } from '../../lib/core/schema';
 import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
 import { countryLabel } from '../../lib/alternatives/format';
+import { i18n } from '../../i18n/ui';
 
 interface Props {
   /** Seul le pays de l'éditeur compte (alternative ou banque). */
   alt: Pick<Alternative, 'jurisdiction'>;
 }
 const { alt } = Astro.props;
+const { t, lang, href } = i18n(Astro.url.pathname);
 const status = europeStatus(alt.jurisdiction);
 const country = alt.jurisdiction && alt.jurisdiction !== 'community' ? alt.jurisdiction : null;
 ---
@@ -19,13 +21,11 @@ const country = alt.jurisdiction && alt.jurisdiction !== 'community' ? alt.juris
   <div class:list={['europe-note', `europe-note--${status}`]}>
     <p class="europe-note__title">
       <span class="europe-note__flag" aria-hidden="true">{status === 'eu' ? flagEmoji('EU') : flagEmoji(country)}</span>
-      {status === 'eu' ? 'Alternative européenne' : `Européenne, hors UE (${countryLabel(country)})`}
+      {status === 'eu' ? t.alt.euTitle : t.alt.euOutside(countryLabel(country, { lang }))}
     </p>
     <p class="europe-note__text">
-      {status === 'eu'
-        ? 'Éditeur établi dans l’Union européenne : le RGPD s’applique à tout ce qu’il fait de tes données, et tu peux te plaindre à la CNIL. Sans maison mère américaine, il échappe en principe au CLOUD Act.'
-        : `Hors de l’Union européenne, mais l’UE reconnaît que ${countryLabel(country) === 'Royaume-Uni' ? 'le Royaume-Uni protège' : 'la Suisse protège'} les données aussi bien que le RGPD.`}{' '}
-      <a class="link" href="/nos-criteres#europe">Ce que ça implique</a>
+      {status === 'eu' ? t.alt.euText : t.alt.euAdequate(country === 'GB')}{' '}
+      <a class="link" href={href('/nos-criteres#europe')}>{t.alt.euMore}</a>
     </p>
   </div>
 )}

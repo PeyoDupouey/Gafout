@@ -2,6 +2,7 @@
 import BrandLogo from '../visual/BrandLogo.astro';
 import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
+import { i18n } from '../../i18n/ui';
 import { hostingLabel, jurisdictionLabel, openSourceLabel, pricingLabel } from '../../lib/alternatives/format';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
   caption: string;
 }
 const { alts, caption } = Astro.props;
+const { t, lang } = i18n(Astro.url.pathname);
+const a = t.alt;
 const ext = { target: '_blank', rel: 'noopener noreferrer external' };
 ---
 <div class="table-wrap" role="region" aria-labelledby="comparatif" tabindex="0">
@@ -16,34 +19,34 @@ const ext = { target: '_blank', rel: 'noopener noreferrer external' };
     <caption class="visually-hidden">{caption}</caption>
     <thead>
       <tr>
-        <th scope="col">Alternative</th>
-        <th scope="col">Prix</th>
-        <th scope="col">Open source</th>
-        <th scope="col">Pays de l'éditeur</th>
-        <th scope="col">Hébergement des données</th>
-        <th scope="col">Vie privée</th>
-        <th scope="col">Sources</th>
+        <th scope="col">{a.th.alt}</th>
+        <th scope="col">{a.th.price}</th>
+        <th scope="col">{a.th.open}</th>
+        <th scope="col">{a.th.country}</th>
+        <th scope="col">{a.th.hosting}</th>
+        <th scope="col">{a.th.privacy}</th>
+        <th scope="col">{a.th.sources}</th>
       </tr>
     </thead>
     <tbody>
-      {alts.map((a) => (
+      {alts.map((x) => (
         <tr>
           <th scope="row">
             <span class="compare__name">
-              <BrandLogo logo={a.logo ? getLogo(a.logo) : null} initials={initials(a.name)} size={28} />
-              <a class="link" href={a.url} {...ext}>{a.name}</a>
-              {a.ecology && <span class="compare__eco"><span aria-hidden="true">🌱</span><span class="visually-hidden">(engagement écologique)</span></span>}
+              <BrandLogo logo={x.logo ? getLogo(x.logo) : null} initials={initials(x.name)} size={28} />
+              <a class="link" href={x.url} {...ext}>{x.name}</a>
+              {x.ecology && <span class="compare__eco"><span aria-hidden="true">🌱</span><span class="visually-hidden">{a.ecoSr}</span></span>}
             </span>
           </th>
-          <td class:list={[a.pricing === null && 'na']}>{pricingLabel(a.pricing, a.priceFrom)}</td>
-          <td class:list={[a.openSource === null && 'na']}>{openSourceLabel(a.openSource)}</td>
-          <td class:list={[a.jurisdiction === null && 'na']}>{jurisdictionLabel(a.jurisdiction, { flags: true })}</td>
-          <td class:list={[a.hostingCountry === null && 'na']}>{hostingLabel(a.hostingCountry, { flags: true })}</td>
-          <td>{a.caveats ? <span class="pill pill--in-progress">Avec réserves</span> : <span class="pill pill--migrated">Nos 4 critères</span>}</td>
+          <td class:list={[x.pricing === null && 'na']}>{pricingLabel(x.pricing, x.priceFrom, lang)}</td>
+          <td class:list={[x.openSource === null && 'na']}>{openSourceLabel(x.openSource, lang)}</td>
+          <td class:list={[x.jurisdiction === null && 'na']}>{jurisdictionLabel(x.jurisdiction, { flags: true, lang })}</td>
+          <td class:list={[x.hostingCountry === null && 'na']}>{hostingLabel(x.hostingCountry, { flags: true, lang })}</td>
+          <td>{x.caveats ? <span class="pill pill--in-progress">{a.reserved}</span> : <span class="pill pill--migrated">{a.criteriaPill}</span>}</td>
           <td>
             <ul class="sources">
-              {a.sources.map((src, n) => (
-                <li><a class="link" href={src} {...ext}>Source {n + 1}<span class="visually-hidden"> ({a.name})</span></a></li>
+              {x.sources.map((src, n) => (
+                <li><a class="link" href={src} {...ext}>{a.sourceN(n + 1)}<span class="visually-hidden"> ({x.name})</span></a></li>
               ))}
             </ul>
           </td>

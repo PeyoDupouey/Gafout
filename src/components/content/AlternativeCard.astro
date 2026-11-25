@@ -9,7 +9,8 @@ import type { Alternative } from '../../lib/core/schema';
 import { getLogo, initials } from '../../lib/logos';
 import { europeStatus, flagEmoji } from '../../lib/alternatives/europe';
 import { hostingLabel, jurisdictionLabel, priceBadge } from '../../lib/alternatives/format';
-import { ECOLOGY_LABEL } from '../../lib/alternatives/ecology';
+import { i18n } from '../../i18n/ui';
+import { formatDateFr, notVerified } from '../../lib/alternatives/format';
 
 interface Props {
   alt: Alternative;
@@ -19,6 +20,8 @@ interface Props {
   closestReason?: string;
 }
 const { alt, versus, closestReason } = Astro.props;
+const { t, lang, href } = i18n(Astro.url.pathname);
+const a = t.alt;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const ext = { target: '_blank', rel: 'noopener noreferrer external' };
@@ -28,9 +31,9 @@ const sourceLabels = alt.sources.map((src, i) => {
   return same.length > 1 ? `${site(src)} ${same.indexOf(src) + 1}` : site(src);
 });
 
-const price = priceBadge(alt.pricing, alt.priceFrom);
+const price = priceBadge(alt.pricing, alt.priceFrom, lang);
 const code =
-  alt.openSource === true ? 'Open source' : alt.openSource === 'partial' ? 'En partie open source' : alt.openSource === false ? 'Code fermé' : null;
+  alt.openSource === true ? a.openSource : alt.openSource === 'partial' ? a.partlyOpen : alt.openSource === false ? a.closed : null;
 const europe = europeStatus(alt.jurisdiction);
 ---
 <article class="alt-card card card--sm lift">
@@ -40,54 +43,54 @@ const europe = europeStatus(alt.jurisdiction);
       <h3>{alt.name}</h3>
       <p class="alt-card__host">{host}</p>
     </div>
-    {alt.caveats && <span class="pill pill--in-progress alt-card__flag">Avec réserves</span>}
+    {alt.caveats && <span class="pill pill--in-progress alt-card__flag">{a.reserved}</span>}
   </div>
 
   {closestReason && (
-    <p class="closest-badge"><span aria-hidden="true">★</span> Le plus proche de {versus}</p>
+    <p class="closest-badge"><span aria-hidden="true">★</span> {a.closestOf(versus ?? '')}</p>
   )}
-  <ul class="badges" aria-label={`En bref : ${alt.name}`}>
-    <li class:list={['badge', price === null && 'badge--na']}>{price ?? 'Prix non vérifié'}</li>
-    <li class:list={['badge', code === null && 'badge--na', alt.openSource === true && 'badge--yes']}>{code ?? 'Code non vérifié'}</li>
+  <ul class="badges" aria-label={a.inShort(alt.name)}>
+    <li class:list={['badge', price === null && 'badge--na']}>{price ?? a.priceNV}</li>
+    <li class:list={['badge', code === null && 'badge--na', alt.openSource === true && 'badge--yes']}>{code ?? a.codeNV}</li>
     {alt.jurisdiction !== null && (
       <li class="badge">
-        <span class="visually-hidden">Éditeur : </span>{jurisdictionLabel(alt.jurisdiction, { flags: true })}
+        <span class="visually-hidden">{a.publisherSr}</span>{jurisdictionLabel(alt.jurisdiction, { flags: true, lang })}
       </li>
     )}
-    {europe === 'eu' && <li class="badge badge--eu">{flagEmoji('EU')} Européenne</li>}
-    {alt.ecology && <li class="badge badge--eco"><span aria-hidden="true">🌱</span> Engagement écologique</li>}
+    {europe === 'eu' && <li class="badge badge--eu">{flagEmoji('EU')} {a.european}</li>}
+    {alt.ecology && <li class="badge badge--eco"><span aria-hidden="true">🌱</span> {a.eco}</li>}
   </ul>
 
   <p class="alt-card__summary">{alt.summary}</p>
 
   <details class="alt-card__more">
-    <summary>{alt.caveats ? 'En savoir plus, et pourquoi « avec réserves »' : 'En savoir plus'}</summary>
+    <summary>{alt.caveats ? a.moreReserved : a.more}</summary>
     <div class="alt-card__details">
       <dl class="alt-card__facts">
         <div>
-          <dt>Éditeur</dt>
-          <dd>{alt.jurisdiction === null ? 'Non vérifié' : jurisdictionLabel(alt.jurisdiction, { flags: true })}</dd>
+          <dt>{a.publisher}</dt>
+          <dd>{alt.jurisdiction === null ? notVerified(lang) : jurisdictionLabel(alt.jurisdiction, { flags: true, lang })}</dd>
         </div>
         <div>
-          <dt>Tes données</dt>
-          <dd>{alt.hostingCountry === null ? 'Non vérifié' : hostingLabel(alt.hostingCountry, { flags: true })}</dd>
+          <dt>{a.yourData}</dt>
+          <dd>{alt.hostingCountry === null ? notVerified(lang) : hostingLabel(alt.hostingCountry, { flags: true, lang })}</dd>
         </div>
         {alt.priceNote && (
           <div>
-            <dt>Prix</dt>
+            <dt>{a.price}</dt>
             <dd>{alt.priceNote}</dd>
           </div>
         )}
       </dl>
-      {closestReason && <p class="closest-note"><strong>Pourquoi le plus proche :</strong> {closestReason}</p>}
+      {closestReason && <p class="closest-note"><strong>{a.whyClosest}</strong> {closestReason}</p>}
       {alt.tradeoffs && (
         <div class="tradeoffs">
-          <p class="tradeoffs__title">Par rapport à {versus ?? 'un service des GAFAM'}</p>
-          <ul class="tradeoffs__list tradeoffs__list--gains" aria-label="Ce que tu gagnes">
+          <p class="tradeoffs__title">{a.comparedTo(versus)}</p>
+          <ul class="tradeoffs__list tradeoffs__list--gains" aria-label={a.gains}>
             {alt.tradeoffs.gains.map((g) => <li>{g}</li>)}
           </ul>
           {alt.tradeoffs.losses.length > 0 && (
-            <ul class="tradeoffs__list tradeoffs__list--losses" aria-label="Ce que tu perds">
+            <ul class="tradeoffs__list tradeoffs__list--losses" aria-label={a.losses}>
               {alt.tradeoffs.losses.map((l) => <li>{l}</li>)}
             </ul>
           )}
@@ -96,29 +99,29 @@ const europe = europeStatus(alt.jurisdiction);
       <EuropeNote alt={alt} />
       {alt.ecology && (
         <div class="eco-note">
-          <p class="eco-note__title"><span aria-hidden="true">🌱</span> Engagement écologique ({ECOLOGY_LABEL[alt.ecology.level]})</p>
+          <p class="eco-note__title"><span aria-hidden="true">🌱</span> {a.eco} ({a.ecoLevel[alt.ecology.level]})</p>
           <p>
             {alt.ecology.text}{' '}
-            (source{alt.ecology.sources.length > 1 ? 's' : ''} :{' '}
+            ({a.source(alt.ecology.sources.length)}{lang === 'fr' ? ' :' : ':'}{' '}
             {alt.ecology.sources.map((src, i) => (
               <>
                 {i > 0 && ', '}
                 <a class="link" href={src} {...ext}>{site(src)}</a>
               </>
             ))}
-            ) <a class="link" href="/nos-criteres#ecologie">Notre critère</a>
+            ) <a class="link" href={href('/nos-criteres#ecologie')}>{a.ourCriterion}</a>
           </p>
         </div>
       )}
       {alt.caveats && (
         <div class="caveat">
-          <p class="caveat__title">Pourquoi ce n’est pas parfait</p>
+          <p class="caveat__title">{a.notPerfect}</p>
           <ul class="caveat__list">
             {alt.caveats.map((c) => (
               <li>
                 {c.text}{' '}
                 <span class="caveat__sources">
-                  (source{c.sources.length > 1 ? 's' : ''} :{' '}
+                  ({a.source(c.sources.length)}{lang === 'fr' ? ' :' : ':'}{' '}
                   {c.sources.map((src, i) => (
                     <>
                       {i > 0 && ', '}
@@ -130,11 +133,11 @@ const europe = europeStatus(alt.jurisdiction);
               </li>
             ))}
           </ul>
-          <p class="caveat__note">Ça reste bien moins intrusif que les GAFAM : à toi de voir si ça te convient.</p>
+          <p class="caveat__note">{a.stillBetter}</p>
         </div>
       )}
       <p class="alt-card__sources">
-        Vérifié le {new Date(`${alt.verifiedAt}T00:00:00Z`).toLocaleDateString('fr-FR', { timeZone: 'UTC' })} · Sources :{' '}
+        {lang === 'fr' ? 'Vérifié le' : 'Checked on'} {formatDateFr(alt.verifiedAt, lang)} · {a.sources}{lang === 'fr' ? ' :' : ':'}{' '}
         {alt.sources.map((src, i) => (
           <>
             {i > 0 && ', '}
@@ -146,6 +149,6 @@ const europe = europeStatus(alt.jurisdiction);
   </details>
 
   <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} {...ext}>
-    Aller sur le site de {alt.name}
+    {a.visit(alt.name)}
   </a>
 </article>

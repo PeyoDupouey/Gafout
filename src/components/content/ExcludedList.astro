@@ -2,12 +2,14 @@
 /** Services étudiés puis écartés, avec la raison et les sources (transparence sur nos choix). */
 import type { Excluded } from '../../lib/core/schema';
 import { formatDateFr } from '../../lib/alternatives/format';
+import { i18n } from '../../i18n/ui';
 
 interface Props {
   items: Excluded[];
   showUsage?: Record<string, string>;
 }
 const { items, showUsage } = Astro.props;
+const { t, lang } = i18n(Astro.url.pathname);
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 /** « exodus-privacy.eu.org (2) » quand deux sources viennent du même site. */
 const label = (list: string[], i: number) => {
@@ -21,20 +23,20 @@ const label = (list: string[], i: number) => {
       <div class="excluded__head">
         <h3 class="excluded__name">{e.name}</h3>
         <span class={`pill ${e.verdict === 'rejected' ? 'pill--alert' : 'pill--in-progress'}`}>
-          {e.verdict === 'rejected' ? 'Écartée' : 'Pas vérifiable'}
+          {e.verdict === 'rejected' ? t.alt.rejected : t.alt.unverifiable}
         </span>
         {showUsage && <span class="label excluded__usage">{showUsage[e.category]}</span>}
       </div>
       <p>{e.reason}</p>
       <p class="label excluded__sources">
-        Sources :{' '}
+        {t.alt.sources}{lang === 'fr' ? ' :' : ':'}{' '}
         {e.sources.map((src, i) => (
           <>
             {i > 0 && ' · '}
             <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{label(e.sources, i)}</a>
           </>
         ))}
-        {' '}· vérifié le <time datetime={e.verifiedAt}>{formatDateFr(e.verifiedAt)}</time>
+        {' '}· {t.alt.checkedOn} <time datetime={e.verifiedAt}>{formatDateFr(e.verifiedAt, lang)}</time>
       </p>
     </li>
   ))}

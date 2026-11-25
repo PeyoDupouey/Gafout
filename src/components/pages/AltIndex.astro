@@ -3,6 +3,7 @@ import BaseLayout from '../layout/BaseLayout.astro';
 import Breadcrumbs from '../content/Breadcrumbs.astro';
 import BrandLogo from '../visual/BrandLogo.astro';
 import UsageIcon from '../visual/UsageIcon.astro';
+import ServiceFinder from '../content/ServiceFinder.astro';
 import { localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
 const { lang, href } = i18n(Astro.url.pathname);
@@ -36,6 +37,8 @@ const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? get
       </p>
       <p class="updated">{en ? 'Updated on' : 'Mis à jour le'} <time datetime={updated}>{formatDateFr(updated, lang)}</time></p>
     </header>
+
+    <ServiceFinder />
 
     <ul class="usage-grid">
       {usages.map((u) => (

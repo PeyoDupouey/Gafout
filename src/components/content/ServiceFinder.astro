@@ -1,0 +1,209 @@
+---
+/**
+ * « Quel service veux-tu quitter ? » : champ de recherche qui filtre la liste des services en direct
+ * (accents et majuscules ignorés, nom ou usage). Rien n'est envoyé : tout se passe dans la page.
+ * Sans JavaScript, la liste complète de A à Z reste dépliable et utilisable.
+ */
+import BrandLogo from '../visual/BrandLogo.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import { getLogo, initials } from '../../lib/logos';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { categories, services } = localized(lang);
+const usageOf = Object.fromEntries(categories.map((c) => [c.id, c.label]));
+const items = services
+  .map((s) => ({ ...s, usage: usageOf[s.category] ?? '' }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const L = en
+  ? {
+      label: 'Which service do you want to leave?',
+      placeholder: 'Gmail, WhatsApp, Google Drive…',
+      hint: 'Type a name or a use (email, photos…): the list filters as you type.',
+      all: `All services from A to Z (${items.length})`,
+      one: '1 service found. Press Enter to open it.',
+      many: '{n} services found. Press Enter to open the first one.',
+      none: 'No service found.',
+      suggest: 'Suggest an alternative',
+      noneEnd: 'or browse the uses below.',
+    }
+  : {
+      label: 'Quel service veux-tu quitter ?',
+      placeholder: 'Gmail, WhatsApp, Google Drive…',
+      hint: 'Tape un nom ou un usage (mail, photos…) : la liste se filtre au fur et à mesure.',
+      all: `Tous les services de A à Z (${items.length})`,
+      one: '1 service trouvé. Appuie sur Entrée pour l’ouvrir.',
+      many: '{n} services trouvés. Appuie sur Entrée pour ouvrir le premier.',
+      none: 'Aucun service trouvé.',
+      suggest: 'Suggérer une alternative',
+      noneEnd: 'ou parcourir les usages ci-dessous.',
+    };
+---
+<section class="finder card" role="search" data-one={L.one} data-many={L.many}>
+  <label class="finder__label" for="finder-input">{L.label}</label>
+  <input
+    id="finder-input"
+    class="field__input finder__input"
+    type="search"
+    placeholder={L.placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    aria-describedby="finder-hint finder-status"
+    aria-controls="finder-list"
+  />
+  <p id="finder-hint" class="label finder__hint">{L.hint}</p>
+  <p id="finder-status" class="label finder__status" role="status"></p>
+  <p class="finder__none" hidden>
+    {L.none} <a class="link" href={href('/suggerer-une-alternative')}>{L.suggest}</a> {L.noneEnd}
+  </p>
+  <details class="finder__all">
+    <summary>{L.all}</summary>
+    <ul id="finder-list" class="finder__list">
+      {
+        items.map((s) => (
+          <li data-id={s.id} data-name={s.name} data-usage={s.usage}>
+            <a class="finder__item" href={href(`/alternatives/${s.id}`)}>
+              <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={32} />
+              <span class="finder__text">
+                <span class="finder__name">{s.name}</span>
+                <span class="finder__usage">{s.usage}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </details>
+</section>
+
+<script>
+  import { searchServices } from '../../lib/search';
+
+  const root = document.querySelector<HTMLElement>('.finder');
+  const input = root?.querySelector<HTMLInputElement>('#finder-input');
+  const list = root?.querySelector<HTMLUListElement>('#finder-list');
+  const details = root?.querySelector<HTMLDetailsElement>('.finder__all');
+  const status = root?.querySelector<HTMLElement>('#finder-status');
+  const none = root?.querySelector<HTMLElement>('.finder__none');
+  if (root && input && list && details && status && none) {
+    const rows = [...list.querySelectorAll<HTMLLIElement>('li')];
+    const items = rows.map((li) => ({ id: li.dataset.id!, name: li.dataset.name!, usage: li.dataset.usage!, li }));
+    const original = [...rows];
+    let first: HTMLAnchorElement | null = null;
+
+    const update = () => {
+      const query = input.value;
+      if (!query.trim()) {
+        original.forEach((li) => {
+          li.hidden = false;
+          list.append(li);
+        });
+        status.textContent = '';
+        none.hidden = true;
+        first = null;
+        return;
+      }
+      const found = searchServices(query, items);
+      const ids = new Set(found.map((x) => x.id));
+      rows.forEach((li) => (li.hidden = !ids.has(li.dataset.id!)));
+      found.forEach((x) => list.append(x.li));
+      details.open = found.length > 0;
+      none.hidden = found.length > 0;
+      status.textContent = found.length === 0 ? '' : found.length === 1 ? root.dataset.one! : root.dataset.many!.replace('{n}', String(found.length));
+      first = found[0]?.li.querySelector('a') ?? null;
+    };
+
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && first) {
+        e.preventDefault();
+        window.location.href = first.href;
+      }
+    });
+  }
+</script>
+
+<style>
+  .finder {
+    display: grid;
+    gap: var(--s-1);
+    margin-bottom: var(--s-4);
+    padding: var(--s-3);
+    border-radius: var(--r-panel);
+  }
+  .finder__label {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .finder__input {
+    min-height: 56px;
+    font-size: var(--fs-intro);
+  }
+  .finder__hint,
+  .finder__status {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .finder__status:empty {
+    display: none;
+  }
+  .finder__none {
+    margin: 0;
+  }
+  .finder__none .link {
+    display: inline;
+    min-height: 0;
+  }
+  .finder__all > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--brand-strong);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .finder__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: var(--s-1);
+    margin: var(--s-1) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .finder__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 56px;
+    padding: 8px 12px;
+    border-radius: var(--r-control);
+    background: var(--bg);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .finder__item:hover {
+    background: var(--brand-soft);
+  }
+  .finder__text {
+    display: grid;
+    min-width: 0;
+  }
+  .finder__name {
+    font-weight: 700;
+  }
+  .finder__usage {
+    overflow: hidden;
+    color: var(--ink-soft);
+    font-size: var(--fs-label);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .finder__item {
+      transition: none;
+    }
+  }
+</style>

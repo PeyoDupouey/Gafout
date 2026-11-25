@@ -76,6 +76,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   puis tableau de bord : carte violette du score + prochaine étape à gauche, « Tes migrations » à droite
   (lignes « Gmail → Proton Mail » dépliables : choix de l'alternative, statut, guide, RGPD), outils
   (sauvegarde/reprise JSON, tout effacer).
+- /alternatives : barre « Quel service veux-tu quitter ? » (src/components/content/ServiceFinder.astro + src/lib/search.ts,
+  filtre en direct nom/usage sans accents, Entrée = 1er résultat ; sans JS, liste A→Z dépliable).
 - /alternatives, /alternatives/[usage], /alternatives/[service] : fiches compactes (badges prix, code, pays avec
   drapeau, 🇪🇺 Européenne ; « En savoir plus » à déplier), tableau comparatif, ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;
@@ -93,7 +95,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   l'alternative qui reprend son concept passe en tête avec un badge (X → Bluesky…), le reste alphabétique ; idem dans le bilan.
 - /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
   src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
-- /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
+- /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés, dédoublonnés par date+source ; total des amendes depuis le champ `amount`,
+  par devise sans conversion, période et « sélection non exhaustive » affichées), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,
   /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee, /recuperer-ses-donnees (Takeout & co),

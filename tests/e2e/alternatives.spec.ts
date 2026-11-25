@@ -110,7 +110,12 @@ test.describe('pages alternatives', () => {
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {
     for (const path of ['/alternatives', '/alternatives/messagerie', '/alternatives/gmail']) {
       await page.goto(path);
-      await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+      // Seule exception : le script de recherche de /alternatives, servi par Gafout (/_astro, CSP 'self').
+      const scripts = page.locator('script:not([type="application/ld+json"])');
+      if (path === '/alternatives') {
+        await expect(scripts).toHaveCount(1);
+        await expect(scripts).toHaveAttribute('src', /^\/_astro\//);
+      } else await expect(scripts).toHaveCount(0);
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       expect(results.violations.map((v) => v.id), path).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);

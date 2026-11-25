@@ -1,5 +1,5 @@
 // Déploiement Cloudflare : le site est statique (dossier dist/). Seule exception : le petit Worker
-// worker/index.ts, qui reçoit le formulaire anonyme de suggestion (/api/suggestion) et rien d'autre.
+// worker/index.ts : formulaire anonyme de suggestion (/api/suggestion) et redirection vers /en selon la langue.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gafout",
@@ -12,8 +12,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    // Le Worker ne voit que les envois du formulaire ; les pages restent servies directement.
-    "run_worker_first": ["/api/*"]
+    // Le Worker voit le formulaire et les pages (redirection vers /en selon la langue du navigateur) ;
+    // les fichiers (scripts, polices, images) et les pages anglaises vont directement aux fichiers statiques.
+    "run_worker_first": ["/*", "!/_astro/*", "!/fonts/*", "!/en/*", "!/en"]
   },
   // Suggestions anonymes (texte tapé + date du jour). Wrangler crée cet espace au premier déploiement.
   "kv_namespaces": [{ "binding": "SUGGESTIONS" }],

@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { alternatePath, langOf, localizedPath } from '../../src/i18n/routes';
+import { englishRedirect } from '../../src/i18n/redirect';
+
+describe('routes FR ↔ EN', () => {
+  it('reconnaît la langue d’une adresse', () => {
+    expect(langOf('/')).toBe('fr');
+    expect(langOf('/alternatives/gmail')).toBe('fr');
+    expect(langOf('/en')).toBe('en');
+    expect(langOf('/en/alternatives/gmail')).toBe('en');
+    expect(langOf('/english-tea')).toBe('fr');
+  });
+  it('traduit les chemins dans les deux sens, pages de texte comprises', () => {
+    expect(alternatePath('/')).toBe('/en');
+    expect(alternatePath('/en')).toBe('/');
+    expect(alternatePath('/alternatives/gmail')).toBe('/en/alternatives/gmail');
+    expect(alternatePath('/en/alternatives/gmail')).toBe('/alternatives/gmail');
+    expect(alternatePath('/nos-criteres')).toBe('/en/our-criteria');
+    expect(alternatePath('/en/our-criteria')).toBe('/nos-criteres');
+    expect(alternatePath('/guides/gmail-vers-proton-mail')).toBe('/en/guides/gmail-vers-proton-mail');
+  });
+  it('construit un lien interne dans une langue donnée', () => {
+    expect(localizedPath('/bilan', 'en')).toBe('/en/check-up');
+    expect(localizedPath('/bilan', 'fr')).toBe('/bilan');
+    expect(localizedPath('/', 'en')).toBe('/en');
+  });
+});
+
+describe('redirection automatique vers l’anglais', () => {
+  const req = (path: string, headers: Record<string, string> = {}, method = 'GET') => new Request(`https://gafout.com${path}`, { method, headers });
+  const ready = (p: string) => ['/en', '/en/alternatives/gmail'].includes(p);
+  it('redirige un visiteur anglophone qui arrive de l’extérieur', async () => {
+    const res = (await englishRedirect(req('/alternatives/gmail', { 'accept-language': 'en-US,en;q=0.9' }), ready))!;
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('/en/alternatives/gmail');
+    expect(res.headers.get('vary')).toBe('Accept-Language');
+  });
+  it('ne redirige pas : francophone, robot, lien interne (choix FR respecté), page non traduite, fichier, POST', async () => {
+    expect(await englishRedirect(req('/', { 'accept-language': 'fr-FR,fr;q=0.9,en;q=0.8' }), ready)).toBeNull();
+    expect(await englishRedirect(req('/'), ready)).toBeNull();
+    expect(await englishRedirect(req('/', { 'accept-language': 'en', referer: 'https://gafout.com/en' }), ready)).toBeNull();
+    expect(await englishRedirect(req('/nos-criteres', { 'accept-language': 'en' }), ready)).toBeNull();
+    expect(await englishRedirect(req('/favicon.ico', { 'accept-language': 'en' }), ready)).toBeNull();
+    expect(await englishRedirect(req('/', { 'accept-language': 'en' }, 'POST'), ready)).toBeNull();
+    expect(await englishRedirect(req('/en', { 'accept-language': 'en' }), ready)).toBeNull();
+  });
+  it('choisit la langue préférée selon l’ordre et les poids', async () => {
+    expect((await englishRedirect(req('/', { 'accept-language': 'de-DE,en;q=0.8,fr;q=0.5' }), ready))?.status).toBe(302);
+    expect(await englishRedirect(req('/', { 'accept-language': 'en;q=0.5,fr;q=0.9' }), ready)).toBeNull();
+    expect(await englishRedirect(req('/', { 'accept-language': 'de-DE' }), ready)).toBeNull();
+  });
+});

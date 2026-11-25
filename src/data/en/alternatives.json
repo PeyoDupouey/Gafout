@@ -1,0 +1,1622 @@
+{
+ "bandcamp": {
+  "summary": "Buy your music directly from artists: on average 82% of the money goes to them.",
+  "priceNote": "You pay for the albums or tracks you buy, at the price set by the artist.",
+  "tradeoffs": {
+   "gains": [
+    "The artist gets most of what you pay",
+    "You own the music you buy, downloadable without DRM",
+    "No ads"
+   ],
+   "losses": [
+    "No unlimited subscription: you buy album by album",
+    "Mostly independent catalogue, few major labels"
+   ]
+  },
+  "caveats": [
+   "No independent analysis of its trackers found. Bought in 2023 by Songtradr, which worries some artists."
+  ]
+ },
+ "bitwarden": {
+  "summary": "Open source password manager, synced across all your devices. When you create your account you choose whether your data is stored in the United States or the European Union.",
+  "priceNote": "Free version with no limit on passwords or devices. Premium at $1.65 a month ($19.80 a year).",
+  "priceFrom": "$1.65/month",
+  "tradeoffs": {
+   "gains": [
+    "Open, audited code",
+    "Free with no limit on passwords or devices",
+    "Works on every browser and system"
+   ],
+   "losses": [
+    "An app and an extension to install on top of your browser",
+    "Some options (built-in 2FA, reports) are paid"
+   ]
+  }
+ },
+ "bluesky": {
+  "summary": "Social network built on the open AT Protocol: you can change host without losing your account or your followers.",
+  "tradeoffs": {
+   "gains": [
+    "Chronological feed, no imposed algorithm",
+    "You can change host without losing your followers"
+   ],
+   "losses": [
+    "Far fewer people than on the big networks",
+    "One company still hosts the vast majority of accounts"
+   ]
+  }
+ },
+ "brave": {
+  "summary": "Free browser built on Chromium, with its code published under the MPL 2.0 licence.",
+  "tradeoffs": {
+   "gains": [
+    "Blocks ads and trackers without an extension",
+    "Same engine as Chrome: compatible sites and extensions"
+   ],
+   "losses": [
+    "Chromium engine, developed by Google",
+    "Offers ads and “Brave Rewards” cryptocurrency (can be turned off)"
+   ]
+  }
+ },
+ "brave-search": {
+  "summary": "Brave's search engine, free, with its own index of the web.",
+  "tradeoffs": {
+   "gains": [
+    "Its own index, independent of Google and Bing",
+    "Does not build a profile of you"
+   ],
+   "losses": [
+    "Results sometimes less relevant in some languages",
+    "Fewer built-in services (maps, shopping…)"
+   ]
+  }
+ },
+ "cartes-app": {
+  "summary": "French, free and open web map based on OpenStreetMap, with cycling and public transport routes. Covers France for now.",
+  "tradeoffs": {
+   "gains": [
+    "Cycling and public transport routes",
+    "No tracking, open code"
+   ],
+   "losses": [
+    "Covers France only",
+    "Still young: fewer places and reviews"
+   ]
+  }
+ },
+ "comaps": {
+  "summary": "Free offline maps, born in 2025 from a community project forked from Organic Maps: no tracking, no account, maps downloaded to your phone.",
+  "tradeoffs": {
+   "gains": [
+    "Offline maps, no account or tracking",
+    "Based on OpenStreetMap, updated by the community"
+   ],
+   "losses": [
+    "No real-time traffic",
+    "Fewer reviews and photos of places"
+   ]
+  }
+ },
+ "cryptpad": {
+  "summary": "Open source collaborative suite, usable on a hosted instance or self-hosted.",
+  "priceNote": "Free software; hosted plans from €5 to €100 a month, self-hosting possible.",
+  "priceFrom": "€5/month",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted documents: even the host cannot read them",
+    "Live collaboration without a Google account"
+   ],
+   "losses": [
+    "Less smooth than Google Docs on large documents",
+    "Limited free space on the official instance"
+   ]
+  }
+ },
+ "duck-ai": {
+  "summary": "Anonymised access to several AI models, without an account: your IP address is removed and your conversations stay on your device.",
+  "priceNote": "Free without an account; DuckDuckGo subscription for the more advanced models.",
+  "tradeoffs": {
+   "gains": [
+    "No account, IP address removed",
+    "Your conversations are not used to train the models"
+   ],
+   "losses": [
+    "Advanced models reserved for subscribers"
+   ]
+  }
+ },
+ "duckduckgo": {
+  "summary": "Search engine that says it does not keep or share your search history.",
+  "priceNote": "Free, funded by ads linked to your current search, not to a profile.",
+  "tradeoffs": {
+   "gains": [
+    "Does not keep your search history",
+    "Ads linked to your search, not to your profile"
+   ],
+   "losses": [
+    "Results partly come from Bing (Microsoft)",
+    "Fewer local results than Google"
+   ]
+  }
+ },
+ "e-os": {
+  "summary": "“De-Googled” Android system, without Google apps or services, backed by a French non-profit. You can install it yourself for free.",
+  "tradeoffs": {
+   "gains": [
+    "Android without Google services, with privacy-friendly preinstalled apps",
+    "Updates maintained by a French non-profit"
+   ],
+   "losses": [
+    "Technical installation, or buy a Murena phone",
+    "Some banking or payment apps may not work well"
+   ]
+  }
+ },
+ "ecosia": {
+  "summary": "Search engine that spends its profits on climate projects, mainly tree planting.",
+  "tradeoffs": {
+   "gains": [
+    "Profits go to climate projects",
+    "Certified B Corp"
+   ],
+   "losses": [
+    "Results and ads come from Bing (or Google)",
+    "Ads in the results"
+   ]
+  },
+  "caveats": [
+   "Its results and ads come from Microsoft Bing (or Google if you allow it): you still partly depend on Big Tech."
+  ],
+  "ecology": "Certified B Corp since 2014. All its profits go to climate projects, mostly tree planting: a legally binding commitment since 2018, with financial reports published every month."
+ },
+ "element": {
+  "summary": "Messaging app encrypted by default, based on the Matrix protocol, with accounts possible without a phone number.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encryption by default",
+    "Account without a phone number",
+    "Decentralised: you can choose your server"
+   ],
+   "losses": [
+    "More technical interface than WhatsApp",
+    "Few of your contacts are there yet"
+   ]
+  }
+ },
+ "ente": {
+  "summary": "End-to-end encrypted photo backup, with open source apps and server. Data stored with European hosts (Amsterdam, Paris, Frankfurt).",
+  "priceNote": "10 GB free, with no time limit; 50 GB for $29.88 a year.",
+  "priceFrom": "$29.88/year",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted photos",
+    "Open code, data in Europe",
+    "10 GB free"
+   ],
+   "losses": [
+    "Less free space than Google Photos (15 GB shared)",
+    "Less advanced search and editing"
+   ]
+  }
+ },
+ "f-droid": {
+  "summary": "Catalogue of free and open source Android apps, to use instead of the Play Store.",
+  "tradeoffs": {
+   "gains": [
+    "Free apps, with any hidden tracking flagged",
+    "No Google account needed"
+   ],
+   "losses": [
+    "Far fewer apps than the Play Store",
+    "Banking apps and big services rarely available"
+   ]
+  }
+ },
+ "fedora": {
+  "summary": "Linux system with the GNOME desktop, no ads, backed by Red Hat.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no ads or forced telemetry",
+    "Recent software and good security"
+   ],
+   "losses": [
+    "New habits compared with Windows",
+    "Some software (Office, games) unavailable or to be replaced"
+   ]
+  }
+ },
+ "firefox": {
+  "summary": "Mozilla's free browser, with its own engine (it is not based on Chromium) and built-in tracker blocking.",
+  "tradeoffs": {
+   "gains": [
+    "Engine independent of Google",
+    "Built-in tracker blocking",
+    "Rich extensions, including on Android"
+   ],
+   "losses": [
+    "A few sites optimised for Chrome",
+    "Sync through a Mozilla account"
+   ]
+  }
+ },
+ "freetube": {
+  "summary": "YouTube client for computers, ad-free, which keeps your subscriptions on your machine.",
+  "tradeoffs": {
+   "gains": [
+    "YouTube without ads or an account",
+    "Subscriptions kept on your computer"
+   ],
+   "losses": [
+    "Computer only",
+    "No comments or personalised recommendations"
+   ]
+  }
+ },
+ "grapheneos": {
+  "summary": "Hardened system for Google Pixel phones and tablets, backed by a Canadian non-profit foundation, installable from a browser.",
+  "tradeoffs": {
+   "gains": [
+    "Hardened security, no Google services by default",
+    "Google apps possible in a sandbox if needed"
+   ],
+   "losses": [
+    "Only on Google Pixel phones",
+    "You install it yourself"
+   ]
+  }
+ },
+ "home-assistant": {
+  "summary": "Open source home automation that favours local control, with a voice assistant.",
+  "priceNote": "Free software usable without a subscription; optional Home Assistant Link subscription.",
+  "tradeoffs": {
+   "gains": [
+    "Everything stays at home, even without Internet",
+    "Works with thousands of devices"
+   ],
+   "losses": [
+    "Needs a small server (Raspberry Pi…)",
+    "More technical to set up than a ready-made speaker"
+   ]
+  }
+ },
+ "immich": {
+  "summary": "Photo and video management you host yourself, with Android and iOS apps. Needs a server.",
+  "tradeoffs": {
+   "gains": [
+    "Your photos stay on your server",
+    "Face recognition and search, like Google Photos"
+   ],
+   "losses": [
+    "Needs a server and some technical skills",
+    "Off-site backup to plan yourself"
+   ]
+  }
+ },
+ "jitsi-meet": {
+  "summary": "Encrypted, open source video calls, free to use on meet.jit.si or installed on your own server.",
+  "priceNote": "Free. On meet.jit.si, meetings are limited to 95 minutes.",
+  "tradeoffs": {
+   "gains": [
+    "No account, a link is enough",
+    "Open code, can be installed at home"
+   ],
+   "losses": [
+    "Meetings limited to 95 minutes on meet.jit.si",
+    "Variable quality with many participants"
+   ]
+  }
+ },
+ "kdrive": {
+  "summary": "File storage from Infomaniak, a company operating from Switzerland.",
+  "priceNote": "Free to start; kDrive Solo (3 TB) from CHF 4.99 a month.",
+  "priceFrom": "CHF 4.99/month",
+  "tradeoffs": {
+   "gains": [
+    "Data in Switzerland, no ads",
+    "Free to start, with the Infomaniak suite around it"
+   ],
+   "losses": [
+    "Fewer integrations with other apps",
+    "Less advanced photo management than Google Photos"
+   ]
+  },
+  "ecology": "Swiss data centres powered by local renewable electricity and cooled with outside air; the newest one feeds its heat into Geneva's district heating. Servers kept for up to 15 years."
+ },
+ "keepassxc": {
+  "summary": "Offline password manager: an encrypted file you keep wherever you want. Version 2.7.9 obtained a security certification from ANSSI, the French cybersecurity agency.",
+  "tradeoffs": {
+   "gains": [
+    "Your passwords in an encrypted file, at home",
+    "No account or server"
+   ],
+   "losses": [
+    "Syncing between devices is up to you",
+    "More austere interface"
+   ]
+  }
+ },
+ "le-chat": {
+  "summary": "AI assistant from the company Mistral AI. On the free plan, your conversations are used by default to train the models: you can turn this off.",
+  "priceNote": "Free; Pro plan at $14.99 a month (excluding tax).",
+  "priceFrom": "$14.99/month",
+  "tradeoffs": {
+   "gains": [
+    "French company (Mistral AI)",
+    "Free for the essentials"
+   ],
+   "losses": [
+    "Your conversations train the models by default (can be turned off)",
+    "Fewer integrations than the big assistants"
+   ]
+  },
+  "caveats": [
+   "On the free plan, your conversations are used by default to train Mistral's models. You can turn this off in your account settings."
+  ]
+ },
+ "leslibraires": {
+  "summary": "Portal of more than 400 independent French bookshops: you order a book from a bookshop, at the same price as anywhere else (fixed book price in France).",
+  "tradeoffs": {
+   "gains": [
+    "You support an independent bookshop",
+    "Same price as elsewhere thanks to France's fixed book price"
+   ],
+   "losses": [
+    "Books only",
+    "Delivery sometimes slower than Amazon"
+   ]
+  },
+  "caveats": [
+   "No independent analysis of its trackers found: its practices cannot be guaranteed. Your local bookshop remains the safest option."
+  ]
+ },
+ "libreoffice": {
+  "summary": "Free office suite that opens and saves Word, Excel and PowerPoint formats, backed by a non-profit foundation.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no account, works offline",
+    "Opens and saves Word, Excel and PowerPoint files"
+   ],
+   "losses": [
+    "No live multi-user editing",
+    "Layout sometimes different on complex files"
+   ]
+  }
+ },
+ "librewolf": {
+  "summary": "Independent version of Firefox, without telemetry, hardened against tracking and fingerprinting.",
+  "tradeoffs": {
+   "gains": [
+    "Firefox without telemetry, set up for privacy",
+    "Ad blocker included"
+   ],
+   "losses": [
+    "Updates arrive a little after Firefox",
+    "Some sites break because of the protections"
+   ]
+  }
+ },
+ "lineageos": {
+  "summary": "Free system based on Android, available for devices from more than 20 manufacturers.",
+  "tradeoffs": {
+   "gains": [
+    "Android without manufacturer overlays",
+    "Extends the life of old phones"
+   ],
+   "losses": [
+    "Technical installation",
+    "No Google apps: replace or add them yourself"
+   ]
+  }
+ },
+ "linux-mint": {
+  "summary": "Computer system based on Debian and Ubuntu, designed to work out of the box, almost entirely open source.",
+  "tradeoffs": {
+   "gains": [
+    "Free, designed for people coming from Windows",
+    "Runs well on old computers"
+   ],
+   "losses": [
+    "Some software (Office, games) to replace",
+    "Takes some getting used to"
+   ]
+  }
+ },
+ "lumo": {
+  "summary": "Proton's AI assistant, which does not keep your conversations or use them to train its models.",
+  "priceNote": "Free; Lumo Plus at $12.99 a month, or $9.99 a month billed yearly.",
+  "priceFrom": "$9.99/month",
+  "tradeoffs": {
+   "gains": [
+    "Does not keep your conversations",
+    "Does not use them to train its models"
+   ],
+   "losses": [
+    "Advanced features are paid",
+    "Fewer features than the big assistants"
+   ]
+  }
+ },
+ "mailbox-org": {
+  "summary": "Ad-free email, with data stored on its own servers in Germany.",
+  "priceNote": "From €1 a month (Light plan, billed yearly).",
+  "priceFrom": "€1/month",
+  "tradeoffs": {
+   "gains": [
+    "No ads, servers in Germany",
+    "Email, calendar, contacts and storage included"
+   ],
+   "losses": [
+    "Paid from the start (from €1 a month)",
+    "Less modern interface than Gmail"
+   ]
+  }
+ },
+ "mailo": {
+  "summary": "French email provider that says it does not read your messages or use or sell your data, with servers in France.",
+  "priceNote": "Free with 1 GB and banner ads; ad-free Premium from €1.50 a month.",
+  "priceFrom": "€1.50/month",
+  "tradeoffs": {
+   "gains": [
+    "Company and servers in France",
+    "Does not read your messages"
+   ],
+   "losses": [
+    "Ads on the free plan",
+    "Only 1 GB free"
+   ]
+  },
+  "caveats": [
+   "The free plan is funded by banner ads, and we found no independent analysis of its trackers. The Premium plan is ad-free."
+  ]
+ },
+ "mastodon": {
+  "summary": "Free and open source social network, developed by a non-profit organisation.",
+  "priceNote": "Most servers are free; some offer paid accounts.",
+  "tradeoffs": {
+   "gains": [
+    "No algorithm, no ads",
+    "Decentralised: no company owns it"
+   ],
+   "losses": [
+    "Choosing a server can be confusing at first",
+    "Fewer people than on the big networks"
+   ]
+  }
+ },
+ "mullvad-browser": {
+  "summary": "Browser developed by the Tor Project's engineers with Mullvad: Tor Browser's fingerprinting protection, without the Tor network.",
+  "tradeoffs": {
+   "gains": [
+    "Advanced protection against fingerprinting",
+    "No data collection"
+   ],
+   "losses": [
+    "No history or session kept by default",
+    "Computer only"
+   ]
+  }
+ },
+ "navidrome": {
+  "summary": "Music server to install at home so you can listen to your own collection anywhere, even from a Raspberry Pi.",
+  "tradeoffs": {
+   "gains": [
+    "Your own collection, anywhere, no subscription",
+    "No ads or tracking"
+   ],
+   "losses": [
+    "Needs a server and your own music files",
+    "No discovery of new tracks"
+   ]
+  }
+ },
+ "newpipe": {
+  "summary": "Free YouTube client for Android that does not use YouTube's API, with local subscriptions and offline use.",
+  "tradeoffs": {
+   "gains": [
+    "YouTube without ads or an account",
+    "Background playback and downloads"
+   ],
+   "losses": [
+    "Android only, outside the Play Store",
+    "Can stop working when YouTube changes"
+   ]
+  }
+ },
+ "nextcloud": {
+  "summary": "Open source cloud to host yourself or with a provider, developed by Nextcloud GmbH.",
+  "tradeoffs": {
+   "gains": [
+    "Your files at home or with the provider of your choice",
+    "Calendar, contacts and online editing possible"
+   ],
+   "losses": [
+    "Needs a server or a provider",
+    "More technical to set up"
+   ]
+  }
+ },
+ "olvid": {
+  "summary": "Messaging app with public code, holding security certifications from ANSSI (the French cybersecurity agency) for its protocols. Servers in France, partly at AWS.",
+  "priceNote": "Free for messaging and receiving calls; making calls requires a €4.99 a month subscription.",
+  "priceFrom": "€4.99/month",
+  "tradeoffs": {
+   "gains": [
+    "No phone number or address book needed",
+    "Protocols certified by ANSSI"
+   ],
+   "losses": [
+    "Few of your contacts use it",
+    "Some paid options"
+   ]
+  }
+ },
+ "organic-maps": {
+  "summary": "Offline maps based on OpenStreetMap, with no ads or tracking.",
+  "tradeoffs": {
+   "gains": [
+    "Offline maps, no ads or tracking",
+    "Detailed hiking trails and cycle paths"
+   ],
+   "losses": [
+    "No real-time traffic",
+    "Fewer reviews and opening hours for places"
+   ]
+  }
+ },
+ "osmand": {
+  "summary": "Detailed, fully offline maps, by country or region.",
+  "priceNote": "Free ad-free version; Maps+ at €14.99 a year, or €69.99 as a one-off purchase.",
+  "priceFrom": "€14.99/year",
+  "tradeoffs": {
+   "gains": [
+    "Very detailed, fully offline maps",
+    "Ideal for hiking and cycling"
+   ],
+   "losses": [
+    "Busy interface at first",
+    "Unlimited downloads are paid"
+   ]
+  }
+ },
+ "pcloud": {
+  "summary": "Cloud storage from a Swiss company (pCloud International AG, in Baar).",
+  "priceNote": "Up to 10 GB free; subscriptions or a one-off “lifetime” payment.",
+  "tradeoffs": {
+   "gains": [
+    "Up to 10 GB free",
+    "One-off “lifetime” payment option"
+   ],
+   "losses": [
+    "End-to-end encryption is a paid extra",
+    "Less integrated with everyday apps"
+   ]
+  },
+  "caveats": [
+   "End-to-end encryption (pCloud Encryption) is an extra paid option: without it, your files are encrypted on their servers but pCloud holds the keys."
+  ]
+ },
+ "peertube": {
+  "summary": "Free, non-commercial video platform, backed by the French non-profit Framasoft.",
+  "tradeoffs": {
+   "gains": [
+    "No ads or algorithm",
+    "Decentralised and free"
+   ],
+   "losses": [
+    "Far fewer videos than YouTube",
+    "Creators are still rare there"
+   ]
+  }
+ },
+ "pixelfed": {
+  "summary": "Decentralised photo-sharing network, compatible with Mastodon, funded by donations.",
+  "tradeoffs": {
+   "gains": [
+    "Chronological feed, no ads",
+    "Compatible with Mastodon"
+   ],
+   "losses": [
+    "Few people compared with Instagram",
+    "Fewer filters and creative tools"
+   ]
+  }
+ },
+ "proton-calendar": {
+  "summary": "Calendar from Proton, a company based in Geneva.",
+  "priceNote": "Available with Proton's free plan, more options in the paid plans.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted calendar",
+    "Included in Proton's free plan"
+   ],
+   "losses": [
+    "Sharing with a Google calendar is less smooth",
+    "Fewer integrations with other apps"
+   ]
+  }
+ },
+ "proton-drive": {
+  "summary": "Encrypted file storage and automatic photo backup, by Proton (Geneva).",
+  "priceNote": "Included in Proton's free plan, with more space in the paid plans.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted files and photos",
+    "Swiss provider"
+   ],
+   "losses": [
+    "Less free space than Google Drive",
+    "More limited online document editing"
+   ]
+  }
+ },
+ "proton-mail": {
+  "summary": "Encrypted email from Proton AG, in Geneva.",
+  "priceNote": "Free plan with 1 GB. Mail Plus at $4.99 a month with no commitment (price shown in dollars).",
+  "priceFrom": "$4.99/month",
+  "tradeoffs": {
+   "gains": [
+    "Encrypted email, no ads",
+    "Swiss provider, no scanning of your messages"
+   ],
+   "losses": [
+    "1 GB free instead of 15 GB",
+    "More limited email search"
+   ]
+  }
+ },
+ "proton-meet": {
+  "summary": "End-to-end encrypted video calls, including on the free plan.",
+  "priceNote": "Free for up to 50 people and one hour per call. Meet Professional from $7.99 per person per month.",
+  "priceFrom": "$7.99/month",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted calls, even for free",
+    "Swiss provider"
+   ],
+   "losses": [
+    "Free calls limited to one hour",
+    "Fewer features than a full meeting tool"
+   ]
+  }
+ },
+ "proton-pass": {
+  "summary": "Password manager from Proton, a company based in Geneva.",
+  "priceNote": "Free plan with no limit on passwords or devices, more options in Pass Plus.",
+  "tradeoffs": {
+   "gains": [
+    "Free with no limit on passwords or devices",
+    "Email aliases to hide your real address"
+   ],
+   "losses": [
+    "Some options reserved for Pass Plus",
+    "Newer than established managers"
+   ]
+  }
+ },
+ "qobuz": {
+  "summary": "High-quality music streaming and downloads (Hi-Res, up to 24-bit / 192 kHz).",
+  "priceNote": "Studio subscription from €12.49 a month (billed yearly), one-month free trial.",
+  "priceFrom": "€12.49/month",
+  "tradeoffs": {
+   "gains": [
+    "High-quality sound (Hi-Res)",
+    "Music can also be bought as downloads"
+   ],
+   "losses": [
+    "No free plan",
+    "Fewer podcasts and personalised playlists"
+   ]
+  },
+  "caveats": [
+   "Its Android app has contained up to 9 trackers, including Facebook modules (Exodus Privacy analyses)."
+  ]
+ },
+ "qwant": {
+  "summary": "French search engine that by default does not keep your search history. Part of the results come from Microsoft.",
+  "tradeoffs": {
+   "gains": [
+    "French company, does not keep your history",
+    "No advertising profile"
+   ],
+   "losses": [
+    "Part of the results come from Microsoft",
+    "Tracking found in its ads"
+   ]
+  },
+  "caveats": [
+   "Part of the results and the ads come from Microsoft; a 2023 study found that 86% of clicks on its ads go through tracking redirects."
+  ]
+ },
+ "roole-map": {
+  "summary": "French GPS app for driving in France, free and ad-free; Roole says it does not sell the data.",
+  "tradeoffs": {
+   "gains": [
+    "French GPS app, free and ad-free",
+    "Does not sell your data"
+   ],
+   "losses": [
+    "Designed for driving, in France",
+    "Smaller community than Waze"
+   ]
+  },
+  "caveats": [
+   "The app promises that your location stays on your phone, but Exodus Privacy found 4 trackers in it."
+  ]
+ },
+ "signal": {
+  "summary": "Free messaging app, with no ads or tracking, developed by a non-profit foundation.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encryption of everything, by default",
+    "Non-profit foundation, no ads"
+   ],
+   "losses": [
+    "Phone number needed to sign up",
+    "You have to convince your contacts to join"
+   ]
+  }
+ },
+ "threema": {
+  "summary": "Messaging app usable without a phone number or email address, thanks to a random ID.",
+  "priceNote": "One-off purchase, price depending on the app store and country.",
+  "tradeoffs": {
+   "gains": [
+    "No number or email address needed",
+    "Swiss provider"
+   ],
+   "losses": [
+    "Paid (one-off purchase)",
+    "Few of your contacts are there"
+   ]
+  }
+ },
+ "thunderbird": {
+  "summary": "Email, calendar and contacts software for computers and Android, funded by donations.",
+  "tradeoffs": {
+   "gains": [
+    "All your email addresses in one app",
+    "Free, funded by donations"
+   ],
+   "losses": [
+    "It is only an app: you need an email provider",
+    "More classic interface than Gmail"
+   ]
+  }
+ },
+ "tor-browser": {
+  "summary": "Browser that isolates sites from each other and deletes cookies at the end of each session, developed by the Tor Project, a non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Strong anonymity thanks to the Tor network",
+    "Cookies deleted every time you close it"
+   ],
+   "losses": [
+    "Slower browsing",
+    "Some sites block Tor or show captchas"
+   ]
+  }
+ },
+ "tuta": {
+  "summary": "Encrypted email whose apps are open source and whose data is stored in Germany.",
+  "priceNote": "Free account with 1 GB; Revolutionary plan at €3.60 a month, or €3 a month billed yearly.",
+  "priceFrom": "€3/month",
+  "tradeoffs": {
+   "gains": [
+    "Emails (subject included) and calendar encrypted",
+    "Servers powered by renewable energy"
+   ],
+   "losses": [
+    "No IMAP: you cannot use another email app",
+    "Limited free space"
+   ]
+  },
+  "ecology": "Its servers, hosted in Germany, and its offices have run on 100% renewable electricity since 2019."
+ },
+ "twake": {
+  "summary": "French, free personal cloud (files, passwords, notes), formerly Cozy Cloud, which joined the software company LINAGORA in 2025.",
+  "priceNote": "Up to 5 GB free, paid options for more space.",
+  "tradeoffs": {
+   "gains": [
+    "French, free cloud",
+    "Files, passwords and notes in one place"
+   ],
+   "losses": [
+    "Only 5 GB free",
+    "Fewer connected apps than Google Drive"
+   ]
+  }
+ },
+ "ubuntu": {
+  "summary": "Free system published by the company Canonical, free to download, use and share.",
+  "tradeoffs": {
+   "gains": [
+    "Free and very widespread: lots of help online",
+    "Regular security updates"
+   ],
+   "losses": [
+    "Some Windows software unavailable",
+    "Takes some getting used to"
+   ]
+  }
+ },
+ "vivaldi": {
+  "summary": "Highly customisable browser made in Oslo, which says it does not track or profile its users and collects no browsing data.",
+  "tradeoffs": {
+   "gains": [
+    "Very customisable (built-in tabs, email, notes)",
+    "Does not collect your browsing data"
+   ],
+   "losses": [
+    "Chromium engine, developed by Google",
+    "Interface partly closed source"
+   ]
+  }
+ },
+ "zorin-os": {
+  "summary": "Linux system designed to replace Windows or macOS, which you can try from a USB stick before installing it.",
+  "priceNote": "Free Core edition, paid Pro edition.",
+  "tradeoffs": {
+   "gains": [
+    "Looks like Windows or macOS, as you prefer",
+    "Can be tried from a USB stick"
+   ],
+   "losses": [
+    "Pro edition is paid",
+    "Some Windows software to replace"
+   ]
+  }
+ },
+ "infomaniak-mail": {
+  "summary": "Email, calendar and contacts from Infomaniak, an independent Swiss company, ad-free and hosted in Switzerland.",
+  "priceNote": "Free address for life (@ik.me, @etik.com or @ikmail.com) with 20 GB, ad-free; paid plans for more space or your own domain.",
+  "tradeoffs": {
+   "gains": [
+    "Free address for life with 20 GB",
+    "Data in Switzerland, no ads"
+   ],
+   "losses": [
+    "Phone number required for the free plan",
+    "No end-to-end encryption by default"
+   ]
+  },
+  "caveats": [
+   "The free address is only available in some countries and requires a phone number. Messages are not end-to-end encrypted by default, unlike Proton Mail or Tuta."
+  ],
+  "ecology": "Swiss data centres powered by local renewable electricity and cooled with outside air; the newest one feeds its heat into Geneva's district heating. Servers kept for up to 15 years."
+ },
+ "kmeet": {
+  "summary": "Free video calls from Infomaniak, no account needed, with traffic going only through servers in Switzerland.",
+  "priceNote": "Free and unlimited, no sign-up. Recording requires a paid kDrive.",
+  "tradeoffs": {
+   "gains": [
+    "Free, unlimited, no account",
+    "Servers in Switzerland"
+   ],
+   "losses": [
+    "Recording only on paid plans",
+    "No end-to-end encryption on mobile"
+   ]
+  },
+  "caveats": [
+   "End-to-end encryption is an option to turn on when creating the meeting, and it is not available on mobile."
+  ],
+  "ecology": "Swiss data centres powered by local renewable electricity and cooled with outside air; the newest one feeds its heat into Geneva's district heating. Servers kept for up to 15 years."
+ },
+ "mailfence": {
+  "summary": "Independent Belgian email provider with built-in OpenPGP encryption, compatible with anyone who uses PGP.",
+  "priceNote": "Small free plan; paid plans from €2.50 a month.",
+  "priceFrom": "€2.50/month",
+  "tradeoffs": {
+   "gains": [
+    "Built-in OpenPGP encryption",
+    "Independent Belgian provider"
+   ],
+   "losses": [
+    "Very limited free plan",
+    "Less modern interface than Gmail"
+   ]
+  }
+ },
+ "posteo": {
+  "summary": "German email provider with no ads or tracking, funded only by its subscribers, sign-up without personal data.",
+  "priceNote": "€1 a month, 4 GB included.",
+  "priceFrom": "€1/month",
+  "tradeoffs": {
+   "gains": [
+    "No ads, sign-up without personal data",
+    "Green electricity"
+   ],
+   "losses": [
+    "Paid (€1 a month)",
+    "No free plan or dedicated app"
+   ]
+  },
+  "ecology": "Servers and offices powered 100% by green electricity from Green Planet Energy (hydro and wind in Germany and Austria)."
+ },
+ "zaclys": {
+  "summary": "Small French host of free-software services: email, Nextcloud cloud, calendar.",
+  "priceNote": "Free 2 GB cloud; email and 10 GB of cloud for about €1 a month.",
+  "tradeoffs": {
+   "gains": [
+    "Small French host of free-software services",
+    "Email and cloud for about €1 a month"
+   ],
+   "losses": [
+    "Small organisation",
+    "Fewer features than a big provider"
+   ]
+  },
+  "caveats": [
+   "Its servers are rented from OVH, in Roubaix: French hosting, but not on its own machines. Prices differ from one page of its site to another."
+  ]
+ },
+ "searxng": {
+  "summary": "Free meta-search engine that queries other engines on your behalf, without tracking or profiling you. Use it on a public instance or install it yourself.",
+  "tradeoffs": {
+   "gains": [
+    "Queries other engines without tracking you",
+    "Free, can be installed at home"
+   ],
+   "losses": [
+    "Depends on Google and Bing results",
+    "Quality varies with the instance you choose"
+   ]
+  },
+  "caveats": [
+   "Its results come from other engines, including Google and Bing (queried without tracking you): you still depend on their results. On a public instance, its administrator can see your searches: choose one you trust."
+  ]
+ },
+ "leviia": {
+  "summary": "French cloud for storing and sharing files, hosted in three data centres in France; collaborative plan based on Nextcloud.",
+  "priceNote": "From €2.40 a month, no commitment.",
+  "priceFrom": "€2.40/month",
+  "tradeoffs": {
+   "gains": [
+    "Data stored in France",
+    "Collaboration based on Nextcloud"
+   ],
+   "losses": [
+    "No free plan",
+    "Less known, fewer third-party apps"
+   ]
+  }
+ },
+ "onlyoffice": {
+  "summary": "Free office suite (AGPLv3), highly compatible with Word, Excel and PowerPoint files, to install on your computer.",
+  "priceNote": "Free desktop software; paid plans for businesses.",
+  "tradeoffs": {
+   "gains": [
+    "Highly compatible with Word, Excel and PowerPoint",
+    "Free and open on computers"
+   ],
+   "losses": [
+    "Multi-user editing reserved for server versions",
+    "Fewer advanced options than Microsoft Office"
+   ]
+  }
+ },
+ "debian": {
+  "summary": "Free, community Linux system, known for its stability, run by a volunteer organisation bound by a social contract.",
+  "tradeoffs": {
+   "gains": [
+    "Very stable and entirely free",
+    "Run by a community of volunteers"
+   ],
+   "losses": [
+    "Less recent software by default",
+    "Slightly more technical installation"
+   ]
+  }
+ },
+ "ecosia-browser": {
+  "summary": "Ecosia's browser, on computers and phones: it blocks trackers and uses Ecosia search, which spends its profits on the climate.",
+  "tradeoffs": {
+   "gains": [
+    "Ecosia search and tracker blocking built in",
+    "Profits go to the climate"
+   ],
+   "losses": [
+    "Search results come from Bing",
+    "Based on existing browsers (Chromium, Firefox)"
+   ]
+  },
+  "caveats": [
+   "Its default search (Ecosia) shows results and ads from Microsoft Bing (or Google if you allow it): you still partly depend on Big Tech."
+  ],
+  "ecology": "Certified B Corp since 2014. All its profits go to climate projects, mostly tree planting: a legally binding commitment since 2018, with financial reports published every month."
+ },
+ "ente-auth": {
+  "summary": "Open source two-factor authentication app, on phones and computers, with end-to-end encrypted backup and sync between devices. Cryptography audited by external experts.",
+  "priceNote": "Free, announced as free forever.",
+  "tradeoffs": {
+   "gains": [
+    "Codes backed up and synced, end-to-end encrypted",
+    "Works on phones and computers"
+   ],
+   "losses": [
+    "Ente account needed for sync"
+   ]
+  }
+ },
+ "aegis": {
+  "summary": "Free Android app for your two-factor authentication codes, kept in an encrypted vault on your phone. No data collected; also available on F-Droid.",
+  "tradeoffs": {
+   "gains": [
+    "Encrypted vault, no data collected",
+    "Import from Google Authenticator"
+   ],
+   "losses": [
+    "Android only",
+    "No sync: backups are up to you"
+   ]
+  }
+ },
+ "2fas": {
+  "summary": "Free (GPLv3) two-factor authentication app for iPhone and Android. Codes stay on your phone; sync is optional and encrypted.",
+  "tradeoffs": {
+   "gains": [
+    "Free and open, no account",
+    "Browser extension to fill in codes"
+   ],
+   "losses": [
+    "American company",
+    "Sync through iCloud or Google Drive"
+   ]
+  }
+ },
+ "simplex-chat": {
+  "summary": "Messaging app that gives its users no identifier at all: no number, no username, not even a random number. Free apps (AGPLv3) on phones and computers.",
+  "tradeoffs": {
+   "gains": [
+    "No number or identifier, not even random",
+    "End-to-end encryption, open code"
+   ],
+   "losses": [
+    "Adding a contact goes through a link or QR code",
+    "Very few of your contacts use it"
+   ]
+  }
+ },
+ "delta-chat": {
+  "summary": "Free, decentralised messaging app that runs on the email network, end-to-end encrypted by default. Android, iPhone and desktop apps.",
+  "tradeoffs": {
+   "gains": [
+    "No phone number, decentralised",
+    "End-to-end encrypted by default"
+   ],
+   "losses": [
+    "Instant notifications go through Apple or Google services",
+    "Few of your contacts use it"
+   ]
+  }
+ },
+ "jami": {
+  "summary": "Peer-to-peer video calls, messages and screen sharing, with no central server and no personal data needed to create an account. GNU software, on computers and phones.",
+  "tradeoffs": {
+   "gains": [
+    "Direct calls between devices, no server",
+    "Account without an email or number"
+   ],
+   "losses": [
+    "Both devices must be online at the same time",
+    "Less smooth than the big video apps"
+   ]
+  }
+ },
+ "zen-browser": {
+  "summary": "Free browser based on Firefox, with vertical tabs and workspaces. It says it collects no telemetry or crash reports.",
+  "tradeoffs": {
+   "gains": [
+    "Based on Firefox, no telemetry",
+    "Vertical tabs and workspaces"
+   ],
+   "losses": [
+    "Does not play protected videos (Netflix…)",
+    "Computer only"
+   ]
+  }
+ },
+ "mojeek": {
+  "summary": "British search engine with its own crawler and index, which keeps neither your IP address nor your search history.",
+  "tradeoffs": {
+   "gains": [
+    "Its own index, independent of Google and Bing",
+    "Keeps neither your IP address nor your history"
+   ],
+   "losses": [
+    "Smaller index: results sometimes less complete",
+    "Few local results in some languages"
+   ]
+  }
+ },
+ "filen": {
+  "summary": "Cloud storage end-to-end encrypted on your device before upload, with servers in Germany. The apps are open source.",
+  "priceNote": "10 GB free at sign-up; Pro I (200 GB) at €1.99 a month.",
+  "priceFrom": "€1.99/month",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encrypted files",
+    "Servers in Germany, 10 GB free"
+   ],
+   "losses": [
+    "No online document editing",
+    "Fewer connected apps than Google Drive"
+   ]
+  }
+ },
+ "keepassdx": {
+  "summary": "Free (GPLv3) Android password manager, compatible with KeePass files, with no Internet access, no ads and no tracking.",
+  "tradeoffs": {
+   "gains": [
+    "Works without Internet, no account",
+    "Same file as KeePassXC on computers"
+   ],
+   "losses": [
+    "Android only",
+    "Sync is up to you"
+   ]
+  }
+ },
+ "cryptomator": {
+  "summary": "Encrypts your files before they go to the cloud of your choice (including Google Drive or OneDrive), with open, audited code.",
+  "priceNote": "Free on computers; mobile apps are a one-off purchase to edit files.",
+  "tradeoffs": {
+   "gains": [
+    "Encrypts your files even on Google Drive or OneDrive",
+    "Free and audited"
+   ],
+   "losses": [
+    "It is not storage: you need a cloud alongside",
+    "Mobile apps are paid to edit"
+   ]
+  }
+ },
+ "syncthing": {
+  "summary": "Syncs your files directly between your devices, without going through a cloud: your data never sits on a third-party server.",
+  "tradeoffs": {
+   "gains": [
+    "No cloud: your files stay on your devices",
+    "Free, no account"
+   ],
+   "losses": [
+    "Devices must be on at the same time",
+    "No official iPhone app"
+   ]
+  }
+ },
+ "antennapod": {
+  "summary": "Free podcast app for Android, with no ads or tracking, instead of Google, Apple or Spotify podcasts.",
+  "tradeoffs": {
+   "gains": [
+    "Podcasts without ads or tracking",
+    "Subscriptions kept on your phone"
+   ],
+   "losses": [
+    "Android only",
+    "Spotify-exclusive podcasts unavailable"
+   ]
+  }
+ },
+ "iodeos": {
+  "summary": "De-Googled, open source Android designed for privacy, available on more than 60 phones (Fairphone, Pixel, OnePlus…), including models no longer updated by their manufacturer.",
+  "tradeoffs": {
+   "gains": [
+    "Android without Google, on more than 60 phones",
+    "Extends the life of abandoned phones"
+   ],
+   "losses": [
+    "Technical installation, or buy a phone",
+    "Some banking apps may not work well"
+   ]
+  }
+ },
+ "jan": {
+  "summary": "Free (Apache 2.0) app to run AI models directly on your computer, offline, without an account.",
+  "tradeoffs": {
+   "gains": [
+    "Everything stays on your computer, even offline",
+    "Free and no account"
+   ],
+   "losses": [
+    "Needs a recent computer (16 GB of memory recommended)",
+    "Models less powerful than the big online assistants"
+   ]
+  }
+ },
+ "ironfox": {
+  "summary": "Android browser based on Firefox, stripped of its telemetry and tracking tools, with uBlock Origin included.",
+  "tradeoffs": {
+   "gains": [
+    "Firefox without telemetry, uBlock Origin included",
+    "Hardened settings against tracking"
+   ],
+   "losses": [
+    "Android only, downloaded outside the Play Store",
+    "Less secure than a Chromium browser, according to its authors"
+   ]
+  }
+ },
+ "stratum": {
+  "summary": "Free (GPL 3.0) Android two-factor authentication app, with encrypted backups, no Internet access and no link to a company.",
+  "tradeoffs": {
+   "gains": [
+    "Works without Internet",
+    "Import from Google Authenticator"
+   ],
+   "losses": [
+    "Android only, outside the Play Store"
+   ]
+  }
+ },
+ "fossify-calendar": {
+  "summary": "Free Android calendar, with no ads or tracking, that does not even ask for Internet access. Successor of the former Simple Mobile Tools.",
+  "tradeoffs": {
+   "gains": [
+    "No ads, no Internet access",
+    "Calendar on your phone, no account"
+   ],
+   "losses": [
+    "Android only",
+    "Calendar sharing needs another tool"
+   ]
+  }
+ },
+ "session": {
+  "summary": "Free messaging app with no phone number or email address: your account is a key created on your device. Run by a Swiss foundation, audited by Quarkslab.",
+  "tradeoffs": {
+   "gains": [
+    "No number or email address",
+    "Decentralised network, audited code"
+   ],
+   "losses": [
+    "Calls less smooth than WhatsApp",
+    "Few of your contacts use it"
+   ]
+  },
+  "caveats": [
+   "The foundation behind Session had to pause development for lack of money, before restarting it thanks to donations: its future depends on its funding."
+  ]
+ },
+ "libretube": {
+  "summary": "Free (GPL-3.0) YouTube client for Android, which avoids Google's data collection as much as possible.",
+  "tradeoffs": {
+   "gains": [
+    "YouTube without ads or a Google account",
+    "Subscriptions kept without an account"
+   ],
+   "losses": [
+    "Android only, outside the Play Store",
+    "Can stop working when YouTube changes"
+   ]
+  }
+ },
+ "pinry": {
+  "summary": "The open source equivalent of Pinterest: a tiled image wall to save, tag and share images, videos and web pages, with public or private boards. To install on a server.",
+  "tradeoffs": {
+   "gains": [
+    "Your image boards, without ads or tracking",
+    "Private or public boards, browser extension"
+   ],
+   "losses": [
+    "To install on your own server",
+    "No discovery of ideas from other users"
+   ]
+  }
+ },
+ "pinnery": {
+  "summary": "Free (MIT) alternative to Pinterest: save images to boards and share them privately, from your browser or your phone. To install on a server.",
+  "tradeoffs": {
+   "gains": [
+    "Private image boards, no ads",
+    "Chrome extension and sharing from your phone"
+   ],
+   "losses": [
+    "To install on your own server",
+    "Still a young project"
+   ]
+  },
+  "caveats": [
+   "Very young project (version 0.4) with invite-only accounts: handy for a small group, not yet a daily replacement for Pinterest."
+  ]
+ },
+ "are-na": {
+  "summary": "Platform to gather images, links and ideas into “channels”, with no ads or algorithm: it is funded by its members' subscriptions.",
+  "priceNote": "Free with a limited number of blocks; unlimited Premium at $7 a month ($70 a year).",
+  "priceFrom": "$7/month",
+  "tradeoffs": {
+   "gains": [
+    "No ads or algorithm",
+    "Shared collections, ready to use without a server"
+   ],
+   "losses": [
+    "Closed source",
+    "Limited number of blocks for free"
+   ]
+  },
+  "caveats": [
+   "Its code is not published (only its API is open): its practices cannot be checked from outside."
+  ]
+ },
+ "lemmy": {
+  "summary": "Community and link forum like Reddit, but free and decentralised: hundreds of connected servers, with no ads or venture capital.",
+  "tradeoffs": {
+   "gains": [
+    "Communities, votes and discussions like on Reddit",
+    "No ads, decentralised"
+   ],
+   "losses": [
+    "Far fewer people than Reddit",
+    "Choosing a server can be confusing at first"
+   ]
+  }
+ },
+ "loops": {
+  "summary": "TikTok-style short videos, free and connected to the fediverse (Mastodon, Pixelfed). Created by the founder of Pixelfed, funded by the community.",
+  "tradeoffs": {
+   "gains": [
+    "Short videos without ads",
+    "Connected to Mastodon and Pixelfed"
+   ],
+   "losses": [
+    "Few creators for now",
+    "Features still limited (no live)"
+   ]
+  }
+ },
+ "framapad": {
+  "summary": "Online collaborative text editor from the French non-profit Framasoft: write together in real time, with history and chat.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no ads or tracking, free software",
+    "Write together without creating an account"
+   ],
+   "losses": [
+    "Public pads have a limited lifetime: remember to export them",
+    "Simple formatting, far from a real word processor"
+   ]
+  }
+ },
+ "framacalc": {
+  "summary": "Online collaborative spreadsheet from the French non-profit Framasoft, to fill in a table together in real time.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no ads or tracking, free software",
+    "Share with a simple link, no account"
+   ],
+   "losses": [
+    "More limited functions than Google Sheets or Excel"
+   ]
+  }
+ },
+ "framagenda": {
+  "summary": "Personal or shared calendars from the French non-profit Framasoft, based on the free software Nextcloud, syncable with your devices.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no ads, free software (Nextcloud)",
+    "Sync with your phone and computer"
+   ],
+   "losses": [
+    "An account to create and some setup for syncing"
+   ]
+  }
+ },
+ "framatalk": {
+  "summary": "Video conferencing from the French non-profit Framasoft: a room in three clicks from your browser, no account, with chat and screen sharing.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no account or installation",
+    "No analysis of conversations, rooms can be password-protected"
+   ],
+   "losses": [
+    "Less suited to very large meetings than Zoom or Teams"
+   ]
+  }
+ },
+ "framaforms": {
+  "summary": "Online form and survey builder from the French non-profit Framasoft, respectful of respondents' data.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no ads or tracking, free software",
+    "Answers are not used to profile you or your respondents"
+   ],
+   "losses": [
+    "Fewer templates and integrations than Google Forms"
+   ]
+  }
+ },
+ "framadate": {
+  "summary": "Date polls and mini-polls from the French non-profit Framasoft, to find the best date for a meeting together.",
+  "priceNote": "Free, ad-free, funded by donations to the Framasoft non-profit.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no account, free software",
+    "Easy to share with a link"
+   ],
+   "losses": [
+    "Only does simple polls (no full questionnaire)"
+   ]
+  }
+ },
+ "joplin": {
+  "summary": "Open source note-taking app, on computers and phones, with end-to-end encrypted sync.",
+  "priceNote": "Free app; Joplin Cloud sync is paid from €2.99 a month (Basic), or use your own service.",
+  "priceFrom": "€2.99/month",
+  "tradeoffs": {
+   "gains": [
+    "Open code, Markdown notes that are easy to export",
+    "End-to-end encrypted sync"
+   ],
+   "losses": [
+    "Less pretty interface than Google Keep",
+    "The official sync (Joplin Cloud) is paid"
+   ]
+  }
+ },
+ "memos": {
+  "summary": "Quick note-taking in a timeline, open source, to install on your own server, with no telemetry.",
+  "priceNote": "Free software (MIT licence); hosting your server may cost something.",
+  "tradeoffs": {
+   "gains": [
+    "Your notes stay at home, no telemetry",
+    "Notes private by default"
+   ],
+   "losses": [
+    "To install and maintain yourself on a server"
+   ]
+  }
+ },
+ "notesnook": {
+  "summary": "End-to-end encrypted note-taking app, open source, on computers, phones and the web.",
+  "priceNote": "Unlimited notes for free; paid plans for more storage and features.",
+  "tradeoffs": {
+   "gains": [
+    "Encrypted notes: even the provider cannot read them",
+    "Unlimited notes for free, on all your devices"
+   ],
+   "losses": [
+    "Some features and extra space are paid"
+   ]
+  }
+ },
+ "standard-notes": {
+  "summary": "End-to-end encrypted note-taking app, with open and audited code, synced across all your devices.",
+  "priceNote": "Free, with paid plans for more features.",
+  "tradeoffs": {
+   "gains": [
+    "End-to-end encryption, open and audited code",
+    "Sync across unlimited devices"
+   ],
+   "losses": [
+    "Advanced editors (tables, Markdown…) are in the paid plan"
+   ]
+  }
+ },
+ "heliboard": {
+  "summary": "Open source Android keyboard that does not use the Internet: what you type stays on your phone.",
+  "tradeoffs": {
+   "gains": [
+    "100% offline: what you type never leaves your phone",
+    "Customisable, dictionaries can be added"
+   ],
+   "losses": [
+    "No voice typing or built-in search like Gboard",
+    "Android only"
+   ]
+  }
+ },
+ "fossify-keyboard": {
+  "summary": "Simple, open source and offline Android keyboard with emojis, from the Fossify family of apps.",
+  "tradeoffs": {
+   "gains": [
+    "Offline and open source",
+    "Simple and light"
+   ],
+   "losses": [
+    "Still in beta",
+    "Fewer features than Gboard (suggestions, swipe typing)"
+   ]
+  }
+ },
+ "firefox-translations": {
+  "summary": "Web page translation built into Firefox: the models are downloaded into the browser and translate on your device.",
+  "tradeoffs": {
+   "gains": [
+    "Translation on your device: Mozilla does not know which page you translate",
+    "Built into Firefox, nothing else to install"
+   ],
+   "losses": [
+    "Translates web pages, not pasted text or documents",
+    "Fewer languages than Google Translate"
+   ]
+  }
+ },
+ "fossify-contacts": {
+  "summary": "Open source Android contacts app: contacts kept on your phone or synced the way you choose.",
+  "tradeoffs": {
+   "gains": [
+    "Contacts on your phone, no Google account",
+    "vCard import and export"
+   ],
+   "losses": [
+    "Syncing needs a separate service (e.g. Nextcloud, Radicale)",
+    "Android only"
+   ]
+  }
+ },
+ "ollama": {
+  "summary": "Tool to run open AI models directly on your computer (macOS, Windows, Linux).",
+  "priceNote": "Free to run models on your computer; paid cloud plans.",
+  "tradeoffs": {
+   "gains": [
+    "Your questions stay on your computer",
+    "Dozens of open models to choose from"
+   ],
+   "losses": [
+    "Needs a powerful computer",
+    "More technical to get started with than ChatGPT"
+   ]
+  }
+ },
+ "nextcloud-talk": {
+  "summary": "Video calls and chat from Nextcloud, 100% open source, on your server or with a Nextcloud provider.",
+  "tradeoffs": {
+   "gains": [
+    "Your calls and messages stay on your server",
+    "Also handles file sharing with Nextcloud"
+   ],
+   "losses": [
+    "To install yourself, or use a Nextcloud provider"
+   ]
+  }
+ },
+ "vaultwarden": {
+  "summary": "Password server compatible with the Bitwarden apps, to host yourself.",
+  "tradeoffs": {
+   "gains": [
+    "Your passwords stay on your server",
+    "Uses the usual Bitwarden apps"
+   ],
+   "losses": [
+    "To install, back up and secure yourself",
+    "Unofficial project, independent of Bitwarden"
+   ]
+  }
+ },
+ "radicale": {
+  "summary": "Small calendar and contacts server (CalDAV and CardDAV), free (GPLv3), to install yourself.",
+  "tradeoffs": {
+   "gains": [
+    "Calendars and contacts synced without Google or Apple",
+    "Light, data stored as plain files"
+   ],
+   "losses": [
+    "Server only: you need a calendar app alongside",
+    "To install and maintain yourself"
+   ]
+  }
+ },
+ "pocket-casts": {
+  "summary": "Podcast app for Android, iPhone and the web, whose mobile app code is open (MPL licence).",
+  "priceNote": "Free app; Pocket Casts Plus at $3.99 a month ($39.99 a year) for new subscribers.",
+  "priceFrom": "$3.99/month",
+  "tradeoffs": {
+   "gains": [
+    "On Android, iPhone and computer, with sync",
+    "Mobile app code is open"
+   ],
+   "losses": [
+    "Usage statistics on by default (can be turned off)",
+    "Spotify-exclusive podcasts unavailable"
+   ]
+  },
+  "caveats": [
+   "Usage statistics are collected by default; you can turn them off in the settings (Privacy). Pocket Casts says it does not sell or share your data."
+  ]
+ }
+}

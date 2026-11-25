@@ -10,7 +10,8 @@ interface Props {
   items: FaqItem[];
   title?: string;
 }
-const { items, title = 'Questions fréquentes' } = Astro.props;
+import { i18n } from '../../i18n/ui';
+const { items, title = i18n(Astro.url.pathname).t.faqTitle } = Astro.props;
 /** Les liens externes des réponses s'ouvrent dans un nouvel onglet ; les liens internes restent dans la page. */
 const withTargets = (html: string) =>
   html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer external"');

@@ -5,12 +5,14 @@
  * « Soutenir le projet » de la page À propos.
  */
 import { DONATION_URL } from '../../lib/site';
+import { i18n } from '../../i18n/ui';
 
 interface Props {
   /** `header` : version verte et compacte de l'en-tête. */
   variant?: 'default' | 'header';
 }
 const { variant = 'default' } = Astro.props;
+const { t } = i18n(Astro.url.pathname);
 const external = DONATION_URL !== '';
 const href = external ? DONATION_URL : '/a-propos#soutenir';
 ---
@@ -20,7 +22,7 @@ const href = external ? DONATION_URL : '/a-propos#soutenir';
   {...(external ? { target: '_blank', rel: 'noopener noreferrer external' } : {})}
 >
   <span class="donate__emoji" aria-hidden="true">☕</span>
-  <span class="donate__label">Offre-moi un café</span>
+  <span class="donate__label">{t.donate}</span>
 </a>
 
 <style>

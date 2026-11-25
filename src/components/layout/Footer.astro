@@ -1,32 +1,34 @@
 ---
 import Logo from '../illustrations/Logo.astro';
+import { i18n } from '../../i18n/ui';
+const { t, href } = i18n(Astro.url.pathname);
 
 const REPO_URL = 'https://github.com/PeyoDupouey/Gafout';
 ---
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__about">
-      <p class="site-footer__brand"><Logo size="footer" /><span class="visually-hidden">Gafout : </span><span>projet étudiant, gratuit et open source</span></p>
+      <p class="site-footer__brand"><Logo size="footer" /><span class="visually-hidden">Gafout : </span><span>{t.footer.tagline}</span></p>
     </div>
-    <nav aria-label="Le site">
+    <nav aria-label={t.footer.site}>
       <ul>
-        <li><a class="link" href="/bilan">Faire mon bilan</a></li>
-        <li><a class="link" href="/alternatives">Alternatives</a></li>
-        <li><a class="link" href="/guides">Guides</a></li>
-        <li><a class="link" href="/pourquoi-quitter-les-gafam">Pourquoi les quitter</a></li>
-        <li><a class="link" href="/suppression-compte-rgpd">Supprimer un compte</a></li>
-        <li><a class="link" href="/comment-on-calcule-ton-score">Calcul du score</a></li>
-        <li><a class="link" href="/suggerer-une-alternative">Suggérer une alternative</a></li>
+        <li><a class="link" href={href('/bilan')}>{t.nav.bilan}</a></li>
+        <li><a class="link" href={href('/alternatives')}>{t.nav.alternatives}</a></li>
+        <li><a class="link" href={href('/guides')}>{t.nav.guides}</a></li>
+        <li><a class="link" href={href('/pourquoi-quitter-les-gafam')}>{t.nav.why}</a></li>
+        <li><a class="link" href={href('/suppression-compte-rgpd')}>{t.nav.delete}</a></li>
+        <li><a class="link" href={href('/comment-on-calcule-ton-score')}>{t.footer.score}</a></li>
+        <li><a class="link" href={href('/suggerer-une-alternative')}>{t.footer.suggest}</a></li>
       </ul>
     </nav>
-    <nav aria-label="Informations">
+    <nav aria-label={t.footer.info}>
       <ul>
-        <li><a class="link" href={REPO_URL} target="_blank" rel="noopener noreferrer external">Code source</a></li>
-        <li><a class="link" href="/confidentialite">Politique de confidentialité</a></li>
-        <li><a class="link" href="/nos-criteres">Nos critères</a></li>
-        <li><a class="link" href="/a-propos">À propos</a></li>
-        <li><a class="link" href="/mentions-legales">Mentions légales</a></li>
-        <li><a class="link" href="mailto:gafout_contact@proton.me">Contact</a></li>
+        <li><a class="link" href={REPO_URL} target="_blank" rel="noopener noreferrer external">{t.footer.source}</a></li>
+        <li><a class="link" href={href('/confidentialite')}>{t.footer.privacy}</a></li>
+        <li><a class="link" href={href('/nos-criteres')}>{t.footer.criteria}</a></li>
+        <li><a class="link" href={href('/a-propos')}>{t.footer.about}</a></li>
+        <li><a class="link" href={href('/mentions-legales')}>{t.footer.legal}</a></li>
+        <li><a class="link" href="mailto:gafout_contact@proton.me">{t.footer.contact}</a></li>
       </ul>
     </nav>
   </div>

@@ -2,23 +2,31 @@
 import Logo from '../illustrations/Logo.astro';
 import DonateButton from '../ui/DonateButton.astro';
 import { publicPath } from '../../lib/seo/path';
+import { i18n } from '../../i18n/ui';
 
+interface Props {
+  /** Même page dans l'autre langue, si elle existe : lien du sélecteur FR / EN. */
+  alternate?: string | null;
+}
+const { alternate = null } = Astro.props;
+const { t, lang, href } = i18n(Astro.url.pathname);
 // Menu principal : la page (ou la rubrique) en cours est signalée par aria-current.
 const NAV = [
-  { href: '/alternatives', label: 'Alternatives' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/pourquoi-quitter-les-gafam', label: 'Pourquoi les quitter' },
-  { href: '/suppression-compte-rgpd', label: 'Supprimer un compte' },
+  { href: href('/alternatives'), label: t.nav.alternatives },
+  { href: href('/guides'), label: t.nav.guides },
+  { href: href('/pourquoi-quitter-les-gafam'), label: t.nav.why },
+  { href: href('/suppression-compte-rgpd'), label: t.nav.delete },
 ];
 const here = publicPath(Astro.url.pathname);
+const home = href('/');
 const current = (href: string) => here === href || here.startsWith(`${href}/`);
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="/" aria-label="Gafout, accueil">
+    <a class="brand" href={home} aria-label={t.nav.home}>
       <Logo />
     </a>
-    <nav class="site-nav" aria-label="Navigation principale">
+    <nav class="site-nav" aria-label={t.nav.main}>
       <ul>
         {NAV.map((n) => (
           <li><a class="site-nav__link" href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
@@ -26,16 +34,21 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
       </ul>
     </nav>
     <div class="site-header__actions">
+      {alternate && (
+        <a class="lang-switch" href={alternate} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.switchLangLabel}>
+          {lang === 'fr' ? 'EN' : 'FR'}
+        </a>
+      )}
       <DonateButton variant="header" />
-      {here !== '/' && <a class="btn btn--dark btn--compact site-header__bilan" href="/bilan">Faire mon bilan</a>}
+      {here !== home && <a class="btn btn--dark btn--compact site-header__bilan" href={href('/bilan')}>{t.nav.bilan}</a>}
       {/* Téléphone et tablette : menu burger sans JavaScript (élément <details> natif). */}
       <details class="burger">
         <summary class="burger__button">
           <span class="burger__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="visually-hidden">Menu</span>
+          <span class="visually-hidden">{t.nav.menu}</span>
         </summary>
-        <nav class="burger__panel" aria-label="Menu">
-          <a class="btn btn--dark burger__bilan" href="/bilan">Faire mon bilan</a>
+        <nav class="burger__panel" aria-label={t.nav.menu}>
+          <a class="btn btn--dark burger__bilan" href={href('/bilan')}>{t.nav.bilan}</a>
           <ul>
             {NAV.map((n) => (
               <li><a class="burger__link" href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
@@ -48,6 +61,24 @@ const current = (href: string) => here === href || here.startsWith(`${href}/`);
 </header>
 
 <style>
+  /* Sélecteur de langue : pastille discrète, lien vers la même page dans l'autre langue. */
+  .lang-switch {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--r-pill);
+    background: #fff;
+    box-shadow: var(--shadow-rest);
+    color: var(--ink);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lang-switch:hover {
+    background: var(--brand-soft);
+  }
   .site-header__inner {
     display: flex;
     align-items: center;

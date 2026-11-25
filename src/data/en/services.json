@@ -1,0 +1,16 @@
+{
+  "google-agenda": "Google Calendar",
+  "calendrier-apple": "Calendar (Apple)",
+  "calendrier-outlook": "Outlook Calendar",
+  "iwork": "Pages and Numbers (Apple)",
+  "plans-apple": "Maps (Apple)",
+  "google-recherche": "Google Search",
+  "mots-de-passe-google": "Google Password Manager",
+  "mots-de-passe-apple": "iCloud Passwords (Apple)",
+  "assistant-google": "Google Assistant",
+  "android": "Android and Play Store",
+  "apple-notes": "Notes (Apple)",
+  "google-traduction": "Google Translate",
+  "icloud-contacts": "iCloud Contacts",
+  "photos-icloud": "iCloud Photos"
+}

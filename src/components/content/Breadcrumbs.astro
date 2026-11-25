@@ -8,9 +8,11 @@ interface Props {
 }
 const { items } = Astro.props;
 import { publicPath } from '../../lib/seo/path';
+import { i18n } from '../../i18n/ui';
+const { t } = i18n(Astro.url.pathname);
 ---
 <JsonLd data={breadcrumbs(items, Astro.site!.href, publicPath(Astro.url.pathname))} />
-<nav class="breadcrumbs" aria-label="Fil d'Ariane">
+<nav class="breadcrumbs" aria-label={t.breadcrumbs.label}>
   <ol>
     {items.map((item, i) => (
       <li>

@@ -13,22 +13,39 @@ interface Props {
   /** Exclure la page des moteurs (pages internes). */
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  /** La page existe dans l'autre langue (FR ↔ EN) : liens hreflang et sélecteur de langue. */
+  translated?: boolean;
 }
 
-const { title, description, noindex = false, ogType = 'website' } = Astro.props;
+const { title, description, noindex = false, ogType = 'website', translated = false } = Astro.props;
+const { lang, t } = i18n(Astro.url.pathname);
+const here = publicPath(Astro.url.pathname);
+const other = translated ? alternatePath(here) : null;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const frUrl = lang === 'fr' ? here : other;
+const enUrl = lang === 'en' ? here : other;
 const canonical = new URL(publicPath(Astro.url.pathname), Astro.site).href;
 // Image de partage (réseaux sociaux, messageries) : public/og.png, 1200 × 630.
 const ogImage = new URL('/og.png', Astro.site).href;
 import { publicPath } from '../../lib/seo/path';
+import { i18n } from '../../i18n/ui';
+import { alternatePath } from '../../i18n/routes';
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {other && frUrl && enUrl && (
+      <>
+        <link rel="alternate" hreflang="fr" href={abs(frUrl)} />
+        <link rel="alternate" hreflang="en" href={abs(enUrl)} />
+        <link rel="alternate" hreflang="x-default" href={abs(frUrl)} />
+      </>
+    )}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preload" href="/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Google affiche une icône carrée d'au moins 48 px : on fournit ICO et PNG en plus du SVG. -->
@@ -38,7 +55,7 @@ import { publicPath } from '../../lib/seo/path';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#6A4CF5" />
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
     <meta property="og:site_name" content="Gafout" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -46,13 +63,13 @@ import { publicPath } from '../../lib/seo/path';
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Gafout : quitte les GAFAM à ton rythme. Des logos Google, Meta et Microsoft remplacés par Proton Mail, Firefox, Signal…" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <Header />
+    <a class="skip-link" href="#contenu">{t.meta.skip}</a>
+    <Header alternate={other} />
     <main id="contenu">
       <slot />
     </main>

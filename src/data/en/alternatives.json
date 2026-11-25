@@ -1618,5 +1618,234 @@
   "caveats": [
    "Usage statistics are collected by default; you can turn them off in the settings (Privacy). Pocket Casts says it does not sell or share your data."
   ]
+ },
+ "deepl": {
+  "summary": "Online translator by a German company, known for the quality of its translations, instead of Google Translate.",
+  "tradeoffs": {
+   "gains": [
+    "High-quality translations, especially between European languages",
+    "European company, subject to the GDPR"
+   ],
+   "losses": [
+    "Free version: your texts may be used to train its models",
+    "Confidential data only allowed on the paid plan"
+   ]
+  },
+  "caveats": [
+   "With the free version, DeepL may use your texts and their translations to train its models, and its terms forbid entering personal or confidential data. The paid Pro plan does not train its models on your texts."
+  ]
+ },
+ "libretranslate": {
+  "summary": "Free software translator (AGPL licence) that relies on neither Google nor Microsoft: use it online or install it on your own server.",
+  "tradeoffs": {
+   "gains": [
+    "Free engine, independent of Google and Microsoft",
+    "Can be installed on your own server, even offline"
+   ],
+   "losses": [
+    "Translations often less fluent than Google Translate",
+    "Access to the hosted API is paid"
+   ]
+  }
+ },
+ "translatelocally": {
+  "summary": "Desktop translation app (Windows, Mac, Linux) that translates directly on your computer, without sending anything over the Internet.",
+  "tradeoffs": {
+   "gains": [
+    "Everything happens on your computer: nothing is sent",
+    "Extension available for Firefox and Chromium browsers"
+   ],
+   "losses": [
+    "Fewer languages than Google Translate",
+    "No mobile app"
+   ]
+  }
+ },
+ "rtranslator": {
+  "summary": "Android app for real-time conversation translation that works offline once its models are downloaded.",
+  "tradeoffs": {
+   "gains": [
+    "Translates spoken conversations without Internet",
+    "Free, no account"
+   ],
+   "losses": [
+    "Needs a recent phone (6 GB of RAM)",
+    "Android only"
+   ]
+  }
+ },
+ "florisboard": {
+  "summary": "Free software Android keyboard that respects your privacy, with minimal permissions: it does not ask for Internet access.",
+  "tradeoffs": {
+   "gains": [
+    "Free and verifiable, no Internet access",
+    "Customisable themes and layouts"
+   ],
+   "losses": [
+    "Still in beta: no word suggestions for now",
+    "Android only"
+   ]
+  }
+ },
+ "anysoftkeyboard": {
+  "summary": "Free software Android keyboard focused on privacy, with next-word prediction and many languages.",
+  "tradeoffs": {
+   "gains": [
+    "Next-word prediction, gestures, themes",
+    "Many languages as add-on packs"
+   ],
+   "losses": [
+    "Gesture typing still experimental",
+    "Android only"
+   ]
+  }
+ },
+ "davx5": {
+  "summary": "Android app that syncs your contacts and calendars with the service of your choice (Nextcloud, mailbox.org, Posteo…) instead of Google.",
+  "tradeoffs": {
+   "gains": [
+    "Contacts synced without a Google account",
+    "Works with most CardDAV services"
+   ],
+   "losses": [
+    "You need a compatible contacts service (CardDAV)",
+    "Android only"
+   ]
+  },
+  "priceNote": "Free on F-Droid; paid (small fee) on Google Play to support the project."
+ },
+ "fossify-notes": {
+  "summary": "Free software notepad and to-do lists for Android, ad-free, that keep your notes on your phone.",
+  "tradeoffs": {
+   "gains": [
+    "Simple, free and ad-free",
+    "Notes and lists kept on your phone"
+   ],
+   "losses": [
+    "No sync between devices",
+    "Android only"
+   ]
+  }
+ },
+ "obsidian": {
+  "summary": "Free notes app that saves everything as text files on your device, no account required.",
+  "tradeoffs": {
+   "gains": [
+    "Notes as text files on your device, no account",
+    "End-to-end encrypted sync (paid option)"
+   ],
+   "losses": [
+    "Closed source",
+    "Official sync is paid"
+   ]
+  },
+  "priceNote": "Free; Obsidian Sync from $4/month (billed annually).",
+  "priceFrom": "$4/month",
+  "caveats": [
+   "Obsidian’s code is not public and no independent source has analysed its practices: you cannot verify what the app does, even though your notes stay on your device."
+  ]
+ },
+ "logseq": {
+  "summary": "Free software notes app (AGPL licence) that keeps your notes as files on your device, free for personal use.",
+  "tradeoffs": {
+   "gains": [
+    "Free software, notes kept on your device",
+    "Linked notes, like a thinking notebook"
+   ],
+   "losses": [
+    "More puzzling than a simple notepad",
+    "Official sync is not open source yet"
+   ]
+  }
+ },
+ "trilium": {
+  "summary": "Free software desktop notes app, with per-note encryption and optional sync through your own server.",
+  "tradeoffs": {
+   "gains": [
+    "Free software, note-by-note encryption",
+    "Sync with your own server"
+   ],
+   "losses": [
+    "No official mobile app",
+    "Designed for advanced users"
+   ]
+  }
+ },
+ "simplenote": {
+  "summary": "Free, ad-free notes app synced across phone, computer and web; its apps are open source.",
+  "tradeoffs": {
+   "gains": [
+    "Free, synced on all your devices",
+    "Open-source apps (GPL licence)"
+   ],
+   "losses": [
+    "Plain text: no images or rich formatting",
+    "Sync server not published"
+   ]
+  }
+ },
+ "gpodder": {
+  "summary": "Free software podcast client for computers (Windows, Mac, Linux), developed since 2005.",
+  "tradeoffs": {
+   "gains": [
+    "Free software, no account or ads",
+    "Downloads your episodes to your computer"
+   ],
+   "losses": [
+    "No mobile app",
+    "Somewhat dated interface"
+   ]
+  }
+ },
+ "kasts": {
+  "summary": "Free software podcast player by the KDE community, for Linux, Windows and Android.",
+  "tradeoffs": {
+   "gains": [
+    "Free software, on computer and Android",
+    "Can sync with your Nextcloud"
+   ],
+   "losses": [
+    "Audio only: no video podcasts",
+    "Fewer features than the big apps"
+   ]
+  }
+ },
+ "podverse": {
+  "summary": "Free software podcast app for Android, iPhone and the web, with clips and playlists to share.",
+  "tradeoffs": {
+   "gains": [
+    "Free software, on Android, iPhone and the web",
+    "Website statistics anonymous and hosted by Podverse"
+   ],
+   "losses": [
+    "Sync between devices only on the Premium plan"
+   ]
+  }
+ },
+ "limesurvey": {
+  "summary": "Free software survey tool by a German company, online or installed on your server, instead of Google Forms.",
+  "tradeoffs": {
+   "gains": [
+    "Very complete surveys (logic, quotas…)",
+    "Free software, can be installed on your own server"
+   ],
+   "losses": [
+    "Free online plan limited to 25 responses a month",
+    "More complex than Google Forms"
+   ]
+  }
+ },
+ "dicio": {
+  "summary": "Free software voice assistant for Android (in French and English among others): weather, timers, calls, searches, with speech recognition on the phone.",
+  "tradeoffs": {
+   "gains": [
+    "Speech recognition on your phone",
+    "Free software, no account, many languages"
+   ],
+   "losses": [
+    "Fewer features than Google Assistant or Siri",
+    "Android only"
+   ]
+  }
  }
 }

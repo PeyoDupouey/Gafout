@@ -229,7 +229,8 @@
     "name": "CryptPad",
     "url": "https://cryptpad.org",
     "categories": [
-      "documents"
+      "documents",
+      "formulaires"
     ],
     "logo": "cryptpad",
     "pricing": "freemium",
@@ -241,9 +242,10 @@
     "sources": [
       "https://cryptpad.org",
       "https://cryptpad.org/about/",
-      "https://cryptpad.org/pricing"
+      "https://cryptpad.org/pricing",
+      "https://cryptpad.org/apps/form/"
     ],
-    "verifiedAt": "2026-11-24",
+    "verifiedAt": "2026-11-25",
     "tradeoffs": {
       "gains": [
         "Documents chiffrés de bout en bout, même l’hébergeur ne peut pas les lire",
@@ -1211,7 +1213,9 @@
     "name": "Nextcloud",
     "url": "https://nextcloud.com/",
     "categories": [
-      "stockage"
+      "stockage",
+      "contacts",
+      "formulaires"
     ],
     "logo": "nextcloud",
     "pricing": "free",
@@ -1221,9 +1225,11 @@
     "summary": "Cloud open source à héberger toi-même ou chez un hébergeur, développé par Nextcloud GmbH.",
     "sources": [
       "https://nextcloud.com/files/",
-      "https://nextcloud.com/"
+      "https://nextcloud.com/",
+      "https://docs.nextcloud.com/server/stable/user_manual/en/groupware/contacts.html",
+      "https://apps.nextcloud.com/apps/forms"
     ],
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-11-25",
     "tradeoffs": {
       "gains": [
         "Tes fichiers chez toi ou chez l’hébergeur de ton choix",
@@ -3743,6 +3749,519 @@
       "losses": [
         "Statistiques activées par défaut (désactivables)",
         "Podcasts exclusifs à Spotify indisponibles"
+      ]
+    }
+  },
+  {
+    "id": "deepl",
+    "name": "DeepL",
+    "url": "https://www.deepl.com/",
+    "categories": [
+      "traduction"
+    ],
+    "logo": "deepl",
+    "pricing": "freemium",
+    "openSource": false,
+    "jurisdiction": "DE",
+    "hostingCountry": null,
+    "summary": "Traducteur en ligne d’une entreprise allemande, réputé pour la qualité de ses traductions, à la place de Google Traduction.",
+    "caveats": [
+      {
+        "text": "Avec la version gratuite, DeepL peut utiliser tes textes et leurs traductions pour entraîner ses modèles, et ses conditions interdisent d’y mettre des données personnelles ou confidentielles. L’offre Pro, payante, n’entraîne pas ses modèles sur tes textes.",
+        "sources": [
+          "https://www.deepl.com/en/privacy",
+          "https://www.deepl.com/en/terms-of-use",
+          "https://www.deepl.com/en/pro"
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.deepl.com/en/publisher",
+      "https://www.deepl.com/en/privacy",
+      "https://www.deepl.com/en/terms-of-use",
+      "https://www.deepl.com/en/pro"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Traductions de grande qualité, surtout entre langues européennes",
+        "Entreprise européenne, soumise au RGPD"
+      ],
+      "losses": [
+        "Version gratuite : tes textes peuvent servir à entraîner ses modèles",
+        "Données confidentielles réservées à l’offre payante"
+      ]
+    }
+  },
+  {
+    "id": "libretranslate",
+    "name": "LibreTranslate",
+    "url": "https://libretranslate.com/",
+    "categories": [
+      "traduction"
+    ],
+    "logo": "libretranslate",
+    "pricing": "freemium",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "choice",
+    "summary": "Traducteur libre (licence AGPL) qui ne dépend ni de Google ni de Microsoft : utilisable en ligne ou installable sur ton propre serveur.",
+    "sources": [
+      "https://libretranslate.com/",
+      "https://docs.libretranslate.com/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Moteur libre, indépendant de Google et Microsoft",
+        "Installable sur ton propre serveur, même hors ligne"
+      ],
+      "losses": [
+        "Traductions souvent moins fluides que Google Traduction",
+        "L’accès à l’API hébergée est payant"
+      ]
+    }
+  },
+  {
+    "id": "translatelocally",
+    "name": "translateLocally",
+    "url": "https://translatelocally.com/",
+    "categories": [
+      "traduction"
+    ],
+    "logo": "translatelocally",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli de traduction pour ordinateur (Windows, Mac, Linux) qui traduit directement sur ta machine, sans rien envoyer sur Internet.",
+    "sources": [
+      "https://translatelocally.com/",
+      "https://translatelocally.com/downloads/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Tout se fait sur ton ordinateur : rien n’est envoyé",
+        "Extension disponible pour Firefox et les navigateurs Chromium"
+      ],
+      "losses": [
+        "Moins de langues que Google Traduction",
+        "Pas d’appli mobile"
+      ]
+    }
+  },
+  {
+    "id": "rtranslator",
+    "name": "RTranslator",
+    "url": "https://github.com/niedev/RTranslator",
+    "categories": [
+      "traduction"
+    ],
+    "logo": "rtranslator",
+    "pricing": "free",
+    "openSource": "partial",
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli Android de traduction de conversations en temps réel, qui fonctionne hors ligne une fois ses modèles téléchargés.",
+    "sources": [
+      "https://github.com/niedev/RTranslator"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Traduit des conversations à voix haute, sans Internet",
+        "Gratuite, sans compte"
+      ],
+      "losses": [
+        "Demande un téléphone récent (6 Go de mémoire vive)",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "florisboard",
+    "name": "FlorisBoard",
+    "url": "https://f-droid.org/en/packages/dev.patrickgold.florisboard/",
+    "categories": [
+      "clavier"
+    ],
+    "logo": "florisboard",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Clavier Android libre qui respecte ta vie privée, avec une permission minimale : il ne demande pas l’accès à Internet.",
+    "sources": [
+      "https://f-droid.org/en/packages/dev.patrickgold.florisboard/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre et vérifiable, sans accès à Internet",
+        "Thèmes et dispositions personnalisables"
+      ],
+      "losses": [
+        "Encore en bêta : pas de suggestions de mots pour l’instant",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "anysoftkeyboard",
+    "name": "AnySoftKeyboard",
+    "url": "https://anysoftkeyboard.github.io/",
+    "categories": [
+      "clavier"
+    ],
+    "logo": "anysoftkeyboard",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Clavier Android libre centré sur la vie privée, avec prédiction du mot suivant et de nombreuses langues.",
+    "sources": [
+      "https://anysoftkeyboard.github.io/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Prédiction du mot suivant, gestes, thèmes",
+        "Beaucoup de langues en modules à ajouter"
+      ],
+      "losses": [
+        "Saisie par glissement encore expérimentale",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "davx5",
+    "name": "DAVx⁵",
+    "url": "https://www.davx5.com/",
+    "categories": [
+      "contacts"
+    ],
+    "logo": "davx5",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "AT",
+    "hostingCountry": "choice",
+    "summary": "Appli Android qui synchronise tes contacts et agendas avec le service de ton choix (Nextcloud, mailbox.org, Posteo…) au lieu de Google.",
+    "priceNote": "Gratuite sur F-Droid ; payante (petite somme) sur Google Play pour soutenir le projet.",
+    "sources": [
+      "https://www.davx5.com/download",
+      "https://www.davx5.com/about/legal-information"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Contacts synchronisés sans compte Google",
+        "Fonctionne avec la plupart des services CardDAV"
+      ],
+      "losses": [
+        "Il faut un service de contacts compatible (CardDAV)",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "fossify-notes",
+    "name": "Fossify Notes",
+    "url": "https://f-droid.org/en/packages/org.fossify.notes/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "fossify-notes",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Bloc-notes et listes de tâches libres pour Android, sans publicité, qui gardent tes notes sur ton téléphone.",
+    "sources": [
+      "https://f-droid.org/en/packages/org.fossify.notes/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Simple, libre et sans publicité",
+        "Notes et listes gardées sur ton téléphone"
+      ],
+      "losses": [
+        "Pas de synchronisation entre appareils",
+        "Android seulement"
+      ]
+    }
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "url": "https://obsidian.md/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "obsidian",
+    "pricing": "freemium",
+    "openSource": false,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli de notes gratuite qui enregistre tout en fichiers texte sur ton appareil, sans compte obligatoire.",
+    "priceFrom": "4 $/mois",
+    "priceNote": "Gratuite ; synchronisation Obsidian Sync à partir de 4 $/mois (paiement annuel).",
+    "caveats": [
+      {
+        "text": "Le code d’Obsidian n’est pas public et aucune source indépendante n’a analysé ses pratiques : on ne peut pas vérifier ce que fait l’appli, même si tes notes restent sur ton appareil.",
+        "sources": [
+          "https://obsidian.md/license"
+        ]
+      }
+    ],
+    "sources": [
+      "https://obsidian.md/license",
+      "https://obsidian.md/pricing",
+      "https://obsidian.md/sync"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Notes en fichiers texte sur ton appareil, sans compte",
+        "Synchronisation chiffrée de bout en bout (option payante)"
+      ],
+      "losses": [
+        "Code fermé",
+        "Synchronisation officielle payante"
+      ]
+    }
+  },
+  {
+    "id": "logseq",
+    "name": "Logseq",
+    "url": "https://logseq.com/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "logseq",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli de notes libre (licence AGPL) qui garde tes notes en fichiers sur ton appareil, gratuite pour un usage personnel.",
+    "sources": [
+      "https://logseq.com/",
+      "https://blog.logseq.com/about/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre, notes gardées sur ton appareil",
+        "Notes reliées entre elles, comme un carnet de pensées"
+      ],
+      "losses": [
+        "Plus déroutante qu’un simple bloc-notes",
+        "Synchronisation officielle pas encore libre"
+      ]
+    }
+  },
+  {
+    "id": "trilium",
+    "name": "Trilium Notes",
+    "url": "https://triliumnotes.org/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "trilium",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli de notes libre pour ordinateur, avec chiffrement par note et synchronisation possible via ton propre serveur.",
+    "sources": [
+      "https://triliumnotes.org/get-started/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre, chiffrement note par note",
+        "Synchronisation avec ton propre serveur"
+      ],
+      "losses": [
+        "Pas d’appli mobile officielle",
+        "Pensée pour les utilisateurs avancés"
+      ]
+    }
+  },
+  {
+    "id": "simplenote",
+    "name": "Simplenote",
+    "url": "https://simplenote.com/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "simplenote",
+    "pricing": "free",
+    "openSource": "partial",
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Appli de notes gratuite et sans publicité, synchronisée entre téléphone, ordinateur et web ; ses applis sont open source.",
+    "sources": [
+      "https://simplenote.com/",
+      "https://simplenote.com/help/",
+      "https://simplenote.com/2016/08/11/ios-android-and-macos-apps-now-open-source/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuite, synchronisée sur tous tes appareils",
+        "Applis open source (licence GPL)"
+      ],
+      "losses": [
+        "Texte simple : pas d’images ni de mise en page riche",
+        "Serveur de synchronisation non publié"
+      ]
+    }
+  },
+  {
+    "id": "gpodder",
+    "name": "gPodder",
+    "url": "https://gpodder.github.io/",
+    "categories": [
+      "podcasts"
+    ],
+    "logo": "gpodder",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Logiciel de podcasts libre pour ordinateur (Windows, Mac, Linux), développé depuis 2005.",
+    "sources": [
+      "https://gpodder.github.io/",
+      "https://gpodder.github.io/docs/user-manual.html"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre, sans compte ni publicité",
+        "Télécharge tes épisodes sur ton ordinateur"
+      ],
+      "losses": [
+        "Pas d’appli mobile",
+        "Interface un peu datée"
+      ]
+    }
+  },
+  {
+    "id": "kasts",
+    "name": "Kasts",
+    "url": "https://apps.kde.org/kasts/",
+    "categories": [
+      "podcasts"
+    ],
+    "logo": "kasts",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Lecteur de podcasts libre de la communauté KDE, pour Linux, Windows et Android.",
+    "sources": [
+      "https://apps.kde.org/kasts/",
+      "https://invent.kde.org/multimedia/kasts/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre, disponible sur ordinateur et Android",
+        "Synchronisation possible avec ton Nextcloud"
+      ],
+      "losses": [
+        "Audio seulement : pas de podcasts vidéo",
+        "Moins de fonctions que les grandes applis"
+      ]
+    }
+  },
+  {
+    "id": "podverse",
+    "name": "Podverse",
+    "url": "https://podverse.fm/",
+    "categories": [
+      "podcasts"
+    ],
+    "logo": "podverse",
+    "pricing": "freemium",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Appli de podcasts libre pour Android, iPhone et le web, avec clips et playlists à partager.",
+    "sources": [
+      "https://podverse.fm/about",
+      "https://podverse.fm/terms",
+      "https://podverse.fm/membership"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Libre, sur Android, iPhone et le web",
+        "Statistiques du site anonymes et hébergées par Podverse"
+      ],
+      "losses": [
+        "Synchronisation entre appareils réservée à l’offre Premium"
+      ]
+    }
+  },
+  {
+    "id": "limesurvey",
+    "name": "LimeSurvey",
+    "url": "https://www.limesurvey.org/",
+    "categories": [
+      "formulaires"
+    ],
+    "logo": "limesurvey",
+    "pricing": "freemium",
+    "openSource": true,
+    "jurisdiction": "DE",
+    "hostingCountry": null,
+    "summary": "Outil de questionnaires libre d’une entreprise allemande, en ligne ou à installer sur ton serveur, à la place de Google Forms.",
+    "sources": [
+      "https://www.limesurvey.org/legal-notice",
+      "https://help.limesurvey.org/portal/en/kb/articles/free-plan-type",
+      "https://limesurvey.org/about-limesurvey/license"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Questionnaires très complets (logique, quotas…)",
+        "Libre, installable sur ton propre serveur"
+      ],
+      "losses": [
+        "Offre gratuite en ligne limitée à 25 réponses par mois",
+        "Plus complexe que Google Forms"
+      ]
+    }
+  },
+  {
+    "id": "dicio",
+    "name": "Dicio",
+    "url": "https://f-droid.org/en/packages/org.stypox.dicio/",
+    "categories": [
+      "assistants-vocaux"
+    ],
+    "logo": "dicio",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Assistant vocal libre pour Android (en français notamment) : météo, minuteurs, appels, recherches, avec reconnaissance vocale sur le téléphone.",
+    "sources": [
+      "https://f-droid.org/en/packages/org.stypox.dicio/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Reconnaissance vocale sur ton téléphone",
+        "Libre, sans compte, disponible en français"
+      ],
+      "losses": [
+        "Moins de fonctions que Google Assistant ou Siri",
+        "Android seulement"
       ]
     }
   }

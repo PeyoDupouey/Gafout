@@ -31,7 +31,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   ex. /alternatives/gmail) + TypeScript ; îlots Preact uniquement pour le bilan et le générateur RGPD.
 - Données : `src/data/` (categories, services, alternatives, excluded, records = faits sourcés, companies) ;
   guides en MDX dans `src/content/guides`. Logos : `scripts/logos/manifest.json` → `npm run logos`
-  (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md`).
+  (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md` ; styles neutres d'Inkscape retirés, tout autre style refusé par la CSP).
 - Hébergement : Cloudflare (Workers, assets statiques, `wrangler.jsonc`), domaine https://gafout.com. Choix assumé du
   porteur (24/11) : gratuit et seul service gratuit qui fait site + formulaire ; alternatives européennes étudiées
   (Bunny.net ~1-2 $/mois, statichost.eu + Scaleway Functions, Codeberg Pages sans formulaire), expliqué sur /confidentialite.
@@ -85,7 +85,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   Framatalk, Framaforms, Framadate ; usage « formulaires ») : sources sur leur site + framasoft.org/fr/legals (exception
   « même éditeur » SAME_PUBLISHER dans tests/unit/catalog.test.ts). Inspiration : degooglisons-internet.org (Framasoft),
   mais Gafout reste neutre (pas de « Passer à X »). PrivacyPack (Ente) aussi : usages Notes, Clavier, Traduction,
-  Contacts, Podcasts (25/11) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
+  Contacts, Podcasts (25/11), enrichis le 25/11 (DeepL avec réserves, LibreTranslate, translateLocally, RTranslator,
+  FlorisBoard, AnySoftKeyboard, DAVx⁵, gPodder, Kasts, Podverse, LimeSurvey, Obsidian avec réserves, Logseq, Trilium,
+  Simplenote, Fossify Notes, Dicio ; Nextcloud → contacts + formulaires, CryptPad → formulaires ; Tally écarté faute de logo libre) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
   Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.

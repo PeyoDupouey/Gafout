@@ -186,5 +186,22 @@
   "fossify-keyboard": "png:https://f-droid.org/repo/org.fossify.keyboard/en-US/icon_EYnKXe6s5OfzRTILk825qnn2Nwp1un3z35vBqAxmblY=.png",
   "memos": "url:https://usememos.com/brand/favicon.svg",
   "apple-podcasts": "selfhst:apple-podcasts",
-  "pocket-casts": "selfhst:pocket-casts"
+  "pocket-casts": "selfhst:pocket-casts",
+  "deepl": "simpleicons:deepl",
+  "libretranslate": "selfhst:libretranslate",
+  "limesurvey": "selfhst:limesurvey",
+  "obsidian": "logos:obsidian-icon",
+  "logseq": "selfhst:logseq",
+  "trilium": "selfhst:trilium-notes",
+  "simplenote": "simpleicons:simplenote",
+  "fossify-notes": "png:https://f-droid.org/repo/org.fossify.notes/en-US/icon_kEEs7KNI8HGTavwTVK1l2bC02mkgB5LAdWTi54Z6Psc=.png",
+  "florisboard": "png:https://f-droid.org/repo/dev.patrickgold.florisboard/en-US/icon_Pm4rt1RVPK0LVaw7-3cASjre8509b2pI7jeLZDzspxw=.png",
+  "anysoftkeyboard": "png:https://f-droid.org/repo/com.menny.android.anysoftkeyboard/en-US/icon_b0e1nApQqv5tCfE6LcKIvFrAhuzbJ4kYkYsD2jho9J0=.png",
+  "dicio": "png:https://f-droid.org/repo/org.stypox.dicio/en-US/icon_T01bGmCQCqqiZnutxO3xn-klGaJmoX_bp0PpNk-d_RM=.png",
+  "davx5": "png:https://f-droid.org/repo/at.bitfire.davdroid/en-US/icon_NexNou7vmaD45rbdc8kjLj0Rv7FW128Mde9OQpHFXPE=.png",
+  "gpodder": "url:https://raw.githubusercontent.com/gpodder/gpodder/master/share/icons/hicolor/scalable/apps/gpodder.svg",
+  "kasts": "url:https://raw.githubusercontent.com/KDE/kasts/master/kasts.svg",
+  "translatelocally": "url:https://raw.githubusercontent.com/XapaJIaMnu/translateLocally/master/logo/translateLocally_logo.svg",
+  "rtranslator": "png:https://raw.githubusercontent.com/niedev/RTranslator/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+  "podverse": "png:https://raw.githubusercontent.com/podverse/podverse-rn/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
 }

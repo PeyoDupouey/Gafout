@@ -68,6 +68,29 @@ const maskTypeToAttribute = {
   }),
 };
 
+/**
+ * Plugin svgo : retire les déclarations de style sans effet visuel laissées par les éditeurs (Inkscape…),
+ * comme marker:none ou font-variant-*:normal. Toute autre déclaration reste, et le logo est alors refusé.
+ */
+const HARMLESS = /^(marker(-start|-mid|-end)?:none|font-[a-z-]+:normal|font-variation-settings:normal|inline-size:0|isolation:auto|mix-blend-mode:normal|shape-(margin|padding):0|text-decoration-(color|line|style):[^;]+|text-indent:0|text-orientation:mixed|text-transform:none|white-space:normal|solid-(color|opacity):[^;]+|color-interpolation(-filters)?:[^;]+|enable-background:[^;]+|overflow:visible|display:inline|visibility:visible|text-align:start|line-height:normal|block-progression:tb|-inkscape-[a-z-]+:[^;]+)$/;
+const dropHarmlessStyles = {
+  name: 'dropHarmlessStyles',
+  fn: () => ({
+    element: {
+      enter(node) {
+        const style = node.attributes.style;
+        if (!style) return;
+        const rest = style
+          .split(';')
+          .map((d) => d.trim())
+          .filter((d) => d && !HARMLESS.test(d.replace(/\s+/g, '')));
+        if (rest.length) node.attributes.style = rest.join(';');
+        else delete node.attributes.style;
+      },
+    },
+  }),
+};
+
 function fromIconify(setName, name) {
   const { data } = sets[setName];
   const icon = data.icons[name] ?? (data.aliases?.[name] && data.icons[data.aliases[name].parent]);
@@ -126,6 +149,7 @@ function clean(id, svg) {
       { name: 'inlineStyles', params: { onlyMatchedOnce: false } },
       'convertStyleToAttrs',
       maskTypeToAttribute,
+      dropHarmlessStyles,
       'removeStyleElement',
       'removeScripts',
       'removeDimensions',

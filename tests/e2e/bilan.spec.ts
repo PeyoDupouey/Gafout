@@ -30,7 +30,7 @@ test.describe('bilan', () => {
   test('inventaire : une carte par usage, avec les logos à cocher', async ({ page }) => {
     await openBilan(page);
     await expect(page.locator('h1')).toHaveText('Fais ton inventaire');
-    await expect(page.locator('.usage-card')).toHaveCount(26);
+    await expect(page.locator('.usage-card')).toHaveCount(31);
     // 10 usages courants dépliés, les 16 autres repliés sous « Autres usages ».
     await expect(page.locator('.inventory > .inventory__grid > .usage-card')).toHaveCount(10);
     await expect(page.locator('.inventory__more')).not.toHaveAttribute('open', '');

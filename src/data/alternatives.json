@@ -4540,5 +4540,329 @@
         "Contenus YouTube toujours servis par YouTube"
       ]
     }
+  },
+  {
+    "id": "mullvad-vpn",
+    "name": "Mullvad VPN",
+    "url": "https://mullvad.net/en",
+    "categories": [
+      "vpn"
+    ],
+    "logo": "mullvad-vpn",
+    "pricing": "paid",
+    "openSource": true,
+    "jurisdiction": "SE",
+    "hostingCountry": null,
+    "summary": "VPN suédois sans e-mail ni mot de passe : un simple numéro de compte, au même prix quelle que soit la durée.",
+    "priceFrom": "5 €/mois",
+    "sources": [
+      "https://mullvad.net/en/pricing",
+      "https://mullvad.net/en/why-mullvad-vpn",
+      "https://mullvad.net/en/help/terms-service"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Inscription anonyme : ni e-mail ni mot de passe",
+        "Applis open source, auditées"
+      ],
+      "losses": [
+        "Payant uniquement, pas d’offre gratuite"
+      ]
+    }
+  },
+  {
+    "id": "proton-vpn",
+    "name": "Proton VPN",
+    "url": "https://protonvpn.com/",
+    "categories": [
+      "vpn"
+    ],
+    "logo": "proton-vpn",
+    "pricing": "freemium",
+    "openSource": true,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "VPN suisse avec une offre gratuite sans limite de données ni publicité ; applis open source.",
+    "priceNote": "Offre gratuite (serveurs dans 10 pays) ; plus de pays et de fonctions dans les offres payantes.",
+    "sources": [
+      "https://protonvpn.com/pricing",
+      "https://protonvpn.com/why-proton-vpn",
+      "https://protonvpn.com/features/trustworthy"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Offre gratuite sans limite de données ni pub",
+        "Applis open source et auditées"
+      ],
+      "losses": [
+        "Gratuit : serveurs dans 10 pays seulement"
+      ]
+    }
+  },
+  {
+    "id": "ivpn",
+    "name": "IVPN",
+    "url": "https://www.ivpn.net/en/",
+    "categories": [
+      "vpn"
+    ],
+    "logo": "ivpn",
+    "pricing": "paid",
+    "openSource": true,
+    "jurisdiction": "GI",
+    "hostingCountry": null,
+    "summary": "VPN sans e-mail à l’inscription (identifiant aléatoire), payable en liquide ou en Monero ; applis open source.",
+    "priceFrom": "6 $/mois",
+    "sources": [
+      "https://www.ivpn.net/en/pricing/",
+      "https://www.ivpn.net/en/services/",
+      "https://www.ivpn.net/blog/new-open-source-ivpn-website-subscribe-without-email/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Inscription sans e-mail, paiement en liquide possible",
+        "Applis et site open source"
+      ],
+      "losses": [
+        "Payant uniquement"
+      ]
+    }
+  },
+  {
+    "id": "tor-vpn",
+    "name": "Tor VPN",
+    "url": "https://download.torproject.org/tor-vpn-for-android/",
+    "categories": [
+      "vpn"
+    ],
+    "logo": "tor-vpn",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": null,
+    "summary": "Appli Android du projet Tor qui fait passer tes applis par le réseau Tor, gratuitement. Encore en bêta.",
+    "sources": [
+      "https://download.torproject.org/tor-vpn-for-android/",
+      "https://support.torproject.org/tor-vpn/getting-started/about-tor-vpn/",
+      "https://blog.torproject.org/tor-vpn-beta/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit pour toujours, logiciel libre",
+        "Chaque appli passe par son propre circuit Tor"
+      ],
+      "losses": [
+        "Bêta : le projet Tor déconseille de s’y fier pour des usages sensibles",
+        "Android seulement, connexion plus lente"
+      ]
+    }
+  },
+  {
+    "id": "quad9",
+    "name": "Quad9",
+    "url": "https://quad9.net/",
+    "categories": [
+      "dns"
+    ],
+    "logo": "quad9",
+    "pricing": "free",
+    "openSource": null,
+    "jurisdiction": "CH",
+    "hostingCountry": null,
+    "summary": "Service DNS gratuit d’une fondation suisse à but non lucratif, qui bloque les sites malveillants et ne garde pas ton adresse IP.",
+    "sources": [
+      "https://quad9.net/",
+      "https://quad9.net/service/privacy/",
+      "https://quad9.net/support/faq/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, géré par une fondation suisse sans but lucratif",
+        "Bloque les sites malveillants"
+      ],
+      "losses": [
+        "Ne bloque pas les publicités ni les pisteurs"
+      ]
+    }
+  },
+  {
+    "id": "nextdns",
+    "name": "NextDNS",
+    "url": "https://nextdns.io/",
+    "categories": [
+      "dns"
+    ],
+    "logo": "nextdns",
+    "pricing": "freemium",
+    "openSource": null,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Service DNS personnalisable qui bloque publicités, pisteurs et sites malveillants, gratuit jusqu’à 300 000 requêtes par mois.",
+    "sources": [
+      "https://nextdns.io/pricing",
+      "https://help.nextdns.io/t/p8hmvaw/what-happens-after-300k-queries"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Bloque pubs et pisteurs sur tous tes appareils",
+        "Réglages très fins, journal désactivable"
+      ],
+      "losses": [
+        "Gratuit limité à 300 000 requêtes par mois",
+        "Réglages un peu techniques"
+      ]
+    }
+  },
+  {
+    "id": "cake-wallet",
+    "name": "Cake Wallet",
+    "url": "https://cakewallet.com/",
+    "categories": [
+      "paiements"
+    ],
+    "logo": "cake-wallet",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Portefeuille open source pour Monero, Bitcoin et d’autres cryptomonnaies : tu gardes seul tes clés.",
+    "sources": [
+      "https://cakewallet.com/",
+      "https://docs.cakewallet.com/get-started"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Tu gardes seul tes clés, sans intermédiaire",
+        "Pas de frais d’envoi ou de réception (hors frais du réseau)"
+      ],
+      "losses": [
+        "Perds ta phrase de secours et tes fonds sont perdus",
+        "Cryptomonnaies volatiles"
+      ]
+    }
+  },
+  {
+    "id": "monero",
+    "name": "Monero",
+    "url": "https://www.getmonero.org/",
+    "categories": [
+      "paiements"
+    ],
+    "logo": "monero",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Cryptomonnaie open source pensée pour la confidentialité : les montants et les participants des transactions sont masqués.",
+    "sources": [
+      "https://www.getmonero.org/get-started/faq/",
+      "https://www.getmonero.org/downloads/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Transactions confidentielles par défaut",
+        "Projet communautaire, logiciel libre"
+      ],
+      "losses": [
+        "Valeur très volatile",
+        "Peu de commerçants l’acceptent"
+      ]
+    }
+  },
+  {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "url": "https://jellyfin.org/",
+    "categories": [
+      "medias"
+    ],
+    "logo": "jellyfin",
+    "pricing": "free",
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "self-hosted",
+    "summary": "Logiciel libre pour regarder tes films, séries et musiques depuis ton propre serveur, sans abonnement ni pistage.",
+    "sources": [
+      "https://jellyfin.org/",
+      "https://jellyfin.org/docs/general/about/",
+      "https://jellyfin.org/downloads/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Gratuit, sans offre premium ni pistage",
+        "Tes fichiers restent chez toi"
+      ],
+      "losses": [
+        "Il faut un ordinateur ou un serveur allumé chez toi",
+        "Installation plus technique que Plex"
+      ]
+    }
+  },
+  {
+    "id": "gandi",
+    "name": "Gandi",
+    "url": "https://www.gandi.net/en",
+    "categories": [
+      "domaines"
+    ],
+    "logo": "gandi",
+    "pricing": "paid",
+    "openSource": false,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Bureau d’enregistrement de noms de domaine français, avec protection gratuite de tes coordonnées dans l’annuaire public (WHOIS).",
+    "sources": [
+      "https://www.gandi.net/en/about-us",
+      "https://docs.gandi.net/en/domain_names/common_operations/whois_privacy.html"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Entreprise française, soumise au RGPD",
+        "Coordonnées masquées gratuitement dans le WHOIS"
+      ],
+      "losses": [
+        "Prix des domaines variables selon l’extension"
+      ]
+    }
+  },
+  {
+    "id": "ovhcloud",
+    "name": "OVHcloud",
+    "url": "https://www.ovhcloud.com/en/domains/register-domain-name/",
+    "categories": [
+      "domaines"
+    ],
+    "logo": "ovhcloud",
+    "pricing": "paid",
+    "openSource": false,
+    "jurisdiction": "FR",
+    "hostingCountry": null,
+    "summary": "Hébergeur français qui enregistre aussi tes noms de domaine (.fr, .com…), avec des serveurs en Europe.",
+    "sources": [
+      "https://www.ovhcloud.com/en/domains/register-domain-name/",
+      "https://www.ovhcloud.com/en/domains/tld/fr/",
+      "https://www.ovhcloud.com/en-gb/terms-and-conditions/"
+    ],
+    "verifiedAt": "2026-11-25",
+    "tradeoffs": {
+      "gains": [
+        "Entreprise française, soumise au RGPD",
+        "Domaine, mail et hébergement au même endroit"
+      ],
+      "losses": [
+        "Interface chargée pour un débutant",
+        "Le prix augmente souvent au renouvellement"
+      ]
+    }
   }
 ]

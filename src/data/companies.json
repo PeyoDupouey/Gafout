@@ -128,5 +128,25 @@
     "id": "yahoo",
     "label": "Yahoo",
     "group": "autre"
+  },
+  {
+    "id": "paypal",
+    "label": "PayPal",
+    "group": "autre"
+  },
+  {
+    "id": "coinbase",
+    "label": "Coinbase",
+    "group": "autre"
+  },
+  {
+    "id": "plex",
+    "label": "Plex",
+    "group": "autre"
+  },
+  {
+    "id": "godaddy",
+    "label": "GoDaddy",
+    "group": "autre"
   }
 ]

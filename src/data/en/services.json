@@ -12,5 +12,14 @@
   "apple-notes": "Notes (Apple)",
   "google-traduction": "Google Translate",
   "icloud-contacts": "iCloud Contacts",
-  "photos-icloud": "iCloud Photos"
+  "photos-icloud": "iCloud Photos",
+  "icloud-private-relay": "iCloud Private Relay",
+  "edge-secure-network": "Edge Secure Network",
+  "google-public-dns": "Google Public DNS",
+  "google-wallet": "Google Wallet",
+  "apple-pay": "Apple Pay",
+  "paypal": "PayPal",
+  "coinbase": "Coinbase",
+  "plex": "Plex",
+  "godaddy": "GoDaddy"
 }

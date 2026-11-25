@@ -467,6 +467,50 @@
           "https://www.willkie.com/publications/2018/04/sec-fines-yahoo-for-failure-to-disclose-breach"
         ]
       }
+    ],
+    "paypal": [
+      {
+        "kind": "sanction",
+        "date": "2025-01",
+        "text": "Le régulateur financier de New York a infligé 2 millions de dollars d’amende à PayPal : en 2022, des formulaires fiscaux affichaient les numéros de sécurité sociale en clair, et des pirates y ont accédé faute de double authentification obligatoire.",
+        "sources": [
+          "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20250123"
+        ],
+        "amount": {
+          "value": 2000000,
+          "currency": "USD"
+        }
+      }
+    ],
+    "coinbase": [
+      {
+        "kind": "fuite",
+        "date": "2025-05",
+        "text": "Coinbase a révélé que des employés de son support, soudoyés par des criminels, avaient copié des données de clients : noms, adresses, pièces d’identité, soldes et historiques de transactions, pour monter des arnaques.",
+        "sources": [
+          "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists"
+        ]
+      }
+    ],
+    "plex": [
+      {
+        "kind": "fuite",
+        "date": "2022-08",
+        "text": "Plex a signalé qu’un tiers avait accédé à une partie de ses données : adresses e-mail, noms d’utilisateur et mots de passe chiffrés. Tous les comptes ont dû changer de mot de passe.",
+        "sources": [
+          "https://forums.plex.tv/t/important-notice-of-a-potential-data-breach-24th-of-august-2022/806518"
+        ]
+      }
+    ],
+    "godaddy": [
+      {
+        "kind": "sanction",
+        "date": "2025-05",
+        "text": "La FTC (États-Unis) a imposé à GoDaddy un programme de sécurité contrôlé par un auditeur indépendant : ses failles de sécurité ont entraîné plusieurs piratages majeurs de ses hébergements entre 2019 et 2022.",
+        "sources": [
+          "https://www.ftc.gov/news-events/news/press-releases/2025/05/ftc-finalizes-order-godaddy-over-data-security-failures"
+        ]
+      }
     ]
   },
   "services": {

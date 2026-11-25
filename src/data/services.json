@@ -1266,5 +1266,133 @@
       "source": "https://www.spotify.com/is-en/legal/privacy-policy/",
       "verifiedAt": "2026-11-17"
     }
+  },
+  {
+    "id": "icloud-private-relay",
+    "name": "iCloud Private Relay",
+    "company": "apple",
+    "category": "vpn",
+    "logo": "icloud",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "edge-secure-network",
+    "name": "Edge Secure Network",
+    "company": "microsoft",
+    "category": "vpn",
+    "logo": "edge",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://aka.ms/privacyresponse",
+      "controller": "Microsoft Ireland Operations Limited",
+      "source": "https://www.microsoft.com/en-us/privacy/privacystatement",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "google-public-dns",
+    "name": "Google Public DNS",
+    "company": "google",
+    "category": "dns",
+    "logo": "google-public-dns",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "google-wallet",
+    "name": "Google Wallet",
+    "company": "google",
+    "category": "paiements",
+    "logo": "google-wallet",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://support.google.com/policies?p=privpol_privts&hl=fr",
+      "controller": "Google Ireland Limited",
+      "source": "https://policies.google.com/privacy?hl=fr",
+      "verifiedAt": "2026-11-16"
+    }
+  },
+  {
+    "id": "apple-pay",
+    "name": "Apple Pay",
+    "company": "apple",
+    "category": "paiements",
+    "logo": "apple-pay",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.apple.com/legal/privacy/contact/",
+      "controller": "Apple Distribution International Limited",
+      "source": "https://www.apple.com/legal/privacy/en-ww/",
+      "verifiedAt": "2026-11-17"
+    }
+  },
+  {
+    "id": "paypal",
+    "name": "PayPal",
+    "company": "paypal",
+    "category": "paiements",
+    "logo": "paypal",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://www.paypal.com/us/cshelp/article/how-can-i-submit-a-question-regarding-paypal%E2%80%99s-privacy-practices-help370",
+      "controller": "PayPal (Europe) S.à r.l. et Cie, S.C.A.",
+      "source": "https://www.paypal.com/us/legalhub/paypal/privacy-full",
+      "verifiedAt": "2026-11-25"
+    }
+  },
+  {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "company": "coinbase",
+    "category": "paiements",
+    "logo": "coinbase",
+    "gdpr": {
+      "channel": "email",
+      "email": "dpo@coinbase.com",
+      "target": "https://www.coinbase.com/legal/privacy",
+      "controller": null,
+      "source": "https://www.coinbase.com/legal/privacy",
+      "verifiedAt": "2026-11-25"
+    }
+  },
+  {
+    "id": "plex",
+    "name": "Plex",
+    "company": "plex",
+    "category": "medias",
+    "logo": "plex",
+    "gdpr": {
+      "channel": "form",
+      "target": "https://preferences.plex.tv/",
+      "controller": null,
+      "source": "https://www.plex.tv/about/privacy-legal/",
+      "verifiedAt": "2026-11-25"
+    }
+  },
+  {
+    "id": "godaddy",
+    "name": "GoDaddy",
+    "company": "godaddy",
+    "category": "domaines",
+    "logo": "godaddy",
+    "gdpr": {
+      "channel": "email",
+      "email": "privacy@godaddy.com",
+      "target": "https://www.godaddy.com/legal/agreements/privacy-policy",
+      "controller": null,
+      "source": "https://www.godaddy.com/legal/agreements/privacy-policy",
+      "verifiedAt": "2026-11-25"
+    }
   }
 ]

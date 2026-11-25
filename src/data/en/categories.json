@@ -24,5 +24,10 @@
   "clavier": { "label": "Phone keyboard", "possessive": "your keyboard", "weightReason": "The keyboard sees everything you type, passwords and messages included." },
   "traduction": { "label": "Translation", "possessive": "your translations", "weightReason": "The texts you translate can be personal or professional." },
   "contacts": { "label": "Contacts", "possessive": "your contacts", "weightReason": "Your address book also holds your friends' and family's data." },
-  "podcasts": { "label": "Podcasts", "possessive": "your podcasts", "weightReason": "What you listen to says a lot about your interests." }
+  "podcasts": { "label": "Podcasts", "possessive": "your podcasts", "weightReason": "What you listen to says a lot about your interests." },
+  "vpn": { "label": "VPN", "possessive": "your connection", "weightReason": "A VPN sees all your browsing: it has to be trustworthy.", "note": "A VPN hides your IP address from websites and your browsing from your Internet provider, but the VPN itself sees everything: pick one that does not live off your data." },
+  "dns": { "label": "DNS", "possessive": "your DNS queries", "weightReason": "DNS sees the name of every site you visit.", "note": "DNS is the Internet’s phone book: it turns “gafout.com” into a server address. Whoever runs yours sees the list of sites you visit." },
+  "paiements": { "label": "Payments and crypto", "possessive": "your payments", "weightReason": "Your payments reveal where you go, what you buy and how much you spend.", "note": "Cash remains the most discreet way to pay. Cryptocurrencies are volatile: their value can drop sharply, never put in more than you can afford to lose." },
+  "medias": { "label": "Personal films and series", "possessive": "your media library", "weightReason": "What you watch says a lot about you." },
+  "domaines": { "label": "Domain names", "possessive": "your domain names", "weightReason": "Your domain name carries your website and often your email address." }
 }

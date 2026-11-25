@@ -1967,5 +1967,146 @@
    ]
   },
   "priceNote": "Free; optional one-time payment to support the project."
+ },
+ "mullvad-vpn": {
+  "summary": "Swedish VPN with no email or password: just an account number, at the same price whatever the duration.",
+  "tradeoffs": {
+   "gains": [
+    "Anonymous sign-up: no email or password",
+    "Open-source, audited apps"
+   ],
+   "losses": [
+    "Paid only, no free plan"
+   ]
+  },
+  "priceFrom": "€5/month"
+ },
+ "proton-vpn": {
+  "summary": "Swiss VPN with a free plan with no data limit or ads; open-source apps.",
+  "tradeoffs": {
+   "gains": [
+    "Free plan with no data limit or ads",
+    "Open-source, audited apps"
+   ],
+   "losses": [
+    "Free: servers in 10 countries only"
+   ]
+  },
+  "priceNote": "Free plan (servers in 10 countries); more countries and features on paid plans."
+ },
+ "ivpn": {
+  "summary": "VPN with no email at sign-up (random ID), payable in cash or Monero; open-source apps.",
+  "tradeoffs": {
+   "gains": [
+    "Sign-up without email, cash payment possible",
+    "Open-source apps and website"
+   ],
+   "losses": [
+    "Paid only"
+   ]
+  },
+  "priceFrom": "$6/month"
+ },
+ "tor-vpn": {
+  "summary": "Android app from the Tor Project that routes your apps through the Tor network, for free. Still in beta.",
+  "tradeoffs": {
+   "gains": [
+    "Free forever, free software",
+    "Each app gets its own Tor circuit"
+   ],
+   "losses": [
+    "Beta: the Tor Project advises against relying on it for sensitive use",
+    "Android only, slower connection"
+   ]
+  }
+ },
+ "quad9": {
+  "summary": "Free DNS service from a Swiss non-profit foundation that blocks malicious sites and does not keep your IP address.",
+  "tradeoffs": {
+   "gains": [
+    "Free, run by a Swiss non-profit foundation",
+    "Blocks malicious sites"
+   ],
+   "losses": [
+    "Does not block ads or trackers"
+   ]
+  }
+ },
+ "nextdns": {
+  "summary": "Customisable DNS service that blocks ads, trackers and malicious sites, free up to 300,000 queries a month.",
+  "tradeoffs": {
+   "gains": [
+    "Blocks ads and trackers on all your devices",
+    "Very fine settings, logs can be turned off"
+   ],
+   "losses": [
+    "Free plan limited to 300,000 queries a month",
+    "Somewhat technical settings"
+   ]
+  }
+ },
+ "cake-wallet": {
+  "summary": "Open-source wallet for Monero, Bitcoin and other cryptocurrencies: you alone hold your keys.",
+  "tradeoffs": {
+   "gains": [
+    "You alone hold your keys, no middleman",
+    "No fees to send or receive (besides network fees)"
+   ],
+   "losses": [
+    "Lose your recovery phrase and your funds are gone",
+    "Volatile cryptocurrencies"
+   ]
+  }
+ },
+ "monero": {
+  "summary": "Open-source cryptocurrency designed for privacy: transaction amounts and participants are hidden.",
+  "tradeoffs": {
+   "gains": [
+    "Private transactions by default",
+    "Community project, free software"
+   ],
+   "losses": [
+    "Very volatile value",
+    "Few merchants accept it"
+   ]
+  }
+ },
+ "jellyfin": {
+  "summary": "Free software to watch your films, series and music from your own server, with no subscription or tracking.",
+  "tradeoffs": {
+   "gains": [
+    "Free, no premium plan or tracking",
+    "Your files stay at home"
+   ],
+   "losses": [
+    "You need a computer or server running at home",
+    "More technical setup than Plex"
+   ]
+  }
+ },
+ "gandi": {
+  "summary": "French domain name registrar, with free protection of your details in the public directory (WHOIS).",
+  "tradeoffs": {
+   "gains": [
+    "French company, subject to the GDPR",
+    "Details hidden for free in WHOIS"
+   ],
+   "losses": [
+    "Domain prices vary by extension"
+   ]
+  }
+ },
+ "ovhcloud": {
+  "summary": "French hosting company that also registers your domain names (.fr, .com…), with servers in Europe.",
+  "tradeoffs": {
+   "gains": [
+    "French company, subject to the GDPR",
+    "Domain, email and hosting in one place"
+   ],
+   "losses": [
+    "Busy interface for a beginner",
+    "Price often goes up at renewal"
+   ]
+  }
  }
 }

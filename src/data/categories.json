@@ -218,5 +218,48 @@
     "icon": "podcast",
     "weight": 1,
     "weightReason": "Ce que tu écoutes en dit long sur tes centres d’intérêt."
+  },
+  {
+    "id": "vpn",
+    "label": "VPN",
+    "possessive": "ta connexion",
+    "icon": "vpn",
+    "weight": 1,
+    "weightReason": "Un VPN voit passer toute ta navigation : il doit être digne de confiance.",
+    "note": "Un VPN cache ton adresse IP aux sites et ta navigation à ton fournisseur d’accès, mais le VPN, lui, voit tout : choisis-en un qui ne vit pas de tes données."
+  },
+  {
+    "id": "dns",
+    "label": "DNS",
+    "possessive": "tes requêtes DNS",
+    "icon": "globe",
+    "weight": 1,
+    "weightReason": "Le DNS voit le nom de chaque site que tu visites.",
+    "note": "Le DNS, c’est l’annuaire d’Internet : il traduit « gafout.com » en adresse de serveur. Celui que tu utilises voit donc la liste des sites que tu visites."
+  },
+  {
+    "id": "paiements",
+    "label": "Paiements et crypto",
+    "possessive": "tes paiements",
+    "icon": "card",
+    "weight": 2,
+    "weightReason": "Tes paiements révèlent où tu vas, ce que tu achètes et combien tu dépenses.",
+    "note": "L’argent liquide reste le moyen de paiement le plus discret. Les cryptomonnaies sont volatiles : leur valeur peut fortement baisser, ne mets jamais plus que ce que tu peux perdre."
+  },
+  {
+    "id": "medias",
+    "label": "Films et séries perso",
+    "possessive": "ta médiathèque",
+    "icon": "tv",
+    "weight": 1,
+    "weightReason": "Ce que tu regardes en dit long sur toi."
+  },
+  {
+    "id": "domaines",
+    "label": "Noms de domaine",
+    "possessive": "tes noms de domaine",
+    "icon": "link",
+    "weight": 1,
+    "weightReason": "Ton nom de domaine porte ton site et souvent ton adresse mail."
   }
 ]

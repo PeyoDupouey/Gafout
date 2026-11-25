@@ -41,6 +41,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   `git checkout -- package-lock.json && git pull && npm ci && npm run build && npm run preview`
 - Don : bouton « Offre-moi un café ☕ » (vert, en-tête) = simple lien vers https://liberapay.com/Peyo/donate
   (surchargeable par PUBLIC_DONATION_URL). Aucun widget ni image Liberapay.
+- Parrainage (choix du porteur, 25/11) : champ `referral` (Proton uniquement, https://pr.tn/ref/TNJQVAZQ, 20 $ de crédit
+  Proton pour le filleul et le porteur si offre payante). Affiché SEULEMENT dans le bilan après le choix de l'alternative,
+  jamais sur les fiches/comparatifs (testé) ; règle expliquée sur /nos-criteres#parrainage.
 - Contact : gafout_contact@proton.me (mentions légales + lien « Contact » du pied de page, en mailto).
 
 ## 3. Direction artistique « A0 violette »

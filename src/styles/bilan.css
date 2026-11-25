@@ -823,3 +823,21 @@
     margin-inline: 12px;
   }
 }
+
+/* Parrainage : affiché seulement une fois l'alternative choisie, discret et signalé comme tel. */
+.referral {
+  display: grid;
+  gap: var(--s-1);
+  justify-items: start;
+  padding: var(--s-2);
+  border-radius: 16px;
+  background: var(--brand-soft);
+  font-size: var(--fs-label);
+}
+.referral p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.referral strong {
+  color: var(--ink);
+}

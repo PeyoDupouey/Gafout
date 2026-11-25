@@ -117,6 +117,22 @@ describe('alternatives', () => {
   });
 });
 
+describe('parrainages', () => {
+  it('seulement chez Proton, sur un lien Proton, en plus du site officiel', () => {
+    const withReferral = alternatives.filter((a) => a.referral);
+    expect(withReferral.map((a) => a.id).sort()).toEqual(['lumo', 'proton-calendar', 'proton-drive', 'proton-mail', 'proton-meet', 'proton-pass']);
+    for (const a of withReferral) {
+      expect(new URL(a.referral!.url).hostname, a.id).toMatch(/^(pr\.tn|(.+\.)?proton\.me)$/);
+      expect(a.url, a.id).not.toBe(a.referral!.url);
+    }
+  });
+  it('ne sont jamais affichés sur les fiches (seulement dans le bilan, après le choix)', async () => {
+    const { readFileSync } = await import('node:fs');
+    expect(readFileSync('src/components/content/AlternativeCard.astro', 'utf8')).not.toMatch(/referral/);
+    expect(readFileSync('src/components/content/ComparisonTable.astro', 'utf8')).not.toMatch(/referral/);
+  });
+});
+
 describe('alternatives écartées', () => {
   it('sont valides, avec une raison, une date et au moins une source', () => {
     for (const e of excluded) expect(() => excludedSchema.parse(e), e.id).not.toThrow();

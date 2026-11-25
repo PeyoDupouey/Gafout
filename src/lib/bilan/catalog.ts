@@ -19,6 +19,8 @@ export interface BilanItem {
   closest?: string[];
   /** Ce qu'on gagne et ce qu'on perd par rapport au service GAFAM (alternatives uniquement). */
   tradeoffs?: { gains: string[]; losses: string[] };
+  /** Lien de parrainage, montré seulement une fois l'alternative choisie (alternatives uniquement). */
+  referral?: string;
 }
 
 export interface BilanCategory {
@@ -39,7 +41,7 @@ export interface BilanCategory {
 interface Input {
   categories: Category[];
   services: Pick<Service, 'id' | 'name' | 'company' | 'category' | 'logo' | 'closest'>[];
-  alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo' | 'caveats' | 'tradeoffs'>[];
+  alternatives: Pick<Alternative, 'id' | 'name' | 'url' | 'categories' | 'logo' | 'caveats' | 'tradeoffs' | 'referral'>[];
 }
 
 const item = (x: { id: string; name: string; logo: string | null }): BilanItem => ({
@@ -66,7 +68,7 @@ export function buildBilanCatalog({ categories, services, alternatives }: Input)
       alternatives: alternatives
         .filter((a) => a.categories.includes(c.id))
         .sort((a, b) => a.name.localeCompare(b.name, 'fr'))
-        .map((a) => ({ ...item(a), url: a.url, ...(a.caveats ? { reserved: true } : {}), ...(a.tradeoffs ? { tradeoffs: a.tradeoffs } : {}) })),
+        .map((a) => ({ ...item(a), url: a.url, ...(a.caveats ? { reserved: true } : {}), ...(a.tradeoffs ? { tradeoffs: a.tradeoffs } : {}), ...(a.referral ? { referral: a.referral.url } : {}) })),
     }))
     .filter((c) => c.services.length > 0);
 }

@@ -133,6 +133,19 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   <h2>Étudiées, puis écartées</h2>
   <ExcludedList items={[...excluded].sort(byName)} showUsage={usageLabel} />
 
+  <h2 id="parrainage">Liens de parrainage : notre règle</h2>
+  <p>
+    Gafout ne touche aucune commission et ne classe aucune alternative. Une seule exception, signalée : le porteur du
+    projet utilise Proton et a un lien de parrainage. Si tu prends une offre payante Proton avec ce lien, tu reçois 20 $ de
+    crédit Proton, et le porteur aussi (crédit Proton, pas de l’argent ; conditions sur la
+    <a class="link" href="https://proton.me/support/referral-program" target="_blank" rel="noopener noreferrer external">page officielle de Proton</a>).
+  </p>
+  <ul>
+    <li>Ce lien n’apparaît <strong>jamais</strong> sur les fiches ni dans les comparatifs : seulement dans ton bilan, <strong>après</strong> que tu as choisi Proton toi-même.</li>
+    <li>Il n’influence ni l’ordre (toujours alphabétique) ni la présence d’une alternative.</li>
+    <li>Le lien officiel normal reste toujours disponible : tu n’es jamais obligé de passer par le parrainage.</li>
+  </ul>
+
   <h2>Tu as repéré une erreur ?</h2>
   <p>
     Un service a changé ses pratiques, ou une source est dépassée ? Signale-le sur

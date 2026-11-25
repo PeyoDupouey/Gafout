@@ -117,6 +117,12 @@ export const alternativeSchema = z.object({
       losses: z.array(z.string().min(5).max(110)).max(4),
     })
     .optional(),
+  /**
+   * Lien de parrainage du porteur (ex. Proton : 20 $ de crédit pour le filleul et pour le porteur, si offre payante).
+   * Affiché UNIQUEMENT dans le bilan, après que la personne a choisi cette alternative : jamais sur les fiches,
+   * il n'influence ni l'ordre ni la présence d'une alternative (voir /nos-criteres#parrainage).
+   */
+  referral: z.object({ url: httpsUrl }).optional(),
   /** Badge « Engagement écologique » : engagement concret et sourcé (voir src/lib/alternatives/ecology.ts). */
   ecology: z
     .object({ level: z.enum(['certified', 'declared']), text: z.string().min(20), sources: z.array(httpsUrl).min(1) })

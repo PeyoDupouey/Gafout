@@ -1010,7 +1010,10 @@
         "Moins de fonctions que les grands assistants"
       ]
     },
-    "priceFrom": "9,99 $/mois"
+    "priceFrom": "9,99 $/mois",
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
+    }
   },
   {
     "id": "mailbox-org",
@@ -1461,6 +1464,9 @@
         "Partage avec un agenda Google moins fluide",
         "Moins d’intégrations avec d’autres applis"
       ]
+    },
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
     }
   },
   {
@@ -1500,6 +1506,9 @@
         "Moins d’espace gratuit que Google Drive",
         "Édition de documents en ligne plus limitée"
       ]
+    },
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
     }
   },
   {
@@ -1537,7 +1546,10 @@
         "Recherche dans les mails plus limitée"
       ]
     },
-    "priceFrom": "4,99 $/mois"
+    "priceFrom": "4,99 $/mois",
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
+    }
   },
   {
     "id": "proton-meet",
@@ -1571,7 +1583,10 @@
         "Moins de fonctions qu’un outil de réunion complet"
       ]
     },
-    "priceFrom": "7,99 $/mois"
+    "priceFrom": "7,99 $/mois",
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
+    }
   },
   {
     "id": "proton-pass",
@@ -1607,6 +1622,9 @@
         "Certaines options réservées à Pass Plus",
         "Plus récent que les gestionnaires installés"
       ]
+    },
+    "referral": {
+      "url": "https://pr.tn/ref/TNJQVAZQ"
     }
   },
   {

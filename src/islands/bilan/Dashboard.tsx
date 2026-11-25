@@ -411,6 +411,22 @@ function ServiceCard({
             </div>
           )}
 
+          {/* Parrainage : seulement APRÈS le choix de l'alternative, pour ne jamais influencer ce choix. */}
+          {target?.referral && (
+            <div class="referral">
+              <p>
+                <strong>Tu as choisi {target.name}.</strong> Si tu prends une offre payante, le lien de parrainage du
+                porteur de Gafout te donne 20 $ de crédit Proton (et lui en donne autant). Ça ne change rien à nos fiches.{' '}
+                <a class="link" href="/nos-criteres#parrainage">
+                  Pourquoi ?
+                </a>
+              </p>
+              <a class="btn btn--secondary btn--compact" href={target.referral} target="_blank" rel="noopener noreferrer external sponsored">
+                Ouvrir {target.name} avec le parrainage
+              </a>
+            </div>
+          )}
+
           <div class="segmented" role="radiogroup" aria-label={`Statut de ${service.name}`}>
             {STATUSES.map((s) => (
               <label key={s.id} class={`segmented__option segmented__option--${s.id}`}>

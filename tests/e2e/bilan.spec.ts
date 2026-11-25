@@ -205,3 +205,27 @@ test('bilan : choisir une alternative affiche ce qu’on gagne et ce qu’on per
   await expect(box.locator('.tradeoffs__title')).toHaveText('Proton Mail par rapport à Gmail');
   await expect(box.getByRole('list', { name: 'Ce que tu gagnes' }).locator('li').first()).toBeVisible();
 });
+
+test('parrainage Proton : invisible avant le choix, affiché seulement après avoir choisi Proton', async ({ page }) => {
+  // Jamais sur les fiches.
+  await page.goto('/alternatives/gmail');
+  await expect(page.locator('a[href*="pr.tn"]')).toHaveCount(0);
+
+  await page.goto('/bilan');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('checkbox', { name: 'Gmail', exact: true }).check();
+  await page.getByRole('button', { name: 'Voir mon bilan' }).click();
+  await expect(page.locator('a[href*="pr.tn"]')).toHaveCount(0);
+
+  await page.getByLabel('Remplacer Gmail par').selectOption({ label: 'Tuta' });
+  await expect(page.locator('a[href*="pr.tn"]')).toHaveCount(0);
+
+  await page.getByLabel('Remplacer Gmail par').selectOption({ label: 'Proton Mail' });
+  const link = page.getByRole('link', { name: 'Ouvrir Proton Mail avec le parrainage' });
+  await expect(link).toHaveAttribute('href', 'https://pr.tn/ref/TNJQVAZQ');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', /sponsored/);
+  await expect(page.locator('.referral').getByRole('link', { name: 'Pourquoi ?' })).toHaveAttribute('href', '/nos-criteres#parrainage');
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+});

@@ -91,3 +91,15 @@ test('kit gratuit : tableau calculé depuis les fiches, lien vers chaque usage',
   await expect(mail).toContainText('Thunderbird');
   await expect(mail.getByRole('link', { name: 'Mail' })).toHaveAttribute('href', '/alternatives/messagerie');
 });
+
+test('llms-full.txt liste toutes les alternatives, /a-propos explique comment citer Gafout', async ({ page, request }) => {
+  const full = await request.get('/llms-full.txt');
+  expect(full.status()).toBe(200);
+  const txt = await full.text();
+  expect(txt).toContain('## Mail');
+  expect(txt).toContain('Proton Mail (https://proton.me/mail)');
+  expect(txt).not.toContain('pr.tn'); // jamais de lien de parrainage hors du bilan
+  await page.goto('/a-propos');
+  await expect(page.locator('#citer')).toHaveText('Comment citer Gafout');
+  await expect(page.locator('blockquote.citation')).toContainText('Gafout (https://gafout.com) est un site français');
+});

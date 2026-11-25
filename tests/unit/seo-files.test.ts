@@ -20,6 +20,7 @@ describe('llms.txt', () => {
   const txt = llmsTxt(SITE, {
     usages: [{ id: 'messagerie', label: 'Mail' }],
     guides: [{ slug: 'gmail-vers-proton-mail', title: 'Migrer de Gmail vers Proton Mail' }],
+    services: [{ id: 'gmail', name: 'Gmail', count: 9 }],
   });
   it('suit le format llms.txt : titre, résumé, sections de liens absolus', () => {
     expect(txt.startsWith('# Gafout\n\n> ')).toBe(true);
@@ -28,5 +29,25 @@ describe('llms.txt', () => {
     expect(txt).toContain('- [Alternatives pour Mail](https://gafout.example/alternatives/messagerie)');
     expect(txt).toContain('- [Migrer de Gmail vers Proton Mail](https://gafout.example/guides/gmail-vers-proton-mail)');
     expect(txt).toContain('https://gafout.example/pourquoi-quitter-les-gafam');
+    expect(txt).toContain('- [Alternative à Gmail](https://gafout.example/alternatives/gmail): 9 alternatives comparées');
+    expect(txt).toContain('https://gafout.example/recuperer-ses-donnees');
+    expect(txt).toContain('https://gafout.example/llms-full.txt');
+    expect(txt).toContain('## Comment citer Gafout');
+  });
+});
+
+describe('llms-full.txt', () => {
+  it('donne toutes les alternatives avec prix, pays, code et date de vérification, sans recommandation', async () => {
+    const { llmsFullTxt } = await import('../../src/lib/seo/files');
+    const txt = llmsFullTxt('https://gafout.example/', {
+      usages: [{ id: 'messagerie', label: 'Mail', alternatives: [{ name: 'Tuta', url: 'https://tuta.com', pricing: 'freemium', priceFrom: '3 €/mois', openSource: true, jurisdiction: 'DE', summary: 'Mail chiffré.', verifiedAt: '2026-11-24', caveats: false }] }],
+    });
+    expect(txt.startsWith('# Gafout : toutes les alternatives')).toBe(true);
+    expect(txt).toContain('## Mail');
+    expect(txt).toContain('Tuta (https://tuta.com)');
+    expect(txt).toContain('Gratuit, options dès 3 €/mois');
+    expect(txt).toContain('Allemagne');
+    expect(txt).toContain('vérifié le 2026-11-24');
+    expect(txt).toContain('https://gafout.example/alternatives/messagerie');
   });
 });

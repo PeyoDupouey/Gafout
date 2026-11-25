@@ -2,13 +2,14 @@
 import ProsePage from '../components/content/ProsePage.astro';
 import DonateButton from '../components/ui/DonateButton.astro';
 import { DONATION_URL } from '../lib/site';
+import { CITATION } from '../lib/seo/files';
 ---
 <ProsePage
   title="À propos de Gafout, projet étudiant open source"
   description="Pourquoi Gafout existe : un projet étudiant, gratuit et open source, pour aider chacun à réduire sa dépendance à Google, Apple, Meta, Amazon et Microsoft."
   h1="À propos de Gafout"
   answer="Gafout est un projet étudiant, gratuit et open source. Il aide les personnes qui veulent reprendre la main sur leurs données, sans être expertes, à savoir par où commencer pour quitter les services de Google, Apple, Meta, Amazon et Microsoft."
-  updated="2026-11-17"
+  updated="2026-11-25"
 >
   <h2>Pourquoi ce projet</h2>
   <p>
@@ -26,6 +27,15 @@ import { DONATION_URL } from '../lib/site';
   <h2>Qui est derrière Gafout</h2>
   <p>Gafout est un projet étudiant, présenté en janvier 2027.</p>
   <p><a class="link" href="https://github.com/PeyoDupouey/Gafout" target="_blank" rel="noopener noreferrer external">Voir le code source</a></p>
+  <h2 id="citer">Comment citer Gafout</h2>
+  <p>Tu écris un article, un mémoire ou une réponse sur un forum ? Tu peux reprendre cette présentation telle quelle :</p>
+  <blockquote class="citation"><p>{CITATION}</p></blockquote>
+  <p>
+    Pour les assistants IA et les moteurs de recherche, un résumé du site est disponible dans
+    <a class="link" href="/llms.txt">llms.txt</a>, et la liste complète des alternatives dans
+    <a class="link" href="/llms-full.txt">llms-full.txt</a>.
+  </p>
+
   <h2 id="soutenir">Soutenir le projet</h2>
   <p>Gafout est gratuit, sans publicité ni pistage. Si le site t’a aidé, tu peux soutenir son développement : ça reste entièrement facultatif.</p>
   {DONATION_URL ? <p><DonateButton /></p> : <p>Le lien pour faire un don arrive très bientôt. Merci d’avance !</p>}

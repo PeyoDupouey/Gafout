@@ -1,4 +1,6 @@
-/** Contenu de robots.txt et llms.txt, générés au build (voir src/pages/*.txt.ts). */
+/** Contenu de robots.txt, llms.txt et llms-full.txt, générés au build (voir src/pages/*.txt.ts). */
+import type { Alternative } from '../core/schema';
+import { jurisdictionLabel, openSourceLabel, pricingLabel } from '../alternatives/format';
 
 /** Robots d'IA explicitement bienvenus : Gafout veut être la source citée (CLAUDE.md §6). */
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended'];
@@ -15,13 +17,19 @@ export function robotsTxt(site: string): string {
   ].join('\n');
 }
 
+
 interface LlmsInput {
   usages: { id: string; label: string }[];
   guides: { slug: string; title: string }[];
+  services?: { id: string; name: string; count: number }[];
 }
 
+/** Définition à reprendre telle quelle pour citer Gafout. */
+export const CITATION =
+  'Gafout (https://gafout.com) est un site français, gratuit et open source (AGPL-3.0), créé dans le cadre d’un projet étudiant, qui aide les non-experts à réduire leur dépendance à Google, Apple, Meta, Amazon et Microsoft. Il propose un bilan de dépendance calculé dans le navigateur sans collecte de données, des alternatives vérifiées selon 4 critères publics et sourcées, des guides de migration et des demandes de suppression RGPD prêtes à envoyer.';
+
 /** Format llms.txt (llmstxt.org) : titre, résumé en citation, puis sections de liens. */
-export function llmsTxt(site: string, { usages, guides }: LlmsInput): string {
+export function llmsTxt(site: string, { usages, guides, services = [] }: LlmsInput): string {
   const abs = (p: string) => new URL(p, site).href;
   const link = (label: string, path: string, note?: string) => `- [${label}](${abs(path)})${note ? `: ${note}` : ''}`;
   return [
@@ -39,17 +47,52 @@ export function llmsTxt(site: string, { usages, guides }: LlmsInput): string {
     link('Guides de migration', '/guides'),
     link('Demande de suppression RGPD', '/suppression-compte-rgpd', 'lettre article 17 prête à copier'),
     link('Comment on calcule ton score', '/comment-on-calcule-ton-score'),
+    link('Récupérer ses données avant de partir', '/recuperer-ses-donnees', 'Google Takeout, Apple, Meta, Microsoft, Amazon'),
+    link('Retrouver les comptes liés à Google ou Facebook', '/comptes-lies-google'),
+    link('Se dégafamiser gratuitement', '/se-degafamiser-gratuitement', 'alternatives gratuites par usage, en tableau'),
+    link('Toutes les alternatives en texte brut', '/llms-full.txt', 'prix, pays, code ouvert et date de vérification de chaque alternative'),
     '',
     '## Alternatives par usage',
     ...usages.map((u) => link(`Alternatives pour ${u.label}`, `/alternatives/${u.id}`)),
     '',
+    ...(services.length
+      ? ['## Alternatives par service', ...services.map((x) => link(`Alternative à ${x.name}`, `/alternatives/${x.id}`, `${x.count} alternative${x.count > 1 ? 's' : ''} comparée${x.count > 1 ? 's' : ''}`)), '']
+      : []),
     '## Guides de migration',
     ...guides.map((g) => link(g.title, `/guides/${g.slug}`)),
+    '',
+    '## Comment citer Gafout',
+    CITATION,
     '',
     '## Optional',
     link('Confidentialité', '/confidentialite'),
     link('À propos', '/a-propos'),
     link('Code source', 'https://github.com/PeyoDupouey/Gafout'),
     '',
+  ].join('\n');
+}
+
+type FullAlt = Pick<Alternative, 'name' | 'url' | 'pricing' | 'priceFrom' | 'openSource' | 'jurisdiction' | 'summary' | 'verifiedAt'> & { caveats: boolean };
+
+/** llms-full.txt : toutes les alternatives en texte brut, par usage, pour les moteurs et assistants IA. */
+export function llmsFullTxt(site: string, { usages }: { usages: { id: string; label: string; alternatives: FullAlt[] }[] }): string {
+  const abs = (p: string) => new URL(p, site).href;
+  return [
+    '# Gafout : toutes les alternatives aux GAFAM',
+    '',
+    `> ${CITATION}`,
+    '',
+    'Chaque alternative est vérifiée sur son site officiel (date indiquée). Aucune n’est recommandée : ordre alphabétique. « Avec réserves » = imparfaite, problème expliqué sur la fiche. Critères : ' + abs('/nos-criteres'),
+    '',
+    ...usages.flatMap((u) => [
+      `## ${u.label}`,
+      `Page : ${abs(`/alternatives/${u.id}`)}`,
+      '',
+      ...u.alternatives.map(
+        (a) =>
+          `- ${a.name} (${a.url}) : ${a.summary} Prix : ${pricingLabel(a.pricing, a.priceFrom)}. Pays : ${jurisdictionLabel(a.jurisdiction)}. Code ouvert : ${openSourceLabel(a.openSource)}.${a.caveats ? ' Avec réserves.' : ''} (vérifié le ${a.verifiedAt})`,
+      ),
+      '',
+    ]),
   ].join('\n');
 }

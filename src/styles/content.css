@@ -577,3 +577,16 @@
   background: var(--brand-soft);
   text-align: center;
 }
+
+/* Citation à reprendre telle quelle (/a-propos#citer). */
+.prose blockquote.citation {
+  margin: var(--s-2) 0;
+  padding: var(--s-3);
+  border-left: 4px solid var(--brand);
+  border-radius: 0 16px 16px 0;
+  background: #fff;
+  box-shadow: var(--shadow-rest);
+}
+.prose blockquote.citation p {
+  margin: 0;
+}

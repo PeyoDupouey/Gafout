@@ -89,13 +89,17 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,
-  /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee.
+  /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee, /recuperer-ses-donnees (Takeout & co),
+  /comptes-lies-google (« Se connecter avec Google/Facebook »), /se-degafamiser-gratuitement (tableau calculé depuis les fiches).
 - Score : poids 1 à 3 par usage ; un usage est « dépendant » tant qu'un service GAFAM y est coché et pas migré.
 
 ## 5. SEO & GEO
 HTML statique, Lighthouse ≥ 95 partout (accessibilité 100), un seul H1, title/description uniques, canonical
 sans .html ni barre finale, Open Graph + image public/og.png, JSON-LD (WebSite, Organization, WebApplication,
-FAQPage, BreadcrumbList, ItemList, Article), sitemap, robots.txt (bots IA autorisés), llms.txt.
+FAQPage, BreadcrumbList, ItemList, Article, HowTo sur les guides), sitemap, robots.txt (bots IA autorisés), llms.txt
+(+ pages de service) et llms-full.txt (toutes les alternatives). FAQ « gratuite ? européenne ? » calculée par
+src/lib/alternatives/faq.ts. « Comment citer Gafout » sur /a-propos (CITATION dans src/lib/seo/files.ts).
+Kit annuaires/communautés : docs/visibilite.md. Veille hebdo (jeudi) : tâche Claude qui prépare réponses et posts, ne publie rien.
 Chaque page commence par une réponse directe, puis listes/tableaux sourcés et « Mis à jour le ».
 Aucun Review ni AggregateRating.
 

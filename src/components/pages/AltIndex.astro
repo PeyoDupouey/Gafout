@@ -40,6 +40,19 @@ const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? get
 
     <ServiceFinder />
 
+    <aside class="suggest-card card card--sm" aria-labelledby="suggest-card-title">
+      <span class="suggest-card__icon" aria-hidden="true">＋</span>
+      <div class="suggest-card__text">
+        <h2 id="suggest-card-title" class="suggest-card__title">{en ? 'Is an app missing?' : 'Une appli manque ?'}</h2>
+        <p>
+          {en
+            ? 'Suggest it in 30 seconds, no account needed: we check it against our 4 criteria, and the form tells you right away if it is already listed.'
+            : 'Propose-la en 30 secondes, sans compte : on la vérifie selon nos 4 critères, et le formulaire te dit tout de suite si elle est déjà sur Gafout.'}
+        </p>
+      </div>
+      <a class="btn btn--secondary suggest-card__btn" href={href('/suggerer-une-alternative')}>{en ? 'Suggest an alternative' : 'Suggérer une alternative'}</a>
+    </aside>
+
     <ul class="usage-grid">
       {usages.map((u) => (
         <li>
@@ -60,8 +73,43 @@ const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? get
         </li>
       ))}
     </ul>
-    <p class="suggest-cta">
-      {en ? 'Missing an alternative?' : 'Il manque une alternative ?'} <a class="link" href={href('/suggerer-une-alternative')}>{en ? 'Suggest it, anonymously' : 'Suggère-la, de façon anonyme'}</a>.
-    </p>
   </div>
 </BaseLayout>
+
+<style>
+  .suggest-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-4);
+  }
+  .suggest-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .suggest-card__title {
+    margin: 0;
+    font-size: var(--fs-h3);
+  }
+  .suggest-card__text p {
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 719px) {
+    .suggest-card {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .suggest-card__btn {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+    }
+  }
+</style>

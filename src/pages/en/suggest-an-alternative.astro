@@ -1,5 +1,6 @@
 ---
 import ProsePage from '../../components/content/ProsePage.astro';
+import SuggestCheck from '../../components/content/SuggestCheck.astro';
 import { localized } from '../../lib/core/catalog-data';
 
 const { categories, services } = localized('en');
@@ -34,6 +35,7 @@ const groups = categories
       <label class="field__label" for="s-name">Name of the alternative (required)</label>
       <input class="field__input" id="s-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="off" />
     </div>
+    <SuggestCheck />
     <div class="field">
       <label class="field__label" for="s-url">Its official website</label>
       <input class="field__input" id="s-url" name="url" type="url" maxlength="200" pattern="https://.*" placeholder="https://" autocomplete="off" />

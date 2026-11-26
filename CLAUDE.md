@@ -106,7 +106,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   par devise sans conversion, période et « sélection non exhaustive » affichées), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,
-  /suggerer-une-alternative (formulaire anonyme, sans JS) → /suggestion-envoyee, /recuperer-ses-donnees (Takeout & co),
+  /suggerer-une-alternative (formulaire anonyme, envoi sans JS ; vérification en direct « déjà sur Gafout / déjà écartée »
+  par SuggestCheck.astro + src/lib/suggestions/known.ts, lien vers la fiche #alt-<id> ou #ecartees ; mis en avant par une
+  carte « Une appli manque ? » sous la barre de recherche de /alternatives) → /suggestion-envoyee, /recuperer-ses-donnees (Takeout & co),
   /comptes-lies-google (« Se connecter avec Google/Facebook »), /se-degafamiser-gratuitement (tableau calculé depuis les fiches).
 - Score : poids 1 à 3 par usage ; un usage est « dépendant » tant qu'un service GAFAM y est coché et pas migré.
 

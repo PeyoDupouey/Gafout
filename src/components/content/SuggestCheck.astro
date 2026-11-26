@@ -1,0 +1,129 @@
+---
+/**
+ * Sous le champ « Nom de l'alternative » : dès que la personne tape, on lui dit si l'alternative est déjà sur
+ * Gafout (lien vers sa fiche) ou si elle a déjà été étudiée et écartée (avec la raison). Rien n'est envoyé :
+ * la comparaison se fait dans la page (src/lib/suggestions/known.ts). Sans JavaScript, le formulaire marche pareil.
+ */
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { alternatives, excluded } = localized(lang);
+const data = {
+  alternatives: alternatives.map(({ id, name, url, categories }) => ({ id, name, url, categories })),
+  excluded: excluded.map(({ id, name, reason, category }) => ({ id, name, reason, category })),
+};
+const L = en
+  ? {
+      online: 'Already on Gafout:',
+      see: 'see the card',
+      onlineEnd: 'Know a different one? Go ahead and suggest it.',
+      rejected: 'Already studied and ruled out:',
+      why: 'see why',
+      rejectedEnd: 'If something has changed since, you can still send it.',
+    }
+  : {
+      online: 'Déjà sur Gafout :',
+      see: 'voir la fiche',
+      onlineEnd: 'Tu en connais une autre ? Propose-la.',
+      rejected: 'Déjà étudiée et écartée :',
+      why: 'voir pourquoi',
+      rejectedEnd: 'Si quelque chose a changé depuis, tu peux quand même l’envoyer.',
+    };
+---
+<div
+  class="suggest-check"
+  id="suggest-check"
+  role="status"
+  data-known={JSON.stringify(data)}
+  data-l={JSON.stringify(L)}
+  data-base={href('/alternatives/')}
+></div>
+
+<script>
+  import { findKnown } from '../../lib/suggestions/known';
+
+  const box = document.getElementById('suggest-check');
+  const name = document.querySelector<HTMLInputElement>('#s-name');
+  const url = document.querySelector<HTMLInputElement>('#s-url');
+  if (box && name && url) {
+    const data = JSON.parse(box.dataset.known!) as {
+      alternatives: Parameters<typeof findKnown>[2]['alternatives'];
+      excluded: { id: string; name: string; reason: string; category: string }[];
+    };
+    const L = JSON.parse(box.dataset.l!) as Record<string, string>;
+    const base = box.dataset.base!;
+
+    const link = (text: string, to: string) => {
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = to;
+      a.textContent = text;
+      return a;
+    };
+    const line = (...parts: (string | Node)[]) => {
+      const p = document.createElement('p');
+      p.append(...parts);
+      return p;
+    };
+
+    const update = () => {
+      const found = findKnown(name.value, url.value, data);
+      box.replaceChildren();
+      box.className = 'suggest-check';
+      if (!found) return;
+      if (found.status === 'online') {
+        box.classList.add('suggest-check--online');
+        const p = line(L.online!, ' ');
+        found.items.slice(0, 4).forEach((x, i) => {
+          if (i > 0) p.append(', ');
+          const strong = document.createElement('strong');
+          strong.textContent = x.name;
+          p.append(strong, ' (', link(L.see!, `${base}${x.usage}#alt-${x.id}`), ')');
+        });
+        box.append(p, line(L.onlineEnd!));
+      } else {
+        box.classList.add('suggest-check--rejected');
+        for (const x of found.items) {
+          const category = data.excluded.find((e) => e.id === x.id)?.category ?? '';
+          const strong = document.createElement('strong');
+          strong.textContent = x.name;
+          box.append(line(L.rejected!, ' ', strong, ' – ', x.reason, ' (', link(L.why!, `${base}${category}#ecartees`), ')'));
+        }
+        box.append(line(L.rejectedEnd!));
+      }
+    };
+    name.addEventListener('input', update);
+    url.addEventListener('input', update);
+    update();
+  }
+</script>
+
+<style>
+  .suggest-check:empty {
+    display: none;
+  }
+  .suggest-check {
+    display: grid;
+    gap: 4px;
+    padding: 12px var(--s-2);
+    border-radius: var(--r-control);
+    font-size: var(--fs-label);
+  }
+  .suggest-check :global(p) {
+    margin: 0;
+  }
+  .suggest-check :global(.link) {
+    display: inline;
+    min-height: 0;
+  }
+  .suggest-check--online {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+  .suggest-check--rejected {
+    background: var(--warning-bg);
+    color: var(--warning);
+  }
+</style>

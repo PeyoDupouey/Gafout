@@ -91,7 +91,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   Proton Docs, Proton Authenticator ; Pandora écarté dans excluded.json, pub ciblée SiriusXM ; PrivacyPack complet (25/11) : Fossify Messages, Yubico Authenticator,
   Aurora Store avec réserves, Obtainium, Euria, Grayjay, Tuta → agenda ; 5 usages créés : VPN (Mullvad, Proton VPN, IVPN, Tor VPN),
   DNS (Quad9, NextDNS), Paiements et crypto (Cake Wallet, Monero ; PayPal/Coinbase), Films et séries perso (Jellyfin ; Plex),
-  Noms de domaine (Gandi, OVHcloud ; GoDaddy). Écartés faute de source/logo : GameVox, Obscura VPN, Njalla, Wero, 1984 Hosting) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
+  Noms de domaine (Gandi, OVHcloud ; GoDaddy). Écartés faute de source/logo : GameVox, Obscura VPN, Njalla, Wero, 1984 Hosting ; e-mail de Dishan (26/11) : Vela Maps,
+  Helium, Kagi avec réserves (requêtes anonymisées à Google/Bing), Ensu (Ente), FUTO Notes) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
   Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.
@@ -148,6 +149,10 @@ Aucun Review ni AggregateRating.
 - Le porteur a demandé d'enchaîner sans poser de questions et de faire les meilleurs choix ; demander
   seulement pour une décision vraiment à lui ou une action risquée/irréversible.
 - Expliquer simplement les choix techniques importants.
+
+## Contribution
+- `CONTRIBUTING.md` (anglais + résumé FR) : formulaire anonyme ou pull request sur `src/data/alternatives.json`.
+- Le dépôt GitHub doit être PUBLIC (le site se dit open source et y renvoie) : passage en public demandé au porteur le 26/11.
 
 ## Décisions en attente (côté porteur)
 - Codeberg plutôt que GitHub (Microsoft) ? (les tâches automatiques Claude ne marchent qu'avec GitHub : miroir Codeberg possible)

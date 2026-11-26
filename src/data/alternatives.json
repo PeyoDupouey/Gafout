@@ -4864,5 +4864,161 @@
         "Le prix augmente souvent au renouvellement"
       ]
     }
+  },
+  {
+    "id": "vela-maps",
+    "name": "Vela Maps",
+    "url": "https://github.com/PimpinPumpkin/Vela",
+    "categories": [
+      "cartes"
+    ],
+    "logo": "vela-maps",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": "community",
+    "hostingCountry": "device",
+    "summary": "Appli de navigation libre pour Android qui ressemble à Google Maps, sans compte ni services Google, avec cartes hors ligne. Encore en bêta.",
+    "sources": [
+      "https://github.com/PimpinPumpkin/Vela",
+      "https://github.com/PimpinPumpkin/Vela/blob/main/docs/FAQ.md"
+    ],
+    "verifiedAt": "2026-11-26",
+    "tradeoffs": {
+      "gains": [
+        "Proche de Google Maps, sans compte Google",
+        "Cartes hors ligne, guidage vocal, Android Auto"
+      ],
+      "losses": [
+        "En bêta",
+        "Recherches Google facultatives : à couper dans les réglages"
+      ]
+    }
+  },
+  {
+    "id": "helium",
+    "name": "Helium",
+    "url": "https://helium.computer/",
+    "categories": [
+      "navigateur"
+    ],
+    "logo": "helium",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Navigateur open source basé sur Chromium dont toutes les dépendances aux services Google ont été retirées.",
+    "sources": [
+      "https://helium.computer/"
+    ],
+    "verifiedAt": "2026-11-26",
+    "tradeoffs": {
+      "gains": [
+        "Extensions Chrome sans que Google suive tes téléchargements",
+        "Open source, sans services Google"
+      ],
+      "losses": [
+        "Pas de gestionnaire de mots de passe intégré",
+        "Moteur Chromium, conçu par Google"
+      ]
+    }
+  },
+  {
+    "id": "kagi",
+    "name": "Kagi",
+    "url": "https://kagi.com/",
+    "categories": [
+      "recherche"
+    ],
+    "logo": "kagi",
+    "pricing": "paid",
+    "openSource": false,
+    "jurisdiction": null,
+    "hostingCountry": null,
+    "summary": "Moteur de recherche payant, financé uniquement par les abonnements : pas de publicité, et tes recherches ne sont pas liées à ton compte.",
+    "priceFrom": "5 $/mois",
+    "caveats": [
+      {
+        "text": "Kagi complète ses résultats par des requêtes anonymisées aux index de Google et de Bing : il ne dépend pas entièrement de ses propres sources.",
+        "sources": [
+          "https://kagi.com/faq"
+        ]
+      }
+    ],
+    "sources": [
+      "https://kagi.com/pricing",
+      "https://kagi.com/faq",
+      "https://help.kagi.com/kagi/why-kagi/why-pay-for-search.html"
+    ],
+    "verifiedAt": "2026-11-26",
+    "tradeoffs": {
+      "gains": [
+        "Sans publicité ni pistage",
+        "Résultats personnalisables (bloquer ou favoriser des sites)"
+      ],
+      "losses": [
+        "Payant, essai gratuit limité",
+        "Code fermé"
+      ]
+    }
+  },
+  {
+    "id": "ensu",
+    "name": "Ensu (Ente)",
+    "url": "https://ente.com/help/ensu/",
+    "categories": [
+      "ia"
+    ],
+    "logo": "ensu",
+    "pricing": null,
+    "openSource": true,
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Assistant IA d’Ente qui fonctionne entièrement sur ton appareil, même hors ligne : tes conversations ne le quittent jamais.",
+    "sources": [
+      "https://ente.com/help/ensu/",
+      "https://ente.com/help/ensu/faq/"
+    ],
+    "verifiedAt": "2026-11-26",
+    "tradeoffs": {
+      "gains": [
+        "Tout reste sur ton appareil, sans compte",
+        "Open source, fonctionne hors ligne"
+      ],
+      "losses": [
+        "Modèles bien plus petits que ChatGPT",
+        "Pas de recherche sur le web",
+        "4 Go de mémoire minimum"
+      ]
+    }
+  },
+  {
+    "id": "futo-notes",
+    "name": "FUTO Notes",
+    "url": "https://notes.futo.tech/",
+    "categories": [
+      "notes"
+    ],
+    "logo": "futo-notes",
+    "pricing": null,
+    "openSource": "partial",
+    "jurisdiction": null,
+    "hostingCountry": "device",
+    "summary": "Appli de notes hors ligne en fichiers Markdown sur ton appareil, sans compte, avec synchronisation chiffrée facultative via ton propre serveur.",
+    "sources": [
+      "https://notes.futo.tech/",
+      "https://notes.futo.tech/docs/faq/",
+      "https://notes.futo.tech/privacy/"
+    ],
+    "verifiedAt": "2026-11-26",
+    "tradeoffs": {
+      "gains": [
+        "Hors ligne, sans compte",
+        "Synchronisation chiffrée sur ton propre serveur"
+      ],
+      "losses": [
+        "Licence non libre (usage non commercial)",
+        "La synchro demande d’héberger un serveur"
+      ]
+    }
   }
 ]

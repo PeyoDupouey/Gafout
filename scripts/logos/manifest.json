@@ -228,5 +228,10 @@
   "monero": "logos:monero",
   "jellyfin": "selfhst:jellyfin",
   "gandi": "selfhst:gandi",
-  "ovhcloud": "selfhst:ovh"
+  "ovhcloud": "selfhst:ovh",
+  "vela-maps": "url:https://raw.githubusercontent.com/PimpinPumpkin/Vela/main/docs/logo.svg",
+  "helium": "simpleicons:heliumbrowser",
+  "kagi": "selfhst:kagi",
+  "ensu": "simpleicons:ente",
+  "futo-notes": "png:https://raw.githubusercontent.com/futo-org/futo-notes/main/apps/tauri/src-tauri/icons/icon.png"
 }

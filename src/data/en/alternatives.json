@@ -2108,5 +2108,75 @@
     "Price often goes up at renewal"
    ]
   }
+ },
+ "vela-maps": {
+  "summary": "Free software navigation app for Android that looks like Google Maps, with no account or Google services, and offline maps. Still in beta.",
+  "tradeoffs": {
+   "gains": [
+    "Close to Google Maps, without a Google account",
+    "Offline maps, voice guidance, Android Auto"
+   ],
+   "losses": [
+    "In beta",
+    "Optional Google lookups: turn them off in settings"
+   ]
+  }
+ },
+ "helium": {
+  "summary": "Open-source Chromium-based browser with every dependency on Google services removed.",
+  "tradeoffs": {
+   "gains": [
+    "Chrome extensions without Google tracking your downloads",
+    "Open source, no Google services"
+   ],
+   "losses": [
+    "No built-in password manager",
+    "Chromium engine, designed by Google"
+   ]
+  }
+ },
+ "kagi": {
+  "summary": "Paid search engine funded only by subscriptions: no ads, and your searches are not linked to your account.",
+  "tradeoffs": {
+   "gains": [
+    "No ads or tracking",
+    "Customisable results (block or boost sites)"
+   ],
+   "losses": [
+    "Paid, limited free trial",
+    "Closed source"
+   ]
+  },
+  "caveats": [
+   "Kagi supplements its results with anonymised requests to Google’s and Bing’s indexes: it does not rely entirely on its own sources."
+  ],
+  "priceFrom": "$5/month"
+ },
+ "ensu": {
+  "summary": "Ente’s AI assistant that runs entirely on your device, even offline: your conversations never leave it.",
+  "tradeoffs": {
+   "gains": [
+    "Everything stays on your device, no account",
+    "Open source, works offline"
+   ],
+   "losses": [
+    "Much smaller models than ChatGPT",
+    "No web search",
+    "4 GB of memory minimum"
+   ]
+  }
+ },
+ "futo-notes": {
+  "summary": "Offline notes app storing Markdown files on your device, no account, with optional encrypted sync through your own server.",
+  "tradeoffs": {
+   "gains": [
+    "Offline, no account",
+    "Encrypted sync on your own server"
+   ],
+   "losses": [
+    "Non-free licence (non-commercial use)",
+    "Sync requires hosting a server"
+   ]
+  }
  }
 }

@@ -18,8 +18,10 @@ interface Props {
   versus?: string;
   /** Raison pour laquelle cette alternative reprend le concept du service (badge « Le plus proche »). */
   closestReason?: string;
+  /** Page fiche : détails dépliés et pas de lien vers la fiche (on y est déjà). */
+  detail?: boolean;
 }
-const { alt, versus, closestReason } = Astro.props;
+const { alt, versus, closestReason, detail = false } = Astro.props;
 const { t, lang, href } = i18n(Astro.url.pathname);
 const a = t.alt;
 const host = new URL(alt.url).hostname.replace(/^www\./, '');
@@ -63,7 +65,7 @@ const europe = europeStatus(alt.jurisdiction);
 
   <p class="alt-card__summary">{alt.summary}</p>
 
-  <details class="alt-card__more">
+  <details class="alt-card__more" open={detail}>
     <summary>{alt.caveats ? a.moreReserved : a.more}</summary>
     <div class="alt-card__details">
       <dl class="alt-card__facts">
@@ -148,6 +150,9 @@ const europe = europeStatus(alt.jurisdiction);
     </div>
   </details>
 
+  {!detail && (
+    <a class="link alt-card__full" href={href(`/alternatives/fiche/${alt.id}`)}>{a.fullCard(alt.name)}</a>
+  )}
   <a class="btn btn--secondary btn--compact alt-card__cta" href={alt.url} {...ext}>
     {a.visit(alt.name)}
   </a>

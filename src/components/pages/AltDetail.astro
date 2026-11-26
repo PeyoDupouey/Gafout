@@ -1,0 +1,139 @@
+---
+/**
+ * Fiche complète d'une alternative (/alternatives/fiche/[id]) : tout ce qu'on sait d'elle, tiré des données
+ * sourcées, ce qu'elle remplace, les autres alternatives du même usage et les guides qui la concernent.
+ * Aucune note ni avis (pas de Review / AggregateRating) : uniquement des faits vérifiés.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import AlternativeCard from '../content/AlternativeCard.astro';
+import Faq from '../home/Faq.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import JsonLd from '../seo/JsonLd.astro';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import { localizeGuide } from '../../lib/guides';
+import { getLogo, initials } from '../../lib/logos';
+import { detailAnswer, detailFaq, detailTitle } from '../../lib/alternatives/detail';
+import { formatDateFr } from '../../lib/alternatives/format';
+import '../../styles/content.css';
+
+interface Props {
+  id: string;
+}
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const { alternatives, categories, services } = localized(lang);
+const alt = alternatives.find((a) => a.id === Astro.props.id)!;
+const usages = categories.filter((c) => alt.categories.includes(c.id));
+const replaced = services.filter((s) => alt.categories.includes(s.category));
+const others = alternatives
+  .filter((a) => a.id !== alt.id && a.categories.some((c) => alt.categories.includes(c)))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+const guides = (await getCollection('guides'))
+  .filter((g) => g.data.to === alt.id)
+  .map((g) => ({ slug: g.id, title: localizeGuide(g.id, g.data, lang).title }));
+const names = replaced.map((s) => s.name);
+const title = detailTitle(alt, names, lang);
+const answer = detailAnswer(alt, names.slice(0, 4), lang);
+const faq = detailFaq(alt, lang);
+const description = `${alt.summary} ${en ? 'Price, country, open source and official sources.' : 'Prix, pays, code ouvert et sources officielles.'}`;
+const logo = (x: { logo: string | null; name: string }) => ({ logo: x.logo ? getLogo(x.logo) : null, initials: initials(x.name) });
+const L = en
+  ? { home: 'Home', alternatives: 'Alternatives', inShort: 'In short', replaces: 'What it replaces', others: (p: string) => `Other alternatives for ${p}`, guides: 'Step-by-step guides', updated: 'Checked on', criteria: 'our criteria', faq: 'Questions about' }
+  : { home: 'Accueil', alternatives: 'Alternatives', inShort: 'En bref', replaces: 'Ce qu’elle remplace', others: (p: string) => `Les autres alternatives pour ${p}`, guides: 'Guides pas à pas', updated: 'Vérifié le', criteria: 'nos critères', faq: 'Questions sur' };
+const appJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: alt.name,
+  url: alt.url,
+  description: alt.summary,
+  applicationCategory: 'UtilitiesApplication',
+  ...(alt.pricing === 'free' ? { isAccessibleForFree: true } : {}),
+};
+---
+<BaseLayout title={title} description={description} translated>
+  <JsonLd data={appJsonLd} />
+  <div class="container content-page">
+    <Breadcrumbs
+      items={[
+        { label: L.home, href: href('/') },
+        { label: L.alternatives, href: href('/alternatives') },
+        { label: usages[0]!.label, href: href(`/alternatives/${usages[0]!.id}`) },
+        { label: alt.name },
+      ]}
+    />
+    <header class="content-page__head detail-head">
+      <BrandLogo {...logo(alt)} size={64} />
+      <h1>{alt.name}</h1>
+      <p class="direct-answer">{answer}</p>
+      <p class="updated">
+        {L.updated} <time datetime={alt.verifiedAt}>{formatDateFr(alt.verifiedAt, lang)}</time> ·{' '}
+        <a class="link" href={href('/nos-criteres')}>{L.criteria}</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="en-bref" class="detail-section">
+      <h2 id="en-bref">{L.inShort}</h2>
+      <div class="detail-card">
+        <AlternativeCard alt={alt} versus={names[0]} detail />
+      </div>
+    </section>
+
+    {replaced.length > 0 && (
+      <section aria-labelledby="remplace" class="detail-section">
+        <h2 id="remplace">{L.replaces}</h2>
+        <ul class="logo-row">
+          {replaced.map((s) => (
+            <li>
+              <a class="logo-row__link" href={href(`/alternatives/${s.id}`)}>
+                <BrandLogo {...logo(s)} size={32} />
+                <span>{s.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {guides.length > 0 && (
+      <section aria-labelledby="guides" class="detail-section">
+        <h2 id="guides">{L.guides}</h2>
+        <ul>{guides.map((g) => <li><a class="link" href={href(`/guides/${g.slug}`)}>{g.title}</a></li>)}</ul>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section aria-labelledby="autres" class="detail-section">
+        <h2 id="autres">{L.others(usages[0]!.possessive)}</h2>
+        <ul class="logo-row">
+          {others.map((o) => (
+            <li>
+              <a class="logo-row__link" href={href(`/alternatives/fiche/${o.id}`)}>
+                <BrandLogo {...logo(o)} size={32} shape="round" />
+                <span>{o.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+  <Faq items={faq} title={`${L.faq} ${alt.name}`} />
+</BaseLayout>
+
+<style>
+  .detail-head {
+    justify-items: start;
+  }
+  .detail-section {
+    margin-top: var(--s-6);
+  }
+  .detail-card {
+    max-width: 44rem;
+  }
+  .detail-card :global(.alt-card) {
+    height: auto;
+  }
+</style>

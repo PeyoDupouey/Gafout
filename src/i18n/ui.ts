@@ -68,6 +68,7 @@ const fr = {
     stillBetter: 'Ça reste bien moins intrusif que les GAFAM : à toi de voir si ça te convient.',
     sources: 'Sources',
     visit: (n: string) => `Aller sur le site de ${n}`,
+    fullCard: (n: string) => `Fiche complète de ${n}`,
     euTitle: 'Alternative européenne',
     euOutside: (c: string) => `Européenne, hors UE (${c})`,
     euText:
@@ -224,6 +225,7 @@ const en: Dict = {
     stillBetter: 'It is still far less intrusive than Big Tech: up to you to decide if it suits you.',
     sources: 'Sources',
     visit: (n: string) => `Go to the ${n} website`,
+    fullCard: (n: string) => `Full card for ${n}`,
     euTitle: 'European alternative',
     euOutside: (c: string) => `European, outside the EU (${c})`,
     euText:

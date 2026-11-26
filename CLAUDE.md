@@ -100,6 +100,9 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   au service GAFAM, d'après le site officiel (sans lien par point, choix du porteur) ; affiché sur la fiche et dans le bilan.
   « ★ Le plus proche » (champ `closest` du service, src/lib/alternatives/closest.ts) : sur la page d'un réseau social,
   l'alternative qui reprend son concept passe en tête avec un badge (X → Bluesky…), le reste alphabétique ; idem dans le bilan.
+- /alternatives/fiche/[id] (+ /en/…) : fiche complète de chaque alternative (AltDetail.astro, src/lib/alternatives/detail.ts) :
+  titre ≤ 60 car., réponse directe, carte dépliée, services remplacés, guides, autres alternatives, FAQ calculée,
+  JSON-LD SoftwareApplication SANS note ni avis ; lien « Fiche complète de X » sur chaque carte.
 - /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
   src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés, dédoublonnés par date+source ; total des amendes depuis le champ `amount`,

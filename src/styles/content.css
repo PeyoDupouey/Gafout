@@ -590,3 +590,13 @@
 .prose blockquote.citation p {
   margin: 0;
 }
+
+/* Lien « Fiche complète » des cartes : juste au-dessus du bouton vers le site officiel. */
+.alt-card__full {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: var(--fs-label);
+}
+.alt-card__full + .alt-card__cta {
+  margin-top: 0;
+}

@@ -1,0 +1,9 @@
+---
+/** Fiche complète d'une alternative : contenu partagé FR / EN dans components/pages/AltDetail.astro. */
+import type { GetStaticPaths } from 'astro';
+import AltDetail from '../../../components/pages/AltDetail.astro';
+import { alternatives } from '../../../lib/core/catalog-data';
+
+export const getStaticPaths = (() => alternatives.map((a) => ({ params: { id: a.id } }))) satisfies GetStaticPaths;
+---
+<AltDetail id={Astro.params.id!} />

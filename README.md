@@ -6,6 +6,10 @@ de suppression RGPD. Gratuit, open source, aucune donnée collectée.
 
 Projet étudiant. Licence : [AGPL-3.0](LICENSE).
 
+**Contribuer :** propose une alternative avec le [formulaire anonyme](https://gafout.com/suggerer-une-alternative)
+ou par pull request sur `src/data/alternatives.json` : tout est expliqué dans [CONTRIBUTING.md](CONTRIBUTING.md)
+(en anglais, résumé en français).
+
 ## Démarrer
 
 Prérequis : Node.js 22.23.4 ou plus récent (voir `.nvmrc`).

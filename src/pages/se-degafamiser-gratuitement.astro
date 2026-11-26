@@ -15,7 +15,7 @@ const covered = rows.filter((r) => r.free.length).length;
 const updated = alternatives.map((a) => a.verifiedAt).sort().at(-1)!;
 ---
 <ProsePage
-  title="Se dégafamiser gratuitement : les alternatives gratuites par usage | Gafout"
+  title="Se dégafamiser gratuitement : les alternatives gratuites | Gafout"
   description="Mail, navigateur, stockage, photos, messagerie… Pour chaque usage, les alternatives aux GAFAM entièrement gratuites ou gratuites avec options, d’après leurs sites officiels."
   h1="Se dégafamiser gratuitement"
   answer={`Oui, on peut quitter les GAFAM sans payer : pour ${covered} usages sur ${categories.length}, au moins une alternative vérifiée est entièrement gratuite, et beaucoup d’autres ont une offre gratuite avec des options payantes. Le tableau ci-dessous les liste par usage, par ordre alphabétique, d’après leurs sites officiels.`}

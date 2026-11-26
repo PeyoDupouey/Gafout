@@ -1,4 +1,5 @@
 ---
+import { fitTitle } from '../../lib/seo/title';
 import BaseLayout from '../layout/BaseLayout.astro';
 import Breadcrumbs from '../content/Breadcrumbs.astro';
 import BrandLogo from '../visual/BrandLogo.astro';
@@ -28,7 +29,7 @@ const to = alternatives.find((a) => a.id === guide.to)!;
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 import { publicPath } from '../../lib/seo/path';
 ---
-<BaseLayout title={`${guide.title}${en ? ':' : ' :'} ${L.step} | Gafout`} description={guide.description} ogType="article" translated>
+<BaseLayout title={fitTitle(`${guide.title}${en ? ':' : ' :'} ${L.step} | Gafout`, `${guide.title} | Gafout`, guide.title)} description={guide.description} ogType="article" translated>
   <JsonLd data={article({ title: guide.title, description: guide.description, updated: guide.updated, path: publicPath(Astro.url.pathname) }, Astro.site!.href)} />
   <JsonLd data={howTo({ title: guide.title, description: guide.description, path: publicPath(Astro.url.pathname), steps: guide.steps }, Astro.site!.href)} />
   <div class="container content-page guide">

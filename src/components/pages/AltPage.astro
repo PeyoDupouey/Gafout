@@ -25,6 +25,7 @@ import type { Category, Service } from '../../lib/core/schema';
 import { formatDateFr, latestDate, notVerified } from '../../lib/alternatives/format';
 import { getLogo, initials } from '../../lib/logos';
 import { dataFaq } from '../../lib/alternatives/faq';
+import { fitTitle } from '../../lib/seo/title';
 import '../../styles/content.css';
 
 interface Props {
@@ -95,13 +96,14 @@ const answer = en
     : rejected.length
       ? `Aucune alternative ne passe nos critères de vie privée pour ${category.possessive} : on préfère te le dire plutôt que de te conseiller un service qui te piste. On a étudié ${names(rejected)} : voici pourquoi on les a écartées.`
       : `Nous n’avons pas encore d’alternative vérifiée à partir de sources officielles pour ${category.possessive}. Cette page sera complétée.`;
+// Le titre le plus complet qui tient en 65 caractères (src/lib/seo/title.ts).
 const title = en
   ? service
-    ? `Alternative to ${service.name}: ${alts.length} options compared | Gafout`
-    : `Alternatives for ${category.possessive}: ${alts.length} options to Big Tech | Gafout`
+    ? fitTitle(`Alternative to ${service.name}: ${alts.length} options compared | Gafout`, `Alternative to ${service.name} | Gafout`, `Alternative to ${service.name}`)
+    : fitTitle(`Alternatives for ${category.possessive}: ${alts.length} options to Big Tech | Gafout`, `Alternatives for ${category.possessive} | Gafout`, `${category.label}: alternatives to Big Tech | Gafout`)
   : service
-    ? `Alternative à ${service.name} : ${alts.length} options comparées | Gafout`
-    : `Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Gafout`;
+    ? fitTitle(`Alternative à ${service.name} : ${alts.length} options comparées | Gafout`, `Alternative à ${service.name} | Gafout`, `Alternative à ${service.name}`)
+    : fitTitle(`Alternatives pour ${category.possessive} : ${alts.length} options aux GAFAM | Gafout`, `Alternatives pour ${category.possessive} | Gafout`, `${category.label} : alternatives aux GAFAM | Gafout`);
 const description = en
   ? alts.length
     ? `What can replace ${target}? ${names(alts.slice(0, 4))}${alts.length > 4 ? '…' : ''}: price, open source, country, with their official sources.`

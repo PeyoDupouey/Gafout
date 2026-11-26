@@ -8,7 +8,7 @@ import { sitemapItem } from './src/lib/seo/sitemap.ts';
 
 // Date de vérification de chaque alternative : « lastmod » de sa fiche dans le sitemap.
 const VERIFIED = Object.fromEntries(
-  JSON.parse(readFileSync(new URL('./src/data/alternatives.json', import.meta.url), 'utf8')).map((a) => [a.id, a.verifiedAt]),
+  JSON.parse(readFileSync(new URL('./src/data/alternatives.json', import.meta.url), 'utf8')).map((/** @type {{ id: string; verifiedAt: string }} */ a) => [a.id, a.verifiedAt]),
 );
 
 // Le domaine définitif n'est pas encore choisi : on le passe par variable d'environnement.

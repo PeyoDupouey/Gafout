@@ -11,7 +11,7 @@ interface Item {
   lastmod?: string;
 }
 
-export function sitemapItem<T extends Item>(item: T, verifiedAt: Record<string, string>): T {
+export function sitemapItem<T extends Item>(item: T, verifiedAt: Record<string, string>): T & Item {
   const url = new URL(item.url);
   const path = url.pathname;
   const other = new URL(alternatePath(path), url.origin).href;

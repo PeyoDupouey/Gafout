@@ -43,7 +43,7 @@ const PLURAL = en ? PLURAL_EN : PLURAL_FR;
 const plural = (k: Fact['kind'], n: number) => PLURAL[k][n > 1 ? 1 : 0];
 const L = en
   ? {
-      title: 'Why leave Google, Meta, Amazon, Apple and Microsoft: the sourced facts | Gafout',
+      title: 'Why leave Big Tech: the sourced facts | Gafout',
       description: `${total} proven, sourced facts (${facts.from}–${facts.to}) about Big Tech and other tech giants: over ${billions(facts.finesEur)} billion euros in fines, data breaches, tracking, use of your data for AI.`,
       h1: 'Why leave them: the facts',
       answer: `Over ${billions(facts.finesEur)} billion euros in fines in Europe, data breaches, tracking even when you refuse it, conversations listened to: here are ${total} documented facts, ${period}, about the services Gafout helps you replace. Each one links to its source, most often a data protection authority or a court.`,
@@ -63,7 +63,7 @@ const L = en
       errorEnd: 'with its source: we check before publishing.',
     }
   : {
-      title: 'Pourquoi quitter Google, Meta, Amazon, Apple et Microsoft : les faits sourcés | Gafout',
+      title: 'Pourquoi quitter les GAFAM : les faits sourcés | Gafout',
       description: `${total} faits prouvés et sourcés (${facts.from}-${facts.to}) sur les GAFAM et d’autres géants : plus de ${billions(facts.finesEur)} milliards d’euros d’amendes, fuites de données, pistage, usage de tes données pour l’IA.`,
       h1: 'Pourquoi les quitter : les faits',
       answer: `Plus de ${billions(facts.finesEur)} milliards d’euros d’amendes en Europe, des fuites de données, du pistage même quand tu le refuses, des conversations écoutées : voici ${total} faits documentés, ${period}, sur les services que Gafout t’aide à remplacer. Chacun renvoie à sa source, le plus souvent une autorité de protection des données ou un tribunal.`,

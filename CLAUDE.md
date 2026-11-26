@@ -135,6 +135,9 @@ FAQPage, BreadcrumbList, ItemList, Article, HowTo sur les guides), sitemap, robo
 (+ pages de service) et llms-full.txt (toutes les alternatives). FAQ « gratuite ? européenne ? » calculée par
 src/lib/alternatives/faq.ts. « Comment citer Gafout » sur /a-propos (CITATION dans src/lib/seo/files.ts).
 Kit annuaires/communautés : docs/visibilite.md. Veille hebdo (jeudi) : tâche Claude qui prépare réponses et posts, ne publie rien.
+Titres ≤ 65 caractères (fitTitle, src/lib/seo/title.ts, testé sur tout dist) ; sitemap avec hreflang FR/EN et lastmod des fiches
+(src/lib/seo/sitemap.ts) ; IndexNow : clé publique public/<clé>.txt, `npm run indexnow` après chaque mise en ligne (à lancer
+par le porteur, gafout.com n'est pas joignable depuis les sessions cloud).
 Chaque page commence par une réponse directe, puis listes/tableaux sourcés et « Mis à jour le ».
 Aucun Review ni AggregateRating.
 

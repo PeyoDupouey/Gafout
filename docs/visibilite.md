@@ -60,3 +60,15 @@
 texte), `robots.txt` (robots d'IA autorisés), sitemap, JSON-LD (WebSite, Organization, WebApplication, FAQPage,
 HowTo sur les guides, BreadcrumbList, ItemList, Article), FAQ calculée « gratuite ? européenne ? » sur chaque page
 d'alternatives, section « Comment citer Gafout » sur /a-propos.
+
+
+## Outils pour les moteurs de recherche (à faire une fois, par le porteur)
+
+1. **Bing Webmaster Tools** (https://www.bing.com/webmasters) : ajouter gafout.com, valider (le plus simple :
+   importer depuis Google Search Console, ou enregistrement DNS chez Cloudflare), puis soumettre
+   https://gafout.com/sitemap-index.xml. Bing alimente aussi Qwant, Ecosia et DuckDuckGo.
+2. **Google Search Console** (si tu l'acceptes : c'est un service Google) : même démarche, propriété « Domaine »
+   validée par un enregistrement DNS chez Cloudflare, puis soumettre le sitemap.
+3. **IndexNow** : après chaque mise en ligne importante, lancer `npm run indexnow` sur ton ordinateur.
+   La réponse HTTP 200 ou 202 signifie que c'est reçu.
+4. **Dépôt GitHub public** : lien entrant depuis github.com et crédibilité « open source ».

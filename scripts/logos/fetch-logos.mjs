@@ -148,7 +148,10 @@ async function shrinkRaster(svg) {
   const match = svg.match(/data:image\/(?:png|jpeg);base64,([A-Za-z0-9+/=]+)/);
   if (!match) return svg;
   const input = Buffer.from(match[1], 'base64');
-  const small = await sharp(input).resize(MAX_RASTER, MAX_RASTER, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, effort: 10 }).toBuffer();
+  // Logo recadré : seule la partie visible doit tenir dans la limite, sinon le symbole devient flou.
+  const side = (re) => Math.max(...svg.match(re).slice(1).map(Number));
+  const max = Math.round((MAX_RASTER * side(/<image\b[^>]*?width="([\d.]+)"[^>]*?height="([\d.]+)"/)) / side(/viewBox="\S+ \S+ (\S+) (\S+)"/));
+  const small = await sharp(input).resize(max, max, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, effort: 10 }).toBuffer();
   // Le viewBox et la taille de <image> ne changent pas : seule l'image source est plus légère.
   return small.length < input.length ? svg.replace(match[0], `data:image/png;base64,${small.toString('base64')}`) : svg;
 }

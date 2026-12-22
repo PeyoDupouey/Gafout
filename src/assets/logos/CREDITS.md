@@ -125,7 +125,7 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | leslibraires | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | vivaldi | SVG Logos | CC0 | https://github.com/gilbarbara/logos |
 | twake | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
-| mailo | Wikimedia Commons, File:Mailo logo.png (symbole recadré) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mailo_logo.png |
+| mailo | Wikimedia Commons, File:Mailo logo.png | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mailo_logo.png |
 | comaps | dépôt officiel de CoMaps (GitHub) | logo du projet, utilisé pour identifier le service | https://raw.githubusercontent.com/comaps/comaps/main/qt/res/logo-scalable.svg |
 | cartes-app | dépôt officiel de Cartes.app (GitHub) | logo du projet, utilisé pour identifier le service | https://raw.githubusercontent.com/laem/cartes/master/public/logo.svg |
 | pcloud | Wikimedia Commons, File:Pcloud-logo.svg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pcloud-logo.svg |

@@ -14,10 +14,8 @@ test.describe('accueil', () => {
   test('les sections de la spec sont présentes, dans l’ordre', async ({ page }) => {
     const h2 = await page.locator('main h2').allTextContents();
     expect(h2).toEqual([
-      'Google, Apple, Meta, Amazon, Microsoft et les autres : 96 services que tu peux remplacer.',
       'Tes services du quotidien, sans les GAFAM.',
       'Pourquoi se dégafamiser ?',
-      'Par où commencer ?',
       'Prêt à reprendre la main ?',
       'Questions fréquentes',
     ]);
@@ -39,6 +37,10 @@ test.describe('accueil', () => {
     await expect(page.locator('.browser').getByText('Exemple de bilan', { exact: true })).toBeVisible();
   });
 
+  test('le bouton du bloc final a son fond sombre', async ({ page }) => {
+    await expect(page.locator('.cta .btn')).toHaveCSS('background-color', 'rgb(23, 20, 43)');
+  });
+
   test('la FAQ fonctionne sans JavaScript', async ({ page }) => {
     const first = page.locator('details.faq__item').first();
     await expect(first).not.toHaveAttribute('open', '');
@@ -46,34 +48,25 @@ test.describe('accueil', () => {
     await expect(first).toHaveAttribute('open', '');
   });
 
-  test('montre les logos des services et les paires avant → après', async ({ page }) => {
-    await expect(page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo')).toHaveCount(96);
-    // La copie qui rend la boucle continue est invisible au clavier et aux lecteurs d'écran.
-    // La copie (boucle continue) est cliquable, mais cachée aux lecteurs d'écran et hors du parcours clavier.
-    await expect(page.locator('.logo-wall-section .marquee__clone').first()).toHaveAttribute('aria-hidden', 'true');
-    const cloneLinks = page.locator('.logo-wall-section .marquee__clone a');
-    await expect(cloneLinks).toHaveCount(96);
-    for (const tab of await cloneLinks.evaluateAll((as) => as.map((a) => a.getAttribute('tabindex')))) expect(tab).toBe('-1');
-    await expect(cloneLinks.first()).toHaveAttribute('href', /^\/alternatives\//);
-    await expect(page.getByRole('link', { name: 'Alternatives à Siri' })).toHaveAttribute('href', '/alternatives/siri');
-    await expect(page.locator('.logo-wall-section .brand-logo img').first()).toHaveAttribute('src', /\.svg$/);
-    await expect(page.locator('.usage-tiles a')).toHaveCount(8);
-    await expect(page.locator('.usage-tiles a').first()).toHaveAttribute('href', /^\/alternatives\//);
+  test('recherche d’un service, puis 8 cartes avant → après', async ({ page }) => {
+    await page.getByLabel('Quel service veux-tu quitter ?').fill('siri');
+    await expect(page.locator('#finder-list li:not([hidden]) a').first()).toHaveAttribute('href', '/alternatives/siri');
     // Cartes « avant → après » des services du quotidien : logos d'alternatives sans mise en avant, lien interne.
     const pairs = page.locator('.showcase .pair');
-    await expect(pairs).toHaveCount(6);
+    await expect(pairs).toHaveCount(8);
     await expect(pairs.first()).toContainText(/Gmail.*\d+ alternatives/);
     await expect(pairs.first().locator('.pair__stack .brand-logo')).toHaveCount(4);
     await expect(pairs.first()).toHaveAttribute('href', '/alternatives/gmail');
     await expect(pairs.first()).not.toHaveAttribute('target', /.*/);
-    await expect(page.locator('.showcase .marquee')).toHaveCount(0);
     const more = page.getByRole('link', { name: /^… Découvrir les \d+ alternatives$|^Découvrir les \d+ alternatives$/ });
     await expect(more).toHaveAttribute('href', '/alternatives');
     await expect(more).not.toHaveAttribute('target', /.*/);
   });
 
-  test('aucun script sur la page de contenu', async ({ page }) => {
-    await expect(page.locator('script:not([type="application/ld+json"])')).toHaveCount(0);
+  test('un seul script, celui de la recherche, servi par Gafout', async ({ page }) => {
+    const scripts = page.locator('script:not([type="application/ld+json"])');
+    await expect(scripts).toHaveCount(1);
+    await expect(scripts).toHaveAttribute('src', /^\/_astro\//);
   });
 
   test('pas de défilement horizontal', async ({ page }) => {
@@ -104,25 +97,4 @@ test.describe('hero sur écran de portable', () => {
       for (const b of bottoms) expect(b).toBeLessThanOrEqual(height);
     });
   }
-});
-
-test('survol d’un logo du bandeau : il remonte et affiche le nom du service', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'pas de survol sur mobile');
-  await page.goto('/');
-  const gmail = page.locator('.logo-wall-section .marquee__track:not(.marquee__clone) .brand-logo[data-name="Gmail"]');
-  // Le tapis roulant se met en pause avec la case prévue (sans JavaScript).
-  const pause = page.getByRole('checkbox', { name: 'Mettre en pause le défilement des logos' });
-  await expect(page.getByRole('checkbox', { name: /Mettre en pause/ })).toHaveCount(1);
-  await pause.check();
-  await expect.poll(() => page.locator('.logo-wall-section .marquee__track').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
-  // Tout le carré blanc réagit, jusqu'à son coin inférieur (il n'est plus recouvert par la rangée suivante).
-  await gmail.scrollIntoViewIfNeeded();
-  const box = (await gmail.boundingBox())!;
-  await page.mouse.move(box.x + box.width - 3, box.y + box.height - 3);
-  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
-  await page.mouse.move(0, 0);
-  await gmail.hover();
-  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el).transform)).toBe('matrix(1, 0, 0, 1, 0, -4)');
-  await expect.poll(() => gmail.evaluate((el) => getComputedStyle(el, '::after').opacity)).toBe('1');
-  expect(await gmail.evaluate((el) => getComputedStyle(el, '::after').content)).toBe('"Gmail"');
 });

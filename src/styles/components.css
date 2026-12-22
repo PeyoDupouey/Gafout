@@ -91,9 +91,16 @@
   cursor: progress;
 }
 
+/* Variante du bloc CTA final : fond encre (classe composée dans Button.astro). */
+.btn--ink {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-rest);
+}
+
 /* ---------- Lien tertiaire : soulignement qui se dessine ---------- */
 .link {
-  color: var(--ink);
+  color: var(--brand-strong);
   font-weight: 600;
   text-decoration: none;
   background-image: linear-gradient(currentColor, currentColor);
@@ -102,6 +109,11 @@
   background-size: 0% 2px;
   padding-bottom: 2px;
   transition: background-size var(--dur-slow) var(--ease);
+}
+
+/* Pied de page : des listes de liens seulement, la couleur n'y distingue rien. */
+.site-footer .link {
+  color: var(--ink);
 }
 
 .link:hover,

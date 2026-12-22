@@ -33,8 +33,8 @@ test.describe('composants', () => {
 
   test('carte .lift : se soulève de 6px au survol', async ({ page, isMobile }) => {
     test.skip(isMobile, 'pas de survol sur mobile');
-    await page.goto('/alternatives/messagerie');
-    const card = page.locator('.alt-card').first();
+    await page.goto('/guides');
+    const card = page.locator('.lift').first();
     await card.hover();
     await expect.poll(() => css(card, 'transform')).toBe('matrix(1, 0, 0, 1, 0, -6)');
   });
@@ -58,7 +58,7 @@ test.describe('composants', () => {
 test.describe('mouvement réduit', () => {
   test.use({ reducedMotion: 'reduce' });
   test('toutes les transitions sont coupées', async ({ page }) => {
-    await page.goto('/alternatives/messagerie');
+    await page.goto('/alternatives/fiche/proton-mail');
     expect(await css(page.locator('.alt-card').first(), 'transition-duration')).toMatch(/^0s(, 0s)*$/);
     expect(await css(page.locator('.alt-card__cta').first(), 'transition-duration')).toMatch(/^0s(, 0s)*$/);
   });

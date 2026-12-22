@@ -100,6 +100,8 @@ const dossier = (c: (typeof companies)[number]) => {
 };
 const gafam = companies.filter((c) => c.group === 'gafam').map(dossier).filter((d) => d.n > 0);
 const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter((d) => d.n > 0);
+// Les faits les plus récents d'abord visibles ; les autres se déplient (page trop longue sinon).
+const SHOWN = 2;
 ---
 <ProsePage title={L.title} description={L.description} h1={L.h1} answer={L.answer} updated="2026-11-17" wide translated>
   <section class="why-intro" aria-label={L.figures}>
@@ -139,7 +141,13 @@ const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter(
         <h2 id={`t-${d.company.id}`}>{d.company.label}</h2>
         <p class="why-company__count">{summary([...d.facts, ...d.services.flatMap((x) => x.facts)])}</p>
       </header>
-      {d.facts.length > 0 && <FactList facts={d.facts} grid />}
+      {d.facts.length > 0 && <FactList facts={d.facts.slice(0, SHOWN)} grid />}
+      {d.facts.length > SHOWN && (
+        <details class="why-more">
+          <summary>{en ? `See ${d.facts.length - SHOWN} more` : `Voir ${d.facts.length - SHOWN} de plus`}<span class="visually-hidden"> ({d.company.label})</span></summary>
+          <FactList facts={d.facts.slice(SHOWN)} grid />
+        </details>
+      )}
       {d.services.length > 0 && (
         <>
           <h3 class="why-company__sub">{L.byService}</h3>
@@ -326,6 +334,16 @@ const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter(
     color: var(--danger);
   }
 
+  .why-more > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: var(--s-1);
+    color: var(--brand-strong);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   .why-company {
     display: grid;
     gap: var(--s-3);
@@ -424,6 +442,16 @@ const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter(
   }
 
   @media (max-width: 720px) {
+    .why-service__body {
+      padding-inline: 0;
+    }
+    .why-service__sub {
+      padding-inline: var(--s-2);
+    }
+    .why-service__body :global(.fact) {
+      background: none;
+      border-color: var(--line);
+    }
     .why-stats {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--s-1);

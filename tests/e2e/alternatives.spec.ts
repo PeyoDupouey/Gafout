@@ -2,46 +2,42 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('pages alternatives', () => {
-  test('l’index présente les 31 usages avec leurs logos', async ({ page }) => {
+  test('l’index range les 31 usages en 6 thèmes', async ({ page }) => {
     await page.goto('/alternatives');
     await expect(page.locator('h1')).toHaveText('Alternatives aux GAFAM');
-    await expect(page.locator('.usage-grid a')).toHaveCount(31);
-    await expect(page.locator('.usage-grid .brand-logo').first()).toBeVisible();
+    await expect(page.locator('.theme')).toHaveCount(6);
+    await expect(page.locator('.theme a')).toHaveCount(31);
   });
 
-  test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page, isMobile }) => {
+  test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page }) => {
     await page.goto('/alternatives/messagerie');
     await expect(page.locator('h1')).toHaveText('Alternatives pour tes mails');
     await expect(page.locator('.direct-answer')).toContainText('Gmail, Outlook, iCloud Mail et Yahoo Mail');
-    // « Remplace : » chaque service mène à son dossier « Pourquoi le quitter ? », dans le même onglet.
-    const outlook = page.getByRole('link', { name: 'Outlook : pourquoi le quitter ?' });
-    await expect(outlook).toHaveAttribute('href', '/alternatives/outlook#pourquoi');
+    // « Remplace : » chaque service mène à sa page, dans le même onglet.
+    const outlook = page.locator('.replaced').getByRole('link', { name: 'Outlook' });
+    await expect(outlook).toHaveAttribute('href', '/alternatives/outlook');
     await expect(outlook).not.toHaveAttribute('target', /.*/);
-    const names = await page.locator('.alt-card h3').allTextContents();
+    const names = await page.locator('.alt-row h3').allTextContents();
     expect(names.length).toBeGreaterThanOrEqual(4);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'fr')));
     await expect(page.getByText('Recommandée', { exact: true })).toHaveCount(0);
+    await page.locator('#alt-proton-mail > summary').click();
     const cta = page.getByRole('link', { name: 'Aller sur le site de Proton Mail' });
     await expect(cta).toHaveAttribute('href', 'https://proton.me/mail');
     await expect(cta).toHaveAttribute('rel', /noopener noreferrer/);
-    if (isMobile) await expect(page.locator('.compare-section')).toBeHidden();
-    else await expect(page.getByRole('table').getByRole('columnheader')).toHaveText(['Alternative', 'Prix', 'Open source', "Pays de l'éditeur", 'Hébergement des données', 'Vie privée', 'Sources']);
   });
 
   test('drapeaux des pays et mention « Alternative européenne », expliquée sur /nos-criteres', async ({ page }) => {
     await page.goto('/alternatives/messagerie');
-    const card = (name: string) => page.locator('.alt-card', { has: page.getByRole('heading', { name, exact: true }) });
-    await expect(card('Mailo').locator('.badges')).toContainText('🇫🇷 France');
+    const card = (name: string) => page.locator('.alt-row', { has: page.getByRole('heading', { name, exact: true }) });
+    await expect(card('Mailo').locator('.alt-row__head')).toContainText('🇫🇷 France');
     await expect(card('Mailo').locator('.europe-note')).toContainText('Alternative européenne');
     await expect(card('Proton Mail').locator('.europe-note')).toContainText('Européenne, hors UE (Suisse)');
-    await expect(card('Mailo').locator('.badge--eu')).toHaveText('🇪🇺 Européenne');
-    await expect(card('Proton Mail').locator('.badge--eu')).toHaveCount(0);
-    await expect(page.locator('.compare-section table')).toContainText('🇩🇪 Allemagne');
+    await expect(card('mailbox.org').locator('.alt-row__head')).toContainText('🇩🇪 Allemagne');
     // Le détail est replié : on le déplie pour lire la mention et suivre le lien.
-    const more = card('Mailo').locator('details.alt-card__more');
-    await expect(more).not.toHaveAttribute('open', '');
-    await more.locator('summary').click();
-    await expect(more.locator('.caveat')).toBeVisible();
+    await expect(card('Mailo')).not.toHaveAttribute('open', '');
+    await card('Mailo').locator('summary').click();
+    await expect(card('Mailo').locator('.caveat')).toBeVisible();
     await card('Mailo').getByRole('link', { name: 'Ce que ça implique' }).click();
     await expect(page).toHaveURL(/\/nos-criteres#europe$/);
     await expect(page.locator('#europe')).toContainText('Alternative européenne : ce que ça implique');
@@ -50,31 +46,30 @@ test.describe('pages alternatives', () => {
   test('page de service : Gmail renvoie au même choix et à la demande RGPD', async ({ page }) => {
     await page.goto('/alternatives/gmail');
     await expect(page.locator('h1')).toHaveText('Alternative à Gmail');
-    await expect(page.locator('.alt-card')).toHaveCount(await page.locator('.alt-card').count());
     await expect(page.getByRole('link', { name: /Demander la suppression de ton compte Gmail/ })).toHaveAttribute('href', '/suppression-compte-rgpd?service=gmail');
   });
 
   test('le navigateur propose Brave, Tor Browser et Firefox ; le téléphone GrapheneOS ; l’ordinateur Linux Mint', async ({ page }) => {
     await page.goto('/alternatives/navigateur');
-    for (const n of ['Brave', 'Firefox', 'Tor Browser']) await expect(page.locator('.alt-card h3', { hasText: n })).toHaveCount(1);
+    for (const n of ['Brave', 'Firefox', 'Tor Browser']) await expect(page.locator('.alt-row h3', { hasText: n })).toHaveCount(1);
     await page.goto('/alternatives/telephone');
-    await expect(page.locator('.alt-card h3', { hasText: 'GrapheneOS' })).toHaveCount(1);
+    await expect(page.locator('.alt-row h3', { hasText: 'GrapheneOS' })).toHaveCount(1);
     await page.goto('/alternatives/ordinateur');
-    await expect(page.locator('.alt-card h3', { hasText: 'Linux Mint' })).toHaveCount(1);
+    await expect(page.locator('.alt-row h3', { hasText: 'Linux Mint' })).toHaveCount(1);
   });
 
   test('les alternatives imparfaites restent, « avec réserves », problème expliqué ; Cdiscount reste écarté', async ({ page }) => {
     await page.goto('/alternatives/musique');
-    const qobuz = page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Qobuz' }) });
+    const qobuz = page.locator('.alt-row', { has: page.locator('h3', { hasText: 'Qobuz' }) });
     await expect(qobuz.getByText('Avec réserves', { exact: true })).toBeVisible();
-    await qobuz.locator('details.alt-card__more > summary').click();
+    await qobuz.locator('summary').click();
     await expect(qobuz.locator('.caveat')).toContainText('pisteurs');
     await expect(qobuz.locator('.caveat').getByRole('link').first()).toHaveAttribute('href', /exodus-privacy/);
-    await expect(page.locator('.alt-card', { has: page.locator('h3', { hasText: 'Navidrome' }) }).getByText('Avec réserves', { exact: true })).toHaveCount(0);
+    await expect(page.locator('.alt-row', { has: page.locator('h3', { hasText: 'Navidrome' }) }).getByText('Avec réserves', { exact: true })).toHaveCount(0);
 
     await page.goto('/alternatives/achats');
-    await expect(page.locator('.alt-card h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);
-    await expect(page.locator('.alt-card h3', { hasText: 'Cdiscount' })).toHaveCount(0);
+    await expect(page.locator('.alt-row h3', { hasText: 'Leslibraires.fr' })).toHaveCount(1);
+    await expect(page.locator('.alt-row h3', { hasText: 'Cdiscount' })).toHaveCount(0);
     await expect(page.locator('.excluded__item', { hasText: 'Cdiscount' }).getByText('Écartée')).toBeVisible();
 
     await page.goto('/nos-criteres');
@@ -89,7 +84,9 @@ test.describe('pages alternatives', () => {
     await expect(why.locator('.fact', { hasText: 'CNIL' }).first().locator('.fact__sources').getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
     await expect(why.locator('.fact', { hasText: 'CNIL' }).first()).toContainText('Recours en cours');
     await expect(why.locator('.fact').first()).toContainText('politique de confidentialité');
-    await expect(why.getByRole('heading', { name: 'Ce qu’ils font de tes données' })).toBeVisible();
+    // Deux faits visibles, le reste à déplier.
+    await expect(why.locator('.fact:visible')).toHaveCount(2);
+    await why.locator('summary').click();
     await expect(why.getByRole('heading', { name: 'Sanctions, accords et fuites' })).toBeVisible();
     await expect(why.locator('.fact__scope', { hasText: 'chez Google' }).first()).toBeVisible();
     await page.goto('/alternatives/1password');
@@ -105,7 +102,7 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('.usage-note')).toContainText('réseaux de substitution');
     await page.goto('/alternatives/snapchat');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alternative à Snapchat');
-    await expect(page.locator('.alt-card h3', { hasText: 'Signal' })).toHaveCount(1);
+    await expect(page.locator('.alt-row h3', { hasText: 'Signal' })).toHaveCount(1);
   });
 
   test('aucun JavaScript, aucune violation axe, pas de débordement', async ({ page }) => {
@@ -126,11 +123,10 @@ test.describe('pages alternatives', () => {
 
 test('badge « Engagement écologique » : visible, sourcé, expliqué sur /nos-criteres#ecologie', async ({ page }) => {
   await page.goto('/alternatives/recherche');
-  const ecosia = page.locator('.alt-card', { has: page.getByRole('heading', { name: 'Ecosia', exact: true }) });
-  await expect(ecosia.locator('.badge--eco')).toHaveText('🌱 Engagement écologique');
+  const ecosia = page.locator('.alt-row', { has: page.getByRole('heading', { name: 'Ecosia', exact: true }) });
   // Indépendant de la vie privée : Ecosia reste « avec réserves ».
   await expect(ecosia.getByText('Avec réserves', { exact: true })).toBeVisible();
-  await ecosia.locator('details.alt-card__more > summary').click();
+  await ecosia.locator('summary').click();
   await expect(ecosia.locator('.eco-note')).toContainText('certifié');
   await expect(ecosia.locator('.eco-note').getByRole('link', { name: 'bcorporation.net' })).toHaveAttribute('target', '_blank');
   await ecosia.locator('.eco-note').getByRole('link', { name: 'Notre critère' }).click();
@@ -138,10 +134,31 @@ test('badge « Engagement écologique » : visible, sourcé, expliqué sur /nos-
   await expect(page.locator('#ecologie')).toBeVisible();
 });
 
+test('filtres sans JavaScript : ils se combinent, et le disent quand rien ne correspond', async ({ page }) => {
+  await page.goto('/alternatives/messagerie');
+  const rows = page.locator('.alt-row:visible');
+  const all = await rows.count();
+  const free = page.getByRole('checkbox', { name: /^Gratuit/ });
+  await free.check({ force: true });
+  await expect(page.locator('#alt-posteo')).toBeHidden(); // payant
+  expect(await rows.count()).toBeLessThan(all);
+  await page.getByRole('checkbox', { name: /^Open source/ }).check({ force: true });
+  await expect(page.locator('#alt-mailfence')).toBeHidden(); // gratuit, mais code fermé
+  await expect(page.locator('#alt-proton-mail')).toBeVisible();
+  await expect(page.locator('.alt-list__none')).toBeHidden();
+  // Podcasts, notes… : le message n'apparaît que si aucune ligne n'est visible.
+  for (const usage of ['ordinateur', 'telephone', 'ia', 'recherche', 'vpn', 'cartes']) {
+    await page.goto(`/alternatives/${usage}`);
+    const boxes = await page.locator('.filters input').all();
+    for (const box of boxes) await box.check({ force: true });
+    expect(await page.locator('.alt-list__none').isVisible(), usage).toBe((await rows.count()) === 0);
+  }
+});
+
 test('« + / − » : ce qu’on gagne et ce qu’on perd, sur la fiche et dans le bilan', async ({ page }) => {
   await page.goto('/alternatives/gmail');
-  const proton = page.locator('.alt-card', { has: page.getByRole('heading', { name: 'Proton Mail', exact: true }) });
-  await proton.locator('details.alt-card__more > summary').click();
+  const proton = page.locator('.alt-row', { has: page.getByRole('heading', { name: 'Proton Mail', exact: true }) });
+  await proton.locator('summary').click();
   await expect(proton.locator('.tradeoffs__title')).toHaveText('Par rapport à Gmail');
   await expect(proton.getByRole('list', { name: 'Ce que tu gagnes' }).locator('li').first()).toBeVisible();
   await expect(proton.getByRole('list', { name: 'Ce que tu perds' }).locator('li').first()).toBeVisible();
@@ -149,7 +166,7 @@ test('« + / − » : ce qu’on gagne et ce qu’on perd, sur la fiche et dans 
 
 test('« Le plus proche » : sur /alternatives/x, Bluesky en tête avec son badge ; dans le bilan aussi', async ({ page }) => {
   await page.goto('/alternatives/x');
-  const first = page.locator('.alt-card').first();
+  const first = page.locator('.alt-row').first();
   await expect(first.locator('h3')).toHaveText('Bluesky');
   await expect(first.locator('.closest-badge')).toHaveText('★ Le plus proche de X (Twitter)');
   await expect(page.locator('.direct-answer')).toContainText('en commençant par Bluesky et Mastodon');

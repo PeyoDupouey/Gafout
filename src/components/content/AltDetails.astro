@@ -1,0 +1,106 @@
+---
+/** Détail d'une alternative (« + / − », éditeur, hébergement, prix, Europe, réserves, sources) : ligne dépliée et fiche. */
+import EuropeNote from './EuropeNote.astro';
+import type { Alternative } from '../../lib/core/schema';
+import { formatDateFr, hostingLabel, jurisdictionLabel, notVerified } from '../../lib/alternatives/format';
+import { i18n } from '../../i18n/ui';
+
+interface Props {
+  alt: Alternative;
+  /** Service GAFAM de référence pour les « + / − » (page d'un service), sinon « les services des GAFAM ». */
+  versus?: string;
+  /** Raison pour laquelle cette alternative reprend le concept du service (badge « Le plus proche »). */
+  closestReason?: string;
+}
+const { alt, versus, closestReason } = Astro.props;
+const { t, lang, href } = i18n(Astro.url.pathname);
+const a = t.alt;
+const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
+// Plusieurs sources sur le même site : on les numérote (« mailo.com 1, mailo.com 2 »).
+const sourceLabels = alt.sources.map((src, i) => {
+  const same = alt.sources.filter((s) => site(s) === site(src));
+  return same.length > 1 ? `${site(src)} ${same.indexOf(src) + 1}` : site(src);
+});
+---
+<div class="alt-card__details">
+  {closestReason && <p class="closest-note"><strong>{a.whyClosest}</strong> {closestReason}</p>}
+  {alt.tradeoffs && (
+    <div class="tradeoffs">
+      <p class="tradeoffs__title">{a.comparedTo(versus)}</p>
+      <ul class="tradeoffs__list tradeoffs__list--gains" aria-label={a.gains}>
+        {alt.tradeoffs.gains.map((g) => <li>{g}</li>)}
+      </ul>
+      {alt.tradeoffs.losses.length > 0 && (
+        <ul class="tradeoffs__list tradeoffs__list--losses" aria-label={a.losses}>
+          {alt.tradeoffs.losses.map((l) => <li>{l}</li>)}
+        </ul>
+      )}
+    </div>
+  )}
+  <dl class="alt-card__facts">
+    <div>
+      <dt>{a.publisher}</dt>
+      <dd>{alt.jurisdiction === null ? notVerified(lang) : jurisdictionLabel(alt.jurisdiction, { flags: true, lang })}</dd>
+    </div>
+    <div>
+      <dt>{a.yourData}</dt>
+      <dd>{alt.hostingCountry === null ? notVerified(lang) : hostingLabel(alt.hostingCountry, { flags: true, lang })}</dd>
+    </div>
+    {alt.priceNote && (
+      <div>
+        <dt>{a.price}</dt>
+        <dd>{alt.priceNote}</dd>
+      </div>
+    )}
+  </dl>
+  <EuropeNote alt={alt} />
+  {alt.ecology && (
+    <div class="eco-note">
+      <p class="eco-note__title"><span aria-hidden="true">🌱</span> {a.eco} ({a.ecoLevel[alt.ecology.level]})</p>
+      <p>
+        {alt.ecology.text}{' '}
+        ({a.source(alt.ecology.sources.length)}{lang === 'fr' ? ' :' : ':'}{' '}
+        {alt.ecology.sources.map((src, i) => (
+          <>
+            {i > 0 && ', '}
+            <a class="link" href={src} {...ext}>{site(src)}</a>
+          </>
+        ))}
+        ) <a class="link" href={href('/nos-criteres#ecologie')}>{a.ourCriterion}</a>
+      </p>
+    </div>
+  )}
+  {alt.caveats && (
+    <div class="caveat">
+      <p class="caveat__title">{a.notPerfect}</p>
+      <ul class="caveat__list">
+        {alt.caveats.map((c) => (
+          <li>
+            {c.text}{' '}
+            <span class="caveat__sources">
+              ({a.source(c.sources.length)}{lang === 'fr' ? ' :' : ':'}{' '}
+              {c.sources.map((src, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a class="link" href={src} {...ext}>{site(src)}</a>
+                </>
+              ))}
+              )
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="caveat__note">{a.stillBetter}</p>
+    </div>
+  )}
+  <p class="alt-card__sources">
+    {lang === 'fr' ? 'Vérifié le' : 'Checked on'} {formatDateFr(alt.verifiedAt, lang)} · {a.sources}{lang === 'fr' ? ' :' : ':'}{' '}
+    {alt.sources.map((src, i) => (
+      <>
+        {i > 0 && ', '}
+        <a class="link" href={src} {...ext}>{sourceLabels[i]}<span class="visually-hidden"> ({alt.name}, source {i + 1})</span></a>
+      </>
+    ))}
+  </p>
+</div>

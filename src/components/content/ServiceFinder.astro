@@ -26,7 +26,8 @@ const L = en
       many: '{n} services found. Press Enter to open the first one.',
       none: 'No service found.',
       suggest: 'Suggest an alternative',
-      noneEnd: 'or browse the uses below.',
+      noneEnd: 'or',
+      browse: 'browse all the uses',
     }
   : {
       label: 'Quel service veux-tu quitter ?',
@@ -37,7 +38,8 @@ const L = en
       many: '{n} services trouvés. Appuie sur Entrée pour ouvrir le premier.',
       none: 'Aucun service trouvé.',
       suggest: 'Suggérer une alternative',
-      noneEnd: 'ou parcourir les usages ci-dessous.',
+      noneEnd: 'ou',
+      browse: 'parcourir tous les usages',
     };
 ---
 <section class="finder card" role="search" data-one={L.one} data-many={L.many}>
@@ -52,10 +54,10 @@ const L = en
     aria-describedby="finder-hint finder-status"
     aria-controls="finder-list"
   />
-  <p id="finder-hint" class="label finder__hint">{L.hint}</p>
+  <p id="finder-hint" class="visually-hidden">{L.hint}</p>
   <p id="finder-status" class="label finder__status" role="status"></p>
   <p class="finder__none" hidden>
-    {L.none} <a class="link" href={href('/suggerer-une-alternative')}>{L.suggest}</a> {L.noneEnd}
+    {L.none} <a class="link" href={href('/suggerer-une-alternative')}>{L.suggest}</a> {L.noneEnd} <a class="link" href={href('/alternatives')}>{L.browse}</a>.
   </p>
   <details class="finder__all">
     <summary>{L.all}</summary>
@@ -141,7 +143,6 @@ const L = en
     min-height: 56px;
     font-size: var(--fs-intro);
   }
-  .finder__hint,
   .finder__status {
     margin: 0;
     color: var(--ink-soft);

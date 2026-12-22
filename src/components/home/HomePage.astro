@@ -5,8 +5,7 @@ import HomeHero from './HomeHero.astro';
 import WhyDegafam from './WhyDegafam.astro';
 import CtaBlock from './CtaBlock.astro';
 import Faq from './Faq.astro';
-import LogoWall from './LogoWall.astro';
-import UsageTiles from './UsageTiles.astro';
+import ServiceFinder from '../content/ServiceFinder.astro';
 import AltShowcase from './AltShowcase.astro';
 import JsonLd from '../seo/JsonLd.astro';
 import { organization, softwareApplication, website } from '../../lib/seo/jsonld';
@@ -18,10 +17,16 @@ const { t, lang } = i18n(Astro.url.pathname);
 <BaseLayout title={t.home.title} description={t.home.description} translated>
   <JsonLd data={[website(Astro.site!.href), organization(Astro.site!.href), softwareApplication(Astro.site!.href)]} />
   <HomeHero />
-  <LogoWall />
+  <div class="container home-finder"><ServiceFinder /></div>
   <AltShowcase />
   <WhyDegafam />
-  <UsageTiles />
   <CtaBlock />
   <Faq items={homeFaq(lang)} />
 </BaseLayout>
+
+<style>
+  .home-finder {
+    max-width: 800px;
+    margin-block: var(--s-4);
+  }
+</style>

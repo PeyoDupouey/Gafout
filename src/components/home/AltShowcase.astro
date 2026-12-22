@@ -10,7 +10,7 @@ const { t, href, lang } = i18n(Astro.url.pathname);
 const { alternatives, categories, services } = localized(lang);
 import { getLogo, initials } from '../../lib/logos';
 
-const ORDER = ['gmail', 'chrome', 'whatsapp', 'google-drive', 'google-photos', 'google-maps'];
+const ORDER = ['gmail', 'chrome', 'whatsapp', 'google-drive', 'google-photos', 'google-maps', 'youtube', 'instagram'];
 const SHOWN = 4;
 const logoOf = (x: { logo?: string | null }) => (x.logo ? getLogo(x.logo) : null);
 const cards = ORDER.flatMap((id) => {
@@ -91,7 +91,7 @@ const cards = ORDER.flatMap((id) => {
   }
   .pairs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s-3);
     width: 100%;
     margin: 0;

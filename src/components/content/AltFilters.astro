@@ -1,0 +1,25 @@
+---
+/**
+ * Filtres Gratuit / Open source / Européen, sans JavaScript : des cases à cocher et `:has()` (content.css).
+ * Un filtre n'apparaît que s'il trie vraiment quelque chose. À placer dans `.alts`, avant la liste.
+ */
+import type { Alternative } from '../../lib/core/schema';
+import { FILTERS, filterTags } from '../../lib/alternatives/filters';
+import { i18n } from '../../i18n/ui';
+
+const { alts } = Astro.props as { alts: Alternative[] };
+const { t } = i18n(Astro.url.pathname);
+const tags = alts.map(filterTags);
+const shown = FILTERS.map((id) => ({ id, n: tags.filter((x) => x.includes(id)).length })).filter((f) => f.n > 0 && f.n < alts.length);
+---
+{shown.length > 0 && (
+  <fieldset class="filters">
+    <legend class="visually-hidden">{t.alt.filterLegend}</legend>
+    {shown.map((f) => (
+      <label class="filters__chip">
+        <input type="checkbox" id={`filtre-${f.id}`} autocomplete="off" />
+        {t.alt.filters[f.id]} <span class="filters__n">{f.n}</span>
+      </label>
+    ))}
+  </fieldset>
+)}

@@ -59,26 +59,27 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   public, src/lib/brand/exit-sign.ts) à la place du « o » + « ut », en Instrument Sans 700 ;
   favicon et image de partage reprennent le même panneau.
 - Interactions : transitions cubic-bezier(.2,.8,.2,1) 180-280 ms ; focus clavier visible partout ;
-  prefers-reduced-motion coupe tout. Seule animation en boucle autorisée : les tapis roulants de logos
-  de l'accueil (ordinateur uniquement, pause au survol/clavier + case « Mettre en pause… » sans JS).
-- Mobile : marges 16 px, grands espacements 64 px ; grilles de cartes et murs de logos en bandes horizontales
-  (`.rail` / marquee) — une bande doit avoir `position: relative`, `width: 100%` et un parent en `min-width: 0`.
+  prefers-reduced-motion coupe tout. Aucune animation en boucle.
+- Mobile : marges 16 px, grands espacements 64 px ; grilles de cartes de l'accueil en bandes horizontales
+  (`.rail`) — une bande doit avoir `position: relative`, `width: 100%` et un parent en `min-width: 0`.
 - Liens : nouvel onglet UNIQUEMENT pour les sites externes (`target="_blank" rel="noopener noreferrer external"`),
   jamais pour les pages de Gafout (testé par tests/e2e/links.spec.ts).
 
 ## 4. Pages (état actuel)
-- Accueil : hero avec le tableau de bord dans une fenêtre de navigateur + cartes flottantes ; tapis roulant des
-  96 services (→ /alternatives/[service]) ; cartes « avant → après » des services du quotidien (Gmail, Chrome, WhatsApp, Drive, Photos, Maps → 4 logos
-  d'alternatives par ordre alphabétique + « +N », sans mise en avant, → /alternatives/[service]) + « … Découvrir
-  les N alternatives » ; « Pourquoi se dégafamiser ? » ; « Par où commencer ? » (usages) ; engagements ; CTA ; FAQ.
+- Accueil (refonte du 22/12, demandée par le porteur : « surchargé ») : hero avec le tableau de bord dans une fenêtre de
+  navigateur ; barre de recherche ServiceFinder ; 8 cartes « avant → après » (Gmail, Chrome, WhatsApp…) + « … Découvrir
+  les N alternatives » ; « Pourquoi se dégafamiser ? » ; CTA ; FAQ. Mur de logos et « Par où commencer ? » retirés.
 - /bilan : inventaire par usage (grille d'icônes, 10 usages `primary` dépliés, autres sous « Autres usages »),
   puis tableau de bord : carte violette du score + prochaine étape à gauche, « Tes migrations » à droite
   (lignes « Gmail → Proton Mail » dépliables : choix de l'alternative, statut, guide, RGPD), outils
   (sauvegarde/reprise JSON, tout effacer).
 - /alternatives : barre « Quel service veux-tu quitter ? » (src/components/content/ServiceFinder.astro + src/lib/search.ts,
   filtre en direct nom/usage sans accents, Entrée = 1er résultat ; sans JS, liste A→Z dépliable).
-- /alternatives, /alternatives/[usage], /alternatives/[service] : fiches compactes (badges prix, code, pays avec
-  drapeau, 🇪🇺 Européenne ; « En savoir plus » à déplier), tableau comparatif, ordre alphabétique, AUCUNE
+- /alternatives : recherche, puis les 31 usages en 6 thèmes (src/lib/themes.ts, chaque usage dans un seul thème, testé).
+- /alternatives/[usage], /alternatives/[service] : UNE LIGNE PAR APPLI (AltRow.astro : logo, résumé, prix, pays, code), à
+  déplier pour le bouton, le guide, les « + / − », les réserves et les sources (AltDetails.astro, partagé avec la fiche).
+  Filtres Gratuit / Open source / Européen sans JavaScript (AltFilters.astro, `:has()`). Plus de tableau comparatif ni de
+  cartes : une info = un seul endroit. Dossier « Pourquoi » : 2 faits visibles, le reste à déplier. Ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;
   services trop proches des GAFAM écartés dans `excluded.json`. La liste des applis est dans `src/data/alternatives.json`,
   pas ici. Sources = domaine officiel de la fiche ; exception « même éditeur » SAME_PUBLISHER (Framasoft) dans
@@ -100,6 +101,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
   src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés, dédoublonnés par date+source ; total des amendes depuis le champ `amount`,
+  2 faits visibles par entreprise, le reste à déplier ; sur mobile, faits en liste dans un seul cadre, jamais en bande ;
   par devise sans conversion ; `outcome` : une amende annulée n'est JAMAIS comptée, un recours en cours est signalé), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,

@@ -133,8 +133,7 @@ describe('parrainages', () => {
   });
   it('ne sont jamais affichés sur les fiches (seulement dans le bilan, après le choix)', async () => {
     const { readFileSync } = await import('node:fs');
-    expect(readFileSync('src/components/content/AlternativeCard.astro', 'utf8')).not.toMatch(/referral/);
-    expect(readFileSync('src/components/content/ComparisonTable.astro', 'utf8')).not.toMatch(/referral/);
+    for (const f of ['AlternativeCard', 'AltRow', 'AltDetails']) expect(readFileSync(`src/components/content/${f}.astro`, 'utf8'), f).not.toMatch(/referral/);
   });
 });
 

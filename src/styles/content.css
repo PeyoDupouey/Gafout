@@ -154,10 +154,6 @@
 }
 
 /* ---------- Pages alternatives (refonte à logos) ---------- */
-.page-icon {
-  margin-bottom: var(--s-1);
-}
-
 .replaced {
   display: flex;
   flex-wrap: wrap;
@@ -207,14 +203,6 @@
   text-underline-offset: 3px;
 }
 
-.alt-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  /* Une fiche dépliée s'allonge seule, sans étirer ses voisines. */
-  align-items: start;
-  gap: var(--s-2);
-}
-
 .alt-card {
   display: flex;
   flex-direction: column;
@@ -235,37 +223,6 @@
 
 .alt-card__id h3 {
   overflow-wrap: anywhere;
-}
-
-/* « En savoir plus » : le détail qui faisait varier la hauteur des fiches. */
-.alt-card__more summary {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  min-height: 44px;
-  font-size: var(--fs-label);
-  font-weight: 700;
-  color: var(--brand-strong);
-  cursor: pointer;
-  list-style: none;
-}
-
-.alt-card__more summary::-webkit-details-marker {
-  display: none;
-}
-
-.alt-card__more summary::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform var(--dur) var(--ease);
-}
-
-.alt-card__more[open] summary::after {
-  transform: rotate(225deg) translateY(-2px);
 }
 
 .alt-card__details {
@@ -422,96 +379,10 @@
   list-style: none;
 }
 
-.usage-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--s-2);
-  padding: 0;
-  list-style: none;
-}
-
-.usage-link {
-  display: grid;
-  gap: var(--s-2);
-  height: 100%;
-  text-decoration: none;
-}
-
-.usage-link__head {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-
-.usage-link__title {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.usage-link__line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-1);
-}
-
-.usage-link__line .label {
-  color: var(--ink-soft);
-}
-
-.logo-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-/* Mobile : les fiches d'alternatives deviennent une bande qu'on fait glisser (au lieu d'une colonne
-   de 9 fiches à faire défiler). Chaque fiche garde son « En savoir plus ». */
-/* Indication « fais glisser », visible seulement sur mobile. */
-.content-page .swipe-hint {
-  display: none;
-  color: var(--ink-muted);
-}
-
 /* Une bande qui défile ne doit jamais élargir sa section. */
 .content-page > section > * {
   min-width: 0;
 }
-
-@media (max-width: 720px) {
-  .content-page .swipe-hint {
-    display: block;
-  }
-  .alt-grid {
-    position: relative;
-    width: 100%;
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 86%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    padding-bottom: var(--s-2);
-    scrollbar-width: none;
-  }
-  .alt-grid::-webkit-scrollbar {
-    display: none;
-  }
-  .alt-grid > * {
-    scroll-snap-align: start;
-  }
-}
-
-/* Mobile : le tableau comparatif répète les fiches (prix, code, pays) ; on le masque.
-   Il reste dans la page pour les ordinateurs, Google et les moteurs IA. */
-@media (max-width: 720px) {
-  .content-page .compare-section {
-    display: none;
-  }
-}
-
 
 /* Couleurs des badges : déclarées après .badge pour ne pas être écrasées par son fond neutre. */
 .badges .badge--eu {
@@ -542,15 +413,6 @@
   color: var(--ink-soft);
 }
 
-/* « Il manque une alternative ? » : lien vers le formulaire anonyme de suggestion. */
-.suggest-cta {
-  margin-block: var(--s-6) 0;
-  padding: var(--s-3);
-  border-radius: 20px;
-  background: var(--brand-soft);
-  text-align: center;
-}
-
 /* Citation à reprendre telle quelle (/a-propos#citer). */
 .prose blockquote.citation {
   margin: var(--s-2) 0;
@@ -564,12 +426,235 @@
   margin: 0;
 }
 
-/* Lien « Fiche complète » des cartes : juste au-dessus du bouton vers le site officiel. */
-.alt-card__full {
-  margin-top: auto;
-  align-self: flex-start;
+/* ---------- Liste des alternatives : une ligne par appli, à déplier ---------- */
+.alts > * + * {
+  margin-top: var(--s-2);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.filters__chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--shadow-rest);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.filters__chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.filters__n {
+  color: var(--ink-muted);
   font-size: var(--fs-label);
 }
-.alt-card__full + .alt-card__cta {
-  margin-top: 0;
+.filters__chip:has(:checked) {
+  background: var(--brand);
+  color: #fff;
+}
+.filters__chip:has(:checked) .filters__n {
+  color: inherit;
+}
+.filters__chip:has(:focus-visible) {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 3px;
+}
+/* Cases cochées : on masque les lignes qui n'ont pas l'étiquette. */
+.alts:has(#filtre-free:checked) .alt-row:not([data-tags~='free']),
+.alts:has(#filtre-open:checked) .alt-row:not([data-tags~='open']),
+.alts:has(#filtre-europe:checked) .alt-row:not([data-tags~='europe']),
+.alt-list__none {
+  display: none;
+}
+.alts:has(#filtre-free:checked):has(#filtre-open:checked):not(:has([data-tags~='free'][data-tags~='open'])) .alt-list__none,
+.alts:has(#filtre-free:checked):has(#filtre-europe:checked):not(:has([data-tags~='free'][data-tags~='europe'])) .alt-list__none,
+.alts:has(#filtre-open:checked):has(#filtre-europe:checked):not(:has([data-tags~='open'][data-tags~='europe'])) .alt-list__none,
+.alts:has(#filtre-free:checked):has(#filtre-open:checked):has(#filtre-europe:checked):not(:has([data-tags='free open europe'])) .alt-list__none {
+  display: block;
+  padding: var(--s-3);
+}
+.alt-list {
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow: var(--shadow-rest);
+}
+.alt-row + .alt-row {
+  border-top: 1px solid var(--line);
+}
+.alt-row:target {
+  background: var(--brand-soft);
+}
+.alt-row__head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 440px 12px;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 14px var(--s-3);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.alt-row__head::-webkit-details-marker {
+  display: none;
+}
+.alt-row__head::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform var(--dur) var(--ease);
+}
+.alt-row[open] > .alt-row__head::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.alt-row__head:hover {
+  background: var(--bg-soft);
+}
+.alt-row__head:focus-visible {
+  outline-offset: -3px;
+}
+.alt-row__id {
+  display: grid;
+  gap: 2px;
+}
+.alt-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-1);
+}
+.alt-row__title h3 {
+  font-size: 18px;
+}
+.alt-row .closest-badge,
+.alt-row__flag {
+  align-self: center;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+.alt-row__summary {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.alt-row[open] .alt-row__summary {
+  display: none;
+}
+.alt-row__facts {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--fs-label);
+}
+.alt-row__code {
+  color: var(--ink-soft);
+}
+.alt-row__code--yes {
+  color: var(--success);
+  font-weight: 600;
+}
+.alt-row__na {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.alt-row__body {
+  display: grid;
+  gap: var(--s-2);
+  max-width: 800px;
+  padding: var(--s-2) var(--s-3) var(--s-3) 80px;
+}
+.alt-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+}
+.alt-row__cta {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+@media (max-width: 900px) {
+  .alt-row__head {
+    grid-template-columns: 40px minmax(0, 1fr) 12px;
+    gap: 4px 12px;
+    padding: 12px var(--s-2);
+  }
+  .alt-row__head .brand-logo {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+  .alt-row__head::after {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+  .alt-row__summary {
+    display: none;
+  }
+  .alt-row__facts {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-2);
+    color: var(--ink-soft);
+  }
+  .alt-row__body {
+    padding: 4px var(--s-2) var(--s-3);
+  }
+}
+
+/* « Voir N autres faits » du dossier « Pourquoi quitter X ? ». */
+.why-box__more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+.why-box__more > * + * {
+  margin-top: var(--s-2);
+}
+.next-links {
+  display: grid;
+  gap: var(--s-1);
+  padding: 0;
+  list-style: none;
+}
+.next-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-2);
+  color: var(--ink-soft);
+}
+.next-links .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Lien à la fin d'une phrase dans un encadré : reste dans la ligne. */
+.alt-card__details :is(.europe-note, .eco-note) .link {
+  display: inline;
+  min-height: 0;
 }

@@ -1,0 +1,52 @@
+---
+/** Une alternative = une ligne : logo, nom, résumé, prix, pays, code. Le reste se déplie (sans JavaScript). */
+import AltDetails from './AltDetails.astro';
+import BrandLogo from '../visual/BrandLogo.astro';
+import type { Alternative } from '../../lib/core/schema';
+import { filterTags } from '../../lib/alternatives/filters';
+import { jurisdictionLabel, priceBadge } from '../../lib/alternatives/format';
+import { getLogo, initials } from '../../lib/logos';
+import { i18n } from '../../i18n/ui';
+
+interface Props {
+  alt: Alternative;
+  versus?: string;
+  closestReason?: string;
+  /** Guide de migration vers cette alternative, s'il existe. */
+  guide?: { slug: string; title: string };
+}
+const { alt, versus, closestReason, guide } = Astro.props;
+const { t, lang, href } = i18n(Astro.url.pathname);
+const a = t.alt;
+const price = priceBadge(alt.pricing, alt.priceFrom, lang) ?? a.priceNV;
+const code =
+  alt.openSource === true ? a.openSource : alt.openSource === 'partial' ? a.partlyOpen : alt.openSource === false ? a.closed : a.codeNV;
+const country = alt.jurisdiction === null ? null : jurisdictionLabel(alt.jurisdiction, { flags: true, lang });
+---
+<details class="alt-row" id={`alt-${alt.id}`} data-tags={filterTags(alt).join(' ')}>
+  <summary class="alt-row__head">
+    <BrandLogo logo={alt.logo ? getLogo(alt.logo) : null} initials={initials(alt.name)} size={40} />
+    <span class="alt-row__id">
+      <span class="alt-row__title">
+        <h3>{alt.name}</h3>
+        {closestReason && <span class="closest-badge"><span aria-hidden="true">★</span> {a.closestOf(versus ?? '')}</span>}
+        {alt.caveats && <span class="pill pill--in-progress alt-row__flag">{a.reserved}</span>}
+      </span>
+      <span class="alt-row__summary">{alt.summary}</span>
+    </span>
+    <span class="alt-row__facts">
+      <span class:list={['alt-row__price', alt.pricing === null && 'alt-row__na']}>{price}</span>
+      <span class="alt-row__country">{country}</span>
+      <span class:list={['alt-row__code', alt.openSource === true && 'alt-row__code--yes', alt.openSource === null && 'alt-row__na']}>{code}</span>
+    </span>
+  </summary>
+  <div class="alt-row__body">
+    <p class="alt-row__full">{alt.summary}</p>
+    <div class="alt-row__actions">
+      <a class="btn btn--compact alt-row__cta" href={alt.url} target="_blank" rel="noopener noreferrer external">{a.visit(alt.name)}</a>
+      {guide && <a class="link" href={href(`/guides/${guide.slug}`)}>{guide.title}</a>}
+      <a class="link" href={href(`/alternatives/fiche/${alt.id}`)}>{a.fullCard(alt.name)}</a>
+    </div>
+    <AltDetails alt={alt} versus={versus} closestReason={closestReason} />
+  </div>
+</details>

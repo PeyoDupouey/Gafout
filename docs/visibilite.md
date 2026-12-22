@@ -1,6 +1,6 @@
 # Kit visibilité de Gafout
 
-À soumettre **toi-même** (un compte par site). Chiffres au 25/11/2026 : 87 services, 115 alternatives, 26 usages,
+À soumettre **toi-même** (un compte par site). Chiffres au 22/12/2026 : 96 services, 157 alternatives, 31 usages,
 12 guides. Mets-les à jour avant de copier.
 
 ## Textes prêts à coller
@@ -8,7 +8,7 @@
 **Nom :** Gafout
 **Adresse :** https://gafout.com
 **Code source :** https://github.com/PeyoDupouey/Gafout (AGPL-3.0)
-**Langue :** français
+**Langue :** français et anglais
 **Prix :** gratuit, sans compte, sans publicité
 
 **Description courte (≤ 160 caractères)**
@@ -17,7 +17,7 @@
 **Description longue**
 > Gafout est un site français, gratuit et open source, qui aide les non-experts à réduire leur dépendance à Google,
 > Apple, Meta, Amazon et Microsoft. On coche les services qu'on utilise et on obtient un score de dépendance, calculé
-> dans le navigateur, sans compte ni collecte de données. Pour chacun des 87 services, Gafout compare des alternatives
+> dans le navigateur, sans compte ni collecte de données. Pour chacun des 96 services, Gafout compare des alternatives
 > (prix, pays, code ouvert, ce qu'on gagne et ce qu'on perd), vérifiées selon 4 critères publics et toutes sourcées
 > sur les sites officiels, sans en recommander aucune. Le site propose aussi des guides de migration pas à pas et des
 > lettres de suppression de compte RGPD prêtes à envoyer.
@@ -49,10 +49,8 @@
 
 ## Ce qui est automatisé
 
-- **Jeudi 18 h 47 :** une tâche Claude prépare 5 à 8 réponses à des discussions récentes et 3 posts Mastodon/Bluesky.
-  Elle ne publie rien : c'est toi qui postes.
-- **Lundi 14 h 23 :** tri des suggestions d'alternatives, puis pull request à valider.
-- **Le 1er du mois :** vérification des sources, des prix et des contacts RGPD.
+- **Lundi 14 h 23 :** tri des suggestions d'alternatives, puis pull request à valider (en panne tant que la tâche n'a pas
+  accès au dépôt).
 
 ## Côté technique (déjà en place)
 

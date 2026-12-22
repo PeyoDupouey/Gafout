@@ -13,6 +13,7 @@ import { createRequire } from 'node:module';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { optimize } from 'svgo';
+import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
 const ROOT = new URL('../../', import.meta.url);
@@ -141,6 +142,23 @@ async function fromPng(url) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><image width="${w}" height="${h}" href="data:image/png;base64,${png.toString('base64')}"/></svg>`;
 }
 
+/** Logos affichés à 64 px au plus : une image intégrée plus grande que 128 px (écran 2x) ne fait qu'alourdir la page. */
+const MAX_RASTER = 128;
+async function shrinkRaster(svg) {
+  const match = svg.match(/data:image\/(?:png|jpeg);base64,([A-Za-z0-9+/=]+)/);
+  if (!match) return svg;
+  const input = Buffer.from(match[1], 'base64');
+  const small = await sharp(input).resize(MAX_RASTER, MAX_RASTER, { fit: 'inside', withoutEnlargement: true }).png({ palette: true, effort: 10 }).toBuffer();
+  // Le viewBox et la taille de <image> ne changent pas : seule l'image source est plus légère.
+  return small.length < input.length ? svg.replace(match[0], `data:image/png;base64,${small.toString('base64')}`) : svg;
+}
+
+/** Crédits déjà écrits : relancer un seul logo met à jour sa ligne sans perdre les autres. */
+async function readCredits() {
+  const text = await readFile(new URL('CREDITS.md', OUT), 'utf8').catch(() => '');
+  return new Map([...text.matchAll(/^\| ([a-z0-9-]+) \|.*$/gm)].map((m) => [m[1], m[0]]));
+}
+
 function clean(id, svg) {
   const { data } = optimize(svg, {
     multipass: true,
@@ -168,7 +186,7 @@ function clean(id, svg) {
 }
 
 await mkdir(OUT, { recursive: true });
-const credits = [];
+const credits = await readCredits();
 const failures = [];
 for (const [id, from] of Object.entries(manifest)) {
   if (only.length && !only.includes(id)) continue;
@@ -219,20 +237,20 @@ for (const [id, from] of Object.entries(manifest)) {
         ? svg.replace(/viewBox="[^"]*"/, `viewBox="${crop}"`)
         : String(svg).replace(/<svg\b([^>]*?)\s(?:width|height)="[^"]*"\s(?:width|height)="[^"]*"/, '<svg$1').replace(/<svg\b/, `<svg viewBox="${crop}"`);
     }
-    await writeFile(new URL(`${id}.svg`, OUT), clean(id, svg));
-    credits.push(`| ${id} | ${credit} | ${license} | ${page} |`);
+    await writeFile(new URL(`${id}.svg`, OUT), await shrinkRaster(clean(id, svg)));
+    credits.set(id, `| ${id} | ${credit} | ${license} | ${page} |`);
     console.log(`✓ ${id} | ${credit} | ${license} | ${page}`);
   } catch (e) {
     failures.push(`${id} (${from}) : ${e.message}`);
     console.log(`✗ ${id} : ${e.message}`);
   }
 }
-if (!only.length) {
-  await writeFile(
-    new URL('CREDITS.md', OUT),
-    `# Logos\n\nLes marques et logos appartiennent à leurs propriétaires ; ils servent ici à identifier les services cités.\n\n| Logo | Source | Licence | Lien |\n|---|---|---|---|\n${credits.join('\n')}\n`,
-  );
-}
+// Un logo retiré du manifeste perd son crédit ; l'ordre suit le manifeste.
+const rows = Object.keys(manifest).flatMap((id) => credits.get(id) ?? []);
+await writeFile(
+  new URL('CREDITS.md', OUT),
+  `# Logos\n\nLes marques et logos appartiennent à leurs propriétaires ; ils servent ici à identifier les services cités.\n\n| Logo | Source | Licence | Lien |\n|---|---|---|---|\n${rows.join('\n')}\n`,
+);
 if (failures.length) {
   console.log(`\n${failures.length} échec(s) :\n${failures.join('\n')}`);
   process.exitCode = 1;

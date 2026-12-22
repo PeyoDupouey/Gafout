@@ -1,7 +1,6 @@
 # Projet Gafout (anciennement « Déclic »)
 
-Ce fichier décrit le site TEL QU'IL EST (mis à jour le 25/11/2026). Les documents de conception
-`docs/superpowers/…-declic-*.md` sont historiques : en cas d'écart, ce fichier fait foi.
+Ce fichier décrit le site TEL QU'IL EST (mis à jour le 22/12/2026).
 
 ## 1. Produit
 Site qui aide les gens à quitter les GAFAM (Google, Apple, Meta, Amazon, Microsoft) et d'autres géants :
@@ -31,12 +30,12 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   ex. /alternatives/gmail) + TypeScript ; îlots Preact uniquement pour le bilan et le générateur RGPD.
 - Données : `src/data/` (categories, services, alternatives, excluded, records = faits sourcés, companies) ;
   guides en MDX dans `src/content/guides`. Logos : `scripts/logos/manifest.json` → `npm run logos`
-  (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md` ; styles neutres d'Inkscape retirés, tout autre style refusé par la CSP).
+  (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md`, 45 Ko au plus (testé) ; styles neutres d'Inkscape retirés, tout autre style refusé par la CSP).
 - Hébergement : Cloudflare (Workers, assets statiques, `wrangler.jsonc`), domaine https://gafout.com. Choix assumé du
   porteur (24/11) : gratuit et seul service gratuit qui fait site + formulaire ; alternatives européennes étudiées
   (Bunny.net ~1-2 $/mois, statichost.eu + Scaleway Functions, Codeberg Pages sans formulaire), expliqué sur /confidentialite.
   Dépôt : github.com/PeyoDupouey/Gafout ; pousser sur `phase-1-fondations` ET `main` (main = déployé).
-- Commandes : `npm run check`, `npm test` (Vitest), `npm run test:e2e` (Playwright desktop + mobile 390),
+- Commandes : `npm run check`, `npm test` (Vitest, après `npm run build`), `npm run test:e2e` (Playwright desktop + mobile 390),
   `npm run build`, `npm run check:sources` (liens morts ; tâche mensuelle automatique le 1er du mois). Commande de mise à jour à donner au porteur, en une ligne :
   `git checkout -- package-lock.json && git pull && npm ci && npm run build && npm run preview`
 - Don : bouton « Offre-moi un café ☕ » (vert, en-tête) = simple lien vers https://liberapay.com/Peyo/donate
@@ -81,18 +80,12 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /alternatives, /alternatives/[usage], /alternatives/[service] : fiches compactes (badges prix, code, pays avec
   drapeau, 🇪🇺 Européenne ; « En savoir plus » à déplier), tableau comparatif, ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;
-  services trop proches des GAFAM écartés dans `excluded.json`. Services Framasoft (Framapad, Framacalc, Framagenda,
-  Framatalk, Framaforms, Framadate ; usage « formulaires ») : sources sur leur site + framasoft.org/fr/legals (exception
-  « même éditeur » SAME_PUBLISHER dans tests/unit/catalog.test.ts). Inspiration : degooglisons-internet.org (Framasoft),
-  mais Gafout reste neutre (pas de « Passer à X »). PrivacyPack (Ente) aussi : usages Notes, Clavier, Traduction,
-  Contacts, Podcasts (25/11), enrichis le 25/11 (DeepL avec réserves, LibreTranslate, translateLocally, RTranslator,
-  FlorisBoard, AnySoftKeyboard, DAVx⁵, gPodder, Kasts, Podverse, LimeSurvey, Obsidian avec réserves, Logseq, Trilium,
-  Simplenote, Fossify Notes, Dicio ; Nextcloud → contacts + formulaires, CryptPad → formulaires ; Tally écarté faute de logo libre ; retours Reddit : FUTO Keyboard (licence source disponible → openSource partial, prix non vérifié),
-  Proton Docs, Proton Authenticator ; Pandora écarté dans excluded.json, pub ciblée SiriusXM ; PrivacyPack complet (25/11) : Fossify Messages, Yubico Authenticator,
-  Aurora Store avec réserves, Obtainium, Euria, Grayjay, Tuta → agenda ; 5 usages créés : VPN (Mullvad, Proton VPN, IVPN, Tor VPN),
-  DNS (Quad9, NextDNS), Paiements et crypto (Cake Wallet, Monero ; PayPal/Coinbase), Films et séries perso (Jellyfin ; Plex),
-  Noms de domaine (Gandi, OVHcloud ; GoDaddy). Écartés faute de source/logo : GameVox, Obscura VPN, Njalla, Wero, 1984 Hosting ; e-mail de Dishan (26/11) : Vela Maps,
-  Helium, Kagi avec réserves (requêtes anonymisées à Google/Bing), Ensu (Ente), FUTO Notes) ; outils techniques marqués self-hosted (Vaultwarden, Radicale, Nextcloud Talk, Ollama).
+  services trop proches des GAFAM écartés dans `excluded.json`. La liste des applis est dans `src/data/alternatives.json`,
+  pas ici. Sources = domaine officiel de la fiche ; exception « même éditeur » SAME_PUBLISHER (Framasoft) dans
+  tests/unit/catalog.test.ts. Critère n° 4 : code ouvert OU audit indépendant publié (Obsidian : code fermé mais audité,
+  donc sans réserve). Code public sous licence non libre (FUTO) → `openSource: 'partial'`. Outils à héberger soi-même :
+  `hostingCountry: 'self-hosted'`. Étudiés et non retenus, faute de source ou de logo libre : GameVox, Obscura VPN, Njalla,
+  Wero, 1984 Hosting, Tally.
   Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.
@@ -106,7 +99,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
   src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés, dédoublonnés par date+source ; total des amendes depuis le champ `amount`,
-  par devise sans conversion, période et « sélection non exhaustive » affichées), /guides/[slug],
+  par devise sans conversion ; `outcome` : une amende annulée n'est JAMAIS comptée, un recours en cours est signalé), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,
   /suggerer-une-alternative (formulaire anonyme, envoi sans JS ; vérification en direct « déjà sur Gafout / déjà écartée »
@@ -123,7 +116,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - Pages à logique partagée : `src/components/pages/` (AltPage, AltIndex, BilanPage, GuidePage, GuidesIndex, GdprPage,
   WhyPage) ; pages de pure prose : un fichier FR + un fichier `src/pages/en/…` avec `translated`.
 - Redirection automatique (Worker, `src/i18n/redirect.ts`) : 302 vers /en seulement pour une arrivée externe dont
-  Accept-Language préfère l'anglais, si la page EN existe ; aucun cookie ; expliqué sur /confidentialite.
+  Accept-Language préfère l'anglais, si la page EN existe ; clic interne reconnu par Sec-Fetch-Site (le site n'envoie
+  aucun Referer) ; aucun cookie ; expliqué sur /confidentialite.
 - RÈGLE : toute nouvelle page, fiche ou guide doit avoir sa version anglaise (testé dans tests/unit/i18n.test.ts et
   i18n-data.test.ts). Lettre RGPD anglaise : art. 17, délai art. 12(3), plainte art. 77 (source EUR-Lex).
 - /en/llms.txt (llmsTxtEn) ; formulaire de suggestion anglais : champ caché lang=en → /en/suggestion-sent.

@@ -141,30 +141,6 @@
   gap: var(--s-1);
 }
 
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--s-2);
-  padding: 0;
-  list-style: none;
-}
-
-.service-grid a {
-  display: grid;
-  gap: 4px;
-  height: 100%;
-  text-decoration: none;
-}
-
-.service-grid .service-grid__name {
-  font-weight: 700;
-}
-
-.service-grid .service-grid__meta {
-  font-size: var(--fs-label);
-  color: var(--ink-soft);
-}
-
 .compare--narrow {
   min-width: 560px;
 }
@@ -395,11 +371,6 @@
   color: var(--ink-soft);
 }
 
-.alt-card__note {
-  font-size: var(--fs-label);
-  color: var(--ink-soft);
-}
-
 .alt-card__cta {
   margin-top: auto;
   align-self: flex-start;
@@ -407,6 +378,8 @@
   text-align: left;
   height: auto;
   min-height: 48px;
+  padding-block: 10px;
+  line-height: 1.25;
 }
 
 .badges {

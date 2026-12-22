@@ -27,7 +27,7 @@ npm run dev        # site en local sur http://localhost:4321
 | `npm run build` | Construit le site statique dans `dist/` |
 | `npm run preview` | Sert la version construite |
 | `npm run check` | Vérifie les types (TypeScript + Astro) |
-| `npm test` | Tests de logique (Vitest) |
+| `npm test` | Tests de logique et du site construit (Vitest), après `npm run build` |
 | `npm run test:e2e` | Tests de parcours dans un vrai navigateur (Playwright) |
 
 ## Mise en ligne (Cloudflare Workers)
@@ -48,5 +48,5 @@ Créer → Importer un dépôt) avec la commande de build `npm run build`.
 ## Documentation du projet
 
 - `CLAUDE.md` : cahier des charges (produit, direction artistique, pages, SEO).
-- `docs/superpowers/specs/` : document de conception et décisions.
-- `docs/superpowers/plans/` : plan d'implémentation.
+- `CONTRIBUTING.md` : proposer une alternative ou du code.
+- `docs/visibilite.md` : textes et canaux pour faire connaître le site.

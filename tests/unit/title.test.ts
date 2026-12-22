@@ -26,7 +26,7 @@ describe('toutes les pages construites', () => {
     const { readdirSync, readFileSync, statSync, existsSync } = await import('node:fs');
     const { join } = await import('node:path');
     const root = join(process.cwd(), 'dist');
-    if (!existsSync(root)) return; // construit par `npm run build` avant les tests de bout en bout
+    expect(existsSync(root), 'lance `npm run build` avant `npm test`').toBe(true);
     const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : f.endsWith('.html') ? [join(dir, f)] : []));
     const decode = (s: string) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
     const bad = walk(root)

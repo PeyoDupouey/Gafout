@@ -35,10 +35,12 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | imessage | Wikimedia Commons, File:IMessage logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:IMessage_logo.svg |
 | alexa | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | google-assistant | Wikimedia Commons, File:Google Assistant logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:Google_Assistant_logo.svg |
+| siri | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | android | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
 | windows | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
 | spotify | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
 | apple-music | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| youtube-music | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | amazon-music | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | x | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | tiktok | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
@@ -57,11 +59,16 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | proton-mail | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | tuta | Wikimedia Commons, File:Tuta logo.svg | Public domain | https://commons.wikimedia.org/wiki/File:Tuta_logo.svg |
 | proton-drive | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| kdrive | www.infomaniak.com | logo officiel publié sur le site de la marque | https://www.infomaniak.com/img/common/suite/kdrive.svg |
 | ente | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | proton-calendar | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | cryptpad | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| organic-maps | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| osmand | www.osmand.net | logo officiel publié sur le site de la marque | https://www.osmand.net/img/logo.svg |
 | firefox | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| newpipe | newpipe.net | logo officiel publié sur le site de la marque | https://newpipe.net/img/logo_app.svg |
 | peertube | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| e-os | e.foundation | icône officielle de l’application | https://e.foundation/wp-content/uploads/2022/11/e-logo-noir-01.png |
 | f-droid | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | signal | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
 | olvid | olvid.io | icône officielle de l’application | https://olvid.io/assets/img/apple/app-icon@180x180.png |
@@ -76,15 +83,19 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | proton-pass | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | keepassxc | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | grapheneos | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| lineageos | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | linux-mint | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
 | ubuntu | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | fedora | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | zorin-os | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| mailbox-org | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | thunderbird | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | nextcloud | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | immich | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | libreoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| threema | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | element | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| freetube | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | navidrome | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | pixelfed | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | bluesky | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
@@ -92,22 +103,36 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | proton | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | mistral | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | lumo | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| yahoo | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| lastpass | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| 1password | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| dashlane | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| pinterest | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| reddit | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| twitch | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| deezer | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| soundcloud | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| claude | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| deepseek | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| perplexity | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| grok | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | apple-photos | Apple (icône de l’app Photos, fournie par le porteur du projet) | marque d’Apple, utilisée pour identifier le service | scripts/logos/drawn/apple-photos.svg |
 | outlook-calendar | Gafout | dessin original de Gafout (AGPL-3.0, comme le code), d’après l’icône de la marque | scripts/logos/drawn/outlook-calendar.svg |
+| qobuz | Wikimedia Commons, File:Qobuz qbz icon.svg | voir la page Commons | https://commons.wikimedia.org/wiki/File:Qobuz_qbz_icon.svg |
 | ecosia | Wikimedia Commons, File:Logo Ecosia 2022.svg | Public domain | https://commons.wikimedia.org/wiki/File:Logo_Ecosia_2022.svg |
+| qwant | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | bandcamp | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| leslibraires | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | vivaldi | SVG Logos | CC0 | https://github.com/gilbarbara/logos |
 | twake | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
-| mailbox-org | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
-| leslibraires | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
-| qobuz | Wikimedia Commons, File:Qobuz qbz icon.svg | voir la page Commons | https://commons.wikimedia.org/wiki/File:Qobuz_qbz_icon.svg |
+| mailo | Wikimedia Commons, File:Mailo logo.png (symbole recadré) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mailo_logo.png |
 | comaps | dépôt officiel de CoMaps (GitHub) | logo du projet, utilisé pour identifier le service | https://raw.githubusercontent.com/comaps/comaps/main/qt/res/logo-scalable.svg |
 | cartes-app | dépôt officiel de Cartes.app (GitHub) | logo du projet, utilisé pour identifier le service | https://raw.githubusercontent.com/laem/cartes/master/public/logo.svg |
 | pcloud | Wikimedia Commons, File:Pcloud-logo.svg | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pcloud-logo.svg |
 | infomaniak-mail | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | kmeet | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| mailfence | mailfence.com (icône du site officiel) | icône officielle | https://mailfence.com/ |
 | posteo | Wikimedia Commons, File:Posteo.png | Public domain | https://commons.wikimedia.org/wiki/File:Posteo.png |
-| mailo | Wikimedia Commons, File:Mailo logo.png (symbole recadré) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mailo_logo.png |
 | searxng | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | onlyoffice | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | debian | SVG Logos | CC0 | https://github.com/gilbarbara/logos |
@@ -136,7 +161,6 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | pinnery | dépôt officiel danjam/pinnery | logo officiel publié par le projet | https://github.com/danjam/pinnery |
 | pinry | dépôt officiel pinry/pinry | icône officielle de l’application | https://github.com/pinry/pinry |
 | ironfox | dépôt officiel ironfox-oss/IronFox | logo officiel publié par le projet | https://gitlab.com/ironfox-oss/IronFox |
-| mailfence | mailfence.com (icône du site officiel) | icône officielle | https://mailfence.com/ |
 | zaclys | www.zaclys.com (icône du site officiel) | icône officielle | https://www.zaclys.com/ |
 | leviia | www.leviia.com (icône du site officiel) | logo officiel | https://www.leviia.com/ |
 | iodeos | iode.tech (icône du site officiel) | icône officielle | https://iode.tech/ |
@@ -146,9 +170,9 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | framatalk | framatalk.org (icône officielle, Framasoft) | icône officielle | https://framatalk.org/ |
 | framaforms | framaforms.org (icône officielle, Framasoft) | icône officielle | https://framaforms.org/ |
 | framadate | framadate.org (icône officielle, Framasoft) | icône officielle | https://framadate.org/ |
-| framagenda | framagenda.org (icône officielle, Framasoft) | icône officielle | https://framagenda.org/ |
 | google-forms | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | microsoft-forms | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| framagenda | framagenda.org (icône officielle, Framasoft) | icône officielle | https://framagenda.org/ |
 | joplin | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | notesnook | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | standard-notes | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
@@ -166,3 +190,50 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | memos | usememos.com (logo officiel) | logo officiel | https://usememos.com/ |
 | apple-podcasts | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | pocket-casts | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| deepl | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| libretranslate | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| limesurvey | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| obsidian | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| logseq | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| trilium | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| simplenote | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| fossify-notes | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/org.fossify.notes/en-US/icon_kEEs7KNI8HGTavwTVK1l2bC02mkgB5LAdWTi54Z6Psc=.png |
+| florisboard | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/dev.patrickgold.florisboard/en-US/icon_Pm4rt1RVPK0LVaw7-3cASjre8509b2pI7jeLZDzspxw=.png |
+| anysoftkeyboard | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/com.menny.android.anysoftkeyboard/en-US/icon_b0e1nApQqv5tCfE6LcKIvFrAhuzbJ4kYkYsD2jho9J0=.png |
+| dicio | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/org.stypox.dicio/en-US/icon_T01bGmCQCqqiZnutxO3xn-klGaJmoX_bp0PpNk-d_RM=.png |
+| davx5 | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/at.bitfire.davdroid/en-US/icon_NexNou7vmaD45rbdc8kjLj0Rv7FW128Mde9OQpHFXPE=.png |
+| gpodder | raw.githubusercontent.com | logo officiel publié sur le site de la marque | https://raw.githubusercontent.com/gpodder/gpodder/master/share/icons/hicolor/scalable/apps/gpodder.svg |
+| kasts | raw.githubusercontent.com | logo officiel publié sur le site de la marque | https://raw.githubusercontent.com/KDE/kasts/master/kasts.svg |
+| translatelocally | raw.githubusercontent.com | logo officiel publié sur le site de la marque | https://raw.githubusercontent.com/XapaJIaMnu/translateLocally/master/logo/translateLocally_logo.svg |
+| rtranslator | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/niedev/RTranslator/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png |
+| podverse | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/podverse/podverse-rn/master/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png |
+| futo-keyboard | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/futo-org/android-keyboard/master/java/res/mipmap-xxxhdpi/ic_launcher.png |
+| fossify-messages | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/org.fossify.messages/en-US/icon_ITOiksSmkUfPw2V32yR_choHftbgUEYU3zjyfcHx6hM=.png |
+| aurora-store | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/com.aurora.store/en-US/icon_tbAhwq51NNd0liZcTg0cQNNvazxrWlj7bPCe_1TkCV8=.png |
+| obtainium | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| yubico-authenticator | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| euria | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| grayjay | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| google-public-dns | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| google-wallet | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| apple-pay | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| paypal | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| coinbase | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| plex | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| godaddy | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| mullvad-vpn | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| proton-vpn | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ivpn | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/net.ivpn.client/en-US/icon_zSfZhQUuMz1g1a_YsgqZ5Pg4Ye90tunIjUKBOZgaXIg=.png |
+| tor-vpn | f-droid.org | icône officielle de l’application | https://f-droid.org/repo/org.torproject.vpn/en-US/icon_Apw8n6Kct_kklGY7bSHiix5LH7RFeJJLyw62JtpfNaw=.png |
+| quad9 | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| nextdns | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| cake-wallet | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/cake-tech/cake_wallet/main/assets/images/cakewallet_logo.png |
+| monero | SVG Logos (gilbarbara/logos) | CC0 1.0 | https://github.com/gilbarbara/logos |
+| jellyfin | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| gandi | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ovhcloud | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| vela-maps | raw.githubusercontent.com | logo officiel publié sur le site de la marque | https://raw.githubusercontent.com/PimpinPumpkin/Vela/main/docs/logo.svg |
+| helium | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| kagi | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
+| ensu | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
+| futo-notes | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/futo-org/futo-notes/main/apps/tauri/src-tauri/icons/icon.png |

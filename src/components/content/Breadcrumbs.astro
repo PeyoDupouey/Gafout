@@ -26,11 +26,17 @@ const { t } = i18n(Astro.url.pathname);
   .breadcrumbs ol {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: var(--s-1);
     padding: 0;
     list-style: none;
     font-size: var(--fs-label);
     color: var(--ink-soft);
+  }
+  /* Liens et page courante sur la même ligne, quelle que soit la hauteur tactile des liens. */
+  .breadcrumbs li {
+    display: flex;
+    align-items: center;
   }
   .breadcrumbs li + li::before {
     content: '/';

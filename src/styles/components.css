@@ -65,13 +65,6 @@
   color: #fff;
 }
 
-/* Variante du bloc CTA final : fond encre. */
-.btn--ink {
-  background: var(--ink);
-  color: #fff;
-  box-shadow: var(--shadow-rest);
-}
-
 .btn:hover {
   transform: translateY(-2px);
 }
@@ -96,21 +89,6 @@
 
 .btn[aria-busy='true'] {
   cursor: progress;
-}
-
-.spinner {
-  width: 18px;
-  height: 18px;
-  border: 2.5px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 800ms linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* ---------- Lien tertiaire : soulignement qui se dessine ---------- */
@@ -154,17 +132,6 @@
   border-radius: 50%;
   background: var(--success);
   box-shadow: 0 0 0 4px var(--success-bg);
-}
-
-.eyebrow--dark {
-  background: rgb(255 255 255 / 0.05);
-  border-color: var(--night-line);
-  color: #fff;
-}
-
-.eyebrow--brand::before {
-  background: var(--brand);
-  box-shadow: 0 0 0 4px rgb(106 76 245 / 0.25);
 }
 
 /* ---------- Statuts ---------- */
@@ -239,7 +206,7 @@
     border-color var(--dur-slow) var(--ease);
 }
 
-.lift :is(.lift__icon, .lift__art) {
+.lift .lift__icon {
   transition: transform var(--dur-slow) var(--ease);
 }
 
@@ -253,11 +220,6 @@
 .lift:hover .lift__icon,
 .lift:focus-within .lift__icon {
   transform: rotate(-6deg) scale(1.08);
-}
-
-.lift:hover .lift__art,
-.lift:focus-within .lift__art {
-  transform: scale(1.05) translateY(-4px);
 }
 
 /* ---------- Lignes de liste ---------- */

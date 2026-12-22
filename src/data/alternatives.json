@@ -4010,27 +4010,21 @@
     "summary": "Appli de notes gratuite qui enregistre tout en fichiers texte sur ton appareil, sans compte obligatoire.",
     "priceFrom": "4 $/mois",
     "priceNote": "Gratuite ; synchronisation Obsidian Sync à partir de 4 $/mois (paiement annuel).",
-    "caveats": [
-      {
-        "text": "Le code d’Obsidian n’est pas public et aucune source indépendante n’a analysé ses pratiques : on ne peut pas vérifier ce que fait l’appli, même si tes notes restent sur ton appareil.",
-        "sources": [
-          "https://obsidian.md/license"
-        ]
-      }
-    ],
     "sources": [
       "https://obsidian.md/license",
       "https://obsidian.md/pricing",
-      "https://obsidian.md/sync"
+      "https://obsidian.md/sync",
+      "https://obsidian.md/blog/cure53-security-audit",
+      "https://obsidian.md/blog/cure53-tob-sync-audits/"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
         "Notes en fichiers texte sur ton appareil, sans compte",
-        "Synchronisation chiffrée de bout en bout (option payante)"
+        "Appli et synchronisation auditées par des cabinets indépendants"
       ],
       "losses": [
-        "Code fermé",
+        "Code fermé, malgré des audits publiés",
         "Synchronisation officielle payante"
       ]
     }
@@ -4139,15 +4133,14 @@
       "https://gpodder.github.io/",
       "https://gpodder.github.io/docs/user-manual.html"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
         "Libre, sans compte ni publicité",
         "Télécharge tes épisodes sur ton ordinateur"
       ],
       "losses": [
-        "Pas d’appli mobile",
-        "Interface un peu datée"
+        "Pas d’appli Android ni iPhone"
       ]
     }
   },
@@ -4227,10 +4220,10 @@
       "https://help.limesurvey.org/portal/en/kb/articles/free-plan-type",
       "https://limesurvey.org/about-limesurvey/license"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
-        "Questionnaires très complets (logique, quotas…)",
+        "Questionnaires plus poussés que Google Forms",
         "Libre, installable sur ton propre serveur"
       ],
       "losses": [
@@ -4707,11 +4700,11 @@
       "https://nextdns.io/pricing",
       "https://help.nextdns.io/t/p8hmvaw/what-happens-after-300k-queries"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
-        "Bloque pubs et pisteurs sur tous tes appareils",
-        "Réglages très fins, journal désactivable"
+        "Bloque pubs, pisteurs et sites malveillants",
+        "Appareils et réglages illimités, même en gratuit"
       ],
       "losses": [
         "Gratuit limité à 300 000 requêtes par mois",
@@ -4816,7 +4809,7 @@
     ],
     "logo": "gandi",
     "pricing": "paid",
-    "openSource": false,
+    "openSource": null,
     "jurisdiction": "FR",
     "hostingCountry": null,
     "summary": "Bureau d’enregistrement de noms de domaine français, avec protection gratuite de tes coordonnées dans l’annuaire public (WHOIS).",
@@ -4824,7 +4817,7 @@
       "https://www.gandi.net/en/about-us",
       "https://docs.gandi.net/en/domain_names/common_operations/whois_privacy.html"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
         "Entreprise française, soumise au RGPD",
@@ -4844,24 +4837,23 @@
     ],
     "logo": "ovhcloud",
     "pricing": "paid",
-    "openSource": false,
+    "openSource": null,
     "jurisdiction": "FR",
     "hostingCountry": null,
-    "summary": "Hébergeur français qui enregistre aussi tes noms de domaine (.fr, .com…), avec des serveurs en Europe.",
+    "summary": "Hébergeur français qui enregistre aussi tes noms de domaine (.fr, .com…).",
     "sources": [
       "https://www.ovhcloud.com/en/domains/register-domain-name/",
       "https://www.ovhcloud.com/en/domains/tld/fr/",
       "https://www.ovhcloud.com/en-gb/terms-and-conditions/"
     ],
-    "verifiedAt": "2026-11-25",
+    "verifiedAt": "2026-12-22",
     "tradeoffs": {
       "gains": [
         "Entreprise française, soumise au RGPD",
-        "Domaine, mail et hébergement au même endroit"
+        "Peut aussi héberger ton site"
       ],
       "losses": [
-        "Interface chargée pour un débutant",
-        "Le prix augmente souvent au renouvellement"
+        "Prix de renouvellement parfois plus élevé que la première année"
       ]
     }
   },

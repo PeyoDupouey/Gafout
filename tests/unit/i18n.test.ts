@@ -41,12 +41,16 @@ describe('redirection automatique vers l’anglais', () => {
   it('redirige un visiteur anglophone qui arrive de l’extérieur', async () => {
     const res = (await englishRedirect(req('/alternatives/gmail', { 'accept-language': 'en-US,en;q=0.9' }), ready))!;
     expect(res.status).toBe(302);
+    for (const site of ['cross-site', 'none'])
+      expect((await englishRedirect(req('/', { 'accept-language': 'en', 'sec-fetch-site': site }), ready))?.status, site).toBe(302);
     expect(res.headers.get('location')).toBe('/en/alternatives/gmail');
     expect(res.headers.get('vary')).toBe('Accept-Language');
   });
   it('ne redirige pas : francophone, robot, lien interne (choix FR respecté), page non traduite, fichier, POST', async () => {
     expect(await englishRedirect(req('/', { 'accept-language': 'fr-FR,fr;q=0.9,en;q=0.8' }), ready)).toBeNull();
     expect(await englishRedirect(req('/'), ready)).toBeNull();
+    // Le site envoie Referrer-Policy: no-referrer : un clic interne n'a PAS de Referer, seulement Sec-Fetch-Site.
+    expect(await englishRedirect(req('/', { 'accept-language': 'en', 'sec-fetch-site': 'same-origin' }), ready)).toBeNull();
     expect(await englishRedirect(req('/', { 'accept-language': 'en', referer: 'https://gafout.com/en' }), ready)).toBeNull();
     expect(await englishRedirect(req('/nos-criteres', { 'accept-language': 'en' }), ready)).toBeNull();
     expect(await englishRedirect(req('/favicon.ico', { 'accept-language': 'en' }), ready)).toBeNull();

@@ -162,6 +162,11 @@ export const factSchema = z.object({
   sources: z.array(httpsUrl).min(1),
   /** Montant cité dans le texte (sanction ou accord), dans la devise de la source : jamais converti. */
   amount: z.object({ value: z.number().positive(), currency: z.enum(['EUR', 'USD']) }).optional(),
+  /**
+   * Suite donnée en justice, avec sa source. `overturned` : amende annulée (jamais comptée dans les totaux) ;
+   * `appealed` : recours en cours (comptée, mais signalée).
+   */
+  outcome: z.object({ state: z.enum(['overturned', 'appealed']), source: httpsUrl }).optional(),
 });
 export const recordsSchema = z.object({
   companies: z.record(slug, z.array(factSchema).min(1)),

@@ -74,6 +74,17 @@ describe('montants des sanctions et accords', () => {
   });
 });
 
+describe('suites données aux sanctions', () => {
+  const all = [...Object.values(parsed.companies).flat(), ...Object.values(parsed.services).flat()] as Fact[];
+  it('une amende dont le texte dit qu’elle est annulée est marquée comme telle, et l’inverse', () => {
+    for (const f of all) expect(f.outcome?.state === 'overturned', f.text).toBe(/a annulé (l’|cette )amende/.test(f.text));
+  });
+  it('Amazon (746 M€) et OpenAI (15 M€), annulées en mars 2026, ne sont plus dans le total', () => {
+    expect(all.filter((f) => f.outcome?.state === 'overturned').map((f) => f.amount?.value).sort()).toEqual([15e6, 746e6]);
+    expect(factStats(all).finesEur).toBe(4_292_250_000);
+  });
+});
+
 describe('factStats', () => {
   const f = (kind: Fact['kind'], date: string, src: string, amount?: Fact['amount']): Fact => ({ kind, date, text: 'x'.repeat(40), sources: [src], ...(amount ? { amount } : {}) });
   const facts = [
@@ -93,5 +104,18 @@ describe('factStats', () => {
     expect(s.finesUsd).toBe(170e6);
     expect(s.settlementsUsd).toBe(391.5e6);
     expect(s.byKind.sanction).toBe(3);
+  });
+
+  it('ne compte jamais une amende annulée ; compte celles en appel, en le disant', () => {
+    const outcome = (state: 'overturned' | 'appealed') => ({ outcome: { state, source: 'https://z' } });
+    const s = factStats([
+      f('sanction', '2021-07', 'https://a', { value: 746e6, currency: 'EUR' }),
+      { ...f('sanction', '2024-12', 'https://b', { value: 15e6, currency: 'EUR' }), ...outcome('overturned') },
+      { ...f('sanction', '2023-05', 'https://c', { value: 1200e6, currency: 'EUR' }), ...outcome('appealed') },
+    ]);
+    expect(s.finesEur).toBe(1946e6);
+    expect(s.finesEurAppealed).toBe(1200e6);
+    expect(s.overturned).toBe(1);
+    expect(s.byKind.sanction).toBe(2);
   });
 });

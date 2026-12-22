@@ -25,6 +25,9 @@ export async function englishRedirect(request: Request, existsInEnglish: (path: 
   const url = new URL(request.url);
   const path = url.pathname.replace(/\.html$/, '') || '/';
   if (langOf(path) === 'en' || /\.[a-z0-9]+$/i.test(path) || path.startsWith('/api/')) return null;
+  // Clic depuis Gafout : le choix de langue est respecté. Le site n'envoie aucun Referer (public/_headers,
+  // no-referrer), donc c'est Sec-Fetch-Site qui le dit ; le Referer ne sert que de secours.
+  if (request.headers.get('sec-fetch-site') === 'same-origin') return null;
   const referer = request.headers.get('referer');
   if (referer && new URL(referer, url).host === url.host) return null;
   const langs = preferredLangs(request.headers.get('accept-language'));

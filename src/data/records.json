@@ -43,6 +43,10 @@
         "amount": {
           "value": 325000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.mlex.com/mlex/articles/2422370/google-seeks-to-overturn-record-french-325m-privacy-fine"
         }
       }
     ],
@@ -65,6 +69,10 @@
         "amount": {
           "value": 150000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.clubic.com/actualite-609625-apple-voulait-ecarter-les-pros-de-la-pub-de-son-proces-en-appel-sur-la-fenetre-de-tracage-ios-ca-n-a-pas-marche.html"
         }
       }
     ],
@@ -142,6 +150,10 @@
         "amount": {
           "value": 746000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "overturned",
+          "source": "https://en.paperjam.lu/article/eu746m-fine-cnpd-decision-against-amazon-overturned"
         }
       },
       {
@@ -182,9 +194,10 @@
       {
         "kind": "sanction",
         "date": "2024-03",
-        "text": "Le Contrôleur européen de la protection des données (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne enfreignait les règles : finalités trop floues et transferts de données hors d’Europe. La Commission a dû renégocier avec Microsoft.",
+        "text": "Le Contrôleur européen de la protection des données (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne enfreignait les règles : finalités trop floues et transferts de données hors d’Europe. La Commission a dû renégocier avec Microsoft. En juillet 2025, il a constaté que ces manquements étaient corrigés et a clos le dossier.",
         "sources": [
-          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en"
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en",
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2025/european-commission-brings-use-microsoft-365-compliance-data-protection-rules-eu-institutions-and-bodies_en"
         ]
       }
     ],
@@ -265,9 +278,10 @@
       {
         "kind": "sanction",
         "date": "2025-04",
-        "text": "Le DPC a infligé 530 millions d’euros à TikTok pour avoir rendu les données des Européens accessibles depuis la Chine sans garanties suffisantes. TikTok a ensuite reconnu que certaines données avaient bien été stockées en Chine.",
+        "text": "Le DPC a infligé 530 millions d’euros à TikTok pour avoir rendu les données des Européens accessibles depuis la Chine sans garanties suffisantes. TikTok a ensuite reconnu que certaines données avaient bien été stockées en Chine. La justice irlandaise a confirmé l’amende en juin 2026.",
         "sources": [
-          "https://www.dataprotection.ie/en/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following"
+          "https://www.dataprotection.ie/en/news-media/latest-news/irish-data-protection-commission-fines-tiktok-eu530-million-and-orders-corrective-measures-following",
+          "https://digitalpolicyalert.org/event/40581-high-court-upheld-data-protection-commissions-findings-on-data-protection-violations-and-eur-530-million-fine-against-tiktok"
         ],
         "amount": {
           "value": 530000000,
@@ -367,13 +381,18 @@
       {
         "kind": "sanction",
         "date": "2024-12",
-        "text": "L’autorité italienne (Garante) a infligé 15 millions d’euros à OpenAI pour avoir entraîné ChatGPT avec des données personnelles sans base légale adéquate, et sans vérification de l’âge.",
+        "text": "L’autorité italienne (Garante) a infligé 15 millions d’euros à OpenAI pour avoir entraîné ChatGPT avec des données personnelles sans base légale adéquate, et sans vérification de l’âge. En mars 2026, le tribunal de Rome a annulé l’amende : l’autorité italienne n’était plus compétente pour décider, sans juger qu’OpenAI avait respecté les règles.",
         "sources": [
-          "https://abcnews.go.com/Business/wireStory/italys-privacy-watchdog-fines-openai-chatgpts-violations-collecting-116987605"
+          "https://abcnews.go.com/Business/wireStory/italys-privacy-watchdog-fines-openai-chatgpts-violations-collecting-116987605",
+          "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html"
         ],
         "amount": {
           "value": 15000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "overturned",
+          "source": "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html"
         }
       }
     ],
@@ -525,6 +544,10 @@
         "amount": {
           "value": 325000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.mlex.com/mlex/articles/2422370/google-seeks-to-overturn-record-french-325m-privacy-fine"
         }
       }
     ],
@@ -693,6 +716,10 @@
         "amount": {
           "value": 1200000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.mlex.com/mlex/articles/2440197/meta-s-appeal-against-record-high-gdpr-fine-unlocked-after-eu-court-ruling"
         }
       }
     ],
@@ -729,6 +756,10 @@
         "amount": {
           "value": 225000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.rte.ie/news/business/2026/0210/1557643-whatsapps-fight-with-eu-privacy-watchdog-set-to-continue/"
         }
       }
     ],
@@ -785,6 +816,10 @@
         "amount": {
           "value": 310000000,
           "currency": "EUR"
+        },
+        "outcome": {
+          "state": "appealed",
+          "source": "https://www.rte.ie/news/business/2026/1013/1595170-legal-battel-between-dpc-linkedin-ireland-on-310m-fine/"
         }
       }
     ],
@@ -820,9 +855,10 @@
       {
         "kind": "sanction",
         "date": "2024-03",
-        "text": "Le Contrôleur européen (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne violait les règles de protection des données (transferts hors d’Europe, finalités floues).",
+        "text": "Le Contrôleur européen (EDPS) a jugé que l’usage de Microsoft 365 par la Commission européenne violait les règles de protection des données (transferts hors d’Europe, finalités floues). En juillet 2025, il a constaté que ces manquements étaient corrigés et a clos le dossier.",
         "sources": [
-          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en"
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2024/european-commissions-use-microsoft-365-infringes-data-protection-law-eu-institutions-and-bodies_en",
+          "https://www.edps.europa.eu/press-publications/press-news/press-releases/2025/european-commission-brings-use-microsoft-365-compliance-data-protection-rules-eu-institutions-and-bodies_en"
         ]
       }
     ]

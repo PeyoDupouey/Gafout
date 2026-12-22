@@ -44,6 +44,7 @@ export function splitRecord(r: ReturnType<typeof recordFor>, companyLabel: strin
 /**
  * Chiffres clés de la page « Pourquoi les quitter » : un même fait peut figurer chez l'entreprise ET chez le service
  * (même date, même source) — il n'est compté qu'une fois. Montants additionnés par devise, jamais convertis.
+ * Une amende annulée en justice reste dans son dossier, mais n'entre ni dans les totaux ni dans les compteurs.
  */
 export function factStats(facts: Fact[]) {
   const seen = new Map<string, Fact>();
@@ -52,18 +53,21 @@ export function factStats(facts: Fact[]) {
     if (!seen.has(key)) seen.set(key, f);
   }
   const unique = [...seen.values()];
-  const sum = (kind: Fact['kind'], currency: 'EUR' | 'USD') =>
-    unique.filter((f) => f.kind === kind && f.amount?.currency === currency).reduce((a, f) => a + f.amount!.value, 0);
+  const standing = unique.filter((f) => f.outcome?.state !== 'overturned');
+  const sum = (kind: Fact['kind'], currency: 'EUR' | 'USD', among = standing) =>
+    among.filter((f) => f.kind === kind && f.amount?.currency === currency).reduce((a, f) => a + f.amount!.value, 0);
   const years = unique.map((f) => f.date.slice(0, 4)).sort();
   const byKind = {} as Record<Fact['kind'], number>;
-  for (const f of unique) byKind[f.kind] = (byKind[f.kind] ?? 0) + 1;
+  for (const f of standing) byKind[f.kind] = (byKind[f.kind] ?? 0) + 1;
   return {
     unique,
     total: unique.length,
     from: years[0] ?? '',
     to: years.at(-1) ?? '',
     byKind,
+    overturned: unique.length - standing.length,
     finesEur: sum('sanction', 'EUR'),
+    finesEurAppealed: sum('sanction', 'EUR', standing.filter((f) => f.outcome?.state === 'appealed')),
     finesUsd: sum('sanction', 'USD'),
     settlementsUsd: sum('accord', 'USD'),
   };

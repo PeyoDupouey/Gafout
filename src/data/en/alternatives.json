@@ -1732,18 +1732,15 @@
   "tradeoffs": {
    "gains": [
     "Notes as text files on your device, no account",
-    "End-to-end encrypted sync (paid option)"
+    "App and sync audited by independent firms"
    ],
    "losses": [
-    "Closed source",
+    "Closed source, despite published audits",
     "Official sync is paid"
    ]
   },
   "priceNote": "Free; Obsidian Sync from $4/month (billed annually).",
-  "priceFrom": "$4/month",
-  "caveats": [
-   "Obsidian’s code is not public and no independent source has analysed its practices: you cannot verify what the app does, even though your notes stay on your device."
-  ]
+  "priceFrom": "$4/month"
  },
  "logseq": {
   "summary": "Free software notes app (AGPL licence) that keeps your notes as files on your device, free for personal use.",
@@ -1792,8 +1789,7 @@
     "Downloads your episodes to your computer"
    ],
    "losses": [
-    "No mobile app",
-    "Somewhat dated interface"
+    "No Android or iPhone app"
    ]
   }
  },
@@ -1826,7 +1822,7 @@
   "summary": "Free software survey tool by a German company, online or installed on your server, instead of Google Forms.",
   "tradeoffs": {
    "gains": [
-    "Very complete surveys (logic, quotas…)",
+    "More advanced surveys than Google Forms",
     "Free software, can be installed on your own server"
    ],
    "losses": [
@@ -2036,8 +2032,8 @@
   "summary": "Customisable DNS service that blocks ads, trackers and malicious sites, free up to 300,000 queries a month.",
   "tradeoffs": {
    "gains": [
-    "Blocks ads and trackers on all your devices",
-    "Very fine settings, logs can be turned off"
+    "Blocks ads, trackers and malicious sites",
+    "Unlimited devices and settings, even on the free plan"
    ],
    "losses": [
     "Free plan limited to 300,000 queries a month",
@@ -2097,15 +2093,14 @@
   }
  },
  "ovhcloud": {
-  "summary": "French hosting company that also registers your domain names (.fr, .com…), with servers in Europe.",
+  "summary": "French hosting company that also registers your domain names (.fr, .com…).",
   "tradeoffs": {
    "gains": [
     "French company, subject to the GDPR",
-    "Domain, email and hosting in one place"
+    "Can also host your website"
    ],
    "losses": [
-    "Busy interface for a beginner",
-    "Price often goes up at renewal"
+    "Renewal can cost more than the first year"
    ]
   }
  },

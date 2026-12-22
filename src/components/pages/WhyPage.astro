@@ -37,7 +37,7 @@ const PLURAL_FR: Record<Fact['kind'], [string, string]> = {
   collecte: ['politique de collecte', 'politiques de collecte'],
   enquete: ['enquête en cours', 'enquêtes en cours'],
 };
-const count = (facts: Fact[], kind: Fact['kind']) => facts.filter((f) => f.kind === kind).length;
+const count = (facts: Fact[], kind: Fact['kind']) => facts.filter((f) => f.kind === kind && f.outcome?.state !== 'overturned').length;
 const stats = KINDS.map((k) => ({ kind: k, n: count(facts.unique, k) })).filter((x) => x.n > 0);
 const PLURAL = en ? PLURAL_EN : PLURAL_FR;
 const plural = (k: Fact['kind'], n: number) => PLURAL[k][n > 1 ? 1 : 0];
@@ -50,7 +50,7 @@ const L = en
       fines: (x: string) => `Over ${x} billion euros`,
       finesLabel: 'in fines imposed by European authorities',
       usd: (a: string, b: string) => `And over ${a} billion dollars in US fines, over ${b} billion dollars paid in settlements.`,
-      scope: `${period} · a selection of verified facts, not a complete list: the real totals are higher.`,
+      scope: `${period} · a selection of verified facts, not a complete list. Overturned fines are not counted; at least ${billions(facts.finesEurAppealed)} billion euros of this total are still under appeal.`,
       figures: 'In figures',
       legend: 'A “penalty” is a decision by an authority; a “financial settlement” is a sum paid to end legal proceedings, without necessarily admitting fault; an “ongoing investigation” has not been decided yet. We say so every time.',
       jump: 'Go to a company',
@@ -70,7 +70,7 @@ const L = en
       fines: (x: string) => `Plus de ${x} milliards d’euros`,
       finesLabel: 'd’amendes infligées par des autorités européennes',
       usd: (a: string, b: string) => `Et plus de ${a} milliards de dollars d’amendes aux États-Unis, plus de ${b} milliards de dollars versés dans des accords.`,
-      scope: `${period[0]!.toUpperCase()}${period.slice(1)} · une sélection de faits vérifiés, pas un inventaire complet : les totaux réels sont plus élevés.`,
+      scope: `${period[0]!.toUpperCase()}${period.slice(1)} · une sélection de faits vérifiés, pas un inventaire complet. Les amendes annulées ne sont pas comptées ; au moins ${billions(facts.finesEurAppealed)} milliards d’euros de ce total sont encore contestés en justice.`,
       figures: 'En chiffres',
       legend: 'Une « sanction » est une décision d’une autorité ; un « accord financier » est une somme versée pour clore des poursuites, sans forcément reconnaître de faute ; une « enquête en cours » n’est pas encore jugée. On l’indique à chaque fois.',
       jump: 'Aller à une entreprise',

@@ -29,6 +29,9 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
       <p class="fact__meta">
         <span class={`pill ${TONE[f.kind]}`}>{t.alt.factLabels[f.kind]}</span>
         {'scope' in f && f.scope && <span class="fact__scope">{t.alt.at(f.scope)}</span>}
+        {f.outcome && (
+          <a class="pill fact__outcome" href={f.outcome.source} target="_blank" rel="noopener noreferrer external">{t.alt.outcome[f.outcome.state]}</a>
+        )}
         <time datetime={f.date}>{monthYearL(f.date)}</time>
       </p>
       <p>{f.text}</p>
@@ -94,6 +97,10 @@ const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
   .fact__scope {
     font-weight: 600;
     color: var(--ink);
+  }
+  .fact__outcome {
+    color: var(--ink);
+    background: var(--neutral-bg);
   }
   .fact__sources {
     font-size: var(--fs-label);

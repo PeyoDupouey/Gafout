@@ -279,6 +279,16 @@ export function Dashboard({ catalog, guides, inventory, message, onStatus, onTar
         </>
       )}
 
+      {rows.some((r) => r.target && r.status !== 'todo') && (
+        <section class="tools" aria-labelledby="partager">
+          <h2 id="partager">{d.packTitle}</h2>
+          <p>{d.packText}</p>
+          <a class="btn btn--secondary btn--compact" href={href('/mon-pack')}>
+            {d.pack}
+          </a>
+        </section>
+      )}
+
       <section class="tools" aria-labelledby="outils">
         <h2 id="outils">{d.tools}</h2>
         <div class="cluster">

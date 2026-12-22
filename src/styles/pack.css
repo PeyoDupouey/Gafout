@@ -1,0 +1,136 @@
+/* « Mon pack » : les choix à gauche, l'image à droite (dessous sur mobile). */
+.pack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: start;
+  gap: var(--s-4);
+}
+.pack h2 {
+  font-size: var(--fs-h3);
+}
+.pack ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.pack-row__label {
+  font-weight: 600;
+}
+.pack-row__fields {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--s-1);
+}
+.pack .pack-row__from {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+.pack-note {
+  color: var(--ink-soft);
+  font-size: var(--fs-label);
+}
+.pack-see {
+  display: none;
+}
+.pack .field__input {
+  min-height: 48px;
+  padding-inline: 12px;
+  text-overflow: ellipsis;
+}
+.pack-choices summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  color: var(--brand-strong);
+  font-weight: 700;
+  cursor: pointer;
+}
+.pack-image {
+  position: sticky;
+  top: var(--s-3);
+}
+.pack-image > * + *,
+.pack-image > div > * + * {
+  margin-top: var(--s-2);
+}
+.pack-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--s-4);
+  border: 2px dashed var(--line);
+  border-radius: var(--r-card);
+  color: var(--ink-soft);
+  text-align: center;
+}
+.pack-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-rest);
+}
+/* La story entière doit tenir à l'écran. */
+.pack-canvas--story {
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin-inline: auto;
+}
+.pack-formats,
+.pack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+.pack-format {
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: var(--shadow-rest);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pack-format[aria-pressed='true'] {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+@media (max-width: 900px) {
+  .pack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pack-image {
+    position: static;
+  }
+  .pack-empty {
+    aspect-ratio: auto;
+  }
+  /* Le nom de l'usage, puis ses deux listes sur toute la largeur. */
+  .pack-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .pack-row__fields {
+    grid-column: 1 / -1;
+    grid-auto-flow: row;
+  }
+  /* L'image est sous la liste : ce bouton reste à portée de pouce. */
+  .pack-see {
+    position: sticky;
+    bottom: var(--s-2);
+    display: flex;
+    margin-top: var(--s-2);
+  }
+}

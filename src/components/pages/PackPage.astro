@@ -1,0 +1,41 @@
+---
+/** « Mon pack », partagée par /mon-pack (français) et /en/my-pack (anglais) : une image de ses remplacements à partager. */
+import BaseLayout from '../layout/BaseLayout.astro';
+import Breadcrumbs from '../content/Breadcrumbs.astro';
+import Pack from '../../islands/pack/Pack';
+import { packCatalog } from '../../lib/pack/pack';
+import { localized } from '../../lib/core/catalog-data';
+import { i18n } from '../../i18n/ui';
+import '../../styles/content.css';
+import '../../styles/pack.css';
+
+const { lang, href } = i18n(Astro.url.pathname);
+const en = lang === 'en';
+const catalog = packCatalog(localized(lang));
+---
+<BaseLayout
+  title={en ? 'My pack without Big Tech: make your image | Gafout' : 'Mon pack sans GAFAM : crée ton image | Gafout'}
+  description={en
+    ? 'Pick the apps you use instead of Google, Apple, Meta, Amazon and Microsoft, and get an image to share. Drawn in your browser: nothing is sent.'
+    : 'Choisis les applis que tu utilises à la place de Google, Apple, Meta, Amazon et Microsoft, et obtiens une image à partager. Dessinée dans ton navigateur : rien n’est envoyé.'}
+  translated
+>
+  <div class="container content-page">
+    <Breadcrumbs items={[{ label: en ? 'Home' : 'Accueil', href: href('/') }, { label: en ? 'My pack' : 'Mon pack' }]} />
+    <header class="content-page__head">
+      <h1>{en ? 'My pack' : 'Mon pack'} <span class="serif">{en ? 'without Big Tech' : 'sans GAFAM'}</span></h1>
+      <p class="direct-answer">
+        {en
+          ? 'Pick your apps, get an image to share. It is drawn in your browser: nothing is sent to us.'
+          : 'Choisis tes applis, obtiens une image à partager. Elle est dessinée dans ton navigateur : rien ne nous est envoyé.'}
+      </p>
+    </header>
+    <noscript>
+      <p class="card">
+        {en ? 'The image is drawn by your browser, so this page needs JavaScript. You can still browse ' : 'L’image est dessinée par ton navigateur : cette page a donc besoin de JavaScript. Tu peux quand même parcourir '}
+        <a class="link" href={href('/alternatives')}>{en ? 'the alternatives' : 'les alternatives'}</a>.
+      </p>
+    </noscript>
+    <Pack client:load catalog={catalog} lang={lang} />
+  </div>
+</BaseLayout>

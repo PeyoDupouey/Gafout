@@ -7,6 +7,12 @@ test.describe('pages alternatives', () => {
     await expect(page.locator('h1')).toHaveText('Alternatives aux GAFAM');
     await expect(page.locator('.theme')).toHaveCount(6);
     await expect(page.locator('.theme a')).toHaveCount(31);
+    // Liste complète : toutes les applis nommées, avec un lien vers leur fiche, repliées par défaut.
+    const list = page.locator('.full-list');
+    await expect(list.locator('dl')).toBeHidden();
+    await list.locator('summary').click();
+    await expect(list.locator('dl > div')).toHaveCount(31);
+    await expect(list.getByRole('link', { name: 'Proton Mail', exact: true })).toHaveAttribute('href', '/alternatives/fiche/proton-mail');
   });
 
   test('page d’usage : mail, neutre, ordre alphabétique, liens vers les sites officiels', async ({ page }) => {
@@ -40,7 +46,7 @@ test.describe('pages alternatives', () => {
     await expect(card('Mailo').locator('.caveat')).toBeVisible();
     await card('Mailo').getByRole('link', { name: 'Ce que ça implique' }).click();
     await expect(page).toHaveURL(/\/nos-criteres#europe$/);
-    await expect(page.locator('#europe')).toContainText('Alternative européenne : ce que ça implique');
+    await expect(page.locator('#europe')).toContainText('Alternative européenne et souveraineté numérique');
   });
 
   test('page de service : Gmail renvoie au même choix et à la demande RGPD', async ({ page }) => {

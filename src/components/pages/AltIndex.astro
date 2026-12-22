@@ -7,7 +7,7 @@ import { localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
 const { lang, href } = i18n(Astro.url.pathname);
 const en = lang === 'en';
-const { alternatives, categories } = localized(lang);
+const { alternatives, categories, services } = localized(lang);
 import { formatDateFr, latestDate } from '../../lib/alternatives/format';
 import { THEMES } from '../../lib/themes';
 import '../../styles/content.css';
@@ -16,12 +16,15 @@ const updated = latestDate(alternatives.map((a) => a.verifiedAt));
 const themes = THEMES.map((theme) => ({
   id: theme.id,
   label: theme.label[lang],
-  usages: theme.usages.map((id) => ({ ...categories.find((c) => c.id === id)!, n: alternatives.filter((a) => a.categories.includes(id)).length })),
+  usages: theme.usages.map((id) => {
+    const alts = alternatives.filter((a) => a.categories.includes(id)).sort((a, b) => a.name.localeCompare(b.name, lang));
+    return { ...categories.find((c) => c.id === id)!, n: alts.length, alts, services: services.filter((s) => s.category === id) };
+  }),
 }));
 ---
 <BaseLayout
-  title={en ? 'Alternatives to Big Tech, sorted by use | Gafout' : 'Alternatives aux GAFAM, classées par usage | Gafout'}
-  description={en ? `${alternatives.length} alternatives to Gmail, Outlook, iCloud, Chrome, Windows, WhatsApp and other Big Tech services, compared from their official websites.` : `${alternatives.length} alternatives à Gmail, Outlook, iCloud, Chrome, Windows, WhatsApp et aux autres services des GAFAM, comparées à partir de leurs sites officiels.`}
+  title={en ? `Alternatives to Big Tech: the full list (${alternatives.length} apps) | Gafout` : `Alternatives aux GAFAM : la liste complète (${alternatives.length} applis)`}
+  description={en ? `Proton Mail, Signal, Firefox, Nextcloud… ${alternatives.length} alternatives to Big Tech for your digital sovereignty, sorted by use: price, country and code, checked on official websites.` : `Proton Mail, Signal, Firefox, Nextcloud… ${alternatives.length} alternatives aux GAFAM pour ta souveraineté numérique, par usage : prix, pays et code vérifiés sur les sites officiels.`}
   translated
 >
   <div class="container content-page">
@@ -55,6 +58,28 @@ const themes = THEMES.map((theme) => ({
         </section>
       ))}
     </div>
+
+    <section class="full-list" id="liste" aria-labelledby="liste-titre">
+      <h2 id="liste-titre">{en ? 'Every alternative to Big Tech, in one list' : 'Toutes les alternatives aux GAFAM, en une liste'}</h2>
+      <p>
+        {en
+          ? 'Choosing where your data goes, and being able to leave a service whenever you want: that is '
+          : 'Choisir où vont tes données, et pouvoir quitter un service quand tu veux : c’est ça, la '}
+        <a class="link" href={href('/nos-criteres#europe')}>{en ? 'digital sovereignty' : 'souveraineté numérique'}</a>{en ? ' on your own scale. ' : ' à ton échelle. '}
+        {en ? 'Alphabetical order, no ranking.' : 'Ordre alphabétique, sans classement.'}
+      </p>
+      <details>
+        <summary>{en ? `Show the ${alternatives.length} apps` : `Afficher les ${alternatives.length} applis`}</summary>
+        <dl>
+          {themes.flatMap((theme) => theme.usages).map((u) => (
+            <div>
+              <dt>{u.label}<span class="full-list__for">{en ? 'instead of' : 'à la place de'} {u.services.map((s) => s.name).join(', ')}</span></dt>
+              <dd>{u.alts.map((a, i) => <>{i > 0 && ', '}<a class="link" href={href(`/alternatives/fiche/${a.id}`)}>{a.name}</a></>)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </section>
 
     <aside class="suggest-card card card--sm" aria-labelledby="suggest-card-title">
       <span class="suggest-card__icon" aria-hidden="true">＋</span>
@@ -111,6 +136,48 @@ const themes = THEMES.map((theme) => ({
     margin-left: auto;
     color: var(--ink-muted);
     font-size: var(--fs-label);
+  }
+  .full-list {
+    margin-block: var(--s-6);
+  }
+  .full-list h2 {
+    margin-bottom: var(--s-2);
+  }
+  .full-list summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--brand-strong);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .full-list dl {
+    margin: 0;
+  }
+  .full-list dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+    gap: var(--s-1) var(--s-3);
+    padding-block: var(--s-2);
+    border-top: 1px solid var(--line);
+  }
+  .full-list dt {
+    font-weight: 700;
+  }
+  .full-list dd {
+    margin: 0;
+    line-height: 1.9;
+  }
+  .full-list__for {
+    display: block;
+    color: var(--ink-muted);
+    font-size: var(--fs-label);
+    font-weight: 400;
+  }
+  @media (max-width: 719px) {
+    .full-list dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .suggest-card {
     display: grid;

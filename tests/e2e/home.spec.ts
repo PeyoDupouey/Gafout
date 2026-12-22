@@ -58,7 +58,7 @@ test.describe('accueil', () => {
     await expect(pairs.first().locator('.pair__stack .brand-logo')).toHaveCount(4);
     await expect(pairs.first()).toHaveAttribute('href', '/alternatives/gmail');
     await expect(pairs.first()).not.toHaveAttribute('target', /.*/);
-    const more = page.getByRole('link', { name: /^… Découvrir les \d+ alternatives$|^Découvrir les \d+ alternatives$/ });
+    const more = page.getByRole('link', { name: /^(… )?Découvrir les \d+ alternatives aux GAFAM$/ });
     await expect(more).toHaveAttribute('href', '/alternatives');
     await expect(more).not.toHaveAttribute('target', /.*/);
   });
@@ -81,7 +81,7 @@ test.describe('accueil', () => {
 
   test('page indexable avec un titre et une description uniques', async ({ page }) => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    await expect(page).toHaveTitle('Gafout : quitte les GAFAM à ton rythme');
+    await expect(page).toHaveTitle('Gafout : quitter les GAFAM, alternatives et guides');
   });
 });
 

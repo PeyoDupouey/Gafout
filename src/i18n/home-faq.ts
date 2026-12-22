@@ -18,6 +18,11 @@ const fr: FaqItem[] = [
       'Non. Tu coches simplement les services que tu utilises. Aucun fichier à importer, aucune connexion à tes comptes.',
   },
   {
+    question: 'C’est quoi, la souveraineté numérique ?',
+    answer:
+      'C’est garder la main sur sa vie numérique. On en parle beaucoup pour les États et les entreprises, mais ça vaut aussi pour toi : savoir où vont tes données, quelle loi les protège, et pouvoir changer de service quand tu veux. Moins tu dépends des GAFAM, plus tu en as. Voir <a href="/nos-criteres#europe">ce que change une alternative européenne</a>.',
+  },
+  {
     question: 'Dois-je tout quitter d’un coup ?',
     answer:
       'Pas du tout. Commence par un seul service, celui qui te semble le plus simple ou le plus important. Chaque migration compte, et ton bilan suit ta progression.',
@@ -48,6 +53,11 @@ const en: FaqItem[] = [
   {
     question: 'Do I need to create an account or import anything?',
     answer: 'No. You simply tick the services you use. No file to import, no connection to your accounts.',
+  },
+  {
+    question: 'What is digital sovereignty?',
+    answer:
+      'It means staying in control of your digital life. It is often discussed for countries and companies, but it applies to you too: knowing where your data goes, which law protects it, and being able to change services whenever you want. The less you depend on Big Tech, the more of it you have. See <a href="/en/our-criteria#europe">what a European alternative changes</a>.',
   },
   {
     question: 'Do I have to quit everything at once?',

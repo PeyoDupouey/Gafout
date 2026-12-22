@@ -27,7 +27,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 
 ## 2. Stack et commandes
 - Astro (statique, `build.format: 'file'`, `trailingSlash: 'never'` : pages servies sans barre finale,
-  ex. /alternatives/gmail) + TypeScript ; îlots Preact uniquement pour le bilan et le générateur RGPD.
+  ex. /alternatives/gmail) + TypeScript ; îlots Preact uniquement pour le bilan, le générateur RGPD et « Mon pack ».
 - Données : `src/data/` (categories, services, alternatives, excluded, records = faits sourcés, companies) ;
   guides en MDX dans `src/content/guides`. Logos : `scripts/logos/manifest.json` → `npm run logos`
   (SVG nettoyés dans `src/assets/logos`, crédits dans `CREDITS.md`, 45 Ko au plus (testé) ; styles neutres d'Inkscape retirés, tout autre style refusé par la CSP).
@@ -73,9 +73,13 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   puis tableau de bord : carte violette du score + prochaine étape à gauche, « Tes migrations » à droite
   (lignes « Gmail → Proton Mail » dépliables : choix de l'alternative, statut, guide, RGPD), outils
   (sauvegarde/reprise JSON, tout effacer).
+- /mon-pack (22/12) : image de ses remplacements à partager (carré ou story, 12 applis max, une par usage), reprise du bilan
+  (migré ou en cours seulement). Dessinée dans le navigateur (canvas, src/lib/pack/{pack,draw}.ts, îlot src/islands/pack) :
+  AUCUN envoi (testé) ; score jamais affiché. Bouton dans le bilan dès une première migration.
 - /alternatives : barre « Quel service veux-tu quitter ? » (src/components/content/ServiceFinder.astro + src/lib/search.ts,
   filtre en direct nom/usage sans accents, Entrée = 1er résultat ; sans JS, liste A→Z dépliable).
-- /alternatives : recherche, puis les 31 usages en 6 thèmes (src/lib/themes.ts, chaque usage dans un seul thème, testé).
+- /alternatives : recherche, puis les 31 usages en 6 thèmes (src/lib/themes.ts, chaque usage dans un seul thème, testé),
+  puis #liste : toutes les applis nommées, repliées (page visée pour la recherche « alternatives gafam »).
 - /alternatives/[usage], /alternatives/[service] : UNE LIGNE PAR APPLI (AltRow.astro : logo, résumé, prix, pays, code), à
   déplier pour le bouton, le guide, les « + / − », les réserves et les sources (AltDetails.astro, partagé avec la fiche).
   Filtres Gratuit / Open source / Européen sans JavaScript (AltFilters.astro, `:has()`). Plus de tableau comparatif ni de
@@ -126,6 +130,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /en/llms.txt (llmsTxtEn) ; formulaire de suggestion anglais : champ caché lang=en → /en/suggestion-sent.
 
 ## 5. SEO & GEO
+Vocabulaire : « souveraineté numérique » (EN digital sovereignty) là où il a du sens (accueil, /alternatives, /nos-criteres#europe), sans bourrage.
 HTML statique, Lighthouse ≥ 95 partout (accessibilité 100), un seul H1, title/description uniques, canonical
 sans .html ni barre finale, Open Graph + image public/og.png, JSON-LD (WebSite, Organization, WebApplication,
 FAQPage, BreadcrumbList, ItemList, Article, HowTo sur les guides), sitemap, robots.txt (bots IA autorisés), llms.txt

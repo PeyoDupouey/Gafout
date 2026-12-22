@@ -29,6 +29,7 @@ const fr = {
     site: 'Le site',
     info: 'Informations',
     score: 'Calcul du score',
+    pack: 'Mon pack à partager',
     suggest: 'Suggérer une alternative',
     source: 'Code source',
     privacy: 'Politique de confidentialité',
@@ -86,9 +87,9 @@ const fr = {
     months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   },
   home: {
-    title: 'Gafout : quitte les GAFAM à ton rythme',
+    title: 'Gafout : quitter les GAFAM, alternatives et guides',
     description:
-      'Fais le bilan de ta dépendance à Google, Apple, Meta, Amazon et Microsoft, découvre des alternatives respectueuses de ta vie privée et migre pas à pas. Gratuit, sans compte.',
+      'Reprends ta souveraineté numérique : bilan de ta dépendance à Google, Apple, Meta, Amazon et Microsoft, alternatives vérifiées et guides pas à pas. Gratuit, sans compte.',
     h1: 'Coupe le cordon',
     h1Accent: 'avec les GAFAM.',
     intro:
@@ -102,7 +103,7 @@ const fr = {
     showcaseIntro: 'Chaque service a des alternatives solides, présentées par ordre alphabétique, sans classement, et passées au crible de',
     showcaseCriteria: 'nos 4 critères',
     nAlternatives: (n: number) => `${n} alternative${n > 1 ? 's' : ''}`,
-    discover: (n: number) => `Découvrir les ${n} alternatives`,
+    discover: (n: number) => `Découvrir les ${n} alternatives aux GAFAM`,
     allGuides: 'Les guides pas à pas',
     whyTitle: 'Pourquoi se dégafamiser ?',
     whyIntro: 'Pas besoin de tout quitter d’un coup. Mais il y a de bonnes raisons de reprendre la main, un service après l’autre.',
@@ -177,6 +178,7 @@ const en: Dict = {
     site: 'The site',
     info: 'Information',
     score: 'How the score works',
+    pack: 'My pack to share',
     suggest: 'Suggest an alternative',
     source: 'Source code',
     privacy: 'Privacy policy',
@@ -234,9 +236,9 @@ const en: Dict = {
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   },
   home: {
-    title: 'Gafout: leave Big Tech at your own pace',
+    title: 'Gafout: leave Big Tech, alternatives and guides',
     description:
-      'Check how much you depend on Google, Apple, Meta, Amazon and Microsoft, discover privacy-friendly alternatives and switch step by step. Free, no account.',
+      'Take back your digital sovereignty: check how much you depend on Google, Apple, Meta, Amazon and Microsoft, find verified alternatives and step-by-step guides. Free, no account.',
     h1: 'Cut the cord',
     h1Accent: 'with Big Tech.',
     intro:
@@ -250,7 +252,7 @@ const en: Dict = {
     showcaseIntro: 'Every service has solid alternatives, listed alphabetically, never ranked, and checked against',
     showcaseCriteria: 'our 4 criteria',
     nAlternatives: (n: number) => `${n} alternative${n > 1 ? 's' : ''}`,
-    discover: (n: number) => `Discover all ${n} alternatives`,
+    discover: (n: number) => `Discover all ${n} alternatives to Big Tech`,
     allGuides: 'Step-by-step guides',
     whyTitle: 'Why leave Big Tech?',
     whyIntro: 'No need to quit everything at once. But there are good reasons to take back control, one service at a time.',

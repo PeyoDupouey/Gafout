@@ -8,6 +8,7 @@ export const LANGS: Lang[] = ['fr', 'en'];
 /** Pages de texte : chemin FR → chemin EN (sans le préfixe /en). */
 const PAGES: Record<string, string> = {
   '/bilan': '/check-up',
+  '/mon-pack': '/my-pack',
   '/pourquoi-quitter-les-gafam': '/why-leave-big-tech',
   '/suppression-compte-rgpd': '/delete-account-gdpr',
   '/nos-criteres': '/our-criteria',
@@ -53,7 +54,7 @@ export const alternatePath = (raw: string): string => {
  * Pages déjà traduites (chemins FR ; une rubrique couvre ses sous-pages). Tant qu'une page n'est pas dans
  * cette liste, les liens des pages anglaises mènent à sa version française : rien n'est jamais cassé.
  */
-export const EN_READY: string[] = ['/', '/alternatives', '/bilan', '/guides', '/suppression-compte-rgpd', '/comment-on-calcule-ton-score', '/confidentialite', '/mentions-legales', '/a-propos', '/suggerer-une-alternative', '/suggestion-envoyee', '/recuperer-ses-donnees', '/comptes-lies-google', '/se-degafamiser-gratuitement', '/nos-criteres', '/pourquoi-quitter-les-gafam'];
+export const EN_READY: string[] = ['/', '/alternatives', '/bilan', '/mon-pack', '/guides', '/suppression-compte-rgpd', '/comment-on-calcule-ton-score', '/confidentialite', '/mentions-legales', '/a-propos', '/suggerer-une-alternative', '/suggestion-envoyee', '/recuperer-ses-donnees', '/comptes-lies-google', '/se-degafamiser-gratuitement', '/nos-criteres', '/pourquoi-quitter-les-gafam'];
 const isReady = (frPath: string) => EN_READY.some((r) => (r === '/' ? frPath === '/' : frPath === r || frPath.startsWith(`${r}/`)));
 
 /** Lien interne écrit en français dans le code (« /bilan#x »), adapté à la langue de la page. */

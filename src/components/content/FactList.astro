@@ -1,112 +1,109 @@
 ---
-/** Liste de faits sourcés (« Pourquoi le quitter ? ») : type, date, texte, sources. */
+/** Faits sourcés, une ligne par fait : montant et titre court ; le texte complet et les sources se déplient. */
 import type { Fact } from '../../lib/core/schema';
-import type { TaggedFact } from '../../lib/records';
-import { FACT_LABELS, monthYear } from '../../lib/records';
+import { shortAmount, type TaggedFact } from '../../lib/records';
 import { i18n } from '../../i18n/ui';
 
 interface Props {
   facts: (Fact | TaggedFact)[];
-  /** Deux colonnes sur grand écran (page « Pourquoi les quitter »). */
-  grid?: boolean;
 }
-const { facts, grid = false } = Astro.props;
+const { facts } = Astro.props;
 const { t, lang } = i18n(Astro.url.pathname);
-const monthYearL = (d: string) => { const [y, m] = d.split('-'); return `${t.alt.months[Number(m) - 1]} ${y}`; };
-const TONE: Record<Fact['kind'], string> = {
-  collecte: 'pill--in-progress',
-  sanction: 'pill--alert',
-  fuite: 'pill--alert',
-  accord: 'pill--in-progress',
-  pratique: 'pill--in-progress',
-  enquete: 'pill--todo-neutral',
-};
+const when = (d: string) => { const [y, m] = d.split('-'); return `${t.alt.months[Number(m) - 1]} ${y}`; };
+const colon = lang === 'fr' ? ' :' : ':';
 const site = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const ext = { target: '_blank', rel: 'noopener noreferrer external' };
 ---
-<ul class:list={['facts', grid && 'facts--grid']}>
+<ul class="facts">
   {facts.map((f) => (
-    <li class="fact">
-      <p class="fact__meta">
-        <span class={`pill ${TONE[f.kind]}`}>{t.alt.factLabels[f.kind]}</span>
-        {'scope' in f && f.scope && <span class="fact__scope">{t.alt.at(f.scope)}</span>}
-        {f.outcome && (
-          <a class="pill fact__outcome" href={f.outcome.source} target="_blank" rel="noopener noreferrer external">{t.alt.outcome[f.outcome.state]}</a>
-        )}
-        <time datetime={f.date}>{monthYearL(f.date)}</time>
-      </p>
-      <p>{f.text}</p>
-      <p class="fact__sources">
-        {lang === 'fr' ? `Source${f.sources.length > 1 ? 's' : ''} :` : `Source${f.sources.length > 1 ? 's' : ''}:`}{' '}
-        {f.sources.map((src, i) => (
-          <>
-            {i > 0 && ' · '}
-            <a class="link" href={src} target="_blank" rel="noopener noreferrer external">{site(src)}</a>
-          </>
-        ))}
-      </p>
+    <li>
+      <details class="fact">
+        <summary>
+          <span class="fact__title">
+            {f.amount && f.outcome?.state !== 'overturned' && <strong class="fact__amount num">{shortAmount(f.amount, lang)}</strong>}
+            {f.title}
+          </span>
+          <span class="fact__meta">
+            {t.alt.factLabels[f.kind]}{'scope' in f && f.scope && ` ${t.alt.at(f.scope)}`} · <time datetime={f.date}>{when(f.date)}</time>{f.outcome && ` · ${t.alt.outcome[f.outcome.state]}`}
+          </span>
+        </summary>
+        <div class="fact__body">
+          <p>{f.text}</p>
+          <p class="fact__sources">
+            Source{f.sources.length > 1 && 's'}{colon}{' '}
+            {f.sources.map((src, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a class="link" href={src} {...ext}>{site(src)}</a>
+              </>
+            ))}
+            {f.outcome && (
+              <>
+                {' · '}{t.alt.outcome[f.outcome.state]}{colon}{' '}<a class="link" href={f.outcome.source} {...ext}>{site(f.outcome.source)}</a>
+              </>
+            )}
+          </p>
+        </div>
+      </details>
     </li>
   ))}
 </ul>
 
 <style>
   .facts {
-    display: grid;
-    gap: var(--s-2);
     padding: 0;
     list-style: none;
   }
-  .facts--grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
-    align-items: start;
+  .facts > li + li {
+    border-top: 1px solid var(--line);
   }
-  .fact {
+  .fact > summary {
+    position: relative;
     display: grid;
-    gap: var(--s-1);
-    padding: var(--s-3);
-    border: 1px solid var(--line);
-    border-radius: var(--r-card-sm);
-    background: #fff;
+    gap: 2px;
+    padding: 12px var(--s-4) 12px 0;
+    cursor: pointer;
+    list-style: none;
   }
-  .fact__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--s-1);
-    font-size: var(--fs-label);
-    color: var(--ink-soft);
+  .fact > summary::-webkit-details-marker {
+    display: none;
   }
-  .fact__scope {
+  .fact > summary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--brand);
+    border-bottom: 2px solid var(--brand);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
+  }
+  .fact[open] > summary::after {
+    transform: translateY(-30%) rotate(225deg);
+  }
+  .fact__title {
     font-weight: 600;
-    color: var(--ink);
+    line-height: 1.35;
   }
-  .fact__outcome {
-    color: var(--ink);
-    background: var(--neutral-bg);
+  .fact > summary:hover .fact__title {
+    color: var(--brand-strong);
   }
+  .fact__amount {
+    margin-right: 4px;
+    color: var(--danger);
+    white-space: nowrap;
+  }
+  .fact__meta,
   .fact__sources {
     font-size: var(--fs-label);
     color: var(--ink-soft);
   }
-  /* Mobile : une liste simple dans un seul cadre, séparée par des traits. Rien à faire glisser. */
-  @media (max-width: 720px) {
-    .facts {
-      gap: 0;
-      padding: 0 var(--s-2);
-      border-radius: var(--r-card-sm);
-      background: #fff;
-    }
-    .fact {
-      padding: var(--s-2) 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-    }
-    .fact + .fact {
-      border-top: 1px solid var(--line);
-    }
-  }
-  .pill--todo-neutral {
-    color: var(--ink-soft);
-    background: var(--neutral-bg);
+  .fact__body {
+    display: grid;
+    gap: var(--s-1);
+    max-width: 44em;
+    padding-bottom: var(--s-2);
   }
 </style>

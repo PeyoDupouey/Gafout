@@ -36,7 +36,7 @@ const EN_RECORDS = enRecords as Record<string, string>;
 function englishRecords(): typeof records {
   const tr = (group: 'companies' | 'services') =>
     Object.fromEntries(
-      Object.entries(records[group]).map(([id, items]) => [id, items.map((it, i) => ({ ...it, text: EN_RECORDS[`${group}/${id}/${i}`] ?? it.text }))]),
+      Object.entries(records[group]).map(([id, items]) => [id, items.map((it, i) => ({ ...it, text: EN_RECORDS[`${group}/${id}/${i}`] ?? it.text, title: EN_RECORDS[`${group}/${id}/${i}/title`] ?? it.title }))]),
     );
   return { ...records, companies: tr('companies'), services: tr('services') } as typeof records;
 }

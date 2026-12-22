@@ -15,7 +15,7 @@ import { companies, localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
 import FactList from '../content/FactList.astro';
 import { localizeGuide } from '../../lib/guides';
-import { recordFor, splitRecord } from '../../lib/records';
+import { orderedRecord, recordFor } from '../../lib/records';
 import { getCollection } from 'astro:content';
 import JsonLd from '../seo/JsonLd.astro';
 import { itemList } from '../../lib/seo/jsonld';
@@ -69,12 +69,10 @@ const guides = allGuides
   .map((g) => ({ slug: g.id, to: g.data.to, title: localizeGuide(g.id, g.data, lang).title }));
 const record = service ? recordFor(service.id, service.company, records) : null;
 const companyLabel = service ? companies.find((c) => c.id === service.company)?.label ?? '' : '';
-const split = record ? splitRecord(record, companyLabel) : null;
+// Une ligne par fait ; au-delà de 4, le reste se déplie.
+const facts = record ? orderedRecord(record, companyLabel) : [];
+const SHOWN = 4;
 const n = (k: number, one: string, many: string) => (k > 1 ? many : one);
-// En tête du dossier : un fait sur les données, une sanction. Le reste se déplie.
-const topFacts = split ? [split.uses[0], split.cases[0]].filter((f) => f !== undefined) : [];
-const more = split ? { uses: split.uses.slice(1), cases: split.cases.slice(1) } : { uses: [], cases: [] };
-const moreCount = more.uses.length + more.cases.length;
 const reserved = alts.filter((a) => a.caveats).length;
 const reservedNote = !reserved
   ? ''
@@ -116,7 +114,7 @@ const L = en
       home: 'Home', alternatives: 'Alternatives', toKnow: 'Good to know:', replaces: 'Replaces:', updated: 'Updated on', criteriaLink: 'Our selection criteria',
       theAlts: 'The alternatives',
       whyTitle: (x: string) => `Why leave ${x}?`, noFacts: (x: string) => `We found no documented penalty or breach for ${x}. We list it because its code is closed: there is no way to check what it does with your data. If it suits you, it is not urgent.`,
-      lead: 'Facts, not opinions: each point links to its source (its own privacy policy, an authority, a court or a published investigation).', uses: 'What they do with your data', cases: 'Penalties, settlements and breaches', moreFacts: (k: number) => `See ${k} more ${n(k, 'fact', 'facts')}`, allFiles: 'All the files, service by service',
+      moreFacts: (k: number) => `See ${k} more ${n(k, 'fact', 'facts')}`, allFiles: 'All the files, service by service',
       missing: 'An app is missing? 30 seconds, no account needed.', suggest: 'Suggest an alternative',
       rejectedTitle: 'Studied, then rejected', rejectedText: 'These services are often mentioned as alternatives, but they remain too close to Big Tech practices', ourCriteria: 'our criteria',
       guide: 'Step-by-step guide.', next: 'What next?', checkupText: 'See in 5 minutes what depends on Big Tech in your digital life.', start: 'Start my check-up',
@@ -126,7 +124,7 @@ const L = en
       home: 'Accueil', alternatives: 'Alternatives', toKnow: 'À savoir :', replaces: 'Remplace :', updated: 'Mis à jour le', criteriaLink: 'Nos critères de sélection',
       theAlts: 'Les alternatives',
       whyTitle: (x: string) => `Pourquoi quitter ${x} ?`, noFacts: (x: string) => `On n’a trouvé ni sanction ni fuite documentée pour ${x}. On le liste parce que son code est fermé : impossible de vérifier ce qu’il fait de tes données. S’il te convient, ce n’est pas une urgence.`,
-      lead: 'Des faits, pas des opinions : chaque point renvoie à sa source (sa propre politique de confidentialité, une autorité, un tribunal ou une enquête publiée).', uses: 'Ce qu’ils font de tes données', cases: 'Sanctions, accords et fuites', moreFacts: (k: number) => `Voir ${k} autre${k > 1 ? 's' : ''} fait${k > 1 ? 's' : ''}`, allFiles: 'Tous les dossiers, service par service',
+      moreFacts: (k: number) => `Voir ${k} autre${k > 1 ? 's' : ''} fait${k > 1 ? 's' : ''}`, allFiles: 'Tous les dossiers, service par service',
       missing: 'Une appli manque ? 30 secondes, sans compte.', suggest: 'Suggérer une alternative',
       rejectedTitle: 'Étudiées, puis écartées', rejectedText: 'Ces services sont souvent cités comme alternatives, mais ils restent trop proches des pratiques des GAFAM', ourCriteria: 'nos critères',
       guide: 'Guide pas à pas.', next: 'Et ensuite ?', checkupText: 'Vois en 5 minutes ce qui dépend des GAFAM dans ta vie numérique.', start: 'Faire mon bilan',
@@ -154,15 +152,10 @@ import { orderForService } from '../../lib/alternatives/closest';
 ---
 <BaseLayout title={title} description={description} noindex={alts.length === 0} translated>
   <style>
-    /* Encadré « Pourquoi quitter X ? » : bien visible, sans être alarmiste. */
     .why-box {
       display: grid;
-      gap: var(--s-2);
-      padding: var(--s-4);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-rest);
-      border-radius: var(--r-card);
-      background: linear-gradient(180deg, var(--danger-bg), #fff 160px);
+      gap: var(--s-1);
+      max-width: 800px;
     }
     .usage-note {
       display: flex;
@@ -177,24 +170,6 @@ import { orderForService } from '../../lib/alternatives/closest';
       flex: none;
       margin-top: 3px;
       color: var(--warning);
-    }
-    .why-box h3 {
-      margin-top: var(--s-1);
-      font-size: var(--fs-h3);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .why-box__lead {
-      color: var(--ink-soft);
-    }
-    @media (max-width: 600px) {
-      .why-box {
-        padding: var(--s-3) var(--s-2);
-      }
-      .why-box :global(.facts) {
-        padding-inline: 0;
-        background: none;
-      }
     }
   </style>
   <div class="container content-page">
@@ -242,33 +217,16 @@ import { orderForService } from '../../lib/alternatives/closest';
       </section>
     )}
 
-    {record && split && (
-      <section aria-labelledby="pourquoi" class="why-box">
+    {record && (
+      <section aria-labelledby="pourquoi" class="why-box card">
         <h2 id="pourquoi">{L.whyTitle(service!.name)}</h2>
-        {record.total === 0 ? (
-          <p>{L.noFacts(service!.name)}</p>
-        ) : (
-          <>
-            <p class="why-box__lead">{L.lead}</p>
-            <FactList facts={topFacts} grid />
-            {moreCount > 0 && (
-              <details class="why-box__more">
-                <summary>{L.moreFacts(moreCount)}</summary>
-                {more.uses.length > 0 && (
-                  <>
-                    <h3>{L.uses}</h3>
-                    <FactList facts={more.uses} grid />
-                  </>
-                )}
-                {more.cases.length > 0 && (
-                  <>
-                    <h3>{L.cases}</h3>
-                    <FactList facts={more.cases} grid />
-                  </>
-                )}
-              </details>
-            )}
-          </>
+        {facts.length === 0 && <p>{L.noFacts(service!.name)}</p>}
+        {facts.length > 0 && <FactList facts={facts.slice(0, SHOWN)} />}
+        {facts.length > SHOWN && (
+          <details class="why-box__more">
+            <summary>{L.moreFacts(facts.length - SHOWN)}</summary>
+            <FactList facts={facts.slice(SHOWN)} />
+          </details>
         )}
         <p><a class="link" href={href('/pourquoi-quitter-les-gafam')}>{L.allFiles}</a></p>
       </section>

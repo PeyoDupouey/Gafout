@@ -37,14 +37,28 @@ describe('dossiers « Pourquoi le quitter ? »', () => {
 });
 
 describe('encadré « Pourquoi le quitter ? »', () => {
-  it('sépare ce qu’ils font de tes données (collecte, pratiques) des sanctions et fuites', async () => {
-    const { splitRecord } = await import('../../src/lib/records');
-    const { uses, cases } = splitRecord(recordFor('alexa', 'amazon', parsed), 'Amazon');
-    expect(uses.length).toBeGreaterThan(0);
-    expect(uses.every((f) => ['collecte', 'pratique'].includes(f.kind))).toBe(true);
-    expect(cases.every((f) => !['collecte', 'pratique'].includes(f.kind))).toBe(true);
-    expect(uses.find((f) => f.scope === null)?.text).toContain('Alexa');
-    expect(uses.some((f) => f.scope === 'Amazon')).toBe(true);
+  it('sanctions et fuites d’abord, puis les usages, et les amendes annulées en dernier', async () => {
+    const { orderedRecord } = await import('../../src/lib/records');
+    const facts = orderedRecord(recordFor('alexa', 'amazon', parsed), 'Amazon');
+    expect(facts[0]).toMatchObject({ kind: 'accord', scope: null });
+    expect(facts.at(-1)!.outcome?.state).toBe('overturned');
+    expect(facts.some((f) => f.scope === 'Amazon')).toBe(true);
+    const kinds = facts.slice(0, -1).map((f) => ['collecte', 'pratique'].includes(f.kind));
+    expect(kinds).toEqual([...kinds].sort());
+  });
+
+  it('une décision présente chez le service et chez l’entreprise n’apparaît qu’une fois', async () => {
+    const { orderedRecord } = await import('../../src/lib/records');
+    const cnil = orderedRecord(recordFor('gmail', 'google', parsed), 'Google').filter((f) => f.date === '2025-09');
+    expect(cnil.map((f) => f.scope)).toEqual([null]);
+  });
+
+  it('montant court, arrondi vers le bas', async () => {
+    const { shortAmount } = await import('../../src/lib/records');
+    expect(shortAmount({ value: 325e6, currency: 'EUR' })).toBe('325\u00a0M€');
+    expect(shortAmount({ value: 1375e6, currency: 'USD' })).toBe('1,3\u00a0Md$');
+    expect(shortAmount({ value: 450000, currency: 'EUR' }, 'en')).toBe('€450,000');
+    expect(shortAmount({ value: 391.5e6, currency: 'USD' }, 'en')).toBe('$391.5m');
   });
 
   it('chaque GAFAM dit ce qu’il collecte, d’après sa propre politique', () => {
@@ -86,7 +100,7 @@ describe('suites données aux sanctions', () => {
 });
 
 describe('factStats', () => {
-  const f = (kind: Fact['kind'], date: string, src: string, amount?: Fact['amount']): Fact => ({ kind, date, text: 'x'.repeat(40), sources: [src], ...(amount ? { amount } : {}) });
+  const f = (kind: Fact['kind'], date: string, src: string, amount?: Fact['amount']): Fact => ({ kind, date, title: 'Un fait pour le test', text: 'x'.repeat(40), sources: [src], ...(amount ? { amount } : {}) });
   const facts = [
     f('sanction', '2019-01', 'https://a', { value: 50e6, currency: 'EUR' }),
     f('sanction', '2025-09', 'https://b', { value: 325e6, currency: 'EUR' }),

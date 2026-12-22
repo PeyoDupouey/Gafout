@@ -79,7 +79,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /alternatives/[usage], /alternatives/[service] : UNE LIGNE PAR APPLI (AltRow.astro : logo, résumé, prix, pays, code), à
   déplier pour le bouton, le guide, les « + / − », les réserves et les sources (AltDetails.astro, partagé avec la fiche).
   Filtres Gratuit / Open source / Européen sans JavaScript (AltFilters.astro, `:has()`). Plus de tableau comparatif ni de
-  cartes : une info = un seul endroit. Dossier « Pourquoi » : 2 faits visibles, le reste à déplier. Ordre alphabétique, AUCUNE
+  cartes : une info = un seul endroit. Dossier « Pourquoi » : 4 titres de faits, le reste à déplier. Ordre alphabétique, AUCUNE
   alternative « recommandée ». « Avec réserves » = champ `caveats` (problème expliqué et sourcé) ;
   services trop proches des GAFAM écartés dans `excluded.json`. La liste des applis est dans `src/data/alternatives.json`,
   pas ici. Sources = domaine officiel de la fiche ; exception « même éditeur » SAME_PUBLISHER (Framasoft) dans
@@ -101,7 +101,7 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
 - /guides : classés « J’ai quelques minutes » / « J’ai plus de temps » (champ `effort` quick|long, libellés EFFORT dans
   src/lib/guides.ts, jamais de durée chiffrée inventée) ; HowTo JSON-LD et ancres #etape-N sur chaque guide.
 - /nos-criteres (4 critères + section #europe), /pourquoi-quitter-les-gafam (faits sourcés, dédoublonnés par date+source ; total des amendes depuis le champ `amount`,
-  2 faits visibles par entreprise, le reste à déplier ; sur mobile, faits en liste dans un seul cadre, jamais en bande ;
+  une ligne par entreprise, puis une ligne par fait (`title` ≤ 62 car. + montant), texte et sources à déplier ;
   par devise sans conversion ; `outcome` : une amende annulée n'est JAMAIS comptée, un recours en cours est signalé), /guides/[slug],
   /suppression-compte-rgpd (lettre art. 17, contact officiel : e-mail du DPO avec lien mailto pré-rempli,
   ou formulaire), /comment-on-calcule-ton-score, /confidentialite, /mentions-legales, /a-propos,

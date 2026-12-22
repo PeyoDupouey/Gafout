@@ -81,18 +81,22 @@ test.describe('pages alternatives', () => {
   test('« Pourquoi quitter Gmail ? » : faits datés et sourcés, puis ceux de Google ; page de synthèse', async ({ page }) => {
     await page.goto('/alternatives/gmail');
     const why = page.locator('section', { has: page.getByRole('heading', { name: 'Pourquoi quitter Gmail ?' }) });
-    await expect(why.locator('.fact', { hasText: 'CNIL' }).first().locator('.fact__sources').getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
-    await expect(why.locator('.fact', { hasText: 'CNIL' }).first()).toContainText('Recours en cours');
-    await expect(why.locator('.fact').first()).toContainText('politique de confidentialité');
-    // Deux faits visibles, le reste à déplier.
-    await expect(why.locator('.fact:visible')).toHaveCount(2);
-    await why.locator('summary').click();
-    await expect(why.getByRole('heading', { name: 'Sanctions, accords et fuites' })).toBeVisible();
-    await expect(why.locator('.fact__scope', { hasText: 'chez Google' }).first()).toBeVisible();
+    // Une ligne par fait : montant et titre court ; le texte et les sources se déplient.
+    await expect(why.locator('.fact:visible')).toHaveCount(4);
+    const cnil = why.locator('.fact').first();
+    await expect(cnil.locator('summary')).toContainText(/325.M€.*pubs glissées.*Recours en cours/s);
+    await expect(cnil.locator('.fact__body')).toBeHidden();
+    await cnil.locator('summary').click();
+    await expect(cnil.locator('.fact__sources').getByRole('link').first()).toHaveAttribute('href', /cnil\.fr/);
+    await expect(why.locator('.fact__meta', { hasText: 'chez Google' }).first()).toBeVisible();
     await page.goto('/alternatives/1password');
     await expect(page.getByText('On n’a trouvé ni sanction ni fuite documentée pour 1Password')).toBeVisible();
     await page.goto('/pourquoi-quitter-les-gafam');
-    for (const name of ['Google', 'Meta', 'Amazon', 'Microsoft', 'Apple']) await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+    for (const name of ['Google', 'Meta', 'Amazon', 'Microsoft', 'Apple']) await expect(page.getByRole('heading', { level: 3, name, exact: true })).toBeVisible();
+    const google = page.locator('#google');
+    await google.locator('summary').first().click();
+    await expect(google.locator('.fact:visible').first()).toBeVisible();
+    await expect(google.getByRole('link', { name: 'Gmail', exact: true })).toHaveAttribute('href', '/alternatives/gmail');
   });
 
   test('réseaux sociaux : mise en garde « réseaux de substitution » ; Snapchat avec les messageries', async ({ page }) => {

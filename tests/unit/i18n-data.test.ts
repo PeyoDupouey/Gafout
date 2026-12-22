@@ -15,7 +15,7 @@ describe('version anglaise : rien ne manque', () => {
     for (const c of categories) expect(Object.keys(enCategories), c.id).toContain(c.id);
     for (const a of alternatives) expect(Object.keys(enAlternatives), a.id).toContain(a.id);
     for (const group of ['companies', 'services'] as const)
-      for (const [id, items] of Object.entries(records[group])) items.forEach((_, i) => expect(Object.keys(enRecords)).toContain(`${group}/${id}/${i}`));
+      for (const [id, items] of Object.entries(records[group])) items.forEach((_, i) => ['', '/title'].forEach((x) => expect(Object.keys(enRecords)).toContain(`${group}/${id}/${i}${x}`)));
     for (const e of excluded) expect(Object.keys(enRecords)).toContain(`excluded/${e.id}`);
   });
   it('les traductions gardent la même forme : mêmes points + / −, ≤ 110 caractères, mêmes réserves', () => {

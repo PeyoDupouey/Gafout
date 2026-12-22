@@ -158,6 +158,8 @@ export type Excluded = z.infer<typeof excludedSchema>;
 export const factSchema = z.object({
   kind: z.enum(['collecte', 'pratique', 'sanction', 'accord', 'fuite', 'enquete']),
   date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  /** L'essentiel en une ligne, seul visible avant de déplier ; le montant s'affiche à part. */
+  title: z.string().min(10).max(62),
   text: z.string().min(40),
   sources: z.array(httpsUrl).min(1),
   /** Montant cité dans le texte (sanction ou accord), dans la devise de la source : jamais converti. */

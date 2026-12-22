@@ -1,14 +1,12 @@
 ---
 import ProsePage from '../content/ProsePage.astro';
 import FactList from '../content/FactList.astro';
-import BrandLogo from '../visual/BrandLogo.astro';
 import { companies, localized } from '../../lib/core/catalog-data';
 import { i18n } from '../../i18n/ui';
-import { factStats, recordFor } from '../../lib/records';
-import { getLogo, initials } from '../../lib/logos';
+import { factStats, type TaggedFact } from '../../lib/records';
 import type { Fact } from '../../lib/core/schema';
 
-const { lang, href } = i18n(Astro.url.pathname);
+const { t, lang, href } = i18n(Astro.url.pathname);
 const en = lang === 'en';
 const { records, services } = localized(lang);
 const allFacts: Fact[] = [...Object.values(records.companies).flat(), ...Object.values(records.services).flat()];
@@ -19,45 +17,21 @@ const billions = (v: number) =>
   new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 1 }).format(Math.floor(v / 1e8) / 10);
 const period = en ? `from ${facts.from} to ${facts.to}` : `de ${facts.from} à ${facts.to}`;
 
-// Chiffres clés : comptés dans les données, rien d'inventé.
-const KINDS: Fact['kind'][] = ['sanction', 'accord', 'fuite', 'pratique', 'collecte', 'enquete'];
-const PLURAL_EN: Record<Fact['kind'], [string, string]> = {
-  sanction: ['penalty', 'penalties'],
-  accord: ['financial settlement', 'financial settlements'],
-  fuite: ['data breach', 'data breaches'],
-  pratique: ['documented practice', 'documented practices'],
-  collecte: ['collection policy', 'collection policies'],
-  enquete: ['ongoing investigation', 'ongoing investigations'],
-};
-const PLURAL_FR: Record<Fact['kind'], [string, string]> = {
-  sanction: ['sanction', 'sanctions'],
-  accord: ['accord financier', 'accords financiers'],
-  fuite: ['fuite de données', 'fuites de données'],
-  pratique: ['pratique documentée', 'pratiques documentées'],
-  collecte: ['politique de collecte', 'politiques de collecte'],
-  enquete: ['enquête en cours', 'enquêtes en cours'],
-};
-const count = (facts: Fact[], kind: Fact['kind']) => facts.filter((f) => f.kind === kind && f.outcome?.state !== 'overturned').length;
-const stats = KINDS.map((k) => ({ kind: k, n: count(facts.unique, k) })).filter((x) => x.n > 0);
-const PLURAL = en ? PLURAL_EN : PLURAL_FR;
-const plural = (k: Fact['kind'], n: number) => PLURAL[k][n > 1 ? 1 : 0];
 const L = en
   ? {
       title: 'Why leave Big Tech: the sourced facts | Gafout',
       description: `${total} proven, sourced facts (${facts.from}–${facts.to}) about Big Tech and other tech giants: over ${billions(facts.finesEur)} billion euros in fines, data breaches, tracking, use of your data for AI.`,
       h1: 'Why leave them: the facts',
-      answer: `Over ${billions(facts.finesEur)} billion euros in fines in Europe, data breaches, tracking even when you refuse it, conversations listened to: here are ${total} documented facts, ${period}, about the services Gafout helps you replace. Each one links to its source, most often a data protection authority or a court.`,
+      answer: `${total} documented facts, ${period}, about the services Gafout helps you replace. Open a company, then a fact to read the details and its source.`,
       fines: (x: string) => `Over ${x} billion euros`,
       finesLabel: 'in fines imposed by European authorities',
       usd: (a: string, b: string) => `And over ${a} billion dollars in US fines, over ${b} billion dollars paid in settlements.`,
       scope: `${period} · a selection of verified facts, not a complete list. Overturned fines are not counted; at least ${billions(facts.finesEurAppealed)} billion euros of this total are still under appeal.`,
       figures: 'In figures',
       legend: 'A “penalty” is a decision by an authority; a “financial settlement” is a sum paid to end legal proceedings, without necessarily admitting fault; an “ongoing investigation” has not been decided yet. We say so every time.',
-      jump: 'Go to a company',
-      byService: 'Service by service',
-      seeAlts: (n: string) => `See the alternatives to ${n}`,
+      seeAlts: 'See the alternatives to',
+      gafam: 'Google, Apple, Meta, Amazon, Microsoft',
       others: 'The other tech giants',
-      othersIntro: 'Spotify, X, TikTok, AI… Open a company to read its facts.',
       error: 'A mistake, a fact to add?',
       errorText: 'Suggest it on',
       errorEnd: 'with its source: we check before publishing.',
@@ -66,44 +40,40 @@ const L = en
       title: 'Pourquoi quitter les GAFAM : les faits sourcés | Gafout',
       description: `${total} faits prouvés et sourcés (${facts.from}-${facts.to}) sur les GAFAM et d’autres géants : plus de ${billions(facts.finesEur)} milliards d’euros d’amendes, fuites de données, pistage, usage de tes données pour l’IA.`,
       h1: 'Pourquoi les quitter : les faits',
-      answer: `Plus de ${billions(facts.finesEur)} milliards d’euros d’amendes en Europe, des fuites de données, du pistage même quand tu le refuses, des conversations écoutées : voici ${total} faits documentés, ${period}, sur les services que Gafout t’aide à remplacer. Chacun renvoie à sa source, le plus souvent une autorité de protection des données ou un tribunal.`,
+      answer: `${total} faits documentés, ${period}, sur les services que Gafout t’aide à remplacer. Déplie une entreprise, puis un fait pour lire le détail et sa source.`,
       fines: (x: string) => `Plus de ${x} milliards d’euros`,
       finesLabel: 'd’amendes infligées par des autorités européennes',
       usd: (a: string, b: string) => `Et plus de ${a} milliards de dollars d’amendes aux États-Unis, plus de ${b} milliards de dollars versés dans des accords.`,
       scope: `${period[0]!.toUpperCase()}${period.slice(1)} · une sélection de faits vérifiés, pas un inventaire complet. Les amendes annulées ne sont pas comptées ; au moins ${billions(facts.finesEurAppealed)} milliards d’euros de ce total sont encore contestés en justice.`,
       figures: 'En chiffres',
       legend: 'Une « sanction » est une décision d’une autorité ; un « accord financier » est une somme versée pour clore des poursuites, sans forcément reconnaître de faute ; une « enquête en cours » n’est pas encore jugée. On l’indique à chaque fois.',
-      jump: 'Aller à une entreprise',
-      byService: 'Service par service',
-      seeAlts: (n: string) => `Voir les alternatives à ${n}`,
+      seeAlts: 'Voir les alternatives à',
+      gafam: 'Google, Apple, Meta, Amazon, Microsoft',
       others: 'Les autres géants du numérique',
-      othersIntro: 'Spotify, X, TikTok, les IA… Déplie une entreprise pour lire ses faits.',
       error: 'Une erreur, un fait à ajouter ?',
       errorText: 'Propose-le sur',
       errorEnd: 'avec sa source : on vérifie avant de publier.',
     };
 
-/** Résumé d'une carte repliée : les types de faits, du plus grave au moins grave. */
-const summary = (facts: Fact[]) =>
-  KINDS.map((k) => ({ k, n: count(facts, k) }))
-    .filter((x) => x.n > 0)
-    .map((x) => `${x.n} ${plural(x.k, x.n)}`)
-    .join(' · ');
-
+/** Une ligne par entreprise : ses faits et ceux de ses services, sans doublon (même date, même source). */
 const dossier = (c: (typeof companies)[number]) => {
-  const own = recordFor('', c.id, records).company;
-  const svc = services
-    .filter((s) => s.company === c.id)
-    .map((s) => ({ s, facts: recordFor(s.id, '', records).service }))
-    .filter((x) => x.facts.length > 0);
-  return { company: c, facts: own, services: svc, n: factStats([...own, ...svc.flatMap((x) => x.facts)]).total };
+  const own: TaggedFact[] = (records.companies[c.id] ?? []).map((f) => ({ ...f, scope: null }));
+  const svc = services.filter((s) => s.company === c.id && records.services[s.id]);
+  const tagged: TaggedFact[] = svc.flatMap((s) => (records.services[s.id] ?? []).map((f) => ({ ...f, scope: s.name === c.label ? null : s.name })));
+  const facts = factStats([...own, ...tagged]).unique as TaggedFact[];
+  const rank = (f: Fact) => (f.outcome?.state === 'overturned' ? 1 : 0);
+  facts.sort((a, b) => rank(a) - rank(b) || (b.amount?.value ?? 0) - (a.amount?.value ?? 0) || b.date.localeCompare(a.date));
+  const only = facts[0];
+  const summary =
+    facts.length > 1 ? `${facts.length} ${en ? 'facts' : 'faits'}` : only?.outcome?.state === 'overturned' ? t.alt.outcome.overturned : only ? t.alt.factLabels[only.kind] : '';
+  return { company: c, facts, summary, links: services.filter((s) => s.company === c.id) };
 };
-const gafam = companies.filter((c) => c.group === 'gafam').map(dossier).filter((d) => d.n > 0);
-const others = companies.filter((c) => c.group !== 'gafam').map(dossier).filter((d) => d.n > 0);
-// Les faits les plus récents d'abord visibles ; les autres se déplient (page trop longue sinon).
-const SHOWN = 2;
+const groups = [
+  { id: 'gafam', title: L.gafam, list: companies.filter((c) => c.group === 'gafam') },
+  { id: 'autres', title: L.others, list: companies.filter((c) => c.group !== 'gafam') },
+].map((g) => ({ ...g, list: g.list.map(dossier).filter((d) => d.facts.length > 0) }));
 ---
-<ProsePage title={L.title} description={L.description} h1={L.h1} answer={L.answer} updated="2026-11-17" wide translated>
+<ProsePage title={L.title} description={L.description} h1={L.h1} answer={L.answer} updated="2026-12-22" wide translated>
   <section class="why-intro" aria-label={L.figures}>
     <div class="why-total">
       <p class="why-total__n num">{L.fines(billions(facts.finesEur))}</p>
@@ -111,112 +81,43 @@ const SHOWN = 2;
       <p class="why-total__more">{L.usd(billions(facts.finesUsd), billions(facts.settlementsUsd))}</p>
     </div>
     <p class="why-scope">{L.scope}</p>
-    <ul class="why-stats">
-      {stats.map((x) => (
-        <li class={`why-stat why-stat--${x.kind}`}>
-          <span class="why-stat__n num">{x.n}</span>
-          <span class="why-stat__label">{plural(x.kind, x.n)}</span>
-        </li>
-      ))}
-    </ul>
-    <p class="why-legend">
-      {L.legend}
-    </p>
-    <nav aria-label={L.jump}>
-      <ul class="why-nav">
-        {[...gafam, ...others].map((d) => (
-          <li>
-            <a class="why-nav__chip" href={`#${d.company.id}`}>
-              {d.company.label} <span class="why-nav__n num">{d.n}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </section>
 
-  {gafam.map((d) => (
-    <section id={d.company.id} aria-labelledby={`t-${d.company.id}`} class="why-company">
-      <header class="why-company__head">
-        <h2 id={`t-${d.company.id}`}>{d.company.label}</h2>
-        <p class="why-company__count">{summary([...d.facts, ...d.services.flatMap((x) => x.facts)])}</p>
-      </header>
-      {d.facts.length > 0 && <FactList facts={d.facts.slice(0, SHOWN)} grid />}
-      {d.facts.length > SHOWN && (
-        <details class="why-more">
-          <summary>{en ? `See ${d.facts.length - SHOWN} more` : `Voir ${d.facts.length - SHOWN} de plus`}<span class="visually-hidden"> ({d.company.label})</span></summary>
-          <FactList facts={d.facts.slice(SHOWN)} grid />
-        </details>
-      )}
-      {d.services.length > 0 && (
-        <>
-          <h3 class="why-company__sub">{L.byService}</h3>
-          <ul class="why-services">
-            {d.services.map(({ s, facts }) => (
-              <li>
-                <details class="why-service">
-                  <summary>
-                    <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={40} />
-                    <span class="why-service__text">
-                      <span class="why-service__name">{s.name}</span>
-                      <span class="why-service__count">{summary(facts)}</span>
-                    </span>
-                    <span class="why-service__chevron" aria-hidden="true" />
-                  </summary>
-                  <div class="why-service__body">
-                    <FactList facts={facts} />
-                    <p><a class="btn btn--soft" href={href(`/alternatives/${s.id}`)}>{L.seeAlts(s.name)}</a></p>
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+  {groups.map((g) => (
+    <section aria-labelledby={`t-${g.id}`}>
+      <h2 id={`t-${g.id}`}>{g.title}</h2>
+      <div class="why-list">
+        {g.list.map((d) => (
+          <details id={d.company.id} class="why-company">
+            <summary>
+              <h3>{d.company.label}</h3>
+              <span class="why-company__count">{d.summary}</span>
+            </summary>
+            <div class="why-company__body">
+              <FactList facts={d.facts} />
+              <p class="why-company__links">
+                {L.seeAlts}{' '}
+                {d.links.map((s, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a class="link" href={href(`/alternatives/${s.id}`)}>{s.name}</a>
+                  </>
+                ))}
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
     </section>
   ))}
 
-  <section aria-labelledby="t-autres" class="why-company">
-    <header class="why-company__head">
-      <h2 id="t-autres">{L.others}</h2>
-      <p class="why-company__count">{L.othersIntro}</p>
-    </header>
-    <ul class="why-services">
-      {others.map((d) => (
-        <li>
-          <details id={d.company.id} class="why-service">
-            <summary>
-              <span class="why-service__text">
-                <span class="why-service__name">{d.company.label}</span>
-                <span class="why-service__count">{summary([...d.facts, ...d.services.flatMap((x) => x.facts)])}</span>
-              </span>
-              <span class="why-service__chevron" aria-hidden="true" />
-            </summary>
-            <div class="why-service__body">
-              {d.facts.length > 0 && <FactList facts={d.facts} />}
-              {d.services.map(({ s, facts }) => (
-                <>
-                  <h3 class="why-service__sub">
-                    <BrandLogo logo={s.logo ? getLogo(s.logo) : null} initials={initials(s.name)} size={28} />
-                    {s.name}
-                  </h3>
-                  <FactList facts={facts} />
-                  <p><a class="btn btn--soft" href={href(`/alternatives/${s.id}`)}>{L.seeAlts(s.name)}</a></p>
-                </>
-              ))}
-            </div>
-          </details>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <p class="why-legend">{L.legend}</p>
 
-  <section aria-labelledby="t-erreur" class="why-company">
+  <section aria-labelledby="t-erreur">
     <h2 id="t-erreur">{L.error}</h2>
     <p>
-      {L.errorText}
-      <a class="link" href="https://github.com/PeyoDupouey/Gafout/issues" target="_blank" rel="noopener noreferrer external">GitHub</a>,
-      {L.errorEnd}
+      {L.errorText}{' '}
+      <a class="link" href="https://github.com/PeyoDupouey/Gafout/issues" target="_blank" rel="noopener noreferrer external">GitHub</a>,{' '}{L.errorEnd}
     </p>
   </section>
 </ProsePage>
@@ -225,11 +126,6 @@ const SHOWN = 2;
   .why-intro {
     display: grid;
     gap: var(--s-3);
-  }
-  /* Le sommaire en bande (mobile) ne doit pas élargir la page. */
-  .why-intro > *,
-  .why-company > * {
-    min-width: 0;
   }
   /* Chiffre vedette : le total des amendes, calculé depuis les faits sourcés. */
   .why-total {
@@ -263,216 +159,69 @@ const SHOWN = 2;
     font-size: var(--fs-label);
     font-weight: 600;
   }
-  .why-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: var(--s-2);
-    padding: 0;
-    list-style: none;
-  }
-  .why-stat {
-    display: grid;
-    gap: 4px;
-    padding: var(--s-2) var(--s-3);
-    border-radius: var(--r-card-sm);
-    background: var(--surface);
-    box-shadow: var(--shadow-rest);
-  }
-  .why-stat__n {
-    font-size: var(--fs-h2);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-  .why-stat--sanction .why-stat__n,
-  .why-stat--fuite .why-stat__n {
-    color: var(--danger);
-  }
-  .why-stat--accord .why-stat__n,
-  .why-stat--pratique .why-stat__n,
-  .why-stat--collecte .why-stat__n {
-    color: var(--warning);
-  }
-  .why-stat__label {
-    font-size: var(--fs-label);
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
   .why-legend {
     max-width: 48em;
     color: var(--ink-soft);
+    font-size: var(--fs-label);
   }
-  .why-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-1);
-    padding: 0;
-    list-style: none;
-  }
-  .why-nav__chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-1);
-    min-height: 44px;
-    padding: 0 var(--s-2);
-    border-radius: var(--r-pill);
+  .why-list {
+    overflow: hidden;
+    margin-top: var(--s-2);
+    border-radius: var(--r-card);
     background: var(--surface);
     box-shadow: var(--shadow-rest);
-    color: var(--ink);
-    font-size: var(--fs-label);
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform var(--dur-fast) var(--ease);
   }
-  .why-nav__chip:hover {
-    transform: translateY(-2px);
+  .why-company + .why-company {
+    border-top: 1px solid var(--line);
   }
-  .why-nav__n {
-    padding: 0 6px;
-    border-radius: var(--r-pill);
-    background: var(--danger-bg);
-    color: var(--danger);
-  }
-
-  .why-more > summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-bottom: var(--s-1);
-    color: var(--brand-strong);
-    font-weight: 700;
+  .why-company > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-2);
+    position: relative;
+    padding: var(--s-2) 56px var(--s-2) var(--s-3);
     cursor: pointer;
+    list-style: none;
   }
-
-  .why-company {
-    display: grid;
-    gap: var(--s-3);
-    scroll-margin-top: var(--s-3);
+  .why-company > summary::-webkit-details-marker {
+    display: none;
   }
-  .why-company__head {
-    display: grid;
-    gap: 4px;
+  .why-company > summary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: var(--s-3);
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--brand);
+    border-bottom: 2px solid var(--brand);
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
   }
-  .why-company__head h2 {
-    font-size: var(--fs-h2);
-    letter-spacing: -0.04em;
+  .why-company[open] > summary::after {
+    transform: translateY(-30%) rotate(225deg);
+  }
+  .why-company > summary:hover {
+    background: var(--bg-soft);
+  }
+  .why-company > summary:focus-visible {
+    outline-offset: -3px;
+  }
+  .why-company h3 {
+    font-size: var(--fs-h3);
   }
   .why-company__count {
     color: var(--ink-soft);
-    font-weight: 600;
+    font-size: var(--fs-label);
   }
-  .why-company__sub {
-    font-size: var(--fs-intro);
+  .why-company__body {
+    padding: 0 var(--s-3) var(--s-3);
   }
-
-  /* Services : une carte repliée par service, le détail au clic. */
-  .why-services {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    align-items: start;
-    gap: var(--s-2);
-    padding: 0;
-    list-style: none;
-  }
-  .why-service {
-    border-radius: var(--r-card-sm);
-    background: var(--surface);
-    box-shadow: var(--shadow-rest);
-    scroll-margin-top: var(--s-3);
-  }
-  .why-service[open] {
-    grid-column: 1 / -1;
-  }
-  .why-services > li:has(> .why-service[open]) {
-    grid-column: 1 / -1;
-  }
-  .why-service summary {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
-    min-height: 72px;
-    padding: var(--s-2);
-    border-radius: inherit;
-    cursor: pointer;
-    list-style: none;
-  }
-  .why-service summary::-webkit-details-marker {
-    display: none;
-  }
-  .why-service__text {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-  }
-  .why-service__name {
-    font-size: var(--fs-intro);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .why-service__count {
+  .why-company__links {
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--line);
     font-size: var(--fs-label);
     color: var(--ink-soft);
-  }
-  .why-service__chevron {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-right: 2px solid var(--ink-muted);
-    border-bottom: 2px solid var(--ink-muted);
-    transform: rotate(45deg) translateY(-3px);
-    transition: transform var(--dur) var(--ease);
-  }
-  .why-service[open] .why-service__chevron {
-    transform: rotate(225deg) translateY(-3px);
-  }
-  .why-service__body {
-    display: grid;
-    gap: var(--s-2);
-    padding: 0 var(--s-2) var(--s-2);
-  }
-  .why-service__body :global(.fact) {
-    background: var(--bg);
-    border-color: transparent;
-  }
-  .why-service__sub {
-    display: flex;
-    align-items: center;
-    gap: var(--s-1);
-    font-size: var(--fs-intro);
-  }
-
-  @media (max-width: 720px) {
-    .why-service__body {
-      padding-inline: 0;
-    }
-    .why-service__sub {
-      padding-inline: var(--s-2);
-    }
-    .why-service__body :global(.fact) {
-      background: none;
-      border-color: var(--line);
-    }
-    .why-stats {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--s-1);
-    }
-    .why-stat {
-      padding: 12px;
-    }
-    .why-stat__n {
-      font-size: var(--fs-h3);
-    }
-    .why-nav {
-      flex-wrap: nowrap;
-      position: relative;
-      width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-      /* De la place pour l'ombre des pastilles, sinon coupée par la bande. */
-      padding: 4px 0 var(--s-2);
-    }
-    .why-nav > li {
-      flex: none;
-    }
   }
 </style>

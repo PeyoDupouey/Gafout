@@ -4,15 +4,6 @@
  */
 import type { Fact, Records } from './core/schema';
 
-export const FACT_LABELS: Record<Fact['kind'], string> = {
-  collecte: 'Ce qu’ils collectent',
-  sanction: 'Sanction',
-  accord: 'Accord financier',
-  fuite: 'Fuite de données',
-  pratique: 'Pratique documentée',
-  enquete: 'Enquête en cours',
-};
-
 const newestFirst = (a: Fact, b: Fact) => b.date.localeCompare(a.date);
 
 export function recordFor(serviceId: string, companyId: string, records: Records) {
@@ -21,24 +12,29 @@ export function recordFor(serviceId: string, companyId: string, records: Records
   return { service, company, total: service.length + company.length };
 }
 
-const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-/** « 2025-09 » → « septembre 2025 ». */
-export function monthYear(date: string): string {
-  const [y, m] = date.split('-');
-  return `${MONTHS[Number(m) - 1]} ${y}`;
-}
-
-/** Ce que le service fait de tes données (collecte, pratiques) vs ce qui a été sanctionné ou a fuité. */
-export const USES: readonly Fact['kind'][] = ['collecte', 'pratique'];
+/** Ce que le service fait de tes données, par opposition à ce qui a été sanctionné ou a fuité. */
+const USES: readonly Fact['kind'][] = ['collecte', 'pratique'];
 
 export interface TaggedFact extends Fact {
-  /** Nom de l'entreprise quand le fait la concerne dans son ensemble (« chez Google »). */
+  /** « chez Google » : à qui se rattache le fait, si ce n'est pas le sujet de la page. */
   scope: string | null;
 }
 
-export function splitRecord(r: ReturnType<typeof recordFor>, companyLabel: string) {
+/** Tous les faits d'un dossier, dans l'ordre d'affichage : sanctions et fuites, usages, puis amendes annulées. */
+export function orderedRecord(r: ReturnType<typeof recordFor>, companyLabel: string): TaggedFact[] {
   const all: TaggedFact[] = [...r.service.map((f) => ({ ...f, scope: null })), ...r.company.map((f) => ({ ...f, scope: companyLabel }))];
-  return { uses: all.filter((f) => USES.includes(f.kind)), cases: all.filter((f) => !USES.includes(f.kind)) };
+  // Une même décision peut figurer chez le service et chez son entreprise : on garde celle du service.
+  const unique = factStats(all).unique as TaggedFact[];
+  const rank = (f: Fact) => (f.outcome?.state === 'overturned' ? 2 : USES.includes(f.kind) ? 1 : 0);
+  return unique.sort((a, b) => rank(a) - rank(b));
+}
+
+/** « 325 M€ », « 1,3 Md$ » : arrondi vers le bas, pour ne jamais gonfler un montant. */
+export function shortAmount({ value, currency }: NonNullable<Fact['amount']>, lang: 'fr' | 'en' = 'fr'): string {
+  const [div, fr, en] = value >= 1e9 ? [1e9, 'Md', 'bn'] : value >= 1e6 ? [1e6, 'M', 'm'] : [1, '', ''];
+  const n = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 1 }).format(Math.floor((value * 10) / div) / 10);
+  const symbol = currency === 'EUR' ? '€' : '$';
+  return lang === 'en' ? `${symbol}${n}${en}` : `${n}\u00a0${fr}${symbol}`;
 }
 
 /**

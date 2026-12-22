@@ -74,5 +74,6 @@
 "companies/paypal/0": "The New York financial regulator fined PayPal $2 million: in 2022, tax forms showed social security numbers in full, and hackers accessed them because two-factor authentication was not required.",
 "companies/coinbase/0": "Coinbase revealed that support staff bribed by criminals had copied customer data: names, addresses, ID documents, balances and transaction histories, used to run scams.",
 "companies/plex/0": "Plex reported that a third party had accessed part of its data: email addresses, usernames and encrypted passwords. Every account had to change its password.",
-"companies/godaddy/0": "The US FTC ordered GoDaddy to run a security programme checked by an independent assessor: its security failures led to several major breaches of its hosting between 2019 and 2022."
+"companies/godaddy/0": "The US FTC ordered GoDaddy to run a security programme checked by an independent assessor: its security failures led to several major breaches of its hosting between 2019 and 2022.",
+"excluded/shutvault": "Your photos are encrypted, but the app includes Google Firebase Analytics and the Meta SDK to measure its ads (this can be turned off)."
 }

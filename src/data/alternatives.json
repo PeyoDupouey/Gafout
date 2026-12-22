@@ -2225,14 +2225,6 @@
       "https://wiki.zaclys.com/index.php/Zmail"
     ],
     "verifiedAt": "2026-11-17",
-    "caveats": [
-      {
-        "text": "Ses serveurs sont loués chez OVH, à Roubaix : hébergement français, mais pas sur ses propres machines. Les tarifs diffèrent d’une page à l’autre de son site.",
-        "sources": [
-          "https://wiki.zaclys.com/index.php/Cloud"
-        ]
-      }
-    ],
     "tradeoffs": {
       "gains": [
         "Petit hébergeur français de services libres",
@@ -2240,7 +2232,7 @@
       ],
       "losses": [
         "Structure modeste",
-        "Moins de fonctions qu’un grand fournisseur"
+        "Serveurs loués chez OVH, à Roubaix"
       ]
     }
   },
@@ -5010,6 +5002,39 @@
       "losses": [
         "Licence non libre (usage non commercial)",
         "La synchro demande d’héberger un serveur"
+      ]
+    }
+  },
+  {
+    "id": "dedikam",
+    "name": "Dedikam",
+    "url": "https://www.dedikam.com/",
+    "categories": [
+      "stockage"
+    ],
+    "logo": "dedikam",
+    "pricing": "paid",
+    "priceFrom": "3,08 €/an",
+    "priceNote": "10 Go pour 3,08 € TTC par an (paiement annuel) ; essai gratuit de 30 jours.",
+    "openSource": true,
+    "jurisdiction": "FR",
+    "hostingCountry": "FR",
+    "summary": "Association française à but non lucratif, membre des CHATONS, qui propose un espace Nextcloud pour stocker et partager tes fichiers.",
+    "sources": [
+      "https://www.dedikam.com/",
+      "https://www.dedikam.com/politique-de-confidentialite/",
+      "https://www.dedikam.com/cguv/"
+    ],
+    "verifiedAt": "2026-12-22",
+    "tradeoffs": {
+      "gains": [
+        "Association sans but lucratif, qui ne vend pas tes données",
+        "Fichiers stockés en France, aide en français"
+      ],
+      "losses": [
+        "Pas d’offre gratuite après les 30 jours d’essai",
+        "Serveurs loués chez OVHcloud et Scaleway",
+        "Formulaire de contact avec Google reCAPTCHA (l’e-mail suffit)"
       ]
     }
   }

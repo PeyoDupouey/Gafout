@@ -233,5 +233,6 @@
   "helium": "simpleicons:heliumbrowser",
   "kagi": "selfhst:kagi",
   "ensu": "simpleicons:ente",
-  "futo-notes": "png:https://raw.githubusercontent.com/futo-org/futo-notes/main/apps/tauri/src-tauri/icons/icon.png"
+  "futo-notes": "png:https://raw.githubusercontent.com/futo-org/futo-notes/main/apps/tauri/src-tauri/icons/icon.png",
+  "dedikam": "png:https://www.dedikam.com/wp-content/uploads/2021/08/cropped-favicon-192x192.png"
 }

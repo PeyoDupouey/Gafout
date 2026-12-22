@@ -149,8 +149,8 @@ describe('alternatives écartées', () => {
     for (const e of excluded) expect(ids.has(e.id), e.id).toBe(false);
   });
 
-  it('ne gardent que les cas trop proches des GAFAM (Cdiscount ; Pandora, financé par la pub ciblée)', () => {
-    expect(excluded.map((e) => e.id)).toEqual(['cdiscount', 'pandora']);
+  it('ne gardent que les cas trop proches des GAFAM (Cdiscount ; Pandora, pub ciblée ; ShutVault, outils Google et Meta)', () => {
+    expect(excluded.map((e) => e.id)).toEqual(['cdiscount', 'pandora', 'shutvault']);
   });
 });
 

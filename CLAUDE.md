@@ -85,7 +85,8 @@ bienveillant, jamais culpabilisant. Le porteur du projet communique en français
   tests/unit/catalog.test.ts. Critère n° 4 : code ouvert OU audit indépendant publié (Obsidian : code fermé mais audité,
   donc sans réserve). Code public sous licence non libre (FUTO) → `openSource: 'partial'`. Outils à héberger soi-même :
   `hostingCountry: 'self-hosted'`. Étudiés et non retenus, faute de source ou de logo libre : GameVox, Obscura VPN, Njalla,
-  Wero, 1984 Hosting, Tally.
+  Wero, 1984 Hosting, Tally. Louer ses serveurs chez un hébergeur français (OVH, Scaleway) n'est pas une réserve : on le dit
+  dans les « − » (Dedikam, Zaclys).
   Logos de services en attente (initiales) : Apple Notes, Gboard, SwiftKey, Microsoft Translator. Dossier « Pourquoi quitter X ? » (#pourquoi).
   Badge « 🌱 Engagement écologique » (champ `ecology`, niveaux certified/declared, src/lib/alternatives/ecology.ts),
   indépendant de la vie privée, expliqué sur /nos-criteres#ecologie ; jamais sur un simple slogan.

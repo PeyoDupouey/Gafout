@@ -21,5 +21,16 @@
       "https://www.siriusxm.com/privacy-policy"
     ],
     "verifiedAt": "2026-11-25"
+  },
+  {
+    "id": "shutvault",
+    "name": "ShutVault",
+    "category": "photos",
+    "verdict": "rejected",
+    "reason": "Tes photos y sont bien chiffrées, mais l’appli intègre Google Firebase Analytics et le SDK de Meta pour mesurer ses publicités (réglage désactivable).",
+    "sources": [
+      "https://shutvault.app/privacy"
+    ],
+    "verifiedAt": "2026-12-22"
   }
 ]

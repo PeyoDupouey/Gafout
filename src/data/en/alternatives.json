@@ -944,12 +944,9 @@
    ],
    "losses": [
     "Small organisation",
-    "Fewer features than a big provider"
+    "Servers rented from OVH, in Roubaix"
    ]
-  },
-  "caveats": [
-   "Its servers are rented from OVH, in Roubaix: French hosting, but not on its own machines. Prices differ from one page of its site to another."
-  ]
+  }
  },
  "searxng": {
   "summary": "Free meta-search engine that queries other engines on your behalf, without tracking or profiling you. Use it on a public instance or install it yourself.",
@@ -2171,6 +2168,22 @@
    "losses": [
     "Non-free licence (non-commercial use)",
     "Sync requires hosting a server"
+   ]
+  }
+ },
+ "dedikam": {
+  "summary": "French non-profit, member of the CHATONS collective, offering a Nextcloud space to store and share your files.",
+  "priceFrom": "€3.08/year",
+  "priceNote": "10 GB for €3.08 a year including VAT (yearly payment); 30-day free trial.",
+  "tradeoffs": {
+   "gains": [
+    "Non-profit that does not sell your data",
+    "Files stored in France, support in French"
+   ],
+   "losses": [
+    "No free plan after the 30-day trial",
+    "Servers rented from OVHcloud and Scaleway",
+    "Contact form uses Google reCAPTCHA (email works too)"
    ]
   }
  }

@@ -237,3 +237,4 @@ Les marques et logos appartiennent à leurs propriétaires ; ils servent ici à 
 | kagi | selfh.st/icons | CC BY 4.0 | https://selfh.st/icons/ |
 | ensu | Simple Icons | CC0 1.0 | https://simpleicons.org/ |
 | futo-notes | raw.githubusercontent.com | icône officielle de l’application | https://raw.githubusercontent.com/futo-org/futo-notes/main/apps/tauri/src-tauri/icons/icon.png |
+| dedikam | www.dedikam.com | icône officielle de l’application | https://www.dedikam.com/wp-content/uploads/2021/08/cropped-favicon-192x192.png |
